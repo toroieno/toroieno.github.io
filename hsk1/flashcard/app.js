@@ -1,4 +1,11 @@
 const $ = id => document.getElementById(id);
+// Gộp dữ liệu của words.js (HSK 1) và words2.js (HSK 2)
+const LEVELS = { 1: TOPICS_1, 2: TOPICS_2 };
+const WORDS = Object.entries(LEVELS).flatMap(([level, topics]) => Object.entries(topics).flatMap(([topic, text]) =>
+  text.trim().split('\n').map(line => {
+    const [hanzi, pinyin, meaning, ex, exPinyin, exMeaning] = line.trim().split('|');
+    return { hanzi, pinyin, meaning, ex, exPinyin, exMeaning, topic, level: +level };
+  })));
 const KEY = 'hsk1-flashcard';
 const DAYS = [0, 1, 2, 4, 7, 15]; // số ngày chờ theo cấp nhớ 0..5
 const KNOWN = 4;                  // từ cấp này trở lên coi là đã thuộc
@@ -9,7 +16,7 @@ const WEEKS = 18;                 // số tuần trên lịch nhiệt
 // cards: {từ: {level, due, t}}, stars: {từ: lúc đánh dấu, số âm là lúc bỏ dấu}, miss: {từ: {n: số lượt sai, t}}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
 const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {} });
 const missOf = v => typeof v === 'number' ? { n: v, t: 0 } : v; // bản cũ chỉ lưu con số
-let store = { ...EMPTY(), topic: '', mode: 'zh', limit: '10' };
+let store = { ...EMPTY(), topic: '*1', mode: 'zh', limit: '10' };
 try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 for (const h in store.miss) store.miss[h] = missOf(store.miss[h]);
 let changes = 0; // đếm thay đổi về tiến độ, để biết khi nào cần đồng bộ
@@ -59,6 +66,24 @@ function speak(text) {
   if (voice) u.voice = voice;
   synth.cancel();
   synth.speak(u);
+}
+
+// Phát âm một từ: dùng bản thu giọng người nếu có, không thì dùng giọng đọc của máy
+const sound = new Audio();
+const audioName = w => syllables(w.pinyin).map(s => s.text.replace('ü', 'v') + s.tone).join('');
+const hasAudio = w => AUDIO.has(audioName(w));
+function stopSound() {
+  synth?.cancel();
+  sound.pause();
+}
+function sayWord(w) {
+  stopSound();
+  if (!hasAudio(w)) return speak(w.hanzi);
+  sound.src = `audio/${audioName(w)}.mp3`;
+  sound.play().catch(e => {
+    // AbortError: đã chuyển sang từ khác. NotAllowedError: trình duyệt chặn tự phát, bấm nút nghe là được.
+    if (!['AbortError', 'NotAllowedError'].includes(e.name)) speak(w.hanzi);
+  });
 }
 
 // ---------- Pinyin ----------
@@ -164,7 +189,7 @@ function show(name, fromBack) {
   const tab = { study: 'home', done: 'home', game: 'games' }[name] || name;
   document.body.classList.toggle('playing', name === 'game' || name === 'study');
   document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
-  if (name !== 'study') { synth?.cancel(); session?.writer?.cancelQuiz(); session = null; }
+  if (name !== 'study') { stopSound(); session?.writer?.cancelQuiz(); session = null; }
   if (name !== 'game') stopGame();
   if (name === 'home') renderHome();
   if (name === 'games') renderGames();
@@ -178,16 +203,22 @@ function show(name, fromBack) {
 // ---------- Trang chính ----------
 const isStar = w => store.stars[w.hanzi] > 0;
 const isHard = w => (store.miss[w.hanzi]?.n || 0) >= HARD;
-const inTopic = () => WORDS.filter(
-  store.topic === '*star' ? isStar : store.topic === '*hard' ? isHard : w => !store.topic || w.topic === store.topic);
+// Phạm vi từ: '*1' cả HSK 1, '*2' cả HSK 2, '*all', '*star', '*hard' hoặc '1:Tên chủ đề'
+const inScope = scope => ({ '*all': () => true, '*star': isStar, '*hard': isHard })[scope] ||
+  (scope[0] === '*' ? w => w.level === +scope[1] : w => `${w.level}:${w.topic}` === scope);
+const inTopic = () => WORDS.filter(inScope(store.topic));
 const card = w => store.cards[w.hanzi];
 const isDue = w => card(w) && card(w).due <= today();
 
+function topicOptions(mine) {
+  const opt = (value, label) => `<option value="${value.replace('&', '&amp;')}">${label.replace('&', '&amp;')} (${WORDS.filter(inScope(value)).length})</option>`;
+  return opt('*all', 'HSK 1 và HSK 2') +
+    (mine ? `<optgroup label="Của bạn">${opt('*star', 'Từ đánh dấu sao')}${opt('*hard', 'Từ hay sai')}</optgroup>` : '') +
+    Object.entries(LEVELS).map(([n, topics]) => `<optgroup label="HSK ${n}">${opt(`*${n}`, `Toàn bộ HSK ${n}`)}${
+      Object.keys(topics).map(t => opt(`${n}:${t}`, t)).join('')}</optgroup>`).join('');
+}
 function renderTopics() {
-  const opt = (value, label, n) => `<option value="${value.replace('&', '&amp;')}">${label.replace('&', '&amp;')} (${n})</option>`;
-  $('topic').innerHTML = $('gameTopic').innerHTML = opt('', 'Tất cả', WORDS.length) +
-    `<optgroup label="Của bạn">${opt('*star', 'Từ đánh dấu sao', WORDS.filter(isStar).length)}${opt('*hard', 'Từ hay sai', WORDS.filter(isHard).length)}</optgroup>` +
-    `<optgroup label="Chủ đề">${Object.keys(TOPICS).map(t => opt(t, t, WORDS.filter(w => w.topic === t).length)).join('')}</optgroup>`;
+  $('topic').innerHTML = $('gameTopic').innerHTML = topicOptions(true);
   $('topic').value = $('gameTopic').value = store.topic;
 }
 function renderHome() {
@@ -212,6 +243,10 @@ function renderHome() {
   $('free').hidden = !words.length;
   $('heroPlay').hidden = due + fresh > 0;
   $('heroSub').textContent = Object.keys(store.cards).length ? '' : 'Lật thẻ rồi tự chấm đã nhớ hay chưa. App sẽ nhắc bạn ôn đúng lúc.';
+  const passed = store.topic === '*1' && seen.length === words.length && !due;
+  $('heroNext').hidden = !passed;
+  if (passed) $('heroPlay').hidden = true;
+  if (passed) $('heroSub').textContent = 'Bạn đã học qua hết từ HSK 1. Có thể bắt đầu HSK 2.';
   // Chữ minh họa: từ sắp gặp trong lượt này
   const next = words.find(isDue) || words.find(w => !card(w)) || words[0] || WORDS[0];
   $('heroWord').innerHTML = cellsOf(next);
@@ -243,7 +278,7 @@ function renderWeek() {
 // ---------- Lượt học ----------
 const FLIP = ['zh', 'vi', 'audio'];
 const KEYS = {
-  flip: 'Phím tắt: Space lật thẻ, 1 chưa nhớ, 2 đã nhớ, S nghe',
+  flip: 'Phím tắt: Space lật thẻ, 1 chưa nhớ, 2 đã nhớ, S nghe, Z hoàn tác',
   quiz: 'Phím tắt: 1 đến 4 chọn đáp án, Enter tiếp tục',
   pinyin: 'Phím tắt: Enter kiểm tra và tiếp tục',
   tone: 'Phím tắt: 1 đến 4 chọn thanh, 5 thanh nhẹ, S nghe lại, Enter tiếp tục',
@@ -262,6 +297,7 @@ function toggleStar(button) {
 }
 
 let session = null, q; // q: trạng thái của thẻ đang hiện
+let lastSession = null; // lượt vừa xong, để hoàn tác thẻ cuối
 let lastMissed = []; // từ sai của lượt vừa xong
 // list: chỉ ôn tự do các từ này
 function start(free, list) {
@@ -271,7 +307,8 @@ function start(free, list) {
     ...words.filter(w => !card(w)).slice(0, +store.limit)
   ];
   if (!queue.length) return;
-  session = { queue, free, total: queue.length, missed: new Set() };
+  session = { queue, free, total: queue.length, missed: new Set(), past: [] };
+  lastSession = null;
   show('study');
   renderCard();
 }
@@ -287,7 +324,7 @@ function renderCard() {
     audio: () => '<p class="muted">Nghe và đoán từ</p><button class="btn" data-say="hanzi">Nghe lại</button>',
     quiz: () => {
       q.toMeaning = Math.random() < 0.5;
-      const others = [...shuffle(WORDS.filter(x => x.topic === w.topic)), ...shuffle(WORDS)];
+      const others = [...shuffle(WORDS.filter(x => x.topic === w.topic && x.level === w.level)), ...shuffle(WORDS.filter(x => x.level === w.level))];
       q.options = [w];
       for (const x of others) {
         if (q.options.length === 4) break;
@@ -335,7 +372,8 @@ function renderCard() {
   renderControls();
   if (mode === 'tone') renderSlots();
   if (mode === 'write') startWriting();
-  if (mode === 'audio' || mode === 'tone') speak(w.hanzi);
+  $('undo').hidden = !session.past.length;
+  if (mode === 'audio' || mode === 'tone') sayWord(w);
 }
 
 function renderControls() {
@@ -447,7 +485,35 @@ async function startWriting() {
   next(0);
 }
 
+// Hoàn tác lần chấm gần nhất và chấm lại thẻ đó
+function undo() {
+  const p = session?.past.pop();
+  if (!p) return;
+  const h = p.queue[0].hanzi, t = Date.now(); // mốc thời gian mới, để khi đồng bộ không bị bản đã chấm nhầm ghi đè
+  session.queue = p.queue;
+  session.missed = p.missed;
+  if (p.card) store.cards[h] = { ...p.card, t }; else delete store.cards[h];
+  store.miss[h] = { n: p.miss, t };
+  store.log[p.day] = Math.max(0, (store.log[p.day] || 0) - 1);
+  if (!store.log[p.day]) delete store.log[p.day];
+  save();
+  renderCard();
+  scrollTo(0, 0);
+}
+function undoLast() {
+  if (!lastSession) return;
+  session = lastSession;
+  lastSession = null;
+  show('study');
+  undo();
+}
+
 function grade(ok) {
+  const [first] = session.queue;
+  session.past.push({
+    queue: [...session.queue], missed: new Set(session.missed), day: today(),
+    card: store.cards[first.hanzi], miss: store.miss[first.hanzi]?.n || 0
+  });
   const w = session.queue.shift(), h = w.hanzi;
   store.log[today()] = (store.log[today()] || 0) + 1;
   if (!session.free) {
@@ -478,6 +544,7 @@ function grade(ok) {
   $('doneMore').hidden = !good || !left;
   $('doneMore').textContent = 'Học tiếp';
   $('doneGuest').hidden = !!store.uid;
+  lastSession = session;
   show('done');
 }
 
@@ -494,17 +561,22 @@ function act(name, i) {
 }
 
 // ---------- Danh sách ----------
+const STATES = {
+  all: () => true, new: w => !card(w), learning: w => card(w) && card(w).level < KNOWN, known: w => card(w)?.level >= KNOWN,
+  due: isDue, star: isStar, hard: isHard
+};
 function renderList() {
   const s = plain($('search').value.trim());
   const tight = s.replace(/\s/g, '');
-  const found = WORDS.filter(w => !s || w.hanzi.includes(s) || plain(w.meaning).includes(s) ||
+  const [topic, state] = [inScope($('listTopic').value), STATES[$('listState').value]];
+  const found = WORDS.filter(w => topic(w) && state(w)).filter(w => !s || w.hanzi.includes(s) || plain(w.meaning).includes(s) ||
     plain(w.pinyin).replace(/[\s']/g, '').includes(tight));
-  $('found').textContent = found.length ? `${found.length} từ. Bấm vào chữ Hán để xem cách viết.` : 'Không tìm thấy từ nào. Thử gõ pinyin không dấu, ví dụ "pengyou".';
+  $('found').textContent = found.length ? `${found.length} từ. Bấm vào chữ Hán để xem cách viết.` : 'Không có từ nào khớp. Thử đổi bộ lọc, hoặc gõ pinyin không dấu như "pengyou".';
   $('rows').innerHTML = found.map(w => {
     const c = card(w);
-    const state = [c && (c.level >= KNOWN ? 'Đã thuộc' : 'Đang học'), isHard(w) && 'Hay sai'].filter(Boolean).join(', ');
+    const label = [c && (c.level >= KNOWN ? 'Đã thuộc' : 'Đang học'), isHard(w) && 'Hay sai'].filter(Boolean).join(', ');
     return `<li><button class="open zh" lang="zh-CN" data-strokes="${w.hanzi}">${w.hanzi}<span class="sr" lang="vi"> xem cách viết</span></button>
-      <div><div>${w.pinyin}</div><div class="muted">${w.meaning}</div><div class="state">${state}</div></div>
+      <div><div>${w.pinyin}</div><div class="muted">${w.meaning}</div><div class="state">${label}</div></div>
       ${starButton(w)}
       <button class="icon" data-word="${w.hanzi}" aria-label="Nghe ${w.pinyin}">${SPEAKER}</button></li>`;
   }).join('');
@@ -588,7 +660,11 @@ async function importData(file) {
 }
 
 // ---------- Sự kiện ----------
-if (!(store.topic in TOPICS) && !['*star', '*hard'].includes(store.topic)) store.topic = '';
+// Bản cũ chỉ có HSK 1 nên lưu tên chủ đề không kèm cấp
+if (store.topic in TOPICS_1) store.topic = `1:${store.topic}`;
+if (!['*all', '*star', '*hard', '*1', '*2'].includes(store.topic) && !WORDS.some(inScope(store.topic || '*'))) store.topic = '*1';
+$('listTopic').innerHTML = topicOptions(false);
+$('listTopic').onchange = $('listState').onchange = () => renderList();
 for (const id of ['topic', 'mode', 'limit']) {
   if (id !== 'topic') $(id).value = store[id];
   $(id).onchange = e => { store[id] = e.target.value; save(false); renderHome(); };
@@ -596,6 +672,9 @@ for (const id of ['topic', 'mode', 'limit']) {
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
 $('start').onclick = () => start(false);
 $('free').onclick = () => start(true);
+$('undo').onclick = undo;
+$('doneUndo').onclick = undoLast;
+$('heroNext').onclick = () => { store.topic = '*2'; save(false); start(false); };
 $('doneMissed').onclick = () => start(true, lastMissed);
 $('doneMore').onclick = () => start(false);
 $('donePlay').onclick = $('heroPlay').onclick = () => show('games');
@@ -604,7 +683,7 @@ $('quit').onclick = $('toHome').onclick = () => show('home');
 $('search').oninput = renderList;
 $('rows').onclick = e => {
   const b = e.target.closest('button');
-  if (b?.dataset.word) speak(b.dataset.word);
+  if (b?.dataset.word) sayWord(byHanzi.get(b.dataset.word));
   else if (b?.dataset.star) toggleStar(b);
   else if (b?.dataset.strokes) openStrokes(b.dataset.strokes);
 };
@@ -612,7 +691,7 @@ $('study').onclick = e => {
   const b = e.target.closest('button');
   if (b?.dataset.report) openFeedback(b.dataset.report);
   else if (b?.dataset.act) act(b.dataset.act, +b.dataset.i);
-  else if (b?.dataset.say) speak(q.w[b.dataset.say]);
+  else if (b?.dataset.say) b.dataset.say === 'ex' ? speak(q.w.ex) : sayWord(q.w);
   else if (b?.dataset.star) toggleStar(b);
   else if (b?.dataset.strokes) openStrokes(b.dataset.strokes);
   else if (!b && q?.flip && e.target.closest('.card')) flip();
@@ -646,7 +725,8 @@ document.addEventListener('keydown', e => {
     if (q.answered) { e.preventDefault(); act('next'); }
     else if (q.flip && e.key === ' ') { e.preventDefault(); flip(); }
   }
-  else if (e.key.toLowerCase() === 's') { if (q.canHear) speak(q.w.hanzi); }
+  else if (e.key.toLowerCase() === 's') { if (q.canHear) sayWord(q.w); }
+  else if (e.key.toLowerCase() === 'z') undo();
   else if (/^[1-5]$/.test(e.key) && !q.answered) {
     const n = +e.key;
     if (q.flip && q.seen && n <= 2) grade(n === 2);
@@ -661,5 +741,6 @@ addEventListener('popstate', e => {
 });
 initGames();
 initCommunity();
+initPwa();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

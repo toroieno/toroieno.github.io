@@ -2,7 +2,7 @@
 // Mỗi dòng: chữ Hán | pinyin | nghĩa | câu ví dụ | pinyin câu | nghĩa câu
 // Thêm từ mới: chép một dòng cùng định dạng vào chủ đề phù hợp.
 // Chữ Hán là khóa lưu tiến độ, nên không được trùng nhau.
-const TOPICS = {
+const TOPICS_1 = {
   'Chào hỏi': `
 谢谢|xièxie|cảm ơn|谢谢你！|Xièxie nǐ!|Cảm ơn bạn!
 不客气|bú kèqi|không có gì, đừng khách sáo|不客气，再见！|Bú kèqi, zàijiàn!|Không có gì, tạm biệt!
@@ -37,7 +37,7 @@ const TOPICS = {
 二|èr|hai (số đếm)|今天二月二号。|Jīntiān èr yuè èr hào.|Hôm nay là ngày 2 tháng 2.
 三|sān|ba|我家有三个人。|Wǒ jiā yǒu sān ge rén.|Nhà tôi có ba người.
 四|sì|bốn|现在四点。|Xiànzài sì diǎn.|Bây giờ là 4 giờ.
-五|wǔ|năm|我买五个苹果。|Wǒ mǎi wǔ ge píngguǒ.|Tôi mua năm quả táo.
+五|wǔ|năm (số 5)|我买五个苹果。|Wǒ mǎi wǔ ge píngguǒ.|Tôi mua năm quả táo.
 六|liù|sáu|今天星期六。|Jīntiān xīngqīliù.|Hôm nay là thứ Bảy.
 七|qī|bảy|七个学生|qī ge xuésheng|bảy học sinh
 八|bā|tám|他八岁。|Tā bā suì.|Cậu ấy 8 tuổi.
@@ -59,7 +59,7 @@ const TOPICS = {
 上午|shàngwǔ|buổi sáng|我上午学习。|Wǒ shàngwǔ xuéxí.|Buổi sáng tôi học bài.
 中午|zhōngwǔ|buổi trưa|中午我吃米饭。|Zhōngwǔ wǒ chī mǐfàn.|Buổi trưa tôi ăn cơm.
 下午|xiàwǔ|buổi chiều|下午我去商店。|Xiàwǔ wǒ qù shāngdiàn.|Buổi chiều tôi đi cửa hàng.
-年|nián|năm|一年有十二个月。|Yì nián yǒu shí'èr ge yuè.|Một năm có 12 tháng.
+年|nián|năm (12 tháng)|一年有十二个月。|Yì nián yǒu shí'èr ge yuè.|Một năm có 12 tháng.
 月|yuè|tháng|现在是八月。|Xiànzài shì bā yuè.|Bây giờ là tháng 8.
 号|hào|ngày (trong tháng); số|今天几号？|Jīntiān jǐ hào?|Hôm nay ngày mấy?
 星期|xīngqī|tuần; thứ|今天星期几？|Jīntiān xīngqī jǐ?|Hôm nay thứ mấy?
@@ -172,10 +172,3 @@ const TOPICS = {
 呢|ne|còn… thì sao? (trợ từ)|我很好，你呢？|Wǒ hěn hǎo, nǐ ne?|Tôi khỏe, còn bạn?
 `
 };
-
-const WORDS = Object.entries(TOPICS).flatMap(([topic, text]) =>
-  text.trim().split('\n').map(line => {
-    const [hanzi, pinyin, meaning, ex, exPinyin, exMeaning] = line.trim().split('|');
-    return { hanzi, pinyin, meaning, ex, exPinyin, exMeaning, topic };
-  })
-);

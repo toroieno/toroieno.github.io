@@ -3,14 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flashcard HSK 1</title>
-<meta name="description" content="Học 150 từ vựng tiếng Trung HSK 1 bằng flashcard và bài tập.">
+<title>Flashcard HSK 1, HSK 2</title>
+<meta name="theme-color" content="#1f6b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="Học 301 từ vựng tiếng Trung HSK 1 và HSK 2 bằng flashcard và bài tập.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f6b4f'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white'>字</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Flashcard HSK 1</h1>
+  <h1>Flashcard HSK</h1>
   <nav aria-label="Menu chính">
     <button data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v14H4zM8 6V3h12v14h-5"/></svg><span>Học</span></button>
     <button data-view="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.8 6.4l-.6 2a2.6 2.6 0 0 1-4.4.9L15 15H9l-1.8 2.300a2.600 2.600 0 0 1-4.400-.9l-.6-2A5 5 0 0 1 7 8zM8 10.500v3M6.500 12h3M16 12h.01"/></svg><span>Trò chơi</span></button>
@@ -32,6 +35,7 @@
         <div id="heroWord" class="zh" lang="zh-CN" aria-hidden="true"></div>
       </div>
       <button class="btn" id="start"></button>
+      <button class="btn" id="heroNext" hidden>Bắt đầu HSK 2</button>
       <button class="btn" id="heroPlay" hidden>Chơi một ván</button>
       <div class="week" id="week" role="img"></div>
       <p id="heroStreak"></p>
@@ -73,6 +77,7 @@
       <button class="link" id="quit">Dừng</button>
       <progress id="progress" aria-label="Tiến độ lượt học"></progress>
       <span class="muted" id="count"></span>
+      <button class="link" id="undo" hidden>Hoàn tác</button>
     </div>
     <div id="cardBox"></div>
     <div class="grade" id="controls"></div>
@@ -89,6 +94,7 @@
       <button class="btn" id="donePlay">Chơi trò chơi</button>
       <button class="btn" id="toHome">Về trang chính</button>
     </div>
+    <button class="link" id="doneUndo">Bấm nhầm? Hoàn tác thẻ cuối</button>
     <div id="doneGuest" class="tip">
       <p>Tiến độ đang chỉ lưu trên máy này.</p>
       <button class="link" id="doneSignup">Đăng ký để không bị mất</button>
@@ -112,6 +118,20 @@
 
   <section id="list" hidden>
     <label>Tìm từ <input type="search" id="search" placeholder="Chữ Hán, pinyin hoặc nghĩa" autocomplete="off"></label>
+    <div class="filters">
+      <label>Phạm vi <select id="listTopic"></select></label>
+      <label>Trạng thái
+        <select id="listState">
+          <option value="all">Tất cả</option>
+          <option value="due">Cần ôn hôm nay</option>
+          <option value="new">Chưa học</option>
+          <option value="learning">Đang học</option>
+          <option value="known">Đã thuộc</option>
+          <option value="star">Đánh dấu sao</option>
+          <option value="hard">Hay sai</option>
+        </select>
+      </label>
+    </div>
     <p class="muted" id="found" style="margin-top:12px" role="status"></p>
     <ul id="rows"></ul>
   </section>
@@ -166,6 +186,13 @@
       <button class="link" id="accRemove">Xóa tài khoản</button>
     </div>
 
+    <div id="installBox" hidden>
+      <h3>Cài lên máy</h3>
+      <p class="muted">Mở nhanh từ màn hình chính và học được khi mất mạng.</p>
+      <button class="btn" id="install">Cài app</button>
+      <p id="installIos">Trên iPhone: mở bằng Safari, bấm nút Chia sẻ, chọn "Thêm vào MH chính".</p>
+    </div>
+
     <h3>Sao lưu bằng file</h3>
     <p class="muted">Không muốn tạo tài khoản thì xuất file ở máy cũ, gửi sang máy mới rồi nhập vào. Khi nhập, app gộp hai bên và giữ kết quả mới hơn của từng từ.</p>
     <div class="actions">
@@ -174,6 +201,10 @@
       <input type="file" id="file" accept=".json,application/json" hidden>
     </div>
     <button class="link" id="reset">Xóa toàn bộ tiến độ học</button>
+    <details><summary>Nguồn dữ liệu và giấy phép</summary>
+      <p class="muted">Giọng đọc từ: <a href="https://github.com/hugolpz/audio-cmn">Audio-CMN</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. Đã chọn một phần và đổi tên file.</p>
+      <p class="muted">Nét chữ: <a href="https://hanziwriter.org">Hanzi Writer</a> (MIT) và Make Me a Hanzi (<a href="vendor/strokes.LICENSE.txt">Arphic Public License</a>).</p>
+    </details>
   </section>
 </main>
 
@@ -228,9 +259,12 @@
 <div id="note" role="status" hidden></div>
 
 <script src="words.js"></script>
+<script src="words2.js"></script>
+<script src="audio/index.js"></script>
 <script src="games.js"></script>
 <script src="account.js"></script>
 <script src="community.js"></script>
+<script src="pwa.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

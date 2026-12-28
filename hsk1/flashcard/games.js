@@ -5,6 +5,9 @@
 const ALT_ORDER = {
   '上午': ['上午我学习'], '中午': ['我中午吃米饭'], '下午': ['我下午去商店'], '九': ['九点我睡觉'],
   '回': ['六点我回家'], '来': ['明天他来'], '现在': ['现在他在学校'], '时候': ['什么时候你来'],
+  '早上': ['我早上喝咖啡'], '晚上': ['我们晚上看电影'], '去年': ['去年他来中国'], '就': ['现在我就去'], '牛奶': ['每天我喝牛奶'],
+  '每': ['每天我跑步'], '鸡蛋': ['我早上吃两个鸡蛋'], '上班': ['八点爸爸上班'], '开始': ['七点电影开始'], '穿': ['今天她穿红衣服'],
+  '起床': ['六点我起床'], '跑步': ['他早上去跑步'], '累': ['今天我很累'],
   '少': ['人今天很少'], '天气': ['天气今天很好'], '和': ['你和我']
 };
 
@@ -60,7 +63,7 @@ function stopGame() {
   if (!G) return;
   G.timers.forEach(clearInterval); // clearInterval hủy được cả setTimeout
   G = null;
-  synth?.cancel();
+  stopSound();
 }
 const later = (fn, ms) => G.timers.push(setTimeout(fn, ms));
 // Đồng hồ: không chạy khi người chơi chuyển sang app khác
@@ -114,7 +117,9 @@ function finish(value) {
 // ---------- Chọn từ ----------
 // Lấy n từ không trùng nghĩa: từ đã học trong phạm vi đang chọn, từ mới trong phạm vi, rồi mới đến từ ngoài
 function pickWords(n, fits = () => true) {
-  const inside = inTopic().filter(fits), all = WORDS.filter(fits);
+  const inside = inTopic().filter(fits), levels = new Set(inside.map(w => w.level));
+  if (!levels.size) levels.add(1);
+  const all = WORDS.filter(w => fits(w) && levels.has(w.level)); // không trộn từ HSK 2 cho người chỉ học HSK 1
   const picked = [], used = new Set();
   for (const w of [...shuffle(inside.filter(card)), ...inside.filter(w => !card(w)), ...shuffle(all.filter(card)), ...all]) {
     if (picked.length === n) break;
@@ -138,7 +143,7 @@ function dealer(words) {
 }
 function decoys(w, n, from) {
   const out = [];
-  for (const x of [...shuffle(from), ...shuffle(WORDS)]) {
+  for (const x of [...shuffle(from), ...shuffle(WORDS.filter(x => x.level === w.level))]) {
     if (out.length === n) break;
     // Bỏ từ đồng âm (他/她, 坐/做) để trò nghe chỉ có một đáp án
     if ([w, ...out].every(o => o.meaning !== x.meaning && o.pinyin !== x.pinyin)) out.push(x);
@@ -297,22 +302,21 @@ function playMemory() {
 
 // ---------- 5. Nghe và chạm ----------
 function playListen() {
-  const words = pickWords(10);
-  let i = 0, right = 0;
+  // Máy không có giọng đọc tiếng Trung thì chỉ lấy từ có bản thu
   const voices = synth?.getVoices() || [];
-  const silent = !synth || (voices.length > 0 && !voices.some(v => /^(zh|cmn)/i.test(v.lang)));
+  const canSpeak = synth && (!voices.length || voices.some(v => /^(zh|cmn)/i.test(v.lang)));
+  const words = pickWords(10, w => canSpeak || hasAudio(w));
+  let i = 0, right = 0;
   const ask = () => {
     const w = words[i];
     let over = false;
     info(`Từ ${i + 1}/${words.length}`, i / words.length);
-    $('board').innerHTML = `<div class="ask">${silent
-        ? `<p class="pinyin">${w.pinyin}</p><p class="muted">Máy chưa có giọng đọc tiếng Trung nên hiện pinyin</p>`
-        : '<button class="btn primary" data-say="1">Nghe lại</button><button class="link" data-hint="1">Không nghe được? Hiện pinyin</button>'}
+    $('board').innerHTML = `<div class="ask"><button class="btn primary" data-say="1">Nghe lại</button><button class="link" data-hint="1">Không nghe được? Hiện pinyin</button>
       <p id="say" role="status"></p></div>
       <div class="grid three">${shuffle([w, ...decoys(w, 5, words)]).map(o => `<button class="tile" data-w="${o.hanzi}">${zhSpan(o.hanzi)}</button>`).join('')}</div>`;
-    if (!silent) speak(w.hanzi);
+    sayWord(w);
     G.onTap = b => {
-      if (b.dataset.say) return speak(w.hanzi);
+      if (b.dataset.say) return sayWord(w);
       if (b.dataset.hint) return b.outerHTML = `<p class="pinyin">${w.pinyin}</p>`;
       if (!b.dataset.w || over) return;
       over = true;

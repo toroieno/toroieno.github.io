@@ -303,3 +303,14 @@ h3 { font-size: 1.1rem; }
   h1, nav button { white-space: nowrap; }
   nav svg { display: none; }
 }
+
+/* ---------- Bộ lọc, hoàn tác, cài app ---------- */
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.filters label { min-width: 0; }
+#undo { min-height: 44px; white-space: nowrap; }
+.top progress { min-width: 40px; }
+#installBox > * + * { margin-top: 10px; }
+a { color: var(--green); }
+/* Từ 4 chữ (公共汽车) phải thu nhỏ để vừa màn hình hẹp */
+.cells.zh:has(> :nth-child(4)) > span { --s: min(18vw, 100px); }
+.hero .cells.zh:has(> :nth-child(4)) > span { --s: min(10vw, 60px); }
