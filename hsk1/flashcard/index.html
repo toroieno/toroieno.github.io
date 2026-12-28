@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcard HSK 1</title>
+<meta name="description" content="Học 150 từ vựng tiếng Trung HSK 1 bằng flashcard.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f6b4f'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white'>字</text></svg>">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #e9efeb; --card: #fcfdfb; --ink: #17231f; --muted: #54655e;
+    --line: #c6d3cc; --grid: #8fbca6; --green: #1f6b4f; --on-green: #fff;
+    --red: #b3372b; --red-bg: #f8e6e2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101815; --card: #1a2521; --ink: #e6eeea; --muted: #9db0a7;
+      --line: #31423b; --grid: #3f6b58; --green: #7cc9a6; --on-green: #0d1f17;
+      --red: #f09a8c; --red-bg: #3a211d;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--ink); min-height: 100dvh;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main, header { max-width: 640px; margin: 0 auto; padding: 16px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h1 { font-size: 1.15rem; }
+  h2 { font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .zh { font-family: KaiTi, "Kaiti SC", STKaiti, "Noto Serif SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", serif; }
+  .muted { color: var(--muted); }
+
+  nav { display: flex; gap: 4px; }
+  nav button { border: 0; background: none; padding: 10px 12px; border-radius: 8px; color: var(--muted); }
+  nav button[aria-current] { color: var(--ink); font-weight: 600; background: var(--card); }
+
+  .btn { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 12px 18px; min-height: 48px; font-weight: 600; }
+  .primary { background: var(--green); border-color: var(--green); color: var(--on-green); }
+  .again { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+  .link { border: 0; background: none; color: var(--muted); padding: 10px 0; text-decoration: underline; }
+
+  /* Màn hình chính */
+  #home > * + * { margin-top: 20px; }
+  .bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--line); }
+  .bar i { background: var(--green); }
+  .bar i + i { background: var(--grid); }
+  .stats { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .fields label { font-weight: 600; }
+  select, input[type=search] {
+    display: block; width: 100%; margin-top: 6px; padding: 11px 12px; min-height: 48px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-weight: 400;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Thẻ */
+  .top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  progress { flex: 1; height: 8px; appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: var(--line); }
+  progress::-webkit-progress-bar { background: var(--line); }
+  progress::-webkit-progress-value { background: var(--green); }
+  progress::-moz-progress-bar { background: var(--green); }
+  .card { perspective: 1400px; cursor: pointer; }
+  .inner { display: grid; transform-style: preserve-3d; transition: transform .4s ease; }
+  .flipped .inner { transform: rotateY(180deg); }
+  .face {
+    grid-area: 1 / 1; min-height: min(430px, 62dvh); padding: 24px 18px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .back { transform: rotateY(180deg); }
+  .cells { display: flex; border: 2px solid var(--grid); }
+  /* Ô chữ 田 như vở tập viết */
+  .cells span {
+    --s: clamp(76px, 25vw, 136px); width: var(--s); height: var(--s);
+    font-size: calc(var(--s) * .8); line-height: var(--s);
+    background:
+      linear-gradient(var(--grid), var(--grid)) center / 1px 100% no-repeat,
+      linear-gradient(var(--grid), var(--grid)) center / 100% 1px no-repeat;
+  }
+  .cells span + span { border-left: 2px solid var(--grid); }
+  .back .cells span { --s: clamp(56px, 17vw, 84px); }
+  .pinyin { font-size: 1.5rem; }
+  .meaning { font-size: 1.35rem; font-weight: 600; text-wrap: balance; }
+  .front .meaning { font-size: 1.9rem; }
+  .ex { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; width: 100%; }
+  .ex .zh { font-size: 1.5rem; }
+  .say { border: 1px solid var(--line); background: none; border-radius: 99px; padding: 8px 16px; min-height: 44px; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .grade .wide { grid-column: 1 / -1; }
+  .keys { text-align: center; margin-top: 12px; font-size: .875rem; }
+  @media (hover: none) { .keys { display: none; } }
+  #done { text-align: center; padding-top: 12vh; }
+  #done > * + * { margin-top: 14px; }
+  #done .actions { justify-content: center; }
+
+  /* Danh sách từ */
+  #rows { list-style: none; padding: 0; margin-top: 12px; }
+  #rows li { display: grid; grid-template-columns: 6.2rem 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  #rows .zh { font-size: 1.7rem; line-height: 1.2; }
+  #rows .state { font-size: .875rem; }
+  #note { position: fixed; inset: auto 16px 16px; max-width: 480px; margin: auto; padding: 12px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { .inner { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Flashcard HSK 1</h1>
+  <nav>
+    <button data-view="home">Học</button>
+    <button data-view="list">Danh sách từ</button>
+  </nav>
+</header>
+<main>
+  <section id="home">
+    <h2 id="headline"></h2>
+    <div>
+      <div class="bar" aria-hidden="true"><i id="barKnown"></i><i id="barLearning"></i></div>
+      <p class="stats muted" id="stats"></p>
+    </div>
+    <div class="fields">
+      <label>Chủ đề <select id="topic"></select></label>
+      <label>Mặt trước của thẻ
+        <select id="mode">
+          <option value="zh">Chữ Hán</option>
+          <option value="vi">Nghĩa tiếng Việt</option>
+          <option value="audio">Nghe phát âm</option>
+        </select>
+      </label>
+      <label>Số từ mới mỗi lượt
+        <select id="limit"><option>5</option><option>10</option><option>20</option><option>30</option></select>
+      </label>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="start"></button>
+      <button class="btn" id="free">Ôn tự do cả chủ đề</button>
+    </div>
+    <p class="muted">Từ đã nhớ sẽ quay lại sau 1, 2, 4, 7 rồi 15 ngày. Ôn tự do không làm thay đổi lịch này. Tiến độ được lưu trong trình duyệt này.</p>
+  </section>
+
+  <section id="study" hidden>
+    <div class="top">
+      <button class="link" id="quit">Dừng</button>
+      <progress id="progress" aria-label="Tiến độ lượt học"></progress>
+      <span class="muted" id="count"></span>
+    </div>
+    <div id="cardBox"></div>
+    <div class="grade">
+      <button class="btn primary wide" id="flip">Lật thẻ</button>
+      <button class="btn again" id="again">Chưa nhớ</button>
+      <button class="btn primary" id="good">Đã nhớ</button>
+    </div>
+    <p class="keys muted">Phím tắt: Space lật thẻ, 1 chưa nhớ, 2 đã nhớ, S nghe</p>
+  </section>
+
+  <section id="done" hidden>
+    <h2>Xong lượt này!</h2>
+    <p id="result" class="muted"></p>
+    <div class="actions"><button class="btn primary" id="toHome">Về trang chính</button></div>
+  </section>
+
+  <section id="list" hidden>
+    <label>Tìm từ <input type="search" id="search" placeholder="Chữ Hán, pinyin hoặc nghĩa" autocomplete="off"></label>
+    <p class="muted" id="found" style="margin-top:12px" role="status"></p>
+    <ul id="rows"></ul>
+    <button class="link" id="reset">Xóa toàn bộ tiến độ học</button>
+  </section>
+</main>
+<div id="note" role="status" hidden></div>
+
+<script src="words.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const KEY = 'hsk1-flashcard';
+const DAYS = [0, 1, 2, 4, 7, 15]; // số ngày chờ theo cấp nhớ 0..5
+const KNOWN = 4;                  // từ cấp này trở lên coi là đã thuộc
+
+// ---------- Lưu trữ ----------
+let store = { cards: {}, topic: '', mode: 'zh', limit: '10' };
+try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); }
+  catch { note('Trình duyệt không cho lưu, tiến độ sẽ mất khi đóng trang.'); }
+}
+// Ngày lịch theo giờ địa phương, dạng số nguyên
+function today() {
+  const d = new Date();
+  return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+}
+
+// ---------- Tiện ích ----------
+function note(text) {
+  $('note').textContent = text;
+  $('note').hidden = false;
+  clearTimeout(note.timer);
+  note.timer = setTimeout(() => $('note').hidden = true, 5000);
+}
+function shuffle(a) {
+  a = [...a];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+
+const synth = window.speechSynthesis;
+synth?.getVoices(); // kích hoạt tải danh sách giọng
+function speak(text) {
+  if (!synth) return note('Trình duyệt này không hỗ trợ phát âm.');
+  const voices = synth.getVoices();
+  const zh = voices.filter(v => /^(zh|cmn)/i.test(v.lang));
+  if (voices.length && !zh.length) return note('Máy chưa có giọng đọc tiếng Trung. Hãy cài thêm giọng này trong cài đặt hệ thống.');
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN';
+  u.rate = 0.8;
+  const voice = zh.find(v => /CN|Hans/i.test(v.lang)) || zh[0];
+  if (voice) u.voice = voice;
+  synth.cancel();
+  synth.speak(u);
+}
+
+// ---------- Điều hướng ----------
+let view;
+function show(name) {
+  view = name;
+  for (const id of ['home', 'study', 'done', 'list']) $(id).hidden = id !== name;
+  document.querySelectorAll('nav button').forEach(b =>
+    b.toggleAttribute('aria-current', b.dataset.view === (name === 'list' ? 'list' : 'home')));
+  if (name === 'home') renderHome();
+  if (name === 'list') renderList();
+  scrollTo(0, 0);
+}
+
+// ---------- Trang chính ----------
+const inTopic = () => WORDS.filter(w => !store.topic || w.topic === store.topic);
+const card = w => store.cards[w.hanzi];
+const isDue = w => card(w) && card(w).due <= today();
+
+function renderHome() {
+  const words = inTopic();
+  const seen = words.filter(card);
+  const known = seen.filter(w => card(w).level >= KNOWN).length;
+  const due = words.filter(isDue).length;
+  const fresh = Math.min(words.length - seen.length, +store.limit);
+  $('barKnown').style.width = known / words.length * 100 + '%';
+  $('barLearning').style.width = (seen.length - known) / words.length * 100 + '%';
+  $('stats').innerHTML = `<span>${known} đã thuộc</span><span>${seen.length - known} đang học</span><span>${words.length - seen.length} chưa học</span>`;
+  $('headline').textContent = due + fresh
+    ? 'Hôm nay: ' + [due && `${due} từ cần ôn`, fresh && `${fresh} từ mới`].filter(Boolean).join(', ')
+    : 'Hôm nay không còn từ nào cần ôn';
+  $('start').textContent = `Học ${due + fresh} từ`;
+  $('start').hidden = !(due + fresh);
+}
+
+// ---------- Lượt học ----------
+let session, flipped;
+function start(free) {
+  const words = inTopic();
+  const queue = free ? shuffle(words) : [
+    ...shuffle(words.filter(isDue)),
+    ...words.filter(w => !card(w)).slice(0, +store.limit)
+  ];
+  if (!queue.length) return;
+  session = { queue, free, total: queue.length, missed: new Set() };
+  show('study');
+  renderCard();
+}
+
+function renderCard() {
+  const w = session.queue[0];
+  flipped = false;
+  const cells = `<div class="cells zh" lang="zh-CN">${[...w.hanzi].map(c => `<span>${c}</span>`).join('')}</div>`;
+  const front = {
+    zh: cells,
+    vi: `<p class="meaning">${w.meaning}</p>`,
+    audio: '<p class="muted">Nghe và đoán từ</p><button class="btn" data-say="hanzi">Nghe lại</button>'
+  }[store.mode];
+  // Tạo thẻ mới mỗi lần để đáp án không lộ ra trong lúc lật ngược về
+  $('cardBox').innerHTML = `
+    <div class="card"><div class="inner">
+      <div class="face front">${front}</div>
+      <div class="face back" inert>
+        ${cells}
+        <p class="pinyin">${w.pinyin}</p>
+        <p class="meaning">${w.meaning}</p>
+        <button class="say" data-say="hanzi">Nghe từ</button>
+        <div class="ex">
+          <p class="zh" lang="zh-CN">${w.ex}</p>
+          <p>${w.exPinyin}</p>
+          <p class="muted">${w.exMeaning}</p>
+          <button class="link" data-say="ex">Nghe câu</button>
+        </div>
+      </div>
+    </div></div>`;
+  $('flip').hidden = false;
+  $('again').hidden = $('good').hidden = true;
+  const finished = session.total - session.queue.length;
+  $('progress').max = session.total;
+  $('progress').value = finished;
+  $('count').textContent = `${finished}/${session.total}`;
+  if (store.mode === 'audio') speak(w.hanzi);
+}
+
+function flip() {
+  flipped = !flipped;
+  const root = $('cardBox');
+  root.querySelector('.card').classList.toggle('flipped', flipped);
+  root.querySelector('.front').inert = flipped;
+  root.querySelector('.back').inert = !flipped;
+  // Đã xem đáp án thì luôn chấm được, kể cả khi lật lại mặt trước
+  $('flip').hidden = true;
+  $('again').hidden = $('good').hidden = false;
+}
+
+function grade(ok) {
+  const w = session.queue.shift();
+  if (!session.free) {
+    const level = ok ? Math.min((card(w)?.level ?? 0) + 1, DAYS.length - 1) : 0;
+    store.cards[w.hanzi] = { level, due: today() + DAYS[level] };
+    save();
+  }
+  if (!ok) {
+    session.missed.add(w.hanzi);
+    session.queue.splice(3, 0, w); // gặp lại sau 3 thẻ
+  }
+  if (session.queue.length) return renderCard();
+  synth?.cancel();
+  const missed = session.missed.size;
+  $('result').textContent = `Bạn đã học ${session.total} từ, nhớ ngay ${session.total - missed} từ.` +
+    (missed ? ` Các từ cần chú ý: ${[...session.missed].join('、')}` : '');
+  show('done');
+}
+
+// ---------- Danh sách ----------
+function renderList() {
+  const q = plain($('search').value.trim());
+  const tight = q.replace(/\s/g, '');
+  const found = WORDS.filter(w => !q || w.hanzi.includes(q) || plain(w.meaning).includes(q) ||
+    plain(w.pinyin).replace(/[\s']/g, '').includes(tight));
+  $('found').textContent = found.length ? `${found.length} từ` : 'Không tìm thấy từ nào. Thử gõ pinyin không dấu, ví dụ "pengyou".';
+  $('rows').innerHTML = found.map(w => {
+    const c = card(w);
+    const state = !c ? '' : c.level >= KNOWN ? 'Đã thuộc' : 'Đang học';
+    return `<li><span class="zh" lang="zh-CN">${w.hanzi}</span>
+      <div><div>${w.pinyin}</div><div class="muted">${w.meaning}</div><div class="state">${state}</div></div>
+      <button class="say" data-word="${w.hanzi}" aria-label="Nghe ${w.pinyin}">Nghe</button></li>`;
+  }).join('');
+}
+
+// ---------- Sự kiện ----------
+$('topic').innerHTML = `<option value="">Tất cả (${WORDS.length} từ)</option>` +
+  Object.keys(TOPICS).map(t => `<option value="${t}">${t} (${WORDS.filter(w => w.topic === t).length})</option>`.replaceAll('&', '&amp;')).join('');
+if (!(store.topic in TOPICS)) store.topic = '';
+for (const id of ['topic', 'mode', 'limit']) {
+  $(id).value = store[id];
+  $(id).onchange = e => { store[id] = e.target.value; save(); renderHome(); };
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { synth?.cancel(); show(b.dataset.view); });
+$('start').onclick = () => start(false);
+$('free').onclick = () => start(true);
+$('quit').onclick = () => { synth?.cancel(); show('home'); };
+$('toHome').onclick = () => show('home');
+$('flip').onclick = flip;
+$('again').onclick = () => grade(false);
+$('good').onclick = () => grade(true);
+$('search').oninput = renderList;
+$('rows').onclick = e => { const b = e.target.closest('[data-word]'); if (b) speak(b.dataset.word); };
+$('cardBox').onclick = e => {
+  const b = e.target.closest('[data-say]');
+  if (b) speak(session.queue[0][b.dataset.say]);
+  else flip();
+};
+$('reset').onclick = () => {
+  if (!confirm('Xóa toàn bộ tiến độ học? Không thể khôi phục.')) return;
+  store.cards = {};
+  save();
+  renderList();
+};
+document.addEventListener('keydown', e => {
+  if (view !== 'study' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const graded = !$('good').hidden;
+  if (e.key === ' ') {
+    if (e.target.closest('button')) return; // để nút đang được chọn tự xử lý
+    e.preventDefault();
+    flip();
+  }
+  else if (e.key === '1' && graded) grade(false);
+  else if (e.key === '2' && graded) grade(true);
+  // Ở chiều Việt → Trung, không đọc trước khi lật để khỏi lộ đáp án
+  else if (e.key.toLowerCase() === 's' && (graded || store.mode !== 'vi')) speak(session.queue[0].hanzi);
+});
+show('home');
+</script>
+</body>
+</html>
