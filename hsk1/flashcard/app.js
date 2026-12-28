@@ -149,17 +149,27 @@ function tryStrokes() {
 
 // ---------- Điều hướng ----------
 let view;
-function show(name) {
+const TABS = ['home', 'games', 'list', 'rank', 'stats-view'];
+// Mỗi màn hình là một mục trong lịch sử, để nút Back của điện thoại quay về màn trước thay vì thoát app.
+// Lượt học và ván chơi không giữ lại khi rời đi: màn kế tiếp thay thế chúng trong lịch sử.
+function remember(name) {
+  if (name === view) return;
+  const method = !view || !TABS.includes(view) ? 'replaceState' : 'pushState';
+  try { history[method]({ view: name }, '', TABS.includes(name) ? `#${name}` : location.hash || '#home'); } catch {}
+}
+function show(name, fromBack) {
+  if (!fromBack) remember(name);
   view = name;
-  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'stats-view']) $(id).hidden = id !== name;
+  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'rank', 'stats-view']) $(id).hidden = id !== name;
   const tab = { study: 'home', done: 'home', game: 'games' }[name] || name;
-  document.body.classList.toggle('playing', name === 'game');
+  document.body.classList.toggle('playing', name === 'game' || name === 'study');
   document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
   if (name !== 'study') { synth?.cancel(); session?.writer?.cancelQuiz(); session = null; }
   if (name !== 'game') stopGame();
   if (name === 'home') renderHome();
   if (name === 'games') renderGames();
   if (name === 'list') renderList();
+  if (name === 'rank') renderRank();
   if (name === 'stats-view') renderStats();
   if (name !== 'study' && name !== 'game') syncIfNeeded();
   scrollTo(0, 0);
@@ -200,6 +210,34 @@ function renderHome() {
   $('start').hidden = !(due + fresh);
   $('free').textContent = `Ôn tự do ${words.length} từ`;
   $('free').hidden = !words.length;
+  $('heroPlay').hidden = due + fresh > 0;
+  $('heroSub').textContent = Object.keys(store.cards).length ? '' : 'Lật thẻ rồi tự chấm đã nhớ hay chưa. App sẽ nhắc bạn ôn đúng lúc.';
+  // Chữ minh họa: từ sắp gặp trong lượt này
+  const next = words.find(isDue) || words.find(w => !card(w)) || words[0] || WORDS[0];
+  $('heroWord').innerHTML = cellsOf(next);
+  renderWeek();
+}
+
+// Chuỗi ngày học. Hôm nay chưa học thì chuỗi vẫn còn, tính đến hôm qua
+function streakDays() {
+  const now = today();
+  let n = 0;
+  for (let d = store.log[now] ? now : now - 1; store.log[d]; d--) n++;
+  return n;
+}
+function renderWeek() {
+  const now = today(), monday = now - (now + 3) % 7;
+  let html = '', days = 0;
+  ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach((label, i) => {
+    const on = !!store.log[monday + i];
+    if (on) days++;
+    html += `<span class="${on ? 'on' : ''} ${monday + i === now ? 'now' : ''}"><i>${on ? '✓' : ''}</i>${label}</span>`;
+  });
+  $('week').innerHTML = html;
+  $('week').setAttribute('aria-label', `Tuần này đã học ${days} ngày`);
+  const streak = streakDays();
+  $('heroStreak').textContent = !streak ? 'Học hôm nay để bắt đầu chuỗi ngày.'
+    : store.log[now] ? `Chuỗi ${streak} ngày. Hôm nay bạn đã học ${store.log[now]} lượt.` : `Chuỗi ${streak} ngày. Học hôm nay để giữ chuỗi.`;
 }
 
 // ---------- Lượt học ----------
@@ -224,8 +262,10 @@ function toggleStar(button) {
 }
 
 let session = null, q; // q: trạng thái của thẻ đang hiện
-function start(free) {
-  const words = inTopic();
+let lastMissed = []; // từ sai của lượt vừa xong
+// list: chỉ ôn tự do các từ này
+function start(free, list) {
+  const words = list || inTopic();
   const queue = free ? shuffle(words) : [
     ...shuffle(words.filter(isDue)),
     ...words.filter(w => !card(w)).slice(0, +store.limit)
@@ -283,6 +323,7 @@ function renderCard() {
           <p>${w.exPinyin}</p>
           <p class="muted">${w.exMeaning}</p>
           <button class="link" data-say="ex">Nghe câu</button>
+          <button class="link" data-report="${w.hanzi}">Báo lỗi từ này</button>
         </div>
       </div>
     </div></div>`;
@@ -427,6 +468,16 @@ function grade(ok) {
   const { total, missed } = session;
   $('result').textContent = `Bạn đã học ${total} từ, nhớ ngay ${total - missed.size} từ.` +
     (missed.size ? ` Các từ cần chú ý: ${[...missed].join('、')}` : '');
+  lastMissed = [...missed].map(h => byHanzi.get(h));
+  const good = !missed.size;
+  $('doneWord').innerHTML = cellsOf({ hanzi: good ? '棒' : '好' });
+  $('doneTitle').textContent = good ? 'Tuyệt vời, nhớ hết!' : 'Xong lượt này!';
+  const left = inTopic().some(w => isDue(w) || !card(w));
+  $('doneMissed').hidden = good;
+  $('doneMissed').textContent = `Ôn lại ${missed.size} từ sai`;
+  $('doneMore').hidden = !good || !left;
+  $('doneMore').textContent = 'Học tiếp';
+  $('doneGuest').hidden = !!store.uid;
   show('done');
 }
 
@@ -463,9 +514,7 @@ function renderList() {
 function renderStats() {
   renderAccount();
   const now = today(), log = store.log;
-  // Hôm nay chưa học thì chuỗi vẫn còn, tính đến hôm qua
-  let streak = 0;
-  for (let d = log[now] ? now : now - 1; log[d]; d--) streak++;
+  const streak = streakDays();
   $('streak').textContent = streak ? `Chuỗi ${streak} ngày học liên tiếp` : 'Chưa có chuỗi ngày học';
   $('streakNote').textContent = log[now] ? `Hôm nay bạn đã học ${log[now]} lượt.`
     : streak ? 'Học 1 thẻ hoặc chơi 1 ván hôm nay để giữ chuỗi.' : 'Học 1 thẻ hoặc chơi 1 ván hôm nay để bắt đầu.';
@@ -547,6 +596,10 @@ for (const id of ['topic', 'mode', 'limit']) {
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
 $('start').onclick = () => start(false);
 $('free').onclick = () => start(true);
+$('doneMissed').onclick = () => start(true, lastMissed);
+$('doneMore').onclick = () => start(false);
+$('donePlay').onclick = $('heroPlay').onclick = () => show('games');
+$('doneSignup').onclick = () => openForm('signup');
 $('quit').onclick = $('toHome').onclick = () => show('home');
 $('search').oninput = renderList;
 $('rows').onclick = e => {
@@ -557,7 +610,8 @@ $('rows').onclick = e => {
 };
 $('study').onclick = e => {
   const b = e.target.closest('button');
-  if (b?.dataset.act) act(b.dataset.act, +b.dataset.i);
+  if (b?.dataset.report) openFeedback(b.dataset.report);
+  else if (b?.dataset.act) act(b.dataset.act, +b.dataset.i);
   else if (b?.dataset.say) speak(q.w[b.dataset.say]);
   else if (b?.dataset.star) toggleStar(b);
   else if (b?.dataset.strokes) openStrokes(b.dataset.strokes);
@@ -584,7 +638,7 @@ $('reset').onclick = () => {
 };
 
 document.addEventListener('keydown', e => {
-  if (view !== 'study' || $('strokes').open || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (view !== 'study' || document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   if (e.target.closest('input')) return;
   const onButton = e.target.closest('button'); // để nút đang được chọn tự xử lý Space, Enter
   if (e.key === ' ' || e.key === 'Enter') {
@@ -600,6 +654,12 @@ document.addEventListener('keydown', e => {
     else if (q.mode === 'tone') act('tone', n);
   }
 });
+addEventListener('popstate', e => {
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  const name = e.state?.view || location.hash.slice(1);
+  show(TABS.includes(name) ? name : 'home', true);
+});
 initGames();
-show('home');
+initCommunity();
+show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

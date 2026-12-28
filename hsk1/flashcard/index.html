@@ -11,21 +11,36 @@
 <body>
 <header>
   <h1>Flashcard HSK 1</h1>
-  <nav>
-    <button data-view="home">Học</button>
-    <button data-view="games">Trò chơi</button>
-    <button data-view="list">Từ vựng</button>
-    <button data-view="stats-view">Tiến độ</button>
+  <nav aria-label="Menu chính">
+    <button data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v14H4zM8 6V3h12v14h-5"/></svg><span>Học</span></button>
+    <button data-view="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.8 6.4l-.6 2a2.6 2.6 0 0 1-4.4.9L15 15H9l-1.8 2.300a2.600 2.600 0 0 1-4.400-.9l-.6-2A5 5 0 0 1 7 8zM8 10.500v3M6.500 12h3M16 12h.01"/></svg><span>Trò chơi</span></button>
+    <button data-view="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></svg><span>Từ vựng</span></button>
+    <button data-view="rank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h5v7M9 20V6h6v14M15 20v-10h5v10M3 20h18"/></svg><span>Xếp hạng</span></button>
+    <button data-view="stats-view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9M15 7h5v5"/></svg><span>Tiến độ</span></button>
   </nav>
+  <button class="link" id="openFeedback">Góp ý</button>
 </header>
 <main>
   <section id="home">
-    <p class="muted" id="hello" hidden></p>
-    <h2 id="headline"></h2>
+    <div class="hero">
+      <div class="hero-main">
+        <div>
+          <p id="hello" hidden></p>
+          <h2 id="headline"></h2>
+          <p id="heroSub"></p>
+        </div>
+        <div id="heroWord" class="zh" lang="zh-CN" aria-hidden="true"></div>
+      </div>
+      <button class="btn" id="start"></button>
+      <button class="btn" id="heroPlay" hidden>Chơi một ván</button>
+      <div class="week" id="week" role="img"></div>
+      <p id="heroStreak"></p>
+    </div>
     <div>
       <div class="bar" aria-hidden="true"><i id="barKnown"></i><i id="barLearning"></i></div>
       <p class="stats muted" id="stats"></p>
     </div>
+    <h3>Tùy chỉnh lượt học</h3>
     <div class="fields">
       <label>Từ cần học <select id="topic"></select></label>
       <label>Cách học
@@ -48,7 +63,6 @@
       </label>
     </div>
     <div class="actions">
-      <button class="btn primary" id="start"></button>
       <button class="btn" id="free"></button>
     </div>
     <p class="muted">Từ đã nhớ sẽ quay lại sau 1, 2, 4, 7 rồi 15 ngày. Ôn tự do không làm thay đổi lịch này.</p>
@@ -66,9 +80,19 @@
   </section>
 
   <section id="done" hidden>
-    <h2>Xong lượt này!</h2>
+    <div id="doneWord"></div>
+    <h2 id="doneTitle"></h2>
     <p id="result" class="muted"></p>
-    <div class="actions"><button class="btn primary" id="toHome">Về trang chính</button></div>
+    <div class="actions">
+      <button class="btn primary" id="doneMissed"></button>
+      <button class="btn primary" id="doneMore"></button>
+      <button class="btn" id="donePlay">Chơi trò chơi</button>
+      <button class="btn" id="toHome">Về trang chính</button>
+    </div>
+    <div id="doneGuest" class="tip">
+      <p>Tiến độ đang chỉ lưu trên máy này.</p>
+      <button class="link" id="doneSignup">Đăng ký để không bị mất</button>
+    </div>
   </section>
 
   <section id="games" hidden>
@@ -90,6 +114,26 @@
     <label>Tìm từ <input type="search" id="search" placeholder="Chữ Hán, pinyin hoặc nghĩa" autocomplete="off"></label>
     <p class="muted" id="found" style="margin-top:12px" role="status"></p>
     <ul id="rows"></ul>
+  </section>
+
+  <section id="rank" hidden>
+    <h2>Bảng xếp hạng</h2>
+    <label>Xếp theo <select id="rankBoard"></select></label>
+    <ol id="rankRows"></ol>
+    <p class="muted" id="rankMsg" role="status"></p>
+    <button class="btn" id="rankRetry" hidden>Thử lại</button>
+    <div class="tip" id="rankGuest">
+      <p>Đăng ký tài khoản để có tên trên bảng xếp hạng.</p>
+      <button class="btn primary" id="rankSignup">Đăng ký</button>
+    </div>
+    <div class="tip" id="rankOut" hidden>
+      <p>Bạn chưa tham gia. Nếu tham gia, mọi người sẽ thấy tên hiển thị, số lượt học trong tuần, số từ đã thuộc và kỷ lục trò chơi của bạn. Email không bao giờ hiển thị.</p>
+      <button class="btn primary" id="rankJoin">Tham gia</button>
+    </div>
+    <div class="tip" id="rankIn" hidden>
+      <p>Bạn đang tham gia. Kết quả tự cập nhật sau mỗi lượt học.</p>
+      <button class="link" id="rankLeave">Rời bảng xếp hạng</button>
+    </div>
   </section>
 
   <section id="stats-view" hidden>
@@ -144,7 +188,7 @@
     <button class="btn" id="strokesClose">Đóng</button>
   </div>
 </dialog>
-<dialog id="account" aria-labelledby="accTitle">
+<dialog id="account" class="sheet" aria-labelledby="accTitle">
   <form id="accForm">
     <h2 id="accTitle"></h2>
     <p class="muted" id="accText"></p>
@@ -160,11 +204,33 @@
     <div id="accLinks"></div>
   </form>
 </dialog>
+<dialog id="feedback" class="sheet" aria-labelledby="fbTitle">
+  <form id="fbForm">
+    <h2 id="fbTitle">Góp ý</h2>
+    <p id="fbAbout" hidden></p>
+    <label>Loại góp ý
+      <select id="fbType">
+        <option value="idea">Đề xuất cải thiện</option>
+        <option value="bug">Báo lỗi app</option>
+        <option value="content">Nội dung từ vựng sai</option>
+      </select>
+    </label>
+    <label>Nội dung <textarea id="fbText" rows="4" maxlength="1000" required></textarea></label>
+    <label>Email để nhận trả lời (không bắt buộc) <input id="fbContact" type="email" autocomplete="email" maxlength="100"></label>
+    <p class="muted">Gửi kèm kích thước màn hình và mục bạn đang mở để dễ tìm lỗi.</p>
+    <p class="no" id="fbError" role="alert"></p>
+    <div class="two">
+      <button type="button" class="btn" id="fbCancel">Đóng</button>
+      <button class="btn primary" id="fbSend">Gửi</button>
+    </div>
+  </form>
+</dialog>
 <div id="note" role="status" hidden></div>
 
 <script src="words.js"></script>
 <script src="games.js"></script>
 <script src="account.js"></script>
+<script src="community.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

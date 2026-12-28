@@ -34,6 +34,7 @@ function loadFirebase() {
 }
 
 function onUser(u) {
+  if (user?.uid !== u?.uid) joinedRank = null;
   user = u;
   if (u && !leaving) {
     // Máy đang giữ tiến độ của tài khoản khác thì không được trộn vào tài khoản này
@@ -101,8 +102,10 @@ async function sync(rename) {
   });
   await syncing;
   syncing = null;
+  if (ok) pushRank();
   if (ok && view === 'home') renderHome();
   if (view === 'stats-view') renderStats(); else renderAccount();
+  if (ok && view === 'rank') renderJoin();
   return ok;
 }
 // Gọi khi xong một lượt học, một ván chơi hoặc rời trang, không gọi sau từng thẻ để tiết kiệm lượt ghi
@@ -122,7 +125,7 @@ const FORMS = {
     text: 'Nhập email đã đăng ký, bạn sẽ nhận được link để đặt mật khẩu mới.' },
   rename: { title: 'Đổi tên hiển thị', submit: 'Lưu', fields: ['name'], links: [], text: '' },
   remove: { title: 'Xóa tài khoản', submit: 'Xóa vĩnh viễn', fields: ['password'], links: [],
-    text: 'Xóa tài khoản và tiến độ trên mạng, không thể khôi phục. Tiến độ trên máy này vẫn được giữ. Nhập mật khẩu để xác nhận.' }
+    text: 'Xóa tài khoản, tiến độ trên mạng và tên trên bảng xếp hạng, không thể khôi phục. Tiến độ trên máy này vẫn được giữ. Nhập mật khẩu để xác nhận.' }
 };
 const LINKS = { signup: 'Chưa có tài khoản? Đăng ký', login: 'Đã có tài khoản? Đăng nhập', forgot: 'Quên mật khẩu?' };
 const ERRORS = {
@@ -204,6 +207,7 @@ async function submitForm() {
       await A.reauthenticateWithCredential(user, A.EmailAuthProvider.credential(user.email, password));
       while (syncing) await syncing;
       leaving = true;
+      await removeRank();
       await D.deleteDoc(D.doc(db, 'users', user.uid));
       await A.deleteUser(user);
       for (const k of ['uid', 'name', 'joined', 'reset', 'dirty']) delete store[k]; // trở lại làm khách, giữ tiến độ
@@ -220,6 +224,8 @@ async function submitForm() {
     leaving = false;
     $('accSubmit').disabled = false;
     renderAccount();
+    if (view === 'rank') renderRank();
+    if (view === 'done') $('doneGuest').hidden = !!store.uid;
   }
 }
 async function logOut() {

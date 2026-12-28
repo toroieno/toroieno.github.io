@@ -27,13 +27,13 @@ function splitSentence(w) {
 
 // low: true nghĩa là điểm càng thấp càng tốt
 const GAMES = {
-  match:    { name: 'Ghép cặp', desc: 'Nối chữ Hán với nghĩa, càng nhanh càng tốt', low: true, unit: 'giây', play: playMatch },
-  truth:    { name: 'Đúng hay sai', desc: '60 giây xem nghĩa có đúng với chữ không', unit: 'điểm', play: playTruth },
-  sentence: { name: 'Xếp câu', desc: 'Chạm các từ theo thứ tự để thành câu', unit: '/8 câu', play: playSentence },
-  memory:   { name: 'Lật thẻ trí nhớ', desc: 'Lật hai thẻ để tìm cặp chữ và nghĩa', low: true, unit: 'lượt lật', play: playMemory },
-  listen:   { name: 'Nghe và chạm', desc: 'Nghe từ rồi chạm vào chữ đúng', unit: '/10 từ', play: playListen },
-  build:    { name: 'Ghép chữ', desc: 'Ghép các chữ Hán thành từ', unit: '/10 từ', play: playBuild },
-  mole:     { name: 'Đập chuột', desc: '45 giây chạm chữ đúng khi nó hiện ra', unit: 'điểm', play: playMole }
+  match:    { name: 'Ghép cặp', char: '对', desc: 'Nối chữ Hán với nghĩa, càng nhanh càng tốt', low: true, unit: 'giây', play: playMatch },
+  truth:    { name: 'Đúng hay sai', char: '是', desc: '60 giây xem nghĩa có đúng với chữ không', unit: 'điểm', play: playTruth },
+  sentence: { name: 'Xếp câu', char: '句', desc: 'Chạm các từ theo thứ tự để thành câu', unit: '/8 câu', play: playSentence },
+  memory:   { name: 'Lật thẻ trí nhớ', char: '记', desc: 'Lật hai thẻ để tìm cặp chữ và nghĩa', low: true, unit: 'lượt lật', play: playMemory },
+  listen:   { name: 'Nghe và chạm', char: '听', desc: 'Nghe từ rồi chạm vào chữ đúng', unit: '/10 từ', play: playListen },
+  build:    { name: 'Ghép chữ', char: '字', desc: 'Ghép các chữ Hán thành từ', unit: '/10 từ', play: playBuild },
+  mole:     { name: 'Đập chuột', char: '打', desc: '45 giây chạm chữ đúng khi nó hiện ra', unit: 'điểm', play: playMole }
 };
 const isBetter = (id, n) => store.best[id] === undefined || (GAMES[id].low ? n < store.best[id] : n > store.best[id]);
 const scoreText = (id, n) => `${String(n).replace('.', ',')}${GAMES[id].unit[0] === '/' ? '' : ' '}${GAMES[id].unit}`;
@@ -46,7 +46,7 @@ function renderGames() {
   const learned = inTopic().filter(card).length;
   $('gameNote').textContent = `${learned ? `Ưu tiên ${learned} từ bạn đã học, thiếu thì thêm từ mới.` : 'Bạn chưa học từ nào ở đây nên sẽ chơi với từ mới.'} Trò chơi tính vào lịch học nhưng không thay đổi lịch ôn.`;
   $('gameList').innerHTML = Object.entries(GAMES).map(([id, g]) => `<li><button data-game="${id}">
-    <b>${g.name}</b><span class="muted">${g.desc}</span>
+    <span class="emblem zh" aria-hidden="true">${g.char}</span><b>${g.name}</b><span class="muted">${g.desc}</span>
     ${store.best[id] === undefined ? '' : `<span class="best">Kỷ lục: ${scoreText(id, store.best[id])}</span>`}</button></li>`).join('');
 }
 function startGame(id) {
