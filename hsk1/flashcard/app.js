@@ -1,0 +1,577 @@
+const $ = id => document.getElementById(id);
+const KEY = 'hsk1-flashcard';
+const DAYS = [0, 1, 2, 4, 7, 15]; // số ngày chờ theo cấp nhớ 0..5
+const KNOWN = 4;                  // từ cấp này trở lên coi là đã thuộc
+const HARD = 2;                   // sai từ số lượt này trở lên là "hay sai"
+const WEEKS = 18;                 // số tuần trên lịch nhiệt
+
+// ---------- Lưu trữ ----------
+// cards: {từ: {level, due, t}}, stars: {từ: 1}, miss: {từ: số lượt sai}, log: {ngày: số thẻ}
+const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {} });
+let store = { ...EMPTY(), topic: '', mode: 'zh', limit: '10' };
+try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); }
+  catch { note('Trình duyệt không cho lưu, tiến độ sẽ mất khi đóng trang.'); }
+}
+// Ngày lịch theo giờ địa phương, dạng số nguyên
+function today() {
+  const d = new Date();
+  return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+}
+const dateText = (day, opt = { weekday: 'long', day: 'numeric', month: 'numeric' }) =>
+  new Date(day * 864e5).toLocaleDateString('vi-VN', { ...opt, timeZone: 'UTC' });
+
+// ---------- Tiện ích ----------
+function note(text) {
+  $('note').textContent = text;
+  $('note').hidden = false;
+  clearTimeout(note.timer);
+  note.timer = setTimeout(() => $('note').hidden = true, 5000);
+}
+function shuffle(a) {
+  a = [...a];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const byHanzi = new Map(WORDS.map(w => [w.hanzi, w]));
+
+const synth = window.speechSynthesis;
+synth?.getVoices(); // kích hoạt tải danh sách giọng
+function speak(text) {
+  if (!synth) return note('Trình duyệt này không hỗ trợ phát âm.');
+  const voices = synth.getVoices();
+  const zh = voices.filter(v => /^(zh|cmn)/i.test(v.lang));
+  if (voices.length && !zh.length) return note('Máy chưa có giọng đọc tiếng Trung. Hãy cài thêm giọng này trong cài đặt hệ thống.');
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN';
+  u.rate = 0.8;
+  const voice = zh.find(v => /CN|Hans/i.test(v.lang)) || zh[0];
+  if (voice) u.voice = voice;
+  synth.cancel();
+  synth.speak(u);
+}
+
+// ---------- Pinyin ----------
+const TONE_OF = { '\u0304': 1, '\u0301': 2, '\u030c': 3, '\u0300': 4 };
+const SYLLABLE = /(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|ai|ei|ao|ou|an|en|in|un|ia|ie|iu|ua|ue|ui|uo|er|a|e|i|o|u)r?(?![aeiou])/g;
+// "xièxie" -> [{text: 'xie', tone: 4}, {text: 'xie', tone: 5}], thanh 5 là thanh nhẹ
+function syllables(pinyin) {
+  return pinyin.toLowerCase().normalize('NFC').split(/[\s']+/).flatMap(part =>
+    [...plain(part).matchAll(SYLLABLE)].map(m => {
+      const marked = part.slice(m.index, m.index + m[0].length);
+      const tone = [...marked.normalize('NFD')].map(c => TONE_OF[c]).find(Boolean) || 5;
+      return { text: marked.normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g, '').normalize('NFC'), tone };
+    }));
+}
+// Nhận cả "xièxie", "xie4xie" và "xiexie"; ü gõ là v hoặc u
+function checkPinyin(typed, pinyin) {
+  const letters = s => plain(s).replace(/v/g, 'u').replace(/[^a-z]/g, '');
+  const tones = s => [...s.normalize('NFD')].map(c => TONE_OF[c] || (/[1-4]/.test(c) ? c : '')).join('');
+  if (letters(typed) !== letters(pinyin)) return 'wrong';
+  if (!tones(typed)) return 'noTone';
+  return tones(typed) === tones(pinyin) ? 'ok' : 'wrongTone';
+}
+
+// ---------- Nét chữ (Hanzi Writer) ----------
+const loadScript = src => new Promise((ok, fail) => {
+  const s = document.createElement('script');
+  s.src = src; s.onload = ok;
+  s.onerror = () => { s.remove(); fail(new Error(src)); };
+  document.head.append(s);
+});
+let writerReady;
+function loadWriter() {
+  writerReady ??= Promise.all([loadScript('vendor/hanzi-writer.min.js'), loadScript('vendor/strokes.js')])
+    .catch(e => { writerReady = null; throw e; });
+  return writerReady;
+}
+const color = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+function makeWriter(el, char, onError) {
+  el.innerHTML = '';
+  return HanziWriter.create(el, char, {
+    width: 240, height: 240, padding: 12, showCharacter: false, showOutline: false,
+    strokeColor: color('--ink'), outlineColor: color('--line'), drawingColor: color('--ink'),
+    highlightColor: color('--grid'), drawingWidth: 14, strokeAnimationSpeed: 1.2, delayBetweenStrokes: 250,
+    // Từ bạn tự thêm có thể chưa có trong strokes.js, khi đó tải từ mạng
+    charDataLoader: (c, done, fail) => STROKES[c] ? done(STROKES[c])
+      : fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(c)}.json`)
+          .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(done, fail),
+    onLoadCharDataError: onError
+  });
+}
+const NO_STROKES = 'Không tải được dữ liệu nét của chữ này.';
+
+let dlg = {};
+async function openStrokes(hanzi) {
+  const w = byHanzi.get(hanzi);
+  $('strokesTitle').textContent = `${w.pinyin}: ${w.meaning}`;
+  $('strokesChars').innerHTML = [...hanzi].map((c, i) => `<button data-i="${i}">${c}</button>`).join('');
+  $('strokesChars').hidden = [...hanzi].length < 2;
+  $('strokesPad').innerHTML = '';
+  $('strokesMsg').textContent = '';
+  $('strokes').showModal();
+  dlg = { chars: [...hanzi] };
+  try { await loadWriter(); } catch { return $('strokesMsg').textContent = NO_STROKES; }
+  if ($('strokes').open) pickChar(0);
+}
+function pickChar(i) {
+  dlg.writer?.cancelQuiz();
+  $('strokesChars').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  dlg.writer = makeWriter($('strokesPad'), dlg.chars[i], () => $('strokesMsg').textContent = NO_STROKES);
+  playStrokes();
+}
+function playStrokes() {
+  if (!dlg.writer) return;
+  dlg.writer.cancelQuiz();
+  dlg.writer.showOutline();
+  dlg.writer.animateCharacter();
+  $('strokesMsg').textContent = 'Xem thứ tự nét';
+}
+function tryStrokes() {
+  if (!dlg.writer) return;
+  dlg.writer.showOutline();
+  $('strokesMsg').textContent = 'Viết theo nét mờ';
+  dlg.writer.quiz({
+    showHintAfterMisses: 2,
+    onComplete: r => $('strokesMsg').textContent = r.totalMistakes ? `Viết xong, sai ${r.totalMistakes} lần` : 'Viết đúng hết!'
+  });
+}
+
+// ---------- Điều hướng ----------
+let view;
+function show(name) {
+  view = name;
+  for (const id of ['home', 'study', 'done', 'list', 'stats-view']) $(id).hidden = id !== name;
+  const tab = ['study', 'done'].includes(name) ? 'home' : name;
+  document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
+  if (name !== 'study') { synth?.cancel(); session?.writer?.cancelQuiz(); session = null; }
+  if (name === 'home') renderHome();
+  if (name === 'list') renderList();
+  if (name === 'stats-view') renderStats();
+  scrollTo(0, 0);
+}
+
+// ---------- Trang chính ----------
+const isStar = w => !!store.stars[w.hanzi];
+const isHard = w => (store.miss[w.hanzi] || 0) >= HARD;
+const inTopic = () => WORDS.filter(
+  store.topic === '*star' ? isStar : store.topic === '*hard' ? isHard : w => !store.topic || w.topic === store.topic);
+const card = w => store.cards[w.hanzi];
+const isDue = w => card(w) && card(w).due <= today();
+
+function renderTopics() {
+  const opt = (value, label, n) => `<option value="${value.replace('&', '&amp;')}">${label.replace('&', '&amp;')} (${n})</option>`;
+  $('topic').innerHTML = opt('', 'Tất cả', WORDS.length) +
+    `<optgroup label="Của bạn">${opt('*star', 'Từ đánh dấu sao', WORDS.filter(isStar).length)}${opt('*hard', 'Từ hay sai', WORDS.filter(isHard).length)}</optgroup>` +
+    `<optgroup label="Chủ đề">${Object.keys(TOPICS).map(t => opt(t, t, WORDS.filter(w => w.topic === t).length)).join('')}</optgroup>`;
+  $('topic').value = store.topic;
+}
+function renderHome() {
+  renderTopics();
+  const words = inTopic();
+  const seen = words.filter(card);
+  const known = seen.filter(w => card(w).level >= KNOWN).length;
+  const due = words.filter(isDue).length;
+  const fresh = Math.min(words.length - seen.length, +store.limit);
+  const pct = n => (words.length ? n / words.length * 100 : 0) + '%';
+  $('barKnown').style.width = pct(known);
+  $('barLearning').style.width = pct(seen.length - known);
+  $('stats').innerHTML = `<span>${known} đã thuộc</span><span>${seen.length - known} đang học</span><span>${words.length - seen.length} chưa học</span>`;
+  $('headline').textContent = !words.length
+    ? (store.topic === '*star' ? 'Chưa có từ nào được đánh dấu sao' : `Chưa có từ nào sai từ ${HARD} lượt trở lên`)
+    : due + fresh
+      ? 'Hôm nay: ' + [due && `${due} từ cần ôn`, fresh && `${fresh} từ mới`].filter(Boolean).join(', ')
+      : 'Hôm nay không còn từ nào cần ôn';
+  $('start').textContent = `Học ${due + fresh} từ`;
+  $('start').hidden = !(due + fresh);
+  $('free').textContent = `Ôn tự do ${words.length} từ`;
+  $('free').hidden = !words.length;
+}
+
+// ---------- Lượt học ----------
+const FLIP = ['zh', 'vi', 'audio'];
+const KEYS = {
+  flip: 'Phím tắt: Space lật thẻ, 1 chưa nhớ, 2 đã nhớ, S nghe',
+  quiz: 'Phím tắt: 1 đến 4 chọn đáp án, Enter tiếp tục',
+  pinyin: 'Phím tắt: Enter kiểm tra và tiếp tục',
+  tone: 'Phím tắt: 1 đến 4 chọn thanh, 5 thanh nhẹ, S nghe lại, Enter tiếp tục',
+  write: 'Vẽ từng nét bằng chuột. Enter tiếp tục sau khi viết xong'
+};
+const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>';
+const cellsOf = w => `<div class="cells zh" lang="zh-CN">${[...w.hanzi].map(c => `<span>${c}</span>`).join('')}</div>`;
+const starButton = w => `<button class="icon star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}" aria-label="Đánh dấu sao ${w.pinyin}">${isStar(w) ? '★' : '☆'}</button>`;
+function toggleStar(button) {
+  const h = button.dataset.star;
+  if (store.stars[h]) delete store.stars[h]; else store.stars[h] = 1;
+  save();
+  button.setAttribute('aria-pressed', !!store.stars[h]);
+  button.textContent = store.stars[h] ? '★' : '☆';
+}
+
+let session = null, q; // q: trạng thái của thẻ đang hiện
+function start(free) {
+  const words = inTopic();
+  const queue = free ? shuffle(words) : [
+    ...shuffle(words.filter(isDue)),
+    ...words.filter(w => !card(w)).slice(0, +store.limit)
+  ];
+  if (!queue.length) return;
+  session = { queue, free, total: queue.length, missed: new Set() };
+  show('study');
+  renderCard();
+}
+
+function renderCard() {
+  session.writer?.cancelQuiz();
+  session.writer = null;
+  const w = session.queue[0], mode = store.mode;
+  q = { w, mode, flip: FLIP.includes(mode), flipped: false, answered: false, canHear: ['zh', 'audio', 'tone'].includes(mode) };
+  const front = {
+    zh: () => cellsOf(w),
+    vi: () => `<p class="meaning">${w.meaning}</p>`,
+    audio: () => '<p class="muted">Nghe và đoán từ</p><button class="btn" data-say="hanzi">Nghe lại</button>',
+    quiz: () => {
+      q.toMeaning = Math.random() < 0.5;
+      const others = [...shuffle(WORDS.filter(x => x.topic === w.topic)), ...shuffle(WORDS)];
+      q.options = [w];
+      for (const x of others) {
+        if (q.options.length === 4) break;
+        if (q.options.every(o => o.hanzi !== x.hanzi && o.meaning !== x.meaning)) q.options.push(x);
+      }
+      q.options = shuffle(q.options);
+      return q.toMeaning ? `<p class="muted">Từ này nghĩa là gì?</p>${cellsOf(w)}` : `<p class="muted">Chọn từ có nghĩa</p><p class="meaning">${w.meaning}</p>`;
+    },
+    pinyin: () => `<p class="muted">Từ này đọc thế nào?</p>${cellsOf(w)}<p>${w.meaning}</p>`,
+    tone: () => {
+      q.syl = syllables(w.pinyin);
+      q.picks = q.syl.map(() => 0);
+      q.active = 0;
+      return `<p class="muted">Chọn thanh điệu cho từng âm</p>${cellsOf(w)}<div class="slots" id="slots"></div><button class="say" data-say="hanzi">Nghe lại</button>`;
+    },
+    write: () => `<p class="meaning">${w.meaning}</p><p>${w.pinyin}</p><p class="muted" id="writeStep" role="status">Đang tải…</p><div class="pad" id="pad"></div>`
+  }[mode]();
+  // Tạo thẻ mới mỗi lần để đáp án không lộ ra trong lúc lật ngược về
+  $('cardBox').innerHTML = `
+    <div class="card ${q.flip ? '' : 'exercise'}"><div class="inner">
+      <div class="face front">${front}</div>
+      <div class="face back" inert>
+        ${starButton(w)}
+        ${cellsOf(w)}
+        <p class="pinyin">${w.pinyin}</p>
+        <p class="meaning">${w.meaning}</p>
+        <div class="tools">
+          <button class="say" data-say="hanzi">Nghe từ</button>
+          <button class="say" data-strokes="${w.hanzi}">Cách viết</button>
+        </div>
+        <div class="ex">
+          <p class="zh" lang="zh-CN">${w.ex}</p>
+          <p>${w.exPinyin}</p>
+          <p class="muted">${w.exMeaning}</p>
+          <button class="link" data-say="ex">Nghe câu</button>
+        </div>
+      </div>
+    </div></div>`;
+  const finished = session.total - session.queue.length;
+  $('progress').max = session.total;
+  $('progress').value = finished;
+  $('count').textContent = `${finished}/${session.total}`;
+  $('keys').textContent = KEYS[q.flip ? 'flip' : mode];
+  renderControls();
+  if (mode === 'tone') renderSlots();
+  if (mode === 'write') startWriting();
+  if (mode === 'audio' || mode === 'tone') speak(w.hanzi);
+}
+
+function renderControls() {
+  const skip = '<button class="link wide" data-act="skip">Không biết, xem đáp án</button>';
+  $('controls').innerHTML = q.answered
+    ? `<p class="verdict ${q.ok ? 'ok' : 'bad'}" role="status">${q.verdict}</p>
+       <button class="btn primary wide" id="next" data-act="next">Tiếp tục</button>
+       <button class="link wide" data-act="override">${q.ok ? 'Tính là chưa nhớ' : 'Tính là đã nhớ'}</button>`
+    : {
+      flip: () => q.seen
+        ? '<button class="btn again" data-act="bad">Chưa nhớ</button><button class="btn primary" data-act="good">Đã nhớ</button>'
+        : '<button class="btn primary wide" data-act="flip">Lật thẻ</button>',
+      quiz: () => `<div class="options">${q.options.map((o, i) =>
+        `<button class="btn" data-act="option" data-i="${i}">${q.toMeaning ? o.meaning : `<span class="zh" lang="zh-CN">${o.hanzi}</span>`}</button>`).join('')}</div>${skip}`,
+      pinyin: () => `<form class="typing" id="typing">
+          <input id="typed" aria-label="Pinyin" placeholder="Ví dụ: ni3hao3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button class="btn primary">Kiểm tra</button>
+        </form>
+        <p class="wide muted">Thanh điệu không bắt buộc, ghi bằng số 1 đến 4. Gõ ü là v. Nhớ tắt bộ gõ tiếng Việt.</p>${skip}`,
+      tone: () => `<div class="tones">${[['ā', 'Thanh 1'], ['á', 'Thanh 2'], ['ǎ', 'Thanh 3'], ['à', 'Thanh 4'], ['a', 'Nhẹ']].map(([a, name], i) =>
+        `<button class="btn" data-act="tone" data-i="${i + 1}"><b>${a}</b><small>${name}</small></button>`).join('')}</div>${skip}`,
+      write: () => `<button class="btn wide" data-act="outline">Hiện nét mờ</button>${skip}`
+    }[q.flip ? 'flip' : q.mode]();
+  if (q.answered) $('next').focus({ preventScroll: true });
+  else if (q.mode === 'pinyin') $('typed').focus();
+}
+
+function flip() {
+  q.flipped = !q.flipped;
+  const root = $('cardBox');
+  root.querySelector('.card').classList.toggle('flipped', q.flipped);
+  root.querySelector('.front').inert = q.flipped;
+  root.querySelector('.back').inert = !q.flipped;
+  q.canHear = true;
+  // Đã xem đáp án thì luôn chấm được, kể cả khi lật lại mặt trước
+  if (q.flip && !q.seen) { q.seen = true; renderControls(); }
+}
+
+// Kết thúc một bài tập: hiện đáp án và chờ người học bấm tiếp
+function answer(ok, verdict) {
+  if (q.answered) return;
+  session.writer?.cancelQuiz();
+  Object.assign(q, { answered: true, ok, verdict });
+  flip();
+  renderControls();
+}
+
+function answerQuiz(o) {
+  answer(o === q.w, o === q.w ? 'Đúng!' : `Chưa đúng. Bạn chọn ${o.hanzi} (${o.pinyin}): ${o.meaning}`);
+}
+function answerPinyin() {
+  const typed = $('typed').value.trim();
+  if (!typed) return;
+  const r = checkPinyin(typed, q.w.pinyin);
+  const verdict = document.createElement('span');
+  verdict.textContent = {
+    ok: 'Đúng cả thanh điệu!',
+    noTone: 'Đúng! Xem lại thanh điệu ở trên.',
+    wrongTone: `Đúng chữ nhưng sai thanh điệu. Bạn gõ: ${typed}`,
+    wrong: `Chưa đúng. Bạn gõ: ${typed}`
+  }[r];
+  answer(r === 'ok' || r === 'noTone', verdict.innerHTML);
+}
+
+const MARK = ['', 'ˉ', 'ˊ', 'ˇ', 'ˋ', '·'];
+function renderSlots() {
+  $('slots').innerHTML = q.syl.map((s, i) =>
+    `<button data-act="slot" data-i="${i}" ${i === q.active ? 'aria-current="true"' : ''} aria-label="${s.text}, ${q.picks[i] ? 'đã chọn ' + (q.picks[i] === 5 ? 'thanh nhẹ' : 'thanh ' + q.picks[i]) : 'chưa chọn'}">${s.text} ${MARK[q.picks[i]] || '?'}</button>`).join('');
+}
+function pickTone(n) {
+  q.picks[q.active] = n;
+  if (q.picks.includes(0)) {
+    q.active = q.picks.indexOf(0);
+    return renderSlots();
+  }
+  const right = q.syl.map(s => s.tone);
+  // Hai thanh 3 liền nhau: âm trước đọc thành thanh 2, nên chấp nhận cả hai cách chọn
+  const spoken = right.map((t, i) => t === 3 && right[i + 1] === 3 ? 2 : t);
+  const ok = [right, spoken].some(a => a.join() === q.picks.join());
+  const name = t => t === 5 ? 'nhẹ' : t;
+  answer(ok, (ok ? 'Đúng!' : `Chưa đúng. Bạn chọn: ${q.picks.map(name).join(', ')}. Đáp án: ${right.map(name).join(', ')}.`) +
+    (right.join() !== spoken.join() ? ' Hai thanh 3 liền nhau thì âm trước đọc thành thanh 2.' : ''));
+}
+
+async function startWriting() {
+  const mine = q, chars = [...q.w.hanzi];
+  let mistakes = 0;
+  const fail = () => { if (q === mine && $('writeStep')) $('writeStep').textContent = NO_STROKES; };
+  try { await loadWriter(); } catch { return fail(); }
+  const next = i => {
+    if (q !== mine || !session || q.answered) return;
+    $('writeStep').textContent = chars.length > 1 ? `Viết chữ ${i + 1}/${chars.length}` : 'Viết chữ này';
+    const writer = session.writer = makeWriter($('pad'), chars[i], fail);
+    if (q.outline) writer.showOutline();
+    writer.quiz({
+      showHintAfterMisses: 3,
+      onComplete: r => {
+        mistakes += r.totalMistakes;
+        setTimeout(() => {
+          if (q !== mine || !session || q.answered) return;
+          if (i + 1 < chars.length) return next(i + 1);
+          const ok = !q.outline && mistakes <= 2 * chars.length;
+          answer(ok, (mistakes ? `Viết xong, sai ${mistakes} lần.` : 'Viết đúng hết!') +
+            (q.outline ? ' Đã dùng nét mờ nên tính là chưa nhớ.' : ok ? '' : ' Sai nhiều hơn 2 lần mỗi chữ nên tính là chưa nhớ.'));
+        }, 700);
+      }
+    });
+  };
+  next(0);
+}
+
+function grade(ok) {
+  const w = session.queue.shift(), h = w.hanzi;
+  store.log[today()] = (store.log[today()] || 0) + 1;
+  if (!session.free) {
+    const level = ok ? Math.min((card(w)?.level ?? 0) + 1, DAYS.length - 1) : 0;
+    store.cards[h] = { level, due: today() + DAYS[level], t: Date.now() };
+  }
+  // Mỗi lượt chỉ tính sai một lần; nhớ ngay từ đầu thì giảm một lần sai
+  if (!session.missed.has(h)) {
+    store.miss[h] = Math.max(0, (store.miss[h] || 0) + (ok ? -1 : 1));
+    if (!store.miss[h]) delete store.miss[h];
+  }
+  save();
+  if (!ok) {
+    session.missed.add(h);
+    session.queue.splice(3, 0, w); // gặp lại sau 3 thẻ
+  }
+  if (session.queue.length) { renderCard(); return scrollTo(0, 0); }
+  const { total, missed } = session;
+  $('result').textContent = `Bạn đã học ${total} từ, nhớ ngay ${total - missed.size} từ.` +
+    (missed.size ? ` Các từ cần chú ý: ${[...missed].join('、')}` : '');
+  show('done');
+}
+
+function act(name, i) {
+  ({
+    flip, good: () => grade(true), bad: () => grade(false),
+    next: () => grade(q.ok), override: () => grade(!q.ok),
+    skip: () => answer(false, 'Xem đáp án ở trên, từ này sẽ quay lại.'),
+    option: () => answerQuiz(q.options[i]),
+    tone: () => pickTone(i),
+    slot: () => { q.active = i; renderSlots(); },
+    outline: () => { q.outline = true; session.writer?.showOutline(); }
+  })[name]();
+}
+
+// ---------- Danh sách ----------
+function renderList() {
+  const s = plain($('search').value.trim());
+  const tight = s.replace(/\s/g, '');
+  const found = WORDS.filter(w => !s || w.hanzi.includes(s) || plain(w.meaning).includes(s) ||
+    plain(w.pinyin).replace(/[\s']/g, '').includes(tight));
+  $('found').textContent = found.length ? `${found.length} từ. Bấm vào chữ Hán để xem cách viết.` : 'Không tìm thấy từ nào. Thử gõ pinyin không dấu, ví dụ "pengyou".';
+  $('rows').innerHTML = found.map(w => {
+    const c = card(w);
+    const state = [c && (c.level >= KNOWN ? 'Đã thuộc' : 'Đang học'), isHard(w) && 'Hay sai'].filter(Boolean).join(', ');
+    return `<li><button class="open zh" lang="zh-CN" data-strokes="${w.hanzi}">${w.hanzi}<span class="sr" lang="vi"> xem cách viết</span></button>
+      <div><div>${w.pinyin}</div><div class="muted">${w.meaning}</div><div class="state">${state}</div></div>
+      ${starButton(w)}
+      <button class="icon" data-word="${w.hanzi}" aria-label="Nghe ${w.pinyin}">${SPEAKER}</button></li>`;
+  }).join('');
+}
+
+// ---------- Tiến độ ----------
+function renderStats() {
+  const now = today(), log = store.log;
+  // Hôm nay chưa học thì chuỗi vẫn còn, tính đến hôm qua
+  let streak = 0;
+  for (let d = log[now] ? now : now - 1; log[d]; d--) streak++;
+  $('streak').textContent = streak ? `Chuỗi ${streak} ngày học liên tiếp` : 'Chưa có chuỗi ngày học';
+  $('streakNote').textContent = log[now] ? `Hôm nay bạn đã học ${log[now]} thẻ.`
+    : streak ? 'Học ít nhất 1 thẻ hôm nay để giữ chuỗi.' : 'Học ít nhất 1 thẻ hôm nay để bắt đầu.';
+
+  const weekday = (now + 3) % 7; // 0 là thứ Hai
+  const first = now - weekday - (WEEKS - 1) * 7;
+  const level = n => !n ? 0 : n < 10 ? 1 : n < 25 ? 2 : n < 50 ? 3 : 4;
+  let cells = '', table = '', active = 0;
+  for (let d = first; d <= now; d++) {
+    const n = log[d] || 0;
+    cells += `<i data-day="${d}" data-l="${level(n)}"></i>`;
+    if (n) { active++; table = `<tr><td>${dateText(d)}</td><td>${n}</td></tr>` + table; }
+  }
+  $('heat').innerHTML = cells;
+  $('heat').setAttribute('aria-label', `Lịch học ${WEEKS} tuần gần nhất, có học ${active} ngày. Chi tiết ở bảng bên dưới.`);
+  $('heatTable').innerHTML = table || '<tr><td colspan="2">Chưa có dữ liệu</td></tr>';
+  const range = `Từ ${dateText(first, { day: 'numeric', month: 'numeric' })} đến hôm nay`;
+  $('heatInfo').textContent = range;
+  const info = e => {
+    const d = e.target.dataset.day;
+    $('heatInfo').textContent = d ? `${dateText(+d)}: ${log[d] || 0} thẻ` : range;
+  };
+  $('heat').onmouseover = $('heat').onclick = info;
+  $('heat').onmouseleave = () => $('heatInfo').textContent = range;
+}
+
+function exportData() {
+  const { cards, stars, miss, log } = store;
+  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log })], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const d = new Date(), two = n => String(n).padStart(2, '0');
+  a.download = `${KEY}-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+async function importData(file) {
+  let data;
+  try { data = JSON.parse(await file.text()); } catch {}
+  if (data?.app !== KEY) return note('File này không phải file tiến độ của app.');
+  const count = n => Number.isInteger(n) && n > 0;
+  let changed = 0;
+  for (const [h, c] of Object.entries(data.cards || {})) {
+    if (!byHanzi.has(h) || !Number.isInteger(c?.level) || !DAYS[c.level] && c.level !== 0 || !Number.isInteger(c.due)) continue;
+    const mine = store.cards[h], t = Number(c.t) || 0, mt = mine?.t || 0;
+    if (mine && (mt > t || mt === t && mine.level >= c.level)) continue;
+    store.cards[h] = { level: c.level, due: c.due, t };
+    changed++;
+  }
+  for (const h of Object.keys(data.stars || {})) if (byHanzi.has(h)) store.stars[h] = 1;
+  for (const [h, n] of Object.entries(data.miss || {})) if (byHanzi.has(h) && count(n)) store.miss[h] = Math.max(n, store.miss[h] || 0);
+  // Lấy số lớn hơn, để nhập cùng một file hai lần không bị cộng dồn
+  for (const [d, n] of Object.entries(data.log || {})) if (/^\d+$/.test(d) && count(n)) store.log[d] = Math.max(n, store.log[d] || 0);
+  save();
+  renderStats();
+  note(`Đã nhập xong, cập nhật ${changed} từ.`);
+}
+
+// ---------- Sự kiện ----------
+if (!(store.topic in TOPICS) && !['*star', '*hard'].includes(store.topic)) store.topic = '';
+for (const id of ['topic', 'mode', 'limit']) {
+  if (id !== 'topic') $(id).value = store[id];
+  $(id).onchange = e => { store[id] = e.target.value; save(); renderHome(); };
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
+$('start').onclick = () => start(false);
+$('free').onclick = () => start(true);
+$('quit').onclick = $('toHome').onclick = () => show('home');
+$('search').oninput = renderList;
+$('rows').onclick = e => {
+  const b = e.target.closest('button');
+  if (b?.dataset.word) speak(b.dataset.word);
+  else if (b?.dataset.star) toggleStar(b);
+  else if (b?.dataset.strokes) openStrokes(b.dataset.strokes);
+};
+$('study').onclick = e => {
+  const b = e.target.closest('button');
+  if (b?.dataset.act) act(b.dataset.act, +b.dataset.i);
+  else if (b?.dataset.say) speak(q.w[b.dataset.say]);
+  else if (b?.dataset.star) toggleStar(b);
+  else if (b?.dataset.strokes) openStrokes(b.dataset.strokes);
+  else if (!b && q?.flip && e.target.closest('.card')) flip();
+};
+$('controls').onsubmit = e => { e.preventDefault(); answerPinyin(); };
+
+$('strokesChars').onclick = e => { const b = e.target.closest('button'); if (b && dlg.writer) pickChar(+b.dataset.i); };
+$('strokesPlay').onclick = playStrokes;
+$('strokesTry').onclick = tryStrokes;
+$('strokesClose').onclick = () => $('strokes').close();
+$('strokes').onclose = () => { dlg.writer?.cancelQuiz(); dlg = {}; };
+
+$('export').onclick = exportData;
+$('import').onclick = () => $('file').click();
+$('file').onchange = async e => { if (e.target.files[0]) await importData(e.target.files[0]); e.target.value = ''; };
+$('reset').onclick = () => {
+  if (!confirm('Xóa toàn bộ tiến độ, dấu sao và lịch học? Không thể khôi phục, hãy xuất file trước nếu cần.')) return;
+  Object.assign(store, EMPTY());
+  save();
+  renderStats();
+};
+
+document.addEventListener('keydown', e => {
+  if (view !== 'study' || $('strokes').open || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.target.closest('input')) return;
+  const onButton = e.target.closest('button'); // để nút đang được chọn tự xử lý Space, Enter
+  if (e.key === ' ' || e.key === 'Enter') {
+    if (onButton) return;
+    if (q.answered) { e.preventDefault(); act('next'); }
+    else if (q.flip && e.key === ' ') { e.preventDefault(); flip(); }
+  }
+  else if (e.key.toLowerCase() === 's') { if (q.canHear) speak(q.w.hanzi); }
+  else if (/^[1-5]$/.test(e.key) && !q.answered) {
+    const n = +e.key;
+    if (q.flip && q.seen && n <= 2) grade(n === 2);
+    else if (q.mode === 'quiz' && n <= 4) act('option', n - 1);
+    else if (q.mode === 'tone') act('tone', n);
+  }
+});
+show('home');
