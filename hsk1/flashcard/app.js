@@ -6,8 +6,8 @@ const HARD = 2;                   // sai từ số lượt này trở lên là "
 const WEEKS = 18;                 // số tuần trên lịch nhiệt
 
 // ---------- Lưu trữ ----------
-// cards: {từ: {level, due, t}}, stars: {từ: 1}, miss: {từ: số lượt sai}, log: {ngày: số thẻ}
-const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {} });
+// cards: {từ: {level, due, t}}, stars: {từ: 1}, miss: {từ: số lượt sai}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
+const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {} });
 let store = { ...EMPTY(), topic: '', mode: 'zh', limit: '10' };
 try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 function save() {
@@ -146,11 +146,14 @@ function tryStrokes() {
 let view;
 function show(name) {
   view = name;
-  for (const id of ['home', 'study', 'done', 'list', 'stats-view']) $(id).hidden = id !== name;
-  const tab = ['study', 'done'].includes(name) ? 'home' : name;
+  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'stats-view']) $(id).hidden = id !== name;
+  const tab = { study: 'home', done: 'home', game: 'games' }[name] || name;
+  document.body.classList.toggle('playing', name === 'game');
   document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
   if (name !== 'study') { synth?.cancel(); session?.writer?.cancelQuiz(); session = null; }
+  if (name !== 'game') stopGame();
   if (name === 'home') renderHome();
+  if (name === 'games') renderGames();
   if (name === 'list') renderList();
   if (name === 'stats-view') renderStats();
   scrollTo(0, 0);
@@ -166,10 +169,10 @@ const isDue = w => card(w) && card(w).due <= today();
 
 function renderTopics() {
   const opt = (value, label, n) => `<option value="${value.replace('&', '&amp;')}">${label.replace('&', '&amp;')} (${n})</option>`;
-  $('topic').innerHTML = opt('', 'Tất cả', WORDS.length) +
+  $('topic').innerHTML = $('gameTopic').innerHTML = opt('', 'Tất cả', WORDS.length) +
     `<optgroup label="Của bạn">${opt('*star', 'Từ đánh dấu sao', WORDS.filter(isStar).length)}${opt('*hard', 'Từ hay sai', WORDS.filter(isHard).length)}</optgroup>` +
     `<optgroup label="Chủ đề">${Object.keys(TOPICS).map(t => opt(t, t, WORDS.filter(w => w.topic === t).length)).join('')}</optgroup>`;
-  $('topic').value = store.topic;
+  $('topic').value = $('gameTopic').value = store.topic;
 }
 function renderHome() {
   renderTopics();
@@ -456,8 +459,8 @@ function renderStats() {
   let streak = 0;
   for (let d = log[now] ? now : now - 1; log[d]; d--) streak++;
   $('streak').textContent = streak ? `Chuỗi ${streak} ngày học liên tiếp` : 'Chưa có chuỗi ngày học';
-  $('streakNote').textContent = log[now] ? `Hôm nay bạn đã học ${log[now]} thẻ.`
-    : streak ? 'Học ít nhất 1 thẻ hôm nay để giữ chuỗi.' : 'Học ít nhất 1 thẻ hôm nay để bắt đầu.';
+  $('streakNote').textContent = log[now] ? `Hôm nay bạn đã học ${log[now]} lượt.`
+    : streak ? 'Học 1 thẻ hoặc chơi 1 ván hôm nay để giữ chuỗi.' : 'Học 1 thẻ hoặc chơi 1 ván hôm nay để bắt đầu.';
 
   const weekday = (now + 3) % 7; // 0 là thứ Hai
   const first = now - weekday - (WEEKS - 1) * 7;
@@ -475,15 +478,15 @@ function renderStats() {
   $('heatInfo').textContent = range;
   const info = e => {
     const d = e.target.dataset.day;
-    $('heatInfo').textContent = d ? `${dateText(+d)}: ${log[d] || 0} thẻ` : range;
+    $('heatInfo').textContent = d ? `${dateText(+d)}: ${log[d] || 0} lượt` : range;
   };
   $('heat').onmouseover = $('heat').onclick = info;
   $('heat').onmouseleave = () => $('heatInfo').textContent = range;
 }
 
 function exportData() {
-  const { cards, stars, miss, log } = store;
-  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log })], { type: 'application/json' });
+  const { cards, stars, miss, log, best } = store;
+  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log, best })], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   const d = new Date(), two = n => String(n).padStart(2, '0');
@@ -509,6 +512,7 @@ async function importData(file) {
   for (const [h, n] of Object.entries(data.miss || {})) if (byHanzi.has(h) && count(n)) store.miss[h] = Math.max(n, store.miss[h] || 0);
   // Lấy số lớn hơn, để nhập cùng một file hai lần không bị cộng dồn
   for (const [d, n] of Object.entries(data.log || {})) if (/^\d+$/.test(d) && count(n)) store.log[d] = Math.max(n, store.log[d] || 0);
+  for (const [id, n] of Object.entries(data.best || {})) if (Object.hasOwn(GAMES, id) && Number.isFinite(n) && n > 0 && isBetter(id, n)) store.best[id] = n;
   save();
   renderStats();
   note(`Đã nhập xong, cập nhật ${changed} từ.`);
@@ -551,7 +555,7 @@ $('export').onclick = exportData;
 $('import').onclick = () => $('file').click();
 $('file').onchange = async e => { if (e.target.files[0]) await importData(e.target.files[0]); e.target.value = ''; };
 $('reset').onclick = () => {
-  if (!confirm('Xóa toàn bộ tiến độ, dấu sao và lịch học? Không thể khôi phục, hãy xuất file trước nếu cần.')) return;
+  if (!confirm('Xóa toàn bộ tiến độ, dấu sao, lịch học và kỷ lục trò chơi? Không thể khôi phục, hãy xuất file trước nếu cần.')) return;
   Object.assign(store, EMPTY());
   save();
   renderStats();
@@ -574,4 +578,5 @@ document.addEventListener('keydown', e => {
     else if (q.mode === 'tone') act('tone', n);
   }
 });
+initGames();
 show('home');

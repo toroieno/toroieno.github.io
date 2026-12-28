@@ -13,6 +13,7 @@
   <h1>Flashcard HSK 1</h1>
   <nav>
     <button data-view="home">Học</button>
+    <button data-view="games">Trò chơi</button>
     <button data-view="list">Từ vựng</button>
     <button data-view="stats-view">Tiến độ</button>
   </nav>
@@ -69,6 +70,21 @@
     <div class="actions"><button class="btn primary" id="toHome">Về trang chính</button></div>
   </section>
 
+  <section id="games" hidden>
+    <label>Từ dùng để chơi <select id="gameTopic"></select></label>
+    <p class="muted" id="gameNote"></p>
+    <ul id="gameList"></ul>
+  </section>
+
+  <section id="game" hidden>
+    <div class="top">
+      <button class="link" id="gameQuit">Thoát</button>
+      <progress id="gameBar" max="1" aria-hidden="true"></progress>
+      <span id="gameInfo"></span>
+    </div>
+    <div id="board"></div>
+  </section>
+
   <section id="list" hidden>
     <label>Tìm từ <input type="search" id="search" placeholder="Chữ Hán, pinyin hoặc nghĩa" autocomplete="off"></label>
     <p class="muted" id="found" style="margin-top:12px" role="status"></p>
@@ -83,7 +99,7 @@
       <span id="heatInfo"></span>
       <span class="legend">Ít <i></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> Nhiều</span>
     </div>
-    <details><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Số thẻ</th></tr></thead><tbody id="heatTable"></tbody></table></details>
+    <details><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Số lượt</th></tr></thead><tbody id="heatTable"></tbody></table></details>
 
     <h3>Chuyển sang máy khác</h3>
     <p class="muted">Tiến độ chỉ lưu trong trình duyệt này. Xuất file ở máy cũ, gửi sang máy mới rồi nhập vào. Khi nhập, app gộp hai bên và giữ kết quả mới hơn của từng từ.</p>
@@ -110,6 +126,7 @@
 <div id="note" role="status" hidden></div>
 
 <script src="words.js"></script>
+<script src="games.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
