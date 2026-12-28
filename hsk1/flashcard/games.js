@@ -8,6 +8,11 @@ const ALT_ORDER = {
   '早上': ['我早上喝咖啡'], '晚上': ['我们晚上看电影'], '去年': ['去年他来中国'], '就': ['现在我就去'], '牛奶': ['每天我喝牛奶'],
   '每': ['每天我跑步'], '鸡蛋': ['我早上吃两个鸡蛋'], '上班': ['八点爸爸上班'], '开始': ['七点电影开始'], '穿': ['今天她穿红衣服'],
   '起床': ['六点我起床'], '跑步': ['他早上去跑步'], '累': ['今天我很累'],
+  '今年': ['今年我二十岁'], '明年': ['明年我去中国'], '面包': ['早饭我吃面包'], '上课': ['八点我们上课'], '事': ['今天我有事'],
+  '睡': ['昨天我睡得很好'], '晚饭': ['六点我们吃晚饭'], '午饭': ['午饭你吃什么'], '下班': ['六点爸爸下班'], '星期日': ['星期日我休息'],
+  '星期天': ['星期天你做什么'], '一半': ['我吃了一半苹果'], '有些': ['我不认识有些字'], '包子': ['早上我吃包子'],
+  '出门': ['每天我八点出门', '每天八点我出门'], '开学': ['九月我们开学'], '还是': ['你喝水还是喝茶'], '回去': ['什么时候你回去'],
+  '小时候': ['小时候我住在北京'], '有时': ['有时我在家做饭'], '从小': ['从小她喜欢跳舞'],
   '少': ['人今天很少'], '天气': ['天气今天很好'], '和': ['你和我']
 };
 
@@ -120,12 +125,10 @@ function pickWords(n, fits = () => true) {
   const inside = inTopic().filter(fits), levels = new Set(inside.map(w => w.level));
   if (!levels.size) levels.add(1);
   const all = WORDS.filter(w => fits(w) && levels.has(w.level)); // không trộn từ HSK 2 cho người chỉ học HSK 1
-  const picked = [], used = new Set();
+  const picked = [];
   for (const w of [...shuffle(inside.filter(card)), ...inside.filter(w => !card(w)), ...shuffle(all.filter(card)), ...all]) {
     if (picked.length === n) break;
-    if (used.has(w.meaning) || picked.includes(w)) continue;
-    used.add(w.meaning);
-    picked.push(w);
+    if (!picked.some(x => x === w || sameSense(x, w))) picked.push(w);
   }
   return shuffle(picked);
 }
@@ -146,7 +149,7 @@ function decoys(w, n, from) {
   for (const x of [...shuffle(from), ...shuffle(WORDS.filter(x => x.level === w.level))]) {
     if (out.length === n) break;
     // Bỏ từ đồng âm (他/她, 坐/做) để trò nghe chỉ có một đáp án
-    if ([w, ...out].every(o => o.meaning !== x.meaning && o.pinyin !== x.pinyin)) out.push(x);
+    if ([w, ...out].every(o => !sameSense(o, x) && o.pinyin !== x.pinyin)) out.push(x);
   }
   return out;
 }

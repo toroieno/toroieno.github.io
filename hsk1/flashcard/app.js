@@ -1,11 +1,14 @@
 const $ = id => document.getElementById(id);
-// Gộp dữ liệu của words.js (HSK 1) và words2.js (HSK 2)
-const LEVELS = { 1: TOPICS_1, 2: TOPICS_2 };
+// Gộp dữ liệu của words.js (HSK 1) và words2.js (HSK 2, từ chuẩn cũ). Cấp 9 là từ không còn trong chuẩn mới
+const LEVELS = { 1: TOPICS_1, 2: TOPICS_2, 9: TOPICS_OLD };
 const WORDS = Object.entries(LEVELS).flatMap(([level, topics]) => Object.entries(topics).flatMap(([topic, text]) =>
   text.trim().split('\n').map(line => {
     const [hanzi, pinyin, meaning, ex, exPinyin, exMeaning] = line.trim().split('|');
-    return { hanzi, pinyin, meaning, ex, exPinyin, exMeaning, topic, level: +level };
+    const senses = meaning.replace(/\(.*?\)/g, '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
+    return { hanzi, pinyin, meaning, senses, ex, exPinyin, exMeaning, topic, level: +level };
   })));
+// Hai từ có chung một nghĩa (那里/那儿, 学/学习) thì không được cùng làm đáp án
+const sameSense = (a, b) => a.senses.some(s => b.senses.includes(s));
 const KEY = 'hsk1-flashcard';
 const DAYS = [0, 1, 2, 4, 7, 15]; // số ngày chờ theo cấp nhớ 0..5
 const KNOWN = 4;                  // từ cấp này trở lên coi là đã thuộc
@@ -203,7 +206,7 @@ function show(name, fromBack) {
 // ---------- Trang chính ----------
 const isStar = w => store.stars[w.hanzi] > 0;
 const isHard = w => (store.miss[w.hanzi]?.n || 0) >= HARD;
-// Phạm vi từ: '*1' cả HSK 1, '*2' cả HSK 2, '*all', '*star', '*hard' hoặc '1:Tên chủ đề'
+// Phạm vi từ: '*1' cả HSK 1, '*2' cả HSK 2, '*9' từ chuẩn cũ, '*all', '*star', '*hard' hoặc '1:Tên chủ đề'
 const inScope = scope => ({ '*all': () => true, '*star': isStar, '*hard': isHard })[scope] ||
   (scope[0] === '*' ? w => w.level === +scope[1] : w => `${w.level}:${w.topic}` === scope);
 const inTopic = () => WORDS.filter(inScope(store.topic));
@@ -212,9 +215,9 @@ const isDue = w => card(w) && card(w).due <= today();
 
 function topicOptions(mine) {
   const opt = (value, label) => `<option value="${value.replace('&', '&amp;')}">${label.replace('&', '&amp;')} (${WORDS.filter(inScope(value)).length})</option>`;
-  return opt('*all', 'HSK 1 và HSK 2') +
+  return opt('*all', 'Tất cả từ') +
     (mine ? `<optgroup label="Của bạn">${opt('*star', 'Từ đánh dấu sao')}${opt('*hard', 'Từ hay sai')}</optgroup>` : '') +
-    Object.entries(LEVELS).map(([n, topics]) => `<optgroup label="HSK ${n}">${opt(`*${n}`, `Toàn bộ HSK ${n}`)}${
+    Object.entries(LEVELS).map(([n, topics]) => n === '9' ? `<optgroup label="Ngoài chuẩn mới">${opt('*9', 'Từ của chuẩn cũ')}</optgroup>` : `<optgroup label="HSK ${n}">${opt(`*${n}`, `Toàn bộ HSK ${n}`)}${
       Object.keys(topics).map(t => opt(`${n}:${t}`, t)).join('')}</optgroup>`).join('');
 }
 function renderTopics() {
@@ -328,7 +331,7 @@ function renderCard() {
       q.options = [w];
       for (const x of others) {
         if (q.options.length === 4) break;
-        if (q.options.every(o => o.hanzi !== x.hanzi && o.meaning !== x.meaning)) q.options.push(x);
+        if (q.options.every(o => o.hanzi !== x.hanzi && !sameSense(o, x))) q.options.push(x);
       }
       q.options = shuffle(q.options);
       return q.toMeaning ? `<p class="muted">Từ này nghĩa là gì?</p>${cellsOf(w)}` : `<p class="muted">Chọn từ có nghĩa</p><p class="meaning">${w.meaning}</p>`;

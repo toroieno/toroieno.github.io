@@ -60,7 +60,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(request.mode === 'navigate' ? networkFirst(root, root) : networkFirst(request, request.url));
 });
 
-// Trang gửi 'audio' khi đã mở xong: tải dần toàn bộ âm thanh (khoảng 2,7 MB) để nghe được khi mất mạng
+// Trang gửi 'audio' khi đã mở xong: tải dần toàn bộ âm thanh (khoảng 4,5 MB) để nghe được khi mất mạng
 self.addEventListener('message', e => {
   if (e.data !== 'audio') return;
   e.waitUntil((async () => {

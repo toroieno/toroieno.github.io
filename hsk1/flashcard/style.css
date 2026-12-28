@@ -148,8 +148,10 @@ dialog[open] { display: grid; justify-items: center; gap: 14px; }
 .chars button { width: 52px; height: 52px; font-size: 1.8rem; border: 1px solid var(--line); border-radius: 10px; background: none; }
 .chars button[aria-pressed=true] { border: 2px solid var(--green); }
 
-#rows li { grid-template-columns: 5.6rem 1fr auto auto; gap: 8px; }
+#rows li { grid-template-columns: 5.6rem minmax(0, 1fr) auto auto; gap: 8px; }
 #rows .open { border: 0; background: none; padding: 6px 0; text-align: left; }
+#rows li > div { overflow-wrap: break-word; }
+@media (max-width: 359px) { #rows li { grid-template-columns: 4.6rem minmax(0, 1fr) auto auto; } #rows .zh { font-size: 1.4rem; } }
 
 #stats-view > * + * { margin-top: 16px; }
 #stats-view h3 { margin-top: 32px; }
