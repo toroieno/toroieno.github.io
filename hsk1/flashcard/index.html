@@ -20,6 +20,7 @@
 </header>
 <main>
   <section id="home">
+    <p class="muted" id="hello" hidden></p>
     <h2 id="headline"></h2>
     <div>
       <div class="bar" aria-hidden="true"><i id="barKnown"></i><i id="barLearning"></i></div>
@@ -101,8 +102,28 @@
     </div>
     <details><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Số lượt</th></tr></thead><tbody id="heatTable"></tbody></table></details>
 
-    <h3>Chuyển sang máy khác</h3>
-    <p class="muted">Tiến độ chỉ lưu trong trình duyệt này. Xuất file ở máy cũ, gửi sang máy mới rồi nhập vào. Khi nhập, app gộp hai bên và giữ kết quả mới hơn của từng từ.</p>
+    <h3>Tài khoản</h3>
+    <div id="accGuest">
+      <p class="muted">Bạn đang học không cần tài khoản, tiến độ chỉ lưu trong trình duyệt này. Đăng ký để lưu lâu dài và học tiếp trên máy khác.</p>
+      <div class="actions">
+        <button class="btn primary" id="accSignup">Đăng ký</button>
+        <button class="btn" id="accSignin">Đăng nhập</button>
+      </div>
+    </div>
+    <div id="accUser" hidden>
+      <p><b id="accName"></b> <span class="muted" id="accEmail"></span></p>
+      <p class="muted" id="accSync" role="status"></p>
+      <div class="actions">
+        <button class="btn primary" id="accLogin" hidden>Đăng nhập lại</button>
+        <button class="btn" id="accNow">Đồng bộ ngay</button>
+        <button class="btn" id="accRename">Đổi tên</button>
+        <button class="btn" id="accOut">Đăng xuất</button>
+      </div>
+      <button class="link" id="accRemove">Xóa tài khoản</button>
+    </div>
+
+    <h3>Sao lưu bằng file</h3>
+    <p class="muted">Không muốn tạo tài khoản thì xuất file ở máy cũ, gửi sang máy mới rồi nhập vào. Khi nhập, app gộp hai bên và giữ kết quả mới hơn của từng từ.</p>
     <div class="actions">
       <button class="btn primary" id="export">Xuất tiến độ</button>
       <button class="btn" id="import">Nhập tiến độ</button>
@@ -123,10 +144,27 @@
     <button class="btn" id="strokesClose">Đóng</button>
   </div>
 </dialog>
+<dialog id="account" aria-labelledby="accTitle">
+  <form id="accForm">
+    <h2 id="accTitle"></h2>
+    <p class="muted" id="accText"></p>
+    <label>Tên hiển thị <input id="f_name" autocomplete="nickname" maxlength="40" required></label>
+    <label>Email <input id="f_email" type="email" autocomplete="username" required></label>
+    <label>Mật khẩu <input id="f_password" type="password" required></label>
+    <p class="muted" id="passHint">Ít nhất 8 ký tự.</p>
+    <p class="no" id="accError" role="alert"></p>
+    <div class="two">
+      <button type="button" class="btn" id="accCancel">Đóng</button>
+      <button class="btn primary" id="accSubmit"></button>
+    </div>
+    <div id="accLinks"></div>
+  </form>
+</dialog>
 <div id="note" role="status" hidden></div>
 
 <script src="words.js"></script>
 <script src="games.js"></script>
+<script src="account.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

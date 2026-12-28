@@ -6,11 +6,16 @@ const HARD = 2;                   // sai từ số lượt này trở lên là "
 const WEEKS = 18;                 // số tuần trên lịch nhiệt
 
 // ---------- Lưu trữ ----------
-// cards: {từ: {level, due, t}}, stars: {từ: 1}, miss: {từ: số lượt sai}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
+// cards: {từ: {level, due, t}}, stars: {từ: lúc đánh dấu, số âm là lúc bỏ dấu}, miss: {từ: {n: số lượt sai, t}}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
 const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {} });
+const missOf = v => typeof v === 'number' ? { n: v, t: 0 } : v; // bản cũ chỉ lưu con số
 let store = { ...EMPTY(), topic: '', mode: 'zh', limit: '10' };
 try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
-function save() {
+for (const h in store.miss) store.miss[h] = missOf(store.miss[h]);
+let changes = 0; // đếm thay đổi về tiến độ, để biết khi nào cần đồng bộ
+// progress = false khi chỉ đổi cài đặt
+function save(progress = true) {
+  if (progress) { changes++; store.dirty = true; }
   try { localStorage.setItem(KEY, JSON.stringify(store)); }
   catch { note('Trình duyệt không cho lưu, tiến độ sẽ mất khi đóng trang.'); }
 }
@@ -156,12 +161,13 @@ function show(name) {
   if (name === 'games') renderGames();
   if (name === 'list') renderList();
   if (name === 'stats-view') renderStats();
+  if (name !== 'study' && name !== 'game') syncIfNeeded();
   scrollTo(0, 0);
 }
 
 // ---------- Trang chính ----------
-const isStar = w => !!store.stars[w.hanzi];
-const isHard = w => (store.miss[w.hanzi] || 0) >= HARD;
+const isStar = w => store.stars[w.hanzi] > 0;
+const isHard = w => (store.miss[w.hanzi]?.n || 0) >= HARD;
 const inTopic = () => WORDS.filter(
   store.topic === '*star' ? isStar : store.topic === '*hard' ? isHard : w => !store.topic || w.topic === store.topic);
 const card = w => store.cards[w.hanzi];
@@ -210,10 +216,11 @@ const cellsOf = w => `<div class="cells zh" lang="zh-CN">${[...w.hanzi].map(c =>
 const starButton = w => `<button class="icon star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}" aria-label="Đánh dấu sao ${w.pinyin}">${isStar(w) ? '★' : '☆'}</button>`;
 function toggleStar(button) {
   const h = button.dataset.star;
-  if (store.stars[h]) delete store.stars[h]; else store.stars[h] = 1;
+  const on = !(store.stars[h] > 0);
+  store.stars[h] = on ? Date.now() : -Date.now();
   save();
-  button.setAttribute('aria-pressed', !!store.stars[h]);
-  button.textContent = store.stars[h] ? '★' : '☆';
+  button.setAttribute('aria-pressed', on);
+  button.textContent = on ? '★' : '☆';
 }
 
 let session = null, q; // q: trạng thái của thẻ đang hiện
@@ -408,8 +415,8 @@ function grade(ok) {
   }
   // Mỗi lượt chỉ tính sai một lần; nhớ ngay từ đầu thì giảm một lần sai
   if (!session.missed.has(h)) {
-    store.miss[h] = Math.max(0, (store.miss[h] || 0) + (ok ? -1 : 1));
-    if (!store.miss[h]) delete store.miss[h];
+    const n = store.miss[h]?.n || 0;
+    if (n || !ok) store.miss[h] = { n: Math.max(0, n + (ok ? -1 : 1)), t: Date.now() };
   }
   save();
   if (!ok) {
@@ -454,6 +461,7 @@ function renderList() {
 
 // ---------- Tiến độ ----------
 function renderStats() {
+  renderAccount();
   const now = today(), log = store.log;
   // Hôm nay chưa học thì chuỗi vẫn còn, tính đến hôm qua
   let streak = 0;
@@ -495,24 +503,36 @@ function exportData() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-async function importData(file) {
-  let data;
-  try { data = JSON.parse(await file.text()); } catch {}
-  if (data?.app !== KEY) return note('File này không phải file tiến độ của app.');
+// Trộn dữ liệu từ file hoặc từ tài khoản vào tiến độ trên máy, bản mới hơn thắng. Trả về số từ được cập nhật.
+function mergeData(data) {
   const count = n => Number.isInteger(n) && n > 0;
   let changed = 0;
   for (const [h, c] of Object.entries(data.cards || {})) {
-    if (!byHanzi.has(h) || !Number.isInteger(c?.level) || !DAYS[c.level] && c.level !== 0 || !Number.isInteger(c.due)) continue;
+    if (!byHanzi.has(h) || !Number.isInteger(c?.level) || !(c.level in DAYS) || !Number.isInteger(c.due)) continue;
     const mine = store.cards[h], t = Number(c.t) || 0, mt = mine?.t || 0;
     if (mine && (mt > t || mt === t && mine.level >= c.level)) continue;
     store.cards[h] = { level: c.level, due: c.due, t };
     changed++;
   }
-  for (const h of Object.keys(data.stars || {})) if (byHanzi.has(h)) store.stars[h] = 1;
-  for (const [h, n] of Object.entries(data.miss || {})) if (byHanzi.has(h) && count(n)) store.miss[h] = Math.max(n, store.miss[h] || 0);
-  // Lấy số lớn hơn, để nhập cùng một file hai lần không bị cộng dồn
+  for (const [h, v] of Object.entries(data.stars || {}))
+    if (byHanzi.has(h) && Number.isFinite(v) && Math.abs(v) > Math.abs(store.stars[h] || 0)) store.stars[h] = v;
+  for (const [h, v] of Object.entries(data.miss || {})) {
+    const m = missOf(v), mine = store.miss[h];
+    if (!byHanzi.has(h) || !Number.isInteger(m?.n) || m.n < 0) continue;
+    const t = Number(m.t) || 0;
+    if (!mine || t > mine.t || t === mine.t && m.n > mine.n) store.miss[h] = { n: m.n, t };
+  }
+  // Lấy số lớn hơn, để trộn cùng một dữ liệu hai lần không bị cộng dồn
   for (const [d, n] of Object.entries(data.log || {})) if (/^\d+$/.test(d) && count(n)) store.log[d] = Math.max(n, store.log[d] || 0);
   for (const [id, n] of Object.entries(data.best || {})) if (Object.hasOwn(GAMES, id) && Number.isFinite(n) && n > 0 && isBetter(id, n)) store.best[id] = n;
+  return changed;
+}
+
+async function importData(file) {
+  let data;
+  try { data = JSON.parse(await file.text()); } catch {}
+  if (data?.app !== KEY) return note('File này không phải file tiến độ của app.');
+  const changed = mergeData(data);
   save();
   renderStats();
   note(`Đã nhập xong, cập nhật ${changed} từ.`);
@@ -522,7 +542,7 @@ async function importData(file) {
 if (!(store.topic in TOPICS) && !['*star', '*hard'].includes(store.topic)) store.topic = '';
 for (const id of ['topic', 'mode', 'limit']) {
   if (id !== 'topic') $(id).value = store[id];
-  $(id).onchange = e => { store[id] = e.target.value; save(); renderHome(); };
+  $(id).onchange = e => { store[id] = e.target.value; save(false); renderHome(); };
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
 $('start').onclick = () => start(false);
@@ -555,9 +575,11 @@ $('export').onclick = exportData;
 $('import').onclick = () => $('file').click();
 $('file').onchange = async e => { if (e.target.files[0]) await importData(e.target.files[0]); e.target.value = ''; };
 $('reset').onclick = () => {
-  if (!confirm('Xóa toàn bộ tiến độ, dấu sao, lịch học và kỷ lục trò chơi? Không thể khôi phục, hãy xuất file trước nếu cần.')) return;
+  if (!confirm((store.uid ? 'Tiến độ trong tài khoản cũng sẽ bị xóa. ' : '') + 'Xóa toàn bộ tiến độ, dấu sao, lịch học và kỷ lục trò chơi? Không thể khôi phục, hãy xuất file trước nếu cần.')) return;
   Object.assign(store, EMPTY());
+  if (store.uid) store.reset = Date.now(); // để máy khác cũng xóa, không trộn lại bản cũ
   save();
+  syncIfNeeded();
   renderStats();
 };
 
@@ -580,3 +602,4 @@ document.addEventListener('keydown', e => {
 });
 initGames();
 show('home');
+initAccount();

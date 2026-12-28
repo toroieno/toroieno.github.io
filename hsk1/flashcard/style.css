@@ -220,3 +220,17 @@ button { touch-action: manipulation; }
 .review { list-style: none; padding: 0; text-align: left; }
 .review li { display: grid; grid-template-columns: 5.6rem 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .review .zh { font-size: 1.7rem; }
+
+/* ---------- Tài khoản ---------- */
+#accUser > * + *, #accGuest > * + * { margin-top: 10px; }
+#accName, #accEmail { overflow-wrap: anywhere; }
+#account { text-align: left; }
+#account[open] { display: block; }
+#accForm { display: grid; gap: 14px; }
+#accForm label { font-weight: 600; }
+#accForm input {
+  display: block; width: 100%; margin-top: 6px; padding: 11px 12px; min-height: 48px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-weight: 400;
+}
+#accError:empty { display: none; }
+#accLinks { display: flex; flex-wrap: wrap; gap: 0 16px; }

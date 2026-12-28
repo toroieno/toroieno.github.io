@@ -100,6 +100,7 @@ function finish(value) {
   G.onTap = null;
   const record = value > 0 && isBetter(id, value);
   if (record) { store.best[id] = value; save(); }
+  syncIfNeeded();
   info('', 1);
   $('board').innerHTML = `<div class="over">
     <h2>${scoreText(id, value)}</h2>
@@ -407,7 +408,7 @@ function playMole() {
 }
 
 function initGames() {
-  $('gameTopic').onchange = e => { store.topic = e.target.value; save(); renderGames(); };
+  $('gameTopic').onchange = e => { store.topic = e.target.value; save(false); renderGames(); };
   $('gameList').onclick = e => { const b = e.target.closest('[data-game]'); if (b) startGame(b.dataset.game); };
   $('gameQuit').onclick = () => show('games');
   $('board').onclick = e => {
