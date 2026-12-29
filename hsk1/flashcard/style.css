@@ -322,3 +322,39 @@ a { color: var(--green); }
 #push label { width: 100%; }
 #push .two { width: 100%; max-width: none; margin-inline: 0; }
 #pushMsg:empty { display: none; }
+
+/* Khiên giữ chuỗi */
+.week svg, #shieldNote svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+.week .kept i { border-color: #fff; color: #fff; }
+.week svg { width: 17px; height: 17px; }
+#shieldNote { display: flex; gap: 12px; align-items: flex-start; }
+#shieldNote svg { flex: none; width: 24px; height: 24px; color: var(--green); }
+
+/* Bộ thủ */
+#radicals > * + * { margin-top: 12px; }
+#radicalList { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 10px; }
+#radicalList button { width: 100%; height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-content: center; text-align: left; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+#radicalList button > :not(.emblem) { grid-column: 2; }
+#radicalList b { font-size: 1.1rem; }
+.radical-top { display: flex; align-items: center; gap: 14px; }
+.radical-top .emblem { flex: none; }
+#radical[open] { display: grid; gap: 12px; justify-items: stretch; }
+#radical .two { position: sticky; bottom: -20px; margin: 0 -20px -20px; padding: 12px 20px 16px; background: var(--card); border-top: 1px solid var(--line); }
+#radical .two .btn { min-height: 48px; padding-inline: 8px; }
+#radical mark { background: none; color: var(--green); font-weight: 700; }
+#radical .review li { grid-template-columns: 5.6rem minmax(0, 1fr) auto; }
+
+/* Mưa chữ */
+.sky { position: relative; overflow: hidden; height: max(190px, calc(100dvh - 370px)); max-height: 460px; border: 1px solid var(--line); border-bottom: 4px solid var(--grid); border-radius: 12px; background: var(--card); }
+.drop { position: absolute; top: 0; width: 33.33%; padding: 4px 2px; text-align: center; line-height: 1.2; transition: transform .1s linear; }
+.drop .zh { display: block; font-size: 1.9rem; white-space: nowrap; }
+.drop.long .zh { font-size: 1.45rem; }
+.drop small { display: block; min-height: 1.2em; font-size: .875rem; color: var(--muted); }
+.drop.on .zh { color: var(--green); }
+.sky + #say { margin-top: 8px; min-height: 3em; text-align: center; line-height: 1.5; }
+.typed { width: 100%; max-width: 260px; margin: 0 auto 10px; border-bottom: 2px solid var(--green); text-align: center; font-size: 1.4rem; line-height: 1.5; letter-spacing: .06em; }
+.keys-abc { display: grid; gap: 6px; max-width: 560px; margin: 0 auto; }
+.keys-abc > div { display: flex; justify-content: center; gap: 4px; }
+.key { flex: 0 1 10%; min-width: 0; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 1.15rem; }
+.key:active { background: var(--line); }
+.wide-key { flex-basis: 16%; }

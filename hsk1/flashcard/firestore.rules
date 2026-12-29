@@ -25,9 +25,9 @@ service cloud.firestore {
     // Bảng xếp hạng: ai cũng xem được, mỗi người chỉ sửa dòng của mình
     match /leaderboard/{uid} {
       function validBest(b) {
-        return b.keys().hasOnly(['match', 'truth', 'sentence', 'memory', 'listen', 'build', 'mole'])
+        return b.keys().hasOnly(['match', 'truth', 'sentence', 'memory', 'listen', 'build', 'mole', 'rain'])
           && between(b, 'match', 5, 3600) && between(b, 'memory', 6, 1000)
-          && between(b, 'truth', 1, 7000) && between(b, 'mole', 1, 5000)
+          && between(b, 'truth', 1, 7000) && between(b, 'mole', 1, 5000) && between(b, 'rain', 1, 5000)
           && between(b, 'sentence', 1, 8) && between(b, 'listen', 1, 10) && between(b, 'build', 1, 10);
       }
       allow get: if true;

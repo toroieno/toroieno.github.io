@@ -68,6 +68,7 @@
     </div>
     <div class="actions">
       <button class="btn" id="free"></button>
+      <button class="btn" id="openRadicals">Học theo bộ thủ</button>
       <button class="btn" id="openPush">Hiện từ trên màn hình khóa</button>
     </div>
     <p class="muted">Từ đã nhớ sẽ quay lại sau 1, 2, 4, 7 rồi 15 ngày. Ôn tự do không làm thay đổi lịch này.</p>
@@ -134,8 +135,15 @@
         </select>
       </label>
     </div>
+    <button class="link" id="listRadicals">Xem từ theo bộ thủ</button>
     <p class="muted" id="found" style="margin-top:12px" role="status"></p>
     <ul id="rows"></ul>
+  </section>
+
+  <section id="radicals" hidden>
+    <h2>Học theo bộ thủ</h2>
+    <p class="muted">Bộ thủ là phần gợi ý nghĩa của chữ Hán. Học các từ có chung một bộ sẽ dễ nhớ mặt chữ hơn.</p>
+    <ul id="radicalList"></ul>
   </section>
 
   <section id="rank" hidden>
@@ -161,6 +169,7 @@
   <section id="stats-view" hidden>
     <h2 id="streak"></h2>
     <p class="muted" id="streakNote"></p>
+    <p id="shieldNote"></p>
     <div class="heat" id="heat" role="img"></div>
     <div class="under muted">
       <span id="heatInfo"></span>
@@ -258,6 +267,15 @@
     </div>
   </form>
 </dialog>
+<dialog id="radical" class="sheet" aria-labelledby="radicalName">
+  <div class="radical-top"><span class="emblem zh" lang="zh-CN" id="radicalChar"></span><h2 id="radicalName"></h2></div>
+  <p class="muted" id="radicalMeaning"></p>
+  <ul class="review" id="radicalWords"></ul>
+  <div class="two">
+    <button class="btn" id="radicalClose">Đóng</button>
+    <button class="btn primary" id="radicalStart"></button>
+  </div>
+</dialog>
 <dialog id="push" class="sheet" aria-labelledby="pushTitle">
   <h2 id="pushTitle">Từ vựng trên màn hình khóa</h2>
   <p class="muted" id="pushHelp"></p>
@@ -291,6 +309,7 @@
 <script src="community.js"></script>
 <script src="pwa.js"></script>
 <script src="push.js"></script>
+<script src="radicals.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

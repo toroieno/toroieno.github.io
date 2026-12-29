@@ -177,7 +177,7 @@ function tryStrokes() {
 
 // ---------- Điều hướng ----------
 let view;
-const TABS = ['home', 'games', 'list', 'rank', 'stats-view'];
+const TABS = ['home', 'games', 'list', 'radicals', 'rank', 'stats-view'];
 // Mỗi màn hình là một mục trong lịch sử, để nút Back của điện thoại quay về màn trước thay vì thoát app.
 // Lượt học và ván chơi không giữ lại khi rời đi: màn kế tiếp thay thế chúng trong lịch sử.
 function remember(name) {
@@ -188,8 +188,8 @@ function remember(name) {
 function show(name, fromBack) {
   if (!fromBack) remember(name);
   view = name;
-  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'rank', 'stats-view']) $(id).hidden = id !== name;
-  const tab = { study: 'home', done: 'home', game: 'games' }[name] || name;
+  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'radicals', 'rank', 'stats-view']) $(id).hidden = id !== name;
+  const tab = { study: 'home', done: 'home', game: 'games', radicals: 'list' }[name] || name;
   document.body.classList.toggle('playing', name === 'game' || name === 'study');
   document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
   if (name !== 'study') { stopSound(); session?.writer?.cancelQuiz(); session = null; }
@@ -197,6 +197,7 @@ function show(name, fromBack) {
   if (name === 'home') renderHome();
   if (name === 'games') renderGames();
   if (name === 'list') renderList();
+  if (name === 'radicals') renderRadicals();
   if (name === 'rank') renderRank();
   if (name === 'stats-view') renderStats();
   if (name !== 'study' && name !== 'game') syncIfNeeded();
@@ -206,9 +207,9 @@ function show(name, fromBack) {
 // ---------- Trang chính ----------
 const isStar = w => store.stars[w.hanzi] > 0;
 const isHard = w => (store.miss[w.hanzi]?.n || 0) >= HARD;
-// Phạm vi từ: '*1' cả HSK 1, '*2' cả HSK 2, '*9' từ chuẩn cũ, '*all', '*star', '*hard' hoặc '1:Tên chủ đề'
+// Phạm vi từ: '*1' cả HSK 1, '*2' cả HSK 2, '*9' từ chuẩn cũ, '*all', '*star', '*hard', '1:Tên chủ đề' hoặc 'r:口' (bộ thủ)
 const inScope = scope => ({ '*all': () => true, '*star': isStar, '*hard': isHard })[scope] ||
-  (scope[0] === '*' ? w => w.level === +scope[1] : w => `${w.level}:${w.topic}` === scope);
+  (scope.startsWith('r:') ? w => hasRadical(w, radicalOf(scope.slice(2))) : scope[0] === '*' ? w => w.level === +scope[1] : w => `${w.level}:${w.topic}` === scope);
 const inTopic = () => WORDS.filter(inScope(store.topic));
 const card = w => store.cards[w.hanzi];
 const isDue = w => card(w) && card(w).due <= today();
@@ -218,7 +219,8 @@ function topicOptions(mine) {
   return opt('*all', 'Tất cả từ') +
     (mine ? `<optgroup label="Của bạn">${opt('*star', 'Từ đánh dấu sao')}${opt('*hard', 'Từ hay sai')}</optgroup>` : '') +
     Object.entries(LEVELS).map(([n, topics]) => n === '9' ? `<optgroup label="Ngoài chuẩn mới">${opt('*9', 'Từ của chuẩn cũ')}</optgroup>` : `<optgroup label="HSK ${n}">${opt(`*${n}`, `Toàn bộ HSK ${n}`)}${
-      Object.keys(topics).map(t => opt(`${n}:${t}`, t)).join('')}</optgroup>`).join('');
+      Object.keys(topics).map(t => opt(`${n}:${t}`, t)).join('')}</optgroup>`).join('') +
+    `<optgroup label="Theo bộ thủ">${RADICALS.map(r => opt(`r:${r.char}`, `${r.char} ${r.name}`)).join('')}</optgroup>`;
 }
 function renderTopics() {
   $('topic').innerHTML = $('gameTopic').innerHTML = topicOptions(true);
@@ -256,26 +258,38 @@ function renderHome() {
   renderWeek();
 }
 
-// Chuỗi ngày học. Hôm nay chưa học thì chuỗi vẫn còn, tính đến hôm qua
-function streakDays() {
-  const now = today();
-  let n = 0;
-  for (let d = store.log[now] ? now : now - 1; store.log[d]; d--) n++;
-  return n;
+// Chuỗi ngày học. Hôm nay chưa học thì chuỗi vẫn còn, tính đến hôm qua.
+// Cứ học đủ 7 ngày trong chuỗi thì được 1 khiên, giữ tối đa 2. Nghỉ một ngày thì tự dùng 1 khiên và chuỗi không mất.
+// Tính lại từ lịch học mỗi lần, nên không cần lưu thêm và đồng bộ giữa các máy luôn đúng.
+const SHIELD_EVERY = 7, SHIELD_MAX = 2;
+function streakInfo() {
+  const now = today(), days = Object.keys(store.log).map(Number).filter(d => d <= now && store.log[d]);
+  let n = 0, shields = 0, saved = new Set();
+  for (let d = Math.max(Math.min(now, ...days), now - 3650); d <= now; d++) {
+    if (store.log[d]) { if (++n % SHIELD_EVERY === 0) shields = Math.min(SHIELD_MAX, shields + 1); }
+    else if (d === now) break;
+    else if (n && shields) { shields--; saved.add(d); }
+    else n = 0;
+  }
+  return { n, shields, saved };
 }
+const SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/></svg>';
 function renderWeek() {
   const now = today(), monday = now - (now + 3) % 7;
-  let html = '', days = 0;
+  const { n: streak, shields, saved } = streakInfo();
+  let html = '', days = 0, kept = 0;
   ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach((label, i) => {
     const on = !!store.log[monday + i];
+    const shield = saved.has(monday + i);
     if (on) days++;
-    html += `<span class="${on ? 'on' : ''} ${monday + i === now ? 'now' : ''}"><i>${on ? '✓' : ''}</i>${label}</span>`;
+    if (shield) kept++;
+    html += `<span class="${on ? 'on' : shield ? 'kept' : ''} ${monday + i === now ? 'now' : ''}"><i>${on ? '✓' : shield ? SHIELD : ''}</i>${label}</span>`;
   });
   $('week').innerHTML = html;
-  $('week').setAttribute('aria-label', `Tuần này đã học ${days} ngày`);
-  const streak = streakDays();
+  $('week').setAttribute('aria-label', `Tuần này đã học ${days} ngày${kept ? `, khiên giữ chuỗi ${kept} ngày` : ''}`);
   $('heroStreak').textContent = !streak ? 'Học hôm nay để bắt đầu chuỗi ngày.'
-    : store.log[now] ? `Chuỗi ${streak} ngày. Hôm nay bạn đã học ${store.log[now]} lượt.` : `Chuỗi ${streak} ngày. Học hôm nay để giữ chuỗi.`;
+    : store.log[now] ? `Chuỗi ${streak} ngày. Hôm nay bạn đã học ${store.log[now]} lượt.` : `Chuỗi ${streak} ngày. ${saved.has(now - 1) ? 'Khiên đã giữ chuỗi cho ngày hôm qua. ' : ''}${shields ? 'Hãy học hôm nay nhé.' : 'Học hôm nay để giữ chuỗi.'}`;
+  if (shields) $('heroStreak').textContent += ` Bạn có ${shields} khiên.`;
 }
 
 // ---------- Lượt học ----------
@@ -589,10 +603,12 @@ function renderList() {
 function renderStats() {
   renderAccount();
   const now = today(), log = store.log;
-  const streak = streakDays();
+  const { n: streak, shields, saved } = streakInfo();
   $('streak').textContent = streak ? `Chuỗi ${streak} ngày học liên tiếp` : 'Chưa có chuỗi ngày học';
   $('streakNote').textContent = log[now] ? `Hôm nay bạn đã học ${log[now]} lượt.`
     : streak ? 'Học 1 thẻ hoặc chơi 1 ván hôm nay để giữ chuỗi.' : 'Học 1 thẻ hoặc chơi 1 ván hôm nay để bắt đầu.';
+  const wait = SHIELD_EVERY - streak % SHIELD_EVERY;
+  $('shieldNote').innerHTML = `${SHIELD}<span><b>${shields} khiên giữ chuỗi.</b> Nghỉ một ngày thì khiên tự giữ chuỗi cho bạn. ${shields < SHIELD_MAX ? `Học thêm ${wait} ngày để nhận 1 khiên.` : `Bạn đã có số khiên tối đa.`}</span>`;
 
   const weekday = (now + 3) % 7; // 0 là thứ Hai
   const first = now - weekday - (WEEKS - 1) * 7;
@@ -610,7 +626,7 @@ function renderStats() {
   $('heatInfo').textContent = range;
   const info = e => {
     const d = e.target.dataset.day;
-    $('heatInfo').textContent = d ? `${dateText(+d)}: ${log[d] || 0} lượt` : range;
+    $('heatInfo').textContent = d ? `${dateText(+d)}: ${saved.has(+d) ? 'nghỉ, khiên đã giữ chuỗi' : `${log[d] || 0} lượt`}` : range;
   };
   $('heat').onmouseover = $('heat').onclick = info;
   $('heat').onmouseleave = () => $('heatInfo').textContent = range;
@@ -746,5 +762,6 @@ initGames();
 initCommunity();
 initPwa();
 initPush();
+initRadicals();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

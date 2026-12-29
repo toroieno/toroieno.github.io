@@ -16,7 +16,7 @@ const weekCount = () => {
   for (let d = weekId() * 7 - 3; d <= today(); d++) n += store.log[d] || 0;
   return Math.min(n, 9999);
 };
-const RANGE = { match: [5, 3600], memory: [6, 1000], truth: [1, 7000], mole: [1, 5000], sentence: [1, 8], listen: [1, 10], build: [1, 10] };
+const RANGE = { match: [5, 3600], memory: [6, 1000], truth: [1, 7000], mole: [1, 5000], sentence: [1, 8], listen: [1, 10], build: [1, 10], rain: [1, 5000] };
 const myRow = () => ({
   name: store.name || 'Người học',
   week: weekId() * WEEK + weekCount(),

@@ -35,6 +35,7 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 ## Flashcard
 
 - **Từ vựng:** sửa trong `words.js` (HSK 1) và `words2.js` (HSK 2). Cách ghi mỗi dòng có ở đầu file `words.js`.
+- **Bộ thủ:** sửa trong `radicals.js`.
 - **Tiến độ:** lưu trong trình duyệt. Nếu đăng nhập thì đồng bộ qua Firebase, quy tắc truy cập nằm trong `firestore.rules`.
 - **Dùng khi mất mạng:** do `sw.js` xử lý. Thêm file mới vào app thì thêm tên file vào danh sách `CORE`.
 - **Từ trên màn hình khóa:** `push.js` đăng ký nhận thông báo, `push/send.mjs` gửi theo giờ. Xem phần bên dưới.

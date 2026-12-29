@@ -41,7 +41,8 @@ const GAMES = {
   memory:   { name: 'Lật thẻ trí nhớ', char: '记', desc: 'Lật hai thẻ để tìm cặp chữ và nghĩa', low: true, unit: 'lượt lật', play: playMemory },
   listen:   { name: 'Nghe và chạm', char: '听', desc: 'Nghe từ rồi chạm vào chữ đúng', unit: '/10 từ', play: playListen },
   build:    { name: 'Ghép chữ', char: '字', desc: 'Ghép các chữ Hán thành từ', unit: '/10 từ', play: playBuild },
-  mole:     { name: 'Đập chuột', char: '打', desc: '45 giây chạm chữ đúng khi nó hiện ra', unit: 'điểm', play: playMole }
+  mole:     { name: 'Đập chuột', char: '打', desc: '45 giây chạm chữ đúng khi nó hiện ra', unit: 'điểm', play: playMole },
+  rain:     { name: 'Mưa chữ', char: '雨', desc: 'Gõ pinyin trước khi chữ rơi xuống đất', unit: 'điểm', play: playRain }
 };
 const isBetter = (id, n) => store.best[id] === undefined || (GAMES[id].low ? n < store.best[id] : n > store.best[id]);
 const scoreText = (id, n) => `${String(n).replace('.', ',')}${GAMES[id].unit[0] === '/' ? '' : ' '}${GAMES[id].unit}`;
@@ -105,7 +106,7 @@ function finish(value) {
   const { id, wrong } = G, g = GAMES[id], first = store.best[id] === undefined;
   G.timers.forEach(clearInterval);
   G.timers = [];
-  G.onTap = null;
+  G.onTap = G.onKey = null;
   const record = value > 0 && isBetter(id, value);
   if (record) { store.best[id] = value; save(); }
   syncIfNeeded();
@@ -414,7 +415,96 @@ function playMole() {
   };
 }
 
+// ---------- 8. Mưa chữ ----------
+// Gõ pinyin không dấu, đủ chữ là tự bắn. Bàn phím vẽ sẵn để bàn phím của máy không che chữ đang rơi.
+const typed = s => plain(s).replace(/v/g, 'u').replace(/[^a-z]/g, ''); // nǚ gõ là nv hoặc nu
+function playRain() {
+  const TIME = 90, words = pickWords(poolSize()), next = dealer(words), again = [];
+  const drops = []; // {w, key, el, born, life, lane}
+  let text = '', lives = 3, used = 0, spawnAt = 0;
+  G.score = 0;
+  const key = c => `<button class="key" data-key="${c}">${c}</button>`;
+  $('board').innerHTML = `<div class="sky" id="sky" lang="zh-CN"></div>
+    <p id="say" role="status">Gõ pinyin không dấu, ví dụ: ni hao</p>
+    <div class="typed" id="typed" aria-live="polite"></div>
+    <div class="keys-abc">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div>${[...r].map(key).join('')}${r[0] === 'z' ? '<button class="key wide-key" data-del="1" aria-label="Xóa">⌫</button>' : ''}</div>`).join('')}</div>`;
+  const sky = $('sky');
+  const draw = () => {
+    $('typed').textContent = text || '\u00a0';
+    drops.forEach(d => d.el.classList.toggle('on', !!text && d.key.startsWith(text)));
+  };
+  const tell = (msg, name) => { $('say').className = name; $('say').textContent = msg; };
+  const remove = d => { drops.splice(drops.indexOf(d), 1); d.el.remove(); };
+  const spawn = () => {
+    const lanes = [0, 1, 2].filter(l => !drops.some(d => d.lane === l && (used - d.born) / d.life < .35));
+    if (!lanes.length || drops.length >= 4) return;
+    // Bỏ từ có pinyin trùng hoặc là phần đầu của từ đang rơi (是 và 时候), để gõ không bắn nhầm
+    let w;
+    for (let i = 0; i < 8 && !w; i++) {
+      const c = again.length && again[0].at <= used ? again.shift().w : next(), k = typed(c.pinyin);
+      if (!drops.some(d => d.key.startsWith(k) || k.startsWith(d.key))) w = c;
+    }
+    if (!w) return;
+    const el = document.createElement('div'), lane = shuffle(lanes)[0];
+    // Từ chưa học thì hiện sẵn pinyin để làm quen
+    el.className = `drop${[...w.hanzi].length > 3 ? ' long' : ''}`;
+    el.innerHTML = `<span class="zh">${w.hanzi}</span><small>${card(w) ? '' : w.pinyin}</small>`;
+    el.style.left = `${lane * 100 / 3}%`;
+    sky.append(el);
+    drops.push({ w, key: typed(w.pinyin), el, lane, born: used, life: Math.max(6, 11 - used / 18) });
+    spawnAt = used + Math.max(1.7, 3.2 - used / 60);
+    draw();
+  };
+  const type = c => {
+    text = c ? (text + c).slice(-20) : text.slice(0, -1);
+    const d = drops.find(d => d.key === typed(text));
+    if (d) {
+      record(d.w, true);
+      hit(true);
+      sayWord(d.w);
+      tell(`${d.w.pinyin}: ${d.w.meaning}`, 'yes');
+      remove(d);
+      text = '';
+      if (!drops.length) spawnAt = Math.min(spawnAt, used + .4);
+    } else if (text && !drops.some(d => d.key.startsWith(typed(text)))) {
+      hit(false);
+      tell(`Không có chữ nào đọc là "${text}"`, 'no');
+      text = '';
+    }
+    draw();
+  };
+  clock(t => {
+    used = t;
+    if (used >= TIME) return finish(G.score);
+    const height = sky.clientHeight;
+    for (const d of [...drops]) {
+      const part = (used - d.born) / d.life;
+      d.el.style.transform = `translateY(${Math.min(part, 1) * (height - d.el.offsetHeight)}px)`;
+      if (part > .55 && card(d.w)) d.el.lastChild.textContent = `${d.w.pinyin[0]}…`; // gợi ý chữ cái đầu
+      if (part < 1) continue;
+      record(d.w, false);
+      hit(false);
+      tell(`${d.w.hanzi} là ${d.w.pinyin}: ${d.w.meaning}`, 'no');
+      again.push({ w: d.w, at: used + 10 }); // chữ bị lỡ sẽ rơi lại
+      remove(d);
+      if (!drops.some(x => x.key.startsWith(typed(text)))) text = '';
+      draw();
+      if (!--lives) return finish(G.score);
+    }
+    if (used >= spawnAt) spawn();
+    info(`${G.score} điểm, ${lives} mạng, ${Math.ceil(TIME - used)} giây`, 1 - used / TIME);
+  });
+  G.onKey = type;
+  G.onTap = b => { if (b.dataset.key) type(b.dataset.key); else if (b.dataset.del) type(''); };
+}
+
 function initGames() {
+  // Máy có bàn phím thật thì gõ thẳng
+  document.addEventListener('keydown', e => {
+    if (!G?.onKey || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
+    if (/^[a-z]$/i.test(e.key)) G.onKey(e.key.toLowerCase());
+    else if (e.key === 'Backspace') { e.preventDefault(); G.onKey(''); }
+  });
   $('gameTopic').onchange = e => { store.topic = e.target.value; save(false); renderGames(); };
   $('gameList').onclick = e => { const b = e.target.closest('[data-game]'); if (b) startGame(b.dataset.game); };
   $('gameQuit').onclick = () => show('games');
