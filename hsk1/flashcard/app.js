@@ -8,7 +8,8 @@ const WEEKS = 18;                 // số tuần trên lịch nhiệt
 // ---------- Lưu trữ ----------
 // cards: {từ: {level, due, t}}, stars: {từ: lúc đánh dấu, số âm là lúc bỏ dấu}, miss: {từ: {n: số lượt sai, t}}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
 // test: kết quả kiểm tra trình độ gần nhất {day, share: {cấp: tỉ lệ biết}}, chỉ lưu trên máy
-const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, test: null });
+// hist: {ngày: số từ đã thuộc cuối ngày đó}, ngày không học thì không ghi vì số từ không đổi
+const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, hist: {}, test: null });
 const missOf = v => typeof v === 'number' ? { n: v, t: 0 } : v; // bản cũ chỉ lưu con số
 let store = { ...EMPTY(), topic: '*1', mode: 'zh', limit: '10' };
 try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
@@ -17,12 +18,12 @@ let changes = 0; // đếm thay đổi về tiến độ, để biết khi nào 
 // progress = false khi chỉ đổi cài đặt
 function save(progress = true) {
   if (progress) { changes++; store.dirty = true; }
+  if (Object.keys(store.cards).length) store.hist[today()] = WORDS.filter(w => store.cards[w.hanzi]?.level >= KNOWN).length;
   try { localStorage.setItem(KEY, JSON.stringify(store)); }
   catch { note('Trình duyệt không cho lưu, tiến độ sẽ mất khi đóng trang.'); }
 }
 // Ngày lịch theo giờ địa phương, dạng số nguyên
-function today() {
-  const d = new Date();
+function today(d = new Date()) {
   return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 }
 const dateText = (day, opt = { weekday: 'long', day: 'numeric', month: 'numeric' }) =>
@@ -589,8 +590,8 @@ function renderStats() {
 }
 
 function exportData() {
-  const { cards, stars, miss, log, best } = store;
-  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log, best })], { type: 'application/json' });
+  const { cards, stars, miss, log, best, hist } = store;
+  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log, best, hist })], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   const d = new Date(), two = n => String(n).padStart(2, '0');
@@ -620,6 +621,7 @@ function mergeData(data) {
   }
   // Lấy số lớn hơn, để trộn cùng một dữ liệu hai lần không bị cộng dồn
   for (const [d, n] of Object.entries(data.log || {})) if (/^\d+$/.test(d) && count(n)) store.log[d] = Math.max(n, store.log[d] || 0);
+  for (const [d, n] of Object.entries(data.hist || {})) if (/^\d+$/.test(d) && Number.isInteger(n) && n >= 0 && n <= WORDS.length) store.hist[d] = Math.max(n, store.hist[d] || 0);
   for (const [id, n] of Object.entries(data.best || {})) if (Object.hasOwn(GAMES, id) && Number.isFinite(n) && n > 0 && isBetter(id, n)) store.best[id] = n;
   return changed;
 }

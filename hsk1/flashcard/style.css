@@ -565,3 +565,14 @@ h1 { white-space: nowrap; }
 .test-options .no { border: 2px solid var(--red); background: var(--red-bg); }
 .test-result { list-style: none; padding: 0; display: grid; gap: 12px; text-align: left; }
 .test-result li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+#growth > * + * { margin-top: 10px; }
+#growth svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+#growth text { font: 13px system-ui, sans-serif; fill: var(--muted); font-variant-numeric: tabular-nums; }
+#growth .now { font-size: 16px; font-weight: 700; fill: var(--ink); }
+#growth .rule { stroke: var(--line); stroke-width: 1; }
+#growth .area { fill: var(--green); opacity: .1; }
+#growth .line { fill: none; stroke: var(--green); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#growth .guess { stroke-dasharray: 2 6; }
+#growth .dot { fill: var(--green); stroke: var(--bg); stroke-width: 2; }
+#growth .cross { stroke: var(--muted); stroke-width: 1; }
+.small-note { font-size: .875rem; }
