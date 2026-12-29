@@ -714,7 +714,7 @@ function initGames() {
   });
   $('gameTopic').onchange = e => { store.topic = e.target.value; save(false); renderGames(); };
   $('gameList').onclick = e => { const b = e.target.closest('[data-game]'); if (b) startGame(b.dataset.game); };
-  $('gameQuit').onclick = () => show('games');
+  $('gameQuit').onclick = () => show(G?.id === 'test' ? 'stats-view' : 'games');
   $('board').onclick = e => {
     const b = e.target.closest('button');
     if (!b || !G) return;

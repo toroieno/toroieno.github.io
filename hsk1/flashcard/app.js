@@ -7,7 +7,8 @@ const WEEKS = 18;                 // số tuần trên lịch nhiệt
 
 // ---------- Lưu trữ ----------
 // cards: {từ: {level, due, t}}, stars: {từ: lúc đánh dấu, số âm là lúc bỏ dấu}, miss: {từ: {n: số lượt sai, t}}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
-const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {} });
+// test: kết quả kiểm tra trình độ gần nhất {day, share: {cấp: tỉ lệ biết}}, chỉ lưu trên máy
+const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, test: null });
 const missOf = v => typeof v === 'number' ? { n: v, t: 0 } : v; // bản cũ chỉ lưu con số
 let store = { ...EMPTY(), topic: '*1', mode: 'zh', limit: '10' };
 try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
@@ -556,6 +557,7 @@ function renderList() {
 // ---------- Tiến độ ----------
 function renderStats() {
   renderAccount();
+  renderDashboard();
   const now = today(), log = store.log;
   const { n: streak, shields, saved } = streakInfo();
   $('streak').textContent = streak ? `Chuỗi ${streak} ngày học liên tiếp` : 'Chưa có chuỗi ngày học';
@@ -729,5 +731,6 @@ initPush();
 initRadicals();
 initDetail();
 initSetup();
+initDashboard();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

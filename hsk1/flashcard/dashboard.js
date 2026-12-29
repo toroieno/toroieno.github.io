@@ -1,0 +1,167 @@
+// Tổng quan học tập ở đầu tab Tiến độ: trình độ, lượng từ, lịch ôn, chủ đề còn yếu và bài kiểm tra trình độ.
+// File này chỉ khai báo, app.js gọi initDashboard() khi khởi động và renderDashboard() mỗi lần mở tab.
+const PASS_SHARE = .8;   // biết từ 80% số từ của một cấp thì coi là đạt cấp đó về từ vựng
+const TEST_SIZE = 12;    // số câu cho mỗi cấp
+const TEST_NEXT = .5;    // ước tính biết dưới mức này thì không hỏi cấp cao hơn
+const TEST_FRESH = 60;   // kết quả kiểm tra cũ hơn số ngày này thì không dùng để xếp trình độ
+const HSK = [1, 2, 3];
+const ofLevel = n => WORDS.filter(w => w.level === n);
+const isKnown = w => card(w)?.level >= KNOWN;
+const amp = s => s.replace(/&/g, '&amp;');
+let dashLevel = 0; // cấp đang xem ở phần chủ đề, 0 là tự chọn
+
+// ---------- Tính toán ----------
+// Số từ của từng cấp: tổng, đã thuộc, đang học
+const counts = words => {
+  const known = words.filter(isKnown).length, seen = words.filter(card).length;
+  return { total: words.length, known, learning: seen - known, seen };
+};
+// Trình độ từ tỉ lệ biết của từng cấp. reached: cấp cao nhất đã đạt, phải đạt cả các cấp dưới
+function judge(share) {
+  let reached = 0;
+  while (HSK.includes(reached + 1) && share(reached + 1) >= PASS_SHARE) reached++;
+  const next = HSK.includes(reached + 1) ? reached + 1 : 0, p = next ? share(next) : 1;
+  return { reached, next, p, score: reached + p };
+}
+const byCards = () => judge(n => { const c = counts(ofLevel(n)); return c.known / c.total; });
+const freshTest = () => store.test && today() - store.test.day <= TEST_FRESH ? store.test : null;
+const byTest = t => judge(n => t.share[n] ?? 0);
+// Trình độ hiển thị: lấy kết quả cao hơn giữa từ đã thuộc trong app và bài kiểm tra gần đây
+function ability() {
+  const a = byCards(), t = freshTest(), b = t && byTest(t);
+  return b && b.score > a.score ? { ...b, from: 'test' } : { ...a, from: 'cards' };
+}
+function levelName({ reached, next, p }) {
+  if (!next) return `Đạt HSK ${reached}`;
+  if (p >= .5) return `Sắp đạt HSK ${next}`;
+  if (p >= .1) return `Đang học HSK ${next}`;
+  return reached ? `Đạt HSK ${reached}` : 'Mới bắt đầu HSK 1';
+}
+
+// Các nhận xét ngắn, việc cần làm nhất đứng trước
+function advice(a) {
+  const out = [], now = today(), due = WORDS.filter(isDue).length, hard = WORDS.filter(isHard);
+  if (due >= 30) out.push(`Có ${due} từ đang chờ ôn. Hãy ôn bớt trước khi học thêm từ mới.`);
+  if (hard.length) {
+    const topics = {};
+    for (const w of hard) topics[w.topic] = (topics[w.topic] || 0) + 1;
+    const [name, n] = Object.entries(topics).sort((x, y) => y[1] - x[1])[0];
+    out.push(`Có ${hard.length} từ hay sai${n > 1 ? `, nhiều nhất ở chủ đề ${amp(name)} (${n} từ)` : ''}.`);
+  }
+  const days = [...Array(14)].filter((_, i) => store.log[now - i]).length;
+  if (days) out.push(days >= 10 ? `Bạn học đều: ${days} trong 14 ngày gần đây.` : `Bạn học ${days} trong 14 ngày gần đây. Học ít nhưng đều sẽ nhớ lâu hơn.`);
+  const level = a.next || 3, left = counts(ofLevel(level));
+  if (left.total > left.seen) out.push(`Với ${store.limit} từ mới mỗi ngày, bạn sẽ gặp hết từ HSK ${level} sau khoảng ${Math.ceil((left.total - left.seen) / store.limit)} ngày.`);
+  return out;
+}
+
+// ---------- Hiển thị ----------
+function renderDashboard() {
+  const a = ability(), all = counts(WORDS), t = store.test, due = WORDS.filter(isDue).length, hard = WORDS.filter(isHard).length;
+  const empty = !all.seen && !t, need = a.next && Math.ceil(ofLevel(a.next).length * PASS_SHARE) - counts(ofLevel(a.next)).known;
+  const tile = (n, label, state) => `<button class="tile-stat" data-list="${state}"><b>${n}</b><span>${label}</span></button>`;
+  const testLine = t ? `Kiểm tra gần nhất, ${dateText(t.day, { day: 'numeric', month: 'numeric' })}: ${HSK.filter(n => n in t.share).map(n => `HSK ${n} khoảng ${Math.round(t.share[n] * 100)}%`).join(', ')}.` : '';
+  $('dash').innerHTML = `
+    <div class="rating">
+      <p>Trình độ từ vựng</p>
+      <h2>${empty ? 'Chưa đủ dữ liệu' : levelName(a)}</h2>
+      <p>${empty ? 'Học vài lượt, hoặc làm bài kiểm tra ngắn để biết mình đang ở đâu.'
+    : a.from === 'test' ? 'Theo bài kiểm tra gần đây của bạn.'
+    : a.next ? `Cần thuộc thêm ${need} từ để đạt HSK ${a.next}.` : 'Bạn đã thuộc phần lớn từ của cả ba cấp.'}</p>
+      <button class="btn" data-test>${t ? 'Kiểm tra lại' : 'Kiểm tra trình độ (3 phút)'}</button>
+      ${testLine ? `<p class="small">${testLine}</p>` : ''}
+    </div>
+    <div class="tiles">${tile(all.known, 'Đã thuộc', 'known')}${tile(all.learning, 'Đang học', 'learning')}${tile(due, 'Cần ôn hôm nay', 'due')}${tile(hard, 'Hay sai', 'hard')}</div>
+
+    <h3>Lượng từ theo cấp</h3>
+    <div class="by-level">${HSK.map(n => {
+    const c = counts(ofLevel(n)), pct = x => `${x / c.total * 100}%`;
+    return `<div><p><b>HSK ${n}</b><span>${c.known} đã thuộc, ${c.learning} đang học / ${c.total}</span></p>
+      <div class="meter"><i class="k" style="width:${pct(c.known)}"></i><i class="l" style="width:${pct(c.learning)}"></i><em style="left:${PASS_SHARE * 100}%"></em></div></div>`;
+  }).join('')}</div>
+    <p class="dash-keys muted"><span><i class="k"></i>Đã thuộc</span><span><i class="l"></i>Đang học</span><span><i class="m"></i>Mốc đạt cấp (80%)</span></p>
+
+    ${all.seen ? `<h3>Nhận xét</h3><ul class="advice">${advice(a).map(x => `<li>${x}</li>`).join('')}</ul>
+    <h3>Số từ cần ôn 7 ngày tới</h3>${forecast()}` : ''}
+
+    <h3>Theo chủ đề</h3>
+    <div class="seg" role="group" aria-label="Chọn cấp">${HSK.map(n => `<button data-level="${n}">HSK ${n}</button>`).join('')}</div>
+    <p class="muted">Chủ đề còn yếu đứng trước. Bấm vào để học chủ đề đó.</p>
+    <ul class="topics" id="dashTopics"></ul>
+    <details><summary>Cách tính</summary>
+      <p class="muted">Một từ là "đã thuộc" khi bạn nhớ đúng ${KNOWN} lần liên tiếp, mỗi lần cách nhau lâu hơn. Biết từ 80% số từ của một cấp và các cấp dưới thì app coi là đạt cấp đó. Mốc 80% do app tự đặt.</p>
+      <p class="muted">Đánh giá này chỉ tính vốn từ. Kỳ thi HSK còn có nghe, đọc, viết và ngữ pháp, nên đây không phải kết quả thi.</p>
+      <p class="muted">Kết quả kiểm tra chỉ lưu trên máy này, và được dùng để xếp trình độ trong ${TEST_FRESH} ngày.</p></details>`;
+  renderDashTopics(dashLevel || a.next || 3);
+}
+function forecast() {
+  const now = today(), days = [...Array(7)].map((_, i) => WORDS.filter(w => card(w) && (i ? card(w).due === now + i : card(w).due <= now)).length), max = Math.max(...days, 1);
+  const name = i => i ? dateText(now + i, { weekday: 'short' }).replace(/Thứ |Th /, 'T') : 'Nay';
+  return `<ul class="columns">${days.map((n, i) => `<li><span>${n}</span><i style="height:${n / max * 84}px"></i><small>${name(i)}</small></li>`).join('')}</ul>`;
+}
+function renderDashTopics(level) {
+  $('dash').querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.level === level));
+  const score = c => (c.known + c.learning / 2) / c.total;
+  $('dashTopics').innerHTML = Object.keys(LEVELS[level]).map(name => ({ name, ...counts(WORDS.filter(w => w.level === level && w.topic === name)) })).sort((x, y) => score(x) - score(y))
+    .map(c => `<li><button data-topic="${level}:${amp(c.name)}"><span>${amp(c.name)}</span><span class="muted">${c.known}/${c.total}</span>
+      <span class="meter"><i class="k" style="width:${c.known / c.total * 100}%"></i><i class="l" style="width:${c.learning / c.total * 100}%"></i></span></button></li>`).join('');
+}
+
+// ---------- Bài kiểm tra trình độ ----------
+// Lấy ngẫu nhiên 12 từ mỗi cấp, chọn nghĩa. Trừ điểm đoán mò: mỗi câu sai trừ 1/3 câu, "Không biết" không bị trừ.
+const guessFree = r => Math.max(0, (r.right - r.wrong / 3) / TEST_SIZE);
+function startTest() {
+  stopGame();
+  show('game');
+  G = { id: 'test', wrong: new Set(), timers: [] };
+  const share = {};
+  let level = 1, words, i, r;
+  const begin = () => { words = shuffle(ofLevel(level)).slice(0, TEST_SIZE); i = 0; r = { right: 0, wrong: 0 }; ask(); };
+  const ask = () => {
+    const w = words[i];
+    let over = false;
+    info(`HSK ${level}, câu ${i + 1}/${TEST_SIZE}`, i / TEST_SIZE);
+    $('board').innerHTML = `<div class="ask"><p class="test-word zh" lang="zh-CN">${w.hanzi}</p><p id="say" role="status">Từ này nghĩa là gì?</p></div>
+      <div class="test-options">${shuffle([w, ...decoys(w, 3, [])]).map(o => `<button class="btn" data-w="${o.hanzi}">${o.meaning}</button>`).join('')}<button class="btn skip" data-w="">Không biết</button></div>`;
+    G.onTap = b => {
+      if (over || b.dataset.w === undefined) return;
+      over = true;
+      const ok = b.dataset.w === w.hanzi;
+      if (ok) r.right++; else if (b.dataset.w) r.wrong++;
+      record(w, ok);
+      b.classList.add(ok ? 'yes' : 'no');
+      if (!ok) $('board').querySelector(`[data-w="${w.hanzi}"]`).classList.add('yes');
+      $('say').textContent = `${w.pinyin}: ${w.meaning}`;
+      later(() => { if (++i < TEST_SIZE) return ask(); share[level] = guessFree(r); nextStep(); }, ok ? 500 : 1400);
+    };
+  };
+  const nextStep = () => { if (share[level] >= TEST_NEXT && LEVELS[level + 1]) { level++; begin(); } else finishTest(share); };
+  begin();
+}
+function finishTest(share) {
+  store.test = { day: today(), share };
+  save(false);
+  syncIfNeeded(); // các câu trả lời đã tính vào lịch học
+  const a = byTest(store.test), wrong = [...G.wrong], study = a.next || 3;
+  G.onTap = null;
+  info('', 1);
+  $('board').innerHTML = `<div class="over"><p class="muted">Trình độ từ vựng</p><h2>${levelName(a)}</h2>
+    <ul class="test-result">${HSK.map(n => n in share ? `<li><b>HSK ${n}</b><span class="meter"><i class="k" style="width:${share[n] * 100}%"></i></span><span>khoảng ${Math.round(share[n] * ofLevel(n).length / 10) * 10}/${ofLevel(n).length} từ</span></li>` : `<li><b>HSK ${n}</b><span class="muted">chưa kiểm tra, vì cấp dưới chưa vững</span></li>`).join('')}</ul>
+    <p class="muted">Đây là ước tính từ ${TEST_SIZE} câu mỗi cấp, có thể lệch 20 đến 25%. Chỉ tính vốn từ, không phải kết quả thi HSK.</p>
+    <div class="actions"><button class="btn primary" data-topic="*${study}">Học từ HSK ${study}</button><button class="btn" data-dash>Xem tổng quan</button></div>
+    ${wrong.length ? `<h3>Từ chưa biết</h3><ul class="review">${wrong.map(w => `<li>${zhSpan(w.hanzi)}<div>${w.pinyin}<div class="muted">${w.meaning}</div></div>${starButton(w)}</li>`).join('')}</ul>` : ''}</div>`;
+  scrollTo(0, 0);
+}
+
+function initDashboard() {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#dash button, #board button');
+    if (!b) return;
+    const d = b.dataset;
+    if ('test' in d) startTest();
+    else if ('dash' in d) show('stats-view');
+    else if (d.level) renderDashTopics(dashLevel = +d.level);
+    else if (d.topic) { store.topic = d.topic; save(false); show('home'); }
+    else if (d.list) { $('listTopic').value = '*all'; $('listState').value = d.list; $('search').value = ''; show('list'); }
+  });
+}
