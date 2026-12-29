@@ -68,6 +68,7 @@
     </div>
     <div class="actions">
       <button class="btn" id="free"></button>
+      <button class="btn" id="openPush">Hiện từ trên màn hình khóa</button>
     </div>
     <p class="muted">Từ đã nhớ sẽ quay lại sau 1, 2, 4, 7 rồi 15 ngày. Ôn tự do không làm thay đổi lịch này.</p>
     <p class="muted">Bộ từ theo đề cương HSK 3.0 (2025): HSK 1 có 300 từ, học thêm HSK 2 là khoảng 500 từ. Từ bạn đã học vẫn được giữ tiến độ.</p>
@@ -257,6 +258,29 @@
     </div>
   </form>
 </dialog>
+<dialog id="push" class="sheet" aria-labelledby="pushTitle">
+  <h2 id="pushTitle">Từ vựng trên màn hình khóa</h2>
+  <p class="muted" id="pushHelp"></p>
+  <div id="pushSet">
+    <label>Hiện từ mới mỗi
+      <select id="pushGap">
+        <option value="30">30 phút</option>
+        <option value="60">1 giờ</option>
+        <option value="120">2 giờ</option>
+        <option value="240">4 giờ</option>
+      </select>
+    </label>
+    <div class="two">
+      <label>Từ <select id="pushFrom"></select></label>
+      <label>Đến <select id="pushTo"></select></label>
+    </div>
+  </div>
+  <p id="pushMsg" role="status"></p>
+  <button class="btn primary" id="pushOn">Bật thông báo</button>
+  <button class="btn" id="pushTry">Xem thử</button>
+  <button class="link" id="pushOff">Tắt thông báo</button>
+  <button class="btn" id="pushClose">Đóng</button>
+</dialog>
 <div id="note" role="status" hidden></div>
 
 <script src="words.js"></script>
@@ -266,6 +290,7 @@
 <script src="account.js"></script>
 <script src="community.js"></script>
 <script src="pwa.js"></script>
+<script src="push.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

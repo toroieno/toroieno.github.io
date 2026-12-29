@@ -3,7 +3,7 @@ let installEvent = null;
 
 function renderInstall() {
   const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const ios = isIos();
   $('installBox').hidden = installed || !(installEvent || ios);
   $('install').hidden = !installEvent;
   $('installIos').hidden = !!installEvent || !ios;

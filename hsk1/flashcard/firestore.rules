@@ -59,5 +59,29 @@ service cloud.firestore {
         && request.resource.data.screen is string && request.resource.data.screen.size() <= 60
         && request.resource.data.createdAt == request.time;
     }
+
+    // Đăng ký nhận thông báo từ vựng. Mã là SHA-256 của địa chỉ nhận nên người khác không đoán được.
+    // Không ai đọc được từ app, chỉ push/send.mjs đọc bằng khóa quản trị.
+    match /push/{id} {
+      allow delete: if true;
+      allow create, update: if id.matches('^[0-9a-f]{64}$')
+        && request.resource.data.keys().hasOnly(
+          ['endpoint', 'p256dh', 'auth', 'words', 'gap', 'from', 'to', 'zone', 'at', 'sent'])
+        && request.resource.data.keys().hasAll(
+          ['endpoint', 'p256dh', 'auth', 'words', 'gap', 'from', 'to', 'zone', 'at'])
+        && request.resource.data.endpoint is string && request.resource.data.endpoint.size() <= 1000
+        && request.resource.data.endpoint.matches('^https://(fcm[.]googleapis[.]com|updates[.]push[.]services[.]mozilla[.]com|[a-z0-9-]+[.]push[.]apple[.]com|[a-z0-9-]+[.]notify[.]windows[.]com)/.+$')
+        && request.resource.data.p256dh is string && request.resource.data.p256dh.size() <= 100
+        && request.resource.data.auth is string && request.resource.data.auth.size() <= 40
+        && request.resource.data.words is string
+        && request.resource.data.words.size() >= 5 && request.resource.data.words.size() <= 6000
+        && request.resource.data.gap in [30, 60, 120, 240]
+        && request.resource.data.from is int && request.resource.data.from >= 0
+        && request.resource.data.to is int && request.resource.data.to <= 24
+        && request.resource.data.from < request.resource.data.to
+        && request.resource.data.zone is int
+        && request.resource.data.zone >= -840 && request.resource.data.zone <= 840
+        && request.resource.data.at == request.time;
+    }
   }
 }

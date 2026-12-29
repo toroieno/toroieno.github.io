@@ -316,3 +316,9 @@ a { color: var(--green); }
 /* Từ 4 chữ (公共汽车) phải thu nhỏ để vừa màn hình hẹp */
 .cells.zh:has(> :nth-child(4)) > span { --s: min(18vw, 100px); }
 .hero .cells.zh:has(> :nth-child(4)) > span { --s: min(10vw, 60px); }
+
+/* Từ vựng trên màn hình khóa */
+#push[open], #pushSet { display: grid; gap: 14px; justify-items: stretch; }
+#push label { width: 100%; }
+#push .two { width: 100%; max-width: none; margin-inline: 0; }
+#pushMsg:empty { display: none; }

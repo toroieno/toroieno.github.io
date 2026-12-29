@@ -6,8 +6,8 @@ importScripts('audio/index.js'); // AUDIO
 
 const CACHE = 'flashcard-hsk';
 const CORE = [
-  './', 'style.css', 'words.js', 'words2.js', 'audio/index.js', 'games.js', 'account.js', 'community.js', 'pwa.js', 'app.js',
-  'vendor/hanzi-writer.min.js', 'vendor/strokes.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'
+  './', 'style.css', 'words.js', 'words2.js', 'audio/index.js', 'games.js', 'account.js', 'community.js', 'pwa.js', 'push.js', 'app.js',
+  'vendor/hanzi-writer.min.js', 'vendor/strokes.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'
 ];
 
 self.addEventListener('install', e => {
@@ -67,4 +67,32 @@ self.addEventListener('message', e => {
     const list = [...AUDIO].map(n => new URL(`audio/${n}.mp3`, location.href).href);
     while (list.length) await Promise.all(list.splice(0, 6).map(u => cacheFirst(u).catch(() => {})));
   })());
+});
+
+// ---------- Thông báo từ vựng ----------
+// words: ["超市|chāoshì|siêu thị", ...]. Cùng tag nên từ mới thay thế từ cũ, không chất thành nhiều thông báo.
+function showWord(words, i = 0, quiet = false) {
+  const [hanzi, pinyin, meaning] = words[i].split('|');
+  return self.registration.showNotification(`${hanzi}  ${pinyin}`, {
+    body: meaning, lang: 'vi', tag: 'tu-vung', silent: quiet, renotify: !quiet,
+    icon: 'icons/icon-192.png', badge: 'icons/badge.png', data: { words, i },
+    actions: words.length > 1 ? [{ action: 'next', title: 'Từ khác' }] : []
+  });
+}
+self.addEventListener('push', e => {
+  let words;
+  try { words = e.data.json().words; } catch {}
+  // Trình duyệt bắt buộc hiện thông báo mỗi khi nhận được tin
+  e.waitUntil(showWord(words?.length ? words : ['学习|xuéxí|học, học tập']));
+});
+self.addEventListener('message', e => { if (e.data?.show?.length) e.waitUntil(showWord(e.data.show)); });
+self.addEventListener('notificationclick', e => {
+  const { words, i } = e.notification.data;
+  if (e.action === 'next') return e.waitUntil(showWord(words, (i + 1) % words.length, true));
+  e.notification.close();
+  const root = new URL('./', location.href).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(open => {
+    const app = open.find(c => c.url.startsWith(root));
+    return app ? app.focus() : self.clients.openWindow(root);
+  }));
 });

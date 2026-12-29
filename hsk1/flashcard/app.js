@@ -745,5 +745,6 @@ addEventListener('popstate', e => {
 initGames();
 initCommunity();
 initPwa();
+initPush();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

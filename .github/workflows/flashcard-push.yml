@@ -1,0 +1,35 @@
+name: Gửi từ vựng
+
+on:
+  schedule:
+    - cron: '13,43 * * * *' # tránh phút 0 và 30 vì GitHub hay quá tải
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: flashcard-push
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: hsk1/flashcard/push
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            /hsk1/flashcard/push/
+            /hsk1/flashcard/push.js
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node send.mjs
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
