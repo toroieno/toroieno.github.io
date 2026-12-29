@@ -4,6 +4,6 @@
 importScripts('../flashcard/sw-cache.js');
 
 gameWorker([
-  './', 'style.css', 'art.js', 'game.js', '../flashcard/words.js', '../flashcard/words2.js', '../flashcard/words3.js',
+  './', 'icon.png', 'style.css', 'art.js', 'game.js', '../flashcard/words.js', '../flashcard/words2.js', '../flashcard/words3.js',
   '../flashcard/audio/index.js', '../flashcard/lang.js', '../flashcard/link.js'
 ]);

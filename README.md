@@ -31,7 +31,7 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
    ] },
    ```
 
-   `name` phải trùng tên thư mục. Không có ảnh thì thay `icon` bằng `text: 'A'` để dùng một chữ làm biểu tượng.
+   `name` phải trùng tên thư mục. Muốn hiện tên khác thì thêm `title: 'Tên hiển thị'`. Không có ảnh thì thay `icon` bằng `text: 'A'` để dùng một chữ làm biểu tượng.
 3. Commit và push. GitHub Pages tự cập nhật.
 
 ## Flashcard

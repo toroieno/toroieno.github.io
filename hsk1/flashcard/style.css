@@ -335,6 +335,7 @@ h3 { font-size: 1.1rem; }
     linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat,
     linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
 }
+img.emblem { border: 0; border-radius: 13px; background: none; } /* trò chơi ở trang riêng có ảnh riêng */
 
 /* ---------- Bảng xếp hạng ---------- */
 #rank > * + * { margin-top: 16px; }

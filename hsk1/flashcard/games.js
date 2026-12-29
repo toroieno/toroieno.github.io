@@ -29,8 +29,8 @@ function renderGames() {
   $('gameList').innerHTML = Object.entries(GAMES).map(([id, g]) => `<li><button data-game="${id}">
     <span class="emblem zh" aria-hidden="true">${g.char}</span><b>${g.name}</b><span class="muted">${g.desc}</span>
     ${g.note?.() ? `<span class="best">${g.note()}</span>` : store.best[id] === undefined ? '' : `<span class="best">Kỷ lục: ${scoreText(id, store.best[id])}</span>`}</button></li>`).join('') +
-    `<li><a href="../restaurant/"><span class="emblem zh" aria-hidden="true">饭</span><b>Quán ăn nhỏ</b><span class="muted">Nghe khách gọi món, bưng đúng món rồi tính tiền, 6 ngày khó dần</span></a></li>
-    <li><a href="../journey/"><span class="emblem zh" aria-hidden="true">西</span><b>Tây Du Ký</b><span class="muted">Đánh yêu quái bằng nghĩa, thanh điệu và câu, ưu tiên từ bạn hay sai</span></a></li>`;
+    `<li><a href="../restaurant/"><img class="emblem" src="../restaurant/icon.png" alt="" width="56" height="56"><b>Quán ăn nhỏ</b><span class="muted">Nghe khách gọi món, bưng đúng món rồi tính tiền, 6 ngày khó dần</span></a></li>
+    <li><a href="../journey/"><img class="emblem" src="../journey/icon.png" alt="" width="56" height="56"><b>Tây Du Ký</b><span class="muted">Đánh yêu quái bằng nghĩa, thanh điệu và câu, ưu tiên từ bạn hay sai</span></a></li>`;
 }
 function startGame(id) {
   stopGame();
