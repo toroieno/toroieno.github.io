@@ -60,7 +60,7 @@ function renderGames() {
   $('gameList').innerHTML = Object.entries(GAMES).map(([id, g]) => `<li><button data-game="${id}">
     <span class="emblem zh" aria-hidden="true">${g.char}</span><b>${g.name}</b><span class="muted">${g.desc}</span>
     ${g.note?.() ? `<span class="best">${g.note()}</span>` : store.best[id] === undefined ? '' : `<span class="best">Kỷ lục: ${scoreText(id, store.best[id])}</span>`}</button></li>`).join('') +
-    `<li><a href="../restaurant/"><span class="emblem zh" aria-hidden="true">饭</span><b>Quán ăn nhỏ</b><span class="muted">Nghe khách gọi món, 6 ngày khó dần. Mở trang riêng, cần có mạng</span></a></li>`;
+    `<li><a href="../restaurant/"><span class="emblem zh" aria-hidden="true">饭</span><b>Quán ăn nhỏ</b><span class="muted">Nghe khách gọi món, bưng đúng món rồi tính tiền, 6 ngày khó dần</span></a></li>`;
 }
 function startGame(id) {
   stopGame();

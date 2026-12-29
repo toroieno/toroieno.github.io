@@ -184,12 +184,24 @@ async function playFiles(names, mine) {
 // Giọng đọc của máy nói cả câu tự nhiên hơn. Không có thì ghép các bản thu từng từ.
 function speak(s) {
   hush();
-  const mine = turn, voice = synth?.getVoices().filter(v => /^(zh|cmn)/i.test(v.lang)).sort((a, b) => /CN|Hans/i.test(b.lang) - /CN|Hans/i.test(a.lang))[0];
+  // Mất mạng thì bỏ qua các giọng phải đọc qua mạng
+  const mine = turn, voice = synth?.getVoices().filter(v => /^(zh|cmn)/i.test(v.lang) && (navigator.onLine || v.localService)).sort((a, b) => /CN|Hans/i.test(b.lang) - /CN|Hans/i.test(a.lang))[0];
   if (!voice) return playFiles(s.a, mine);
   const u = new SpeechSynthesisUtterance(s.zh);
   u.lang = voice.lang; u.voice = voice; u.rate = G?.day.rate || .85;
   u.onerror = e => { if (!['interrupted', 'canceled'].includes(e.error) && mine === turn) playFiles(s.a, mine); };
   synth.speak(u);
+}
+
+// ---------- Chơi khi mất mạng ----------
+// Lưu sẵn mọi bản thu mà khách có thể nói. Thêm lời nói mới ngoài các bảng ở đầu file thì thêm tên bản thu vào đây.
+const SPOKEN = new Set([...[...Object.values(W), ...OPENERS, ...DISHES].flatMap(p => p.a), ...Object.values(MW).map(m => m.a),
+  'yi2', 'yi4', 'liang3', 'san1', 'si4', 'wu3', 'shi2', 'bai3']);
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
+  navigator.serviceWorker.ready.then(r => {
+    if (!navigator.connection?.saveData) r.active.postMessage({ audio: [...SPOKEN].map(fileOf).filter(Boolean).map(f => new URL(f, location.href).href) });
+  });
 }
 
 // ---------- Ván chơi ----------
