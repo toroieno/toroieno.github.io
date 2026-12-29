@@ -112,6 +112,7 @@ progress::-moz-progress-bar { background: var(--green); }
 
 /* Bài tập: thẻ câu hỏi gọn lại, mặt sau chỉ hiện khi đã trả lời */
 .exercise { cursor: default; }
+:is(#board, .exercise) [data-hanzi] { cursor: pointer; }
 .exercise .front { min-height: 210px; }
 .exercise:not(.flipped) .back { display: none; }
 .exercise.flipped .front { display: none; }

@@ -27,13 +27,13 @@ const byHanzi = new Map(WORDS.map(w => [w.hanzi, w]));
 // ---------- Pinyin ----------
 const TONE_OF = { '\u0304': 1, '\u0301': 2, '\u030c': 3, '\u0300': 4 };
 const SYLLABLE = /(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|ai|ei|ao|ou|an|en|in|un|ia|ie|iu|ua|ue|ui|uo|er|a|e|i|o|u)r?(?![aeiou])/g;
-// "xièxie" -> [{text: 'xie', tone: 4}, {text: 'xie', tone: 5}], thanh 5 là thanh nhẹ
+// "xièxie" -> [{text: 'xie', tone: 4}, {text: 'xie', tone: 5}], thanh 5 là thanh nhẹ. raw là âm còn nguyên dấu
 function syllables(pinyin) {
   return pinyin.toLowerCase().normalize('NFC').split(/[\s']+/).flatMap(part =>
     [...plain(part).matchAll(SYLLABLE)].map(m => {
       const marked = part.slice(m.index, m.index + m[0].length);
       const tone = [...marked.normalize('NFD')].map(c => TONE_OF[c]).find(Boolean) || 5;
-      return { text: marked.normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g, '').normalize('NFC'), tone };
+      return { text: marked.normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g, '').normalize('NFC'), tone, raw: marked };
     }));
 }
 
@@ -92,9 +92,9 @@ const ALT_ORDER = {
 };
 
 // Tách câu ví dụ thành các mảnh, dựa vào khoảng trắng trong pinyin:
-// "我想喝水。" + "Wǒ xiǎng hē shuǐ." -> {tiles: ['我', '想', '喝', '水'], end: '。'}
+// "我想喝水。" + "Wǒ xiǎng hē shuǐ." -> {tiles: ['我', '想', '喝', '水'], readings: ['Wǒ', 'xiǎng', 'hē', 'shuǐ'], end: '。'}
 function splitSentence(w) {
-  const chars = [...w.ex], tiles = [];
+  const chars = [...w.ex], tiles = [], readings = [];
   const isMark = c => /[，。！？、]/.test(c || '');
   for (const word of w.exPinyin.replace(/[.,!?]/g, '').split(/\s+/)) {
     const syl = syllables(word);
@@ -103,9 +103,10 @@ function splitSentence(w) {
     if (!tile || [...tile].some(isMark)) return null;
     if (isMark(chars[0]) && chars.length > 1) tile += chars.shift();
     tiles.push(tile);
+    readings.push(word);
   }
   const end = chars.join('');
-  return end.length > 1 || (end && !isMark(end)) ? null : { tiles, end };
+  return end.length > 1 || (end && !isMark(end)) ? null : { tiles, readings, end };
 }
 
 // Các bản thu ghép thành câu ví dụ của từ. Thiếu một bản thu thì trả về null.

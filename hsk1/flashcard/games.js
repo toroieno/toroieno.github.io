@@ -89,7 +89,7 @@ function finish(value) {
     <h2>${scoreText(id, value)}</h2>
     <p class="muted">${record ? (first ? 'Kỷ lục đầu tiên của bạn!' : 'Kỷ lục mới!') : first ? 'Thử lại nhé!' : `Kỷ lục: ${scoreText(id, store.best[id])}`}</p>
     <div class="actions"><button class="btn primary" data-again>Chơi lại</button><button class="btn" data-leave>Trò khác</button></div>
-    ${wrong.size ? `<h3>Từ cần xem lại</h3><ul class="review">${[...wrong].map(w => `<li><span class="zh" lang="zh-CN">${w.hanzi}</span>
+    ${wrong.size ? `<h3>Từ cần xem lại</h3><ul class="review">${[...wrong].map(w => `<li><span class="zh" lang="zh-CN" data-hanzi="${w.hanzi}">${w.hanzi}</span>
       <div>${w.pinyin}<div class="muted">${w.meaning}</div></div>${starButton(w)}</li>`).join('')}</ul>` : ''}</div>`;
   scrollTo(0, 0);
 }
@@ -129,6 +129,23 @@ function decoys(w, n, from) {
   return out;
 }
 const zhSpan = text => `<span class="zh" lang="zh-CN">${text}</span>`;
+// Chạm vào ô có chữ Hán thì đọc chữ đó. Ô có thể ghi sẵn: data-hanzi là từ cần đọc, data-py là pinyin (cho chữ nhiều âm).
+// Trả về false nếu ô không có chữ Hán.
+function sayTile(el) {
+  const hanzi = el.dataset.hanzi || (el.textContent.match(/\p{Script=Han}/gu) || []).join('');
+  if (!hanzi) return false;
+  const w = { hanzi, pinyin: el.dataset.py || byHanzi.get(hanzi)?.pinyin || '' };
+  if (w.pinyin && hasAudio(w)) sayWord(w);
+  else {
+    stopSound();
+    // Không báo lỗi khi máy thiếu giọng đọc, để không làm phiền lúc đang chơi. Bộ thủ như 亻 thì không đọc.
+    const clips = syllables(w.pinyin).map(s => audioName({ pinyin: s.raw }));
+    if (zhVoice() && (w.pinyin || CHAR.has(hanzi))) speak(hanzi);
+    else if (clips.length && clips.every(n => AUDIO.has(n))) playClips(clips);
+  }
+  return true;
+}
+const pyAttr = pinyin => pinyin ? ` data-py="${pinyin}"` : '';
 function flash(el, name, ms = 400) {
   el.classList.add(name);
   later(() => el.classList.remove(name), ms);
@@ -225,8 +242,8 @@ function playOrder(hear) {
       <button class="link" data-hint="1">Khó quá? Hiện nghĩa</button>` : `<p class="muted">Xếp thành câu</p><p class="meaning">${w.exMeaning}</p>`}</div>
       <div class="line zh" lang="zh-CN" id="line"></div><div class="bank zh" lang="zh-CN" id="bank"></div><div id="after"></div>`;
     const draw = () => {
-      $('line').innerHTML = placed.map(k => `<button class="chip" data-out="${k}">${tiles[k]}</button>`).join('') + `<span>${s.end}</span>`;
-      $('bank').innerHTML = order.map(k => `<button class="chip" data-in="${k}" ${placed.includes(k) ? 'disabled' : ''}>${tiles[k]}</button>`).join('');
+      $('line').innerHTML = placed.map(k => `<button class="chip" data-out="${k}"${pyAttr(s.readings[k])}>${tiles[k]}</button>`).join('') + `<span>${s.end}</span>`;
+      $('bank').innerHTML = order.map(k => `<button class="chip" data-in="${k}"${pyAttr(s.readings[k])} ${placed.includes(k) ? 'disabled' : ''}>${tiles[k]}</button>`).join('');
     };
     draw();
     if (hear) saySentence(w);
@@ -333,10 +350,17 @@ function playBuild() {
     const w = words[i], need = [...w.hanzi], extra = new Set();
     for (const c of shuffle(words.flatMap(x => [...x.hanzi]))) if (need.length + extra.size < 6 && !need.includes(c)) extra.add(c);
     const tiles = shuffle([...need, ...extra]), placed = [];
+    // Âm đọc của chữ theo từ chứa nó, ưu tiên từ đang hỏi
+    const reading = c => {
+      for (const x of [w, ...words]) {
+        const k = [...x.hanzi].indexOf(c), syl = syllables(x.pinyin);
+        if (k >= 0 && syl.length === [...x.hanzi].length) return syl[k].raw;
+      }
+    };
     let over = false;
     info(`Từ ${i + 1}/${words.length}`, i / words.length);
     $('board').innerHTML = `<div class="ask"><p class="meaning">${w.meaning}</p><div class="cells zh" lang="zh-CN" id="line"></div><p id="say" role="status">&nbsp;</p></div>
-      <div class="grid three">${tiles.map((c, k) => `<button class="tile" data-k="${k}">${zhSpan(c)}</button>`).join('')}</div>
+      <div class="grid three">${tiles.map((c, k) => `<button class="tile" data-k="${k}"${pyAttr(reading(c))}>${zhSpan(c)}</button>`).join('')}</div>
       <button class="link" data-undo="1">Bỏ chữ cuối</button>`;
     const draw = () => {
       $('line').innerHTML = need.map((_, k) => `<span>${tiles[placed[k]] || ''}</span>`).join('');
@@ -437,6 +461,7 @@ function playRain() {
     const el = document.createElement('div'), lane = shuffle(lanes)[0];
     // Từ chưa học thì hiện sẵn pinyin để làm quen
     el.className = `drop${[...w.hanzi].length > 3 ? ' long' : ''}`;
+    el.dataset.hanzi = w.hanzi;
     el.innerHTML = `<span class="zh">${w.hanzi}</span><small>${card(w) ? '' : w.pinyin}</small>`;
     el.style.left = `${lane * 100 / 3}%`;
     sky.append(el);
@@ -502,7 +527,7 @@ function playParts() {
     const tiles = shuffle([...need, ...extra]), placed = [];
     let over = false;
     info(`Chữ ${i + 1}/${words.length}`, i / words.length);
-    $('board').innerHTML = `<div class="ask"><div class="cells zh" lang="zh-CN" id="goalWord">${[...w.hanzi].map(x => `<span>${x === c ? '?' : x}</span>`).join('')}</div>
+    $('board').innerHTML = `<div class="ask"><div class="cells zh" lang="zh-CN" id="goalWord" data-hanzi="${w.hanzi}">${[...w.hanzi].map(x => `<span>${x === c ? '?' : x}</span>`).join('')}</div>
       <p class="pinyin">${w.pinyin}</p><p class="meaning">${w.meaning}</p></div>
       <div class="line parts-line zh" lang="zh-CN" id="line"></div>
       <div class="grid three" id="bank">${tiles.map((p, k) => `<button class="tile" data-k="${k}">${zhSpan(p)}<small>${partName(p)}</small></button>`).join('')}</div><div id="after"></div>`;
@@ -582,7 +607,7 @@ function playTone() {
       const all = syl.every((x, k) => x.tone === picks[k]);
       if (all) right++;
       record(w, all);
-      $('pad').innerHTML = `<p class="swipe-word">${zhSpan(w.hanzi)}<b>${w.pinyin}</b><span>${w.meaning}</span></p>`;
+      $('pad').innerHTML = `<p class="swipe-word" data-hanzi="${w.hanzi}">${zhSpan(w.hanzi)}<b>${w.pinyin}</b><span>${w.meaning}</span></p>`;
       if (!all) sayWord(w);
       later(() => { i++; i < words.length ? ask() : finish(right); }, all ? 1400 : 2800);
     };
@@ -650,7 +675,7 @@ function playDaily() {
   const SAY = { ok: 'đúng chỗ', near: 'có ở chữ kia', off: 'không có' };
   const row = h => {
     const g = byHanzi.get(h), marks = compareWords(g, answer);
-    return `<li>${pieces(g).map((p, k) => `<div class="guess-char"><b class="zh ${marks[k][0]}" lang="zh-CN">${p[0]}<span class="sr" lang="vi"> ${SAY[marks[k][0]]}</span></b>
+    return `<li data-hanzi="${h}">${pieces(g).map((p, k) => `<div class="guess-char"><b class="zh ${marks[k][0]}" lang="zh-CN">${p[0]}<span class="sr" lang="vi"> ${SAY[marks[k][0]]}</span></b>
       <div>${p.slice(1).map((x, t) => t === 0 && !x ? '' : `<span class="${marks[k][t + 1]}">${t === 2 ? `<i aria-hidden="true">${SWIPES[x - 1][1]}</i><span class="sr">${SWIPES[x - 1][2]}</span>` : x}<span class="sr"> ${SAY[marks[k][t + 1]]}</span></span>`).join('')}</div></div>`).join('')}</li>`;
   };
   const rows = () => `<ol class="guesses" reversed>${[...s.guesses].reverse().map(row).join('')}</ol>`;
@@ -716,11 +741,17 @@ function initGames() {
   $('gameList').onclick = e => { const b = e.target.closest('[data-game]'); if (b) startGame(b.dataset.game); };
   $('gameQuit').onclick = () => show(G?.id === 'test' ? 'stats-view' : 'games');
   $('board').onclick = e => {
-    const b = e.target.closest('button');
+    const b = e.target.closest('button, [data-hanzi]');
     if (!b || !G) return;
+    if (b.tagName !== 'BUTTON') return sayTile(b);
     if ('again' in b.dataset) startGame(G.id);
     else if ('leave' in b.dataset) show('games');
     else if (b.dataset.star) toggleStar(b);
-    else G.onTap?.(b);
+    else {
+      // Đọc trước khi xử lý, để âm thanh của trò chơi (nếu có) được ưu tiên. Thẻ úp thì lật lên rồi mới đọc.
+      const said = sayTile(b);
+      G?.onTap?.(b);
+      if (!said && b.isConnected) sayTile(b);
+    }
   };
 }

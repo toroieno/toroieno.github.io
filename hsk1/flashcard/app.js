@@ -256,7 +256,7 @@ const ICONS = {
   sound: 'M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11'
 };
 const icon = name => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
-const cellsOf = w => `<div class="cells zh" lang="zh-CN">${[...w.hanzi].map(c => `<span>${c}</span>`).join('')}</div>`;
+const cellsOf = w => `<div class="cells zh" lang="zh-CN" data-hanzi="${w.hanzi}">${[...w.hanzi].map(c => `<span>${c}</span>`).join('')}</div>`;
 const starButton = w => `<button class="icon star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}" aria-label="Đánh dấu sao ${w.pinyin}">${isStar(w) ? '★' : '☆'}</button>`;
 function toggleStar(button) {
   const h = button.dataset.star;
@@ -380,6 +380,7 @@ function flip() {
   root.querySelector('.front').inert = q.flipped;
   root.querySelector('.back').inert = !q.flipped;
   q.canHear = true;
+  if (q.flip && (q.flipped || q.mode === 'zh')) sayWord(q.w); // mặt vừa hiện có chữ Hán thì đọc luôn
   // Đã xem đáp án thì luôn chấm được, kể cả khi lật lại mặt trước
   if (q.flip && !q.seen) { q.seen = true; renderControls(); }
 }
@@ -394,6 +395,7 @@ function answer(ok, verdict) {
 }
 
 function answerQuiz(o) {
+  if (!q.toMeaning) sayWord(o); // đáp án là chữ Hán thì đọc từ vừa chọn
   answer(o === q.w, o === q.w ? 'Đúng!' : `Chưa đúng. Bạn chọn ${o.hanzi} (${o.pinyin}): ${o.meaning}`);
 }
 function answerPinyin() {
@@ -669,6 +671,7 @@ $('study').onclick = e => {
   else if (b?.dataset.strokes) openStrokes(b.dataset.strokes);
   else if (b?.dataset.detail) openDetail(b.dataset.detail);
   else if (!b && q?.flip && e.target.closest('.card')) flip();
+  else if (!b && e.target.closest('.cells')) sayWord(q.w);
 };
 $('controls').onsubmit = e => { e.preventDefault(); answerPinyin(); };
 
