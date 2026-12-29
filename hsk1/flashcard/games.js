@@ -125,7 +125,7 @@ function finish(value) {
 function pickWords(n, fits = () => true) {
   const inside = inTopic().filter(fits), levels = new Set(inside.map(w => w.level));
   if (!levels.size) levels.add(1);
-  const all = WORDS.filter(w => fits(w) && levels.has(w.level)); // không trộn từ HSK 2 cho người chỉ học HSK 1
+  const all = WORDS.filter(w => fits(w) && levels.has(w.level)); // không trộn từ cấp cao hơn cho người chỉ học HSK 1
   const picked = [];
   for (const w of [...shuffle(inside.filter(card)), ...inside.filter(w => !card(w)), ...shuffle(all.filter(card)), ...all]) {
     if (picked.length === n) break;

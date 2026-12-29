@@ -4,7 +4,7 @@ Tổng hợp các dự án cá nhân, chạy trên GitHub Pages: <https://toroie
 
 | Dự án | Nội dung | Link |
 |---|---|---|
-| `hsk1/flashcard` | Học từ vựng HSK 1 và HSK 2 (chuẩn HSK 3.0) bằng thẻ, bài tập và trò chơi | [Mở](https://toroieno.github.io/hsk1/flashcard/) |
+| `hsk1/flashcard` | Học từ vựng HSK 1, 2, 3 (chuẩn HSK 3.0) bằng thẻ, bài tập và trò chơi | [Mở](https://toroieno.github.io/hsk1/flashcard/) |
 | `hsk1/exam/tiengtrungnhatanh` | Bài luyện HSK 1 (3.0), 15 bài. [Nguồn và ghi chú](hsk1/exam/tiengtrungnhatanh/README.md) | [Mở](https://toroieno.github.io/hsk1/exam/tiengtrungnhatanh/) |
 | `wedding/bau-kieu` | Trang cưới Báu & Kiều | [Mở](https://toroieno.github.io/wedding/bau-kieu/) |
 
@@ -34,7 +34,7 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 
 ## Flashcard
 
-- **Từ vựng:** sửa trong `words.js` (HSK 1) và `words2.js` (HSK 2). Cách ghi mỗi dòng có ở đầu file `words.js`.
+- **Từ vựng:** sửa trong `words.js` (HSK 1), `words2.js` (HSK 2) và `words3.js` (HSK 3). Cách ghi mỗi dòng có ở đầu file `words.js`.
 - **Bộ thủ:** sửa trong `radicals.js`.
 - **Hán Việt, cấu tạo chữ, mẹo nhớ:** sửa trong `chars.js`, mỗi chữ Hán một dòng. Từ có âm riêng (như 爱好 là "ái hiếu") sửa trong bảng `HANVIET` của `detail.js`.
 - **Cách dùng (ngữ pháp):** sửa trong `grammar.js`, mỗi từ một dòng. Từ nào không có dòng thì trang chi tiết tự bỏ phần này.

@@ -87,4 +87,76 @@ const GRAMMAR = `
 每|"Mỗi". Thường đi với 都.|每 + lượng từ + danh từ + 都 …|我每天都学汉语。|Wǒ měi tiān dōu xué Hànyǔ.|Ngày nào tôi cũng học tiếng Trung.|天 và 年 không cần lượng từ: 每天, 每年.
 时候|"Lúc, khi".|… + 的时候，+ câu|吃饭的时候别看手机。|Chī fàn de shíhou bié kàn shǒujī.|Lúc ăn cơm đừng xem điện thoại.|Tiếng Trung đặt 的时候 ở cuối vế, tiếng Việt đặt "khi" ở đầu.
 让|Bảo, để cho ai làm gì.|A + 让 + B + động từ|妈妈让我早点儿睡觉。|Māma ràng wǒ zǎodiǎnr shuìjiào.|Mẹ bảo tôi đi ngủ sớm.|
+把|Đưa vật bị tác động lên trước động từ, nhấn mạnh kết quả xử lý vật đó.|Chủ ngữ + 把 + vật + động từ + kết quả|我把作业写完了。|Wǒ bǎ zuòyè xiě wán le.|Tôi làm xong bài tập rồi.|Sau động từ phải có thêm phần khác (完, 了, 在…). 不, 没, 别 đứng trước 把.
+被|Câu bị động: ai hoặc cái gì bị tác động.|Vật + 被 (+ người làm) + động từ + kết quả|我的手机被他拿走了。|Wǒ de shǒujī bèi tā ná zǒu le.|Điện thoại của tôi bị anh ấy cầm đi rồi.|Có thể bỏ người làm: 手机被拿走了.
+比较|Trước tính từ là "tương đối, khá". Làm động từ là "so sánh".|比较 + tính từ|今天比较冷。|Jīntiān bǐjiào lěng.|Hôm nay khá lạnh.|Đã có 比 so sánh thì không dùng 比较 trước tính từ.
+必须|"Bắt buộc phải", mạnh hơn 应该.|Chủ ngữ + 必须 + động từ|我们必须八点到。|Wǒmen bìxū bā diǎn dào.|Chúng ta phải đến lúc tám giờ.|"Không cần phải" thì nói 不用, không nói 不必须.
+应该|"Nên" làm gì, hoặc đoán "chắc là".|Chủ ngữ + 应该 + động từ|他应该到家了。|Tā yīnggāi dào jiā le.|Chắc anh ấy về đến nhà rồi.|
+该|Đến lúc phải làm gì, hoặc đến lượt ai.|该 + người / động từ (+ 了)|该你了。|Gāi nǐ le.|Đến lượt bạn rồi.|
+不但|"Không những". Vế sau thường có 而且.|不但 …，而且 …|他不但会说汉语，而且说得很好。|Tā búdàn huì shuō Hànyǔ, érqiě shuō de hěn hǎo.|Anh ấy không những biết nói tiếng Trung mà còn nói rất tốt.|Một chủ ngữ thì đặt chủ ngữ trước 不但.
+而且|"Hơn nữa, mà còn". Thêm một ý mạnh hơn.|(不但 …，) 而且 …|这件衣服很好看，而且不贵。|Zhè jiàn yīfu hěn hǎokàn, érqiě bú guì.|Bộ quần áo này đẹp, hơn nữa không đắt.|
+才|Việc xảy ra muộn hoặc chậm hơn mong đợi. Trước con số là "chỉ, mới".|thời gian + 才 + động từ|我昨天十二点才睡。|Wǒ zuótiān shí'èr diǎn cái shuì.|Hôm qua mười hai giờ tôi mới ngủ.|Ngược với 就 (sớm, nhanh). Câu có 才 thường không có 了.
+除了|"Trừ" khi đi với 都, "ngoài … còn" khi đi với 还, 也.|除了 … (以外)，都 / 还 / 也 …|除了汉语，我还会说外语。|Chúle Hànyǔ, wǒ hái huì shuō wàiyǔ.|Ngoài tiếng Trung, tôi còn biết nói ngoại ngữ khác.|Có 都: không tính phần sau 除了. Có 还, 也: tính cả phần đó.
+的话|"Nếu", đặt cuối vế điều kiện.|(如果) … 的话，就 …|你忙的话，明天再来吧。|Nǐ máng dehuà, míngtiān zài lái ba.|Nếu bạn bận thì mai hãy đến.|
+如果|"Nếu". Vế sau thường có 就.|如果 …，(chủ ngữ +) 就 …|如果你喜欢，我就买。|Rúguǒ nǐ xǐhuan, wǒ jiù mǎi.|Nếu bạn thích thì tôi mua.|就 đứng sau chủ ngữ: nói 我就去, không nói 就我去.
+只要|"Chỉ cần" có điều kiện này là được.|只要 …，就 …|只要努力，就能学好。|Zhǐyào nǔlì, jiù néng xué hǎo.|Chỉ cần cố gắng là học tốt được.|只要 đi với 就. 只有 đi với 才.
+只有|"Chỉ có". Làm điều kiện duy nhất thì đi với 才.|只有 …，才 …|只有多练习，才能说得好。|Zhǐyǒu duō liànxí, cái néng shuō de hǎo.|Chỉ có luyện tập nhiều mới nói tốt được.|
+只是|"Chỉ là", làm nhẹ sự việc hoặc bổ sung ý nhỏ.|…，只是 …|这个房间很好，只是有点儿小。|Zhège fángjiān hěn hǎo, zhǐshì yǒudiǎnr xiǎo.|Phòng này rất tốt, chỉ là hơi nhỏ.|
+只能|"Chỉ có thể", không còn cách khác.|只能 + động từ|没有车，我们只能走路。|Méiyǒu chē, wǒmen zhǐ néng zǒulù.|Không có xe, chúng ta chỉ có thể đi bộ.|
+可是|"Nhưng mà", hay dùng khi nói.|Vế 1，可是 + vế 2|他很努力，可是成绩不好。|Tā hěn nǔlì, kěshì chéngjì bù hǎo.|Anh ấy rất cố gắng nhưng kết quả không tốt.|Nghĩa giống 但是.
+或者|"Hoặc" trong câu kể.|A + 或者 + B|周末我看书或者听音乐。|Zhōumò wǒ kàn shū huòzhě tīng yīnyuè.|Cuối tuần tôi đọc sách hoặc nghe nhạc.|Trong câu hỏi lựa chọn phải dùng 还是.
+刚|"Vừa mới", đứng ngay trước động từ.|Chủ ngữ + 刚 + động từ|他刚走。|Tā gāng zǒu.|Anh ấy vừa đi.|刚 là phó từ, đứng sau chủ ngữ. 刚才 là "lúc nãy", đứng được ở đầu câu.
+刚才|"Lúc nãy", chỉ thời điểm vừa qua.|刚才 + câu|你刚才去哪儿了？|Nǐ gāngcái qù nǎr le?|Lúc nãy bạn đi đâu?|
+更|"Càng, hơn nữa": mức độ tăng thêm.|A + 比 + B + 更 + tính từ|他比我更高。|Tā bǐ wǒ gèng gāo.|Anh ấy còn cao hơn tôi.|Trong câu có 比 dùng được 更, 还, không dùng 很.
+关于|"Về" một chủ đề.|关于 + danh từ (+ 的 + danh từ)|关于这件事，我不知道。|Guānyú zhè jiàn shì, wǒ bù zhīdào.|Về việc này, tôi không biết.|
+根据|"Dựa theo". Đứng đầu câu.|根据 + căn cứ，+ câu|根据他说的话，这不是真的。|Gēnjù tā shuō de huà, zhè bú shì zhēn de.|Theo lời anh ấy nói thì điều này không thật.|
+几乎|"Hầu như", gần đến mức hoàn toàn.|几乎 + 都 / 每 …|几乎所有人都来了。|Jīhū suǒyǒu rén dōu lái le.|Hầu như mọi người đều đến.|
+极|"Cực kỳ". Hay đứng sau tính từ cùng 了.|tính từ + 极了|今天热极了。|Jīntiān rè jí le.|Hôm nay nóng cực kỳ.|
+为了|Nêu mục đích, thường ở đầu câu.|为了 + mục đích，+ hành động|为了学汉语，他来中国了。|Wèile xué Hànyǔ, tā lái Zhōngguó le.|Để học tiếng Trung, anh ấy đã đến Trung Quốc.|为了 nêu mục đích, 因为 nêu lý do.
+为|"Cho, vì" ai đó.|为 + người + động từ|妈妈为我们做饭。|Māma wèi wǒmen zuò fàn.|Mẹ nấu cơm cho chúng tôi.|Đọc wèi (thanh 4).
+先|"Trước", hay đi cặp với 然后 hoặc 再.|先 …，然后 / 再 …|我们先吃饭，再去看电影。|Wǒmen xiān chī fàn, zài qù kàn diànyǐng.|Chúng ta ăn cơm trước rồi đi xem phim.|先 đứng trước động từ, tiếng Việt đặt "trước" ở sau.
+然后|"Sau đó", nối việc xảy ra tiếp theo.|(先) …，然后 …|他先洗澡，然后睡觉。|Tā xiān xǐzǎo, ránhòu shuìjiào.|Anh ấy tắm trước, sau đó đi ngủ.|后来 chỉ dùng cho việc đã qua, 然后 dùng cho cả tương lai.
+后来|"Về sau", chỉ kể việc đã qua.|(以前) …，后来 …|他以前住在北京，后来搬家了。|Tā yǐqián zhù zài Běijīng, hòulái bānjiā le.|Trước đây anh ấy sống ở Bắc Kinh, về sau chuyển nhà.|
+以前|"Trước khi" nếu đứng sau một việc. Đứng một mình là "trước đây".|… + 以前，+ câu|睡觉以前别看手机。|Shuìjiào yǐqián bié kàn shǒujī.|Trước khi ngủ đừng xem điện thoại.|Tiếng Trung đặt 以前 ở sau, ngược với "trước khi".
+以后|"Sau khi" nếu đứng sau một việc. Đứng một mình là "sau này".|… + 以后，+ câu|吃饭以后我们去公园。|Chī fàn yǐhòu wǒmen qù gōngyuán.|Ăn cơm xong chúng ta đi công viên.|
+以为|"Tưởng là", nhưng thực tế không phải.|以为 + điều nghĩ sai|我以为今天是星期天。|Wǒ yǐwéi jīntiān shì xīngqītiān.|Tôi tưởng hôm nay là Chủ nhật.|认为 là ý kiến của mình, 以为 là đã nghĩ sai.
+认为|"Cho rằng", nêu ý kiến một cách nghiêm túc.|Chủ ngữ + 认为 + câu|大家都认为他很聪明。|Dàjiā dōu rènwéi tā hěn cōngmíng.|Mọi người đều cho rằng anh ấy thông minh.|Nói chuyện hằng ngày hay dùng 觉得.
+向|Chỉ hướng của hành động.|向 + hướng / người + động từ|他向我走来。|Tā xiàng wǒ zǒu lái.|Anh ấy đi về phía tôi.|
+像|"Giống như".|A + 像 + B (+ 一样 + tính từ)|他像爸爸一样高。|Tā xiàng bàba yíyàng gāo.|Anh ấy cao như bố.|
+一样|"Giống nhau".|A + 跟 / 和 + B + 一样 (+ tính từ)|我跟他一样大。|Wǒ gēn tā yíyàng dà.|Tôi bằng tuổi anh ấy.|Phủ định: 不一样.
+一边|Hai việc làm cùng lúc.|一边 + việc 1 + 一边 + việc 2|别一边吃饭一边看电视。|Bié yìbiān chī fàn yìbiān kàn diànshì.|Đừng vừa ăn cơm vừa xem tivi.|Chỉ dùng với động từ. Tính từ thì dùng 又 … 又 ….
+又|Việc đã lặp lại. Cặp 又 … 又 … là "vừa … vừa …".|又 + động từ + 了 / 又 + tính từ + 又 + tính từ|这个苹果又大又甜。|Zhège píngguǒ yòu dà yòu tián.|Quả táo này vừa to vừa ngọt.|Việc chưa xảy ra thì dùng 再: 明天再来.
+越|Mức độ tăng dần.|越 … 越 … / 越来越 + tính từ|天气越来越冷了。|Tiānqì yuè lái yuè lěng le.|Thời tiết càng ngày càng lạnh.|Sau 越来越 không dùng 很.
+一定|"Nhất định, chắc chắn".|一定 (+ 要 / 会) + động từ|你一定要来！|Nǐ yídìng yào lái!|Bạn nhất định phải đến nhé!|不一定 nghĩa là "chưa chắc".
+一直|"Suốt, liên tục", hoặc "đi thẳng".|一直 + động từ|雨一直下了三天。|Yǔ yìzhí xià le sān tiān.|Mưa suốt ba ngày.|一直走 là "đi thẳng".
+终于|Điều mong đợi lâu cuối cùng đã xảy ra.|Chủ ngữ + 终于 + động từ + 了|你终于来了！|Nǐ zhōngyú lái le!|Cuối cùng bạn cũng đến!|最后 chỉ thứ tự cuối, không có ý mong đợi.
+总是|"Lúc nào cũng", hay kèm ý phàn nàn.|Chủ ngữ + 总是 + động từ|他总是迟到。|Tā zǒngshì chídào.|Anh ấy lúc nào cũng đến muộn.|
+最好|Khuyên "tốt nhất là".|Chủ ngữ + 最好 + động từ|你最好先问老师。|Nǐ zuìhǎo xiān wèn lǎoshī.|Tốt nhất là bạn hỏi thầy giáo trước.|
+其实|"Thực ra", nói điều khác với suy nghĩ của người nghe.|其实 + câu|其实汉语不太难。|Qíshí Hànyǔ bú tài nán.|Thực ra tiếng Trung không khó lắm.|
+挺|"Khá", hay dùng khi nói, thường có 的 ở cuối.|挺 + tính từ + 的|他人挺好的。|Tā rén tǐng hǎo de.|Anh ấy khá tốt.|
+不用|"Không cần".|不用 + động từ|你不用担心。|Nǐ búyòng dānxīn.|Bạn không cần lo.|
+差|"Kém" khi nói giờ, hoặc "thiếu".|差 + số phút + giờ|差十分九点。|Chà shí fēn jiǔ diǎn.|Chín giờ kém mười.|
+借|Cả "mượn" lẫn "cho mượn", hiểu theo cấu trúc.|跟 / 向 + người + 借 / 借给 + người|我借给他一本书。|Wǒ jiè gěi tā yì běn shū.|Tôi cho anh ấy mượn một quyển sách.|借 một mình là mượn. 借给 là cho mượn.
+感兴趣|"Có hứng thú với". Đối tượng đứng trước, sau 对.|Chủ ngữ + 对 + đối tượng + 感兴趣|他对历史很感兴趣。|Tā duì lìshǐ hěn gǎn xìngqù.|Anh ấy rất hứng thú với lịch sử.|Không nói 感兴趣历史.
+见面|"Gặp mặt". Không có tân ngữ theo sau.|A + 跟 / 和 + B + 见面|我明天跟他见面。|Wǒ míngtiān gēn tā jiànmiàn.|Ngày mai tôi gặp anh ấy.|Không nói 见面他. Có thể nói 见他.
+结婚|"Kết hôn". Không có tân ngữ theo sau.|A + 跟 / 和 + B + 结婚|她跟同事结婚了。|Tā gēn tóngshì jiéhūn le.|Cô ấy kết hôn với đồng nghiệp rồi.|Không nói 结婚他.
+比如|"Ví dụ như", đưa ra ví dụ.|…，比如 A、B|我喜欢运动，比如游泳和跑步。|Wǒ xǐhuan yùndòng, bǐrú yóuyǒng hé pǎobù.|Tôi thích thể thao, ví dụ như bơi và chạy bộ.|
+别的|"Cái khác", ngoài cái đang nói.|别的 (+ danh từ)|还有别的颜色吗？|Hái yǒu biéde yánsè ma?|Còn màu khác không?|Phủ định: 没有别的了 là "không còn cái khác".
+其他|"Những cái khác", phần còn lại của một nhóm.|其他 (+ 的) + danh từ|其他同学都走了。|Qítā tóngxué dōu zǒu le.|Các bạn khác đều đi rồi.|
+差不多|"Gần như, xấp xỉ". Đứng trước động từ, tính từ hoặc số lượng.|差不多 + số lượng / tính từ|我们差不多高。|Wǒmen chàbuduō gāo.|Chúng tôi cao gần bằng nhau.|
+常|"Hay, thường". Phủ định là 不常.|Chủ ngữ + 常 + động từ|他不常看电视。|Tā bù cháng kàn diànshì.|Anh ấy không hay xem tivi.|
+常常|"Thường xuyên".|Chủ ngữ + 常常 + động từ|我常常去图书馆。|Wǒ chángcháng qù túshūguǎn.|Tôi thường xuyên đến thư viện.|Phủ định dùng 不常, không nói 不常常.
+大概|"Khoảng, có lẽ".|大概 + số lượng / động từ|大概要一个小时。|Dàgài yào yí ge xiǎoshí.|Mất khoảng một tiếng.|
+当然|"Đương nhiên". Trả lời một mình cũng được.|(Chủ ngữ +) 当然 + động từ|我当然愿意。|Wǒ dāngrán yuànyì.|Tôi đương nhiên đồng ý.|
+到处|"Khắp nơi". Thường đi với 都.|到处 + 都 + động từ|公园里到处都是人。|Gōngyuán lǐ dàochù dōu shì rén.|Trong công viên chỗ nào cũng có người.|
+刚刚|"Vừa mới", giống 刚 nhưng nhấn mạnh hơn.|Chủ ngữ + 刚刚 + động từ|我刚刚到家。|Wǒ gānggāng dào jiā.|Tôi vừa mới về đến nhà.|
+或|"Hoặc", ngắn gọn hơn 或者, hay dùng khi viết.|A + 或 + B|请明天或后天来。|Qǐng míngtiān huò hòutiān lái.|Mời đến ngày mai hoặc ngày kia.|Không dùng trong câu hỏi lựa chọn, khi đó dùng 还是.
+可|Nhấn mạnh trong câu nói: "thật là, đấy".|Chủ ngữ + 可 + tính từ / động từ|这件事可不容易。|Zhè jiàn shì kě bù róngyì.|Việc này không dễ đâu.|Có lúc 可 là cách nói ngắn của 可是 (nhưng).
+马上|"Ngay lập tức". Hay đi với 就.|Chủ ngữ + 马上 (+ 就) + động từ|我马上就来。|Wǒ mǎshàng jiù lái.|Tôi đến ngay đây.|
+一共|"Tổng cộng". Đứng trước động từ hoặc số lượng.|一共 (+ động từ) + số lượng|一共多少钱？|Yígòng duōshao qián?|Tổng cộng bao nhiêu tiền?|
+一块儿|"Cùng nhau", giống 一起, hay dùng khi nói.|A + 跟 / 和 + B + 一块儿 + động từ|我们一块儿去吧。|Wǒmen yíkuàir qù ba.|Chúng ta cùng đi nhé.|
+怎么办|Hỏi "phải làm sao".|… + 怎么办?|手机丢了，怎么办？|Shǒujī diū le, zěnme bàn?|Mất điện thoại rồi, làm sao đây?|Đứng cuối câu, không có tân ngữ theo sau.
+怎样|"Như thế nào", giống 怎么, hay dùng khi viết.|怎样 + động từ|怎样学好汉语？|Zěnyàng xué hǎo Hànyǔ?|Làm thế nào để học tốt tiếng Trung?|
+直到|"Mãi đến khi". Vế sau hay có 才.|直到 + thời điểm (+ 才) + động từ|他直到晚上才回家。|Tā zhídào wǎnshang cái huí jiā.|Mãi đến tối anh ấy mới về nhà.|
+总|"Luôn, cứ", ngắn gọn hơn 总是.|Chủ ngữ + 总 + động từ|他总说自己很忙。|Tā zǒng shuō zìjǐ hěn máng.|Anh ấy luôn nói là mình bận.|
 `;

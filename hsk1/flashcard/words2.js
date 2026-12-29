@@ -178,7 +178,7 @@ const TOPICS_2 = {
 `,
   'Tính từ': `
 高|gāo|cao|他很高。|Tā hěn gāo.|Anh ấy rất cao.
-长|cháng|dài|她的头发很长。|Tā de tóufa hěn cháng.|Tóc cô ấy rất dài.
+长|cháng|dài (đọc zhǎng là "lớn lên")|她的头发很长。|Tā de tóufa hěn cháng.|Tóc cô ấy rất dài.
 远|yuǎn|xa|学校不远。|Xuéxiào bù yuǎn.|Trường không xa.
 近|jìn|gần|我家很近。|Wǒ jiā hěn jìn.|Nhà tôi rất gần.
 快|kuài|nhanh|他跑得很快。|Tā pǎo de hěn kuài.|Anh ấy chạy rất nhanh.
@@ -214,30 +214,25 @@ const TOPICS_2 = {
 别|bié|đừng|别说话！|Bié shuōhuà!|Đừng nói chuyện!
 可能|kěnéng|có lẽ, có khả năng|他可能不来了。|Tā kěnéng bù lái le.|Có lẽ anh ấy không đến nữa.
 不好意思|bù hǎoyìsi|ngại quá, xin lỗi|不好意思，我来晚了。|Bù hǎoyìsi, wǒ lái wǎn le.|Xin lỗi, tôi đến muộn.
-得|de|trợ từ nối động từ với mức độ|他说得很好。|Tā shuō de hěn hǎo.|Anh ấy nói rất tốt.
-地|de|một cách (trợ từ đứng trước động từ)|她高兴地笑了。|Tā gāoxìng de xiào le.|Cô ấy cười vui vẻ.
+得|de|trợ từ nối động từ với mức độ (đọc děi là "phải", đọc dé là "được")|他说得很好。|Tā shuō de hěn hǎo.|Anh ấy nói rất tốt.
+地|de|một cách (trợ từ đứng trước động từ; đọc dì là "đất")|她高兴地笑了。|Tā gāoxìng de xiào le.|Cô ấy cười vui vẻ.
 着|zhe|đang giữ trạng thái (trợ từ)|门开着。|Mén kāi zhe.|Cửa đang mở.
 过|guo|đã từng (trợ từ; đọc guò là đi qua)|我去过中国。|Wǒ qùguo Zhōngguó.|Tôi đã từng đến Trung Quốc.
 啊|a|à, quá (trợ từ cảm thán)|这里真漂亮啊！|Zhèlǐ zhēn piàoliang a!|Chỗ này đẹp quá!
 `
 };
 
-// Từ có trong HSK 1, 2 chuẩn cũ nhưng không còn trong 500 từ của chuẩn mới. Giữ lại để không mất tiến độ của người đã học.
+// Từ có trong HSK 1, 2 chuẩn cũ nhưng không còn trong HSK 1, 2, 3 của chuẩn mới. Giữ lại để không mất tiến độ của người đã học.
 const TOPICS_OLD = {
   'Từ thêm': `
 小姐|xiǎojiě|cô (cách xưng hô)|李小姐，请坐。|Lǐ xiǎojiě, qǐng zuò.|Cô Lý, mời ngồi.
 服务员|fúwùyuán|nhân viên phục vụ|服务员，我要点菜。|Fúwùyuán, wǒ yào diǎn cài.|Phục vụ ơi, tôi muốn gọi món.
 北京|Běijīng|Bắc Kinh|他住在北京。|Tā zhù zài Běijīng.|Anh ấy sống ở Bắc Kinh.
 火车站|huǒchēzhàn|ga tàu hỏa|火车站在哪儿？|Huǒchēzhàn zài nǎr?|Ga tàu ở đâu?
-宾馆|bīnguǎn|nhà khách, khách sạn|我住在宾馆。|Wǒ zhù zài bīnguǎn.|Tôi ở khách sạn.
 公共汽车|gōnggòng qìchē|xe buýt|我坐公共汽车去学校。|Wǒ zuò gōnggòng qìchē qù xuéxiào.|Tôi đi xe buýt đến trường.
 第一|dì yī|thứ nhất, đầu tiên|我第一次来中国。|Wǒ dì yī cì lái Zhōngguó.|Lần đầu tiên tôi đến Trung Quốc.
 面条|miàntiáo|mì sợi|妈妈做的面条很好吃。|Māma zuò de miàntiáo hěn hǎochī.|Mì mẹ nấu rất ngon.
 羊肉|yángròu|thịt cừu, thịt dê|我不吃羊肉。|Wǒ bù chī yángròu.|Tôi không ăn thịt cừu.
-西瓜|xīguā|dưa hấu|西瓜很好吃。|Xīguā hěn hǎochī.|Dưa hấu rất ngon.
-铅笔|qiānbǐ|bút chì|桌子上有一支铅笔。|Zhuōzi shang yǒu yì zhī qiānbǐ.|Trên bàn có một cây bút chì.
-报纸|bàozhǐ|báo giấy|爸爸在看报纸。|Bàba zài kàn bàozhǐ.|Bố đang đọc báo.
-帮助|bāngzhù|giúp đỡ|谢谢你帮助我。|Xièxie nǐ bāngzhù wǒ.|Cảm ơn bạn đã giúp tôi.
 唱歌|chànggē|hát|她唱歌很好听。|Tā chànggē hěn hǎotīng.|Cô ấy hát rất hay.
 打篮球|dǎ lánqiú|chơi bóng rổ|我们去打篮球吧。|Wǒmen qù dǎ lánqiú ba.|Chúng ta đi chơi bóng rổ đi.
 踢足球|tī zúqiú|đá bóng|他们在踢足球。|Tāmen zài tī zúqiú.|Họ đang đá bóng.

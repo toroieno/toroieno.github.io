@@ -11,6 +11,9 @@ const USAGE = new Map(GRAMMAR.trim().split('\n').map(line => {
 // Từ có âm Hán Việt khác với âm chính của từng chữ (chữ nhiều âm), và tên riêng
 const HANVIET = {
   爱好: 'ái hiếu', 高兴: 'cao hứng', 因为: 'nhân vị', 为什么: 'vị thậm ma', 为: 'vị', 什么: 'thậm ma', 只: 'chích',
+  校长: 'hiệu trưởng', 音乐: 'âm nhạc', 要求: 'yêu cầu', 兴趣: 'hứng thú', 感兴趣: 'cảm hứng thú', 银行: 'ngân hàng', 银行卡: 'ngân hàng tạp',
+  假期: 'giá kỳ', 放假: 'phóng giá', 请假: 'thỉnh giá', 休假: 'hưu giá', 相机: 'tướng cơ', 照相: 'chiếu tướng', 几乎: 'cơ hồ', 应该: 'ưng cai',
+  为了: 'vị liễu', 干: 'cán', 更: 'cánh', 方便面: 'phương tiện miến',
   中国: 'Trung Quốc', 北京: 'Bắc Kinh', 汉语: 'Hán ngữ', 汉字: 'Hán tự', 中文: 'Trung văn'
 };
 const hanVietOf = w => HANVIET[w.hanzi] || [...w.hanzi].map(c => CHAR.get(c)?.hv.replace(/ \(.*/, '') || c).join(' ');
@@ -32,7 +35,10 @@ const PARTS = {
   冫: 'băng', 广: 'mái hiên', 阝: 'gò đất, thành phố', 攵: 'tay cầm roi', 禾: 'lúa', 贝: 'vỏ sò, tiền', 页: 'cái đầu', 虫: 'côn trùng', 衤: 'áo',
   礻: 'thần', 灬: 'lửa', 扌: 'tay', 巾: 'khăn', 力: 'sức', 田: 'ruộng', 刀: 'dao', 斤: 'rìu', 户: 'cửa', 立: 'đứng', 糸: 'sợi tơ', 矢: 'mũi tên',
   匚: 'hộp', 戈: 'giáo', 欠: 'há miệng', 又: 'bàn tay', 寸: 'tấc', 穴: 'hang', 牙: 'răng', 舌: 'lưỡi', 隹: 'chim', 豕: 'lợn', 止: 'bàn chân',
-  冖: 'khăn phủ', 爫: 'bàn tay', 山: 'núi', 毛: 'lông', 酉: 'bình rượu', 夕: 'buổi tối', 厶: 'riêng tư', 耂: 'người già', 示: 'bày ra', 音: 'âm thanh', 勹: 'bao bọc'
+  冖: 'khăn phủ', 爫: 'bàn tay', 山: 'núi', 毛: 'lông', 酉: 'bình rượu', 夕: 'buổi tối', 厶: 'riêng tư', 耂: 'người già', 示: 'bày ra', 音: 'âm thanh', 勹: 'bao bọc',
+  马: 'ngựa', 鸟: 'chim', 羊: 'cừu', 鱼: 'cá', 犬: 'chó', 尸: 'mái nhà, thân người', 弓: 'cây cung', 云: 'mây', 水: 'nước', 斗: 'cái đấu', 舟: 'thuyền',
+  皿: 'đồ đựng', 瓦: 'đất nung', 甘: 'ngọt', 革: 'da thuộc', 言: 'lời nói', 爪: 'móng vuốt', 角: 'sừng', 彡: 'râu tóc, nét vẽ', 彐: 'cái chổi', 儿: 'đôi chân',
+  人: 'người', 大: 'to', 小: 'nhỏ', 少: 'ít', 白: 'trắng', 衣: 'áo', 林: 'rừng', 厂: 'vách đá', 千: 'nghìn', 里: 'dặm', 井: 'cái giếng', 夂: 'bàn chân'
 };
 const partName = c => radicalOf(c)?.meaning.split(/[;,]/)[0] || PARTS[c] || '';
 const partsOf = info => info.parts.map(p => {

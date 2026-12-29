@@ -1,7 +1,7 @@
 {
   "name": "Flashcard HSK",
   "short_name": "Flashcard HSK",
-  "description": "Học từ vựng tiếng Trung HSK 1 và HSK 2 theo chuẩn HSK 3.0",
+  "description": "Học từ vựng tiếng Trung HSK 1, 2, 3 theo chuẩn HSK 3.0",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

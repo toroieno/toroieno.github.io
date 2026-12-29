@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
-// Gộp dữ liệu của words.js (HSK 1) và words2.js (HSK 2, từ chuẩn cũ). Cấp 9 là từ không còn trong chuẩn mới
-const LEVELS = { 1: TOPICS_1, 2: TOPICS_2, 9: TOPICS_OLD };
+// Gộp dữ liệu của words.js (HSK 1), words2.js (HSK 2, từ chuẩn cũ) và words3.js (HSK 3). Cấp 9 là từ không còn trong chuẩn mới
+const LEVELS = { 1: TOPICS_1, 2: TOPICS_2, 3: TOPICS_3, 9: TOPICS_OLD };
 const WORDS = Object.entries(LEVELS).flatMap(([level, topics]) => Object.entries(topics).flatMap(([topic, text]) =>
   text.trim().split('\n').map(line => {
     const [hanzi, pinyin, meaning, ex, exPinyin, exMeaning] = line.trim().split('|');
@@ -207,7 +207,7 @@ function show(name, fromBack) {
 // ---------- Trang chính ----------
 const isStar = w => store.stars[w.hanzi] > 0;
 const isHard = w => (store.miss[w.hanzi]?.n || 0) >= HARD;
-// Phạm vi từ: '*1' cả HSK 1, '*2' cả HSK 2, '*9' từ chuẩn cũ, '*all', '*star', '*hard', '1:Tên chủ đề' hoặc 'r:口' (bộ thủ)
+// Phạm vi từ: '*1' cả HSK 1 (tương tự '*2', '*3'), '*9' từ chuẩn cũ, '*all', '*star', '*hard', '1:Tên chủ đề' hoặc 'r:口' (bộ thủ)
 const inScope = scope => ({ '*all': () => true, '*star': isStar, '*hard': isHard })[scope] ||
   (scope.startsWith('r:') ? w => hasRadical(w, radicalOf(scope.slice(2))) : scope[0] === '*' ? w => w.level === +scope[1] : w => `${w.level}:${w.topic}` === scope);
 const inTopic = () => WORDS.filter(inScope(store.topic));
@@ -226,6 +226,8 @@ function renderTopics() {
   $('gameTopic').innerHTML = topicOptions(true);
   $('gameTopic').value = store.topic;
 }
+// Cấp tiếp theo khi đang chọn cả một cấp HSK, hết cấp thì trả về 0
+const nextLevel = () => { const n = /^\*[1-8]$/.test(store.topic) ? +store.topic[1] + 1 : 0; return LEVELS[n] && n < 9 ? n : 0; };
 function renderHome() {
   renderSummary();
   const words = inTopic();
@@ -251,10 +253,11 @@ function renderHome() {
   $('free').parentElement.hidden = !words.length;
   $('heroPlay').hidden = due + fresh > 0;
   $('heroSub').textContent = Object.keys(store.cards).length ? '' : 'Lật thẻ rồi tự chấm đã nhớ hay chưa. App sẽ nhắc bạn ôn đúng lúc.';
-  const passed = store.topic === '*1' && seen.length === words.length && !due;
+  const higher = nextLevel(), passed = higher && seen.length === words.length && !due;
   $('heroNext').hidden = !passed;
   if (passed) $('heroPlay').hidden = true;
-  if (passed) $('heroSub').textContent = 'Bạn đã học qua hết từ HSK 1. Có thể bắt đầu HSK 2.';
+  if (passed) $('heroNext').textContent = `Bắt đầu HSK ${higher}`;
+  if (passed) $('heroSub').textContent = `Bạn đã học qua hết từ HSK ${higher - 1}. Có thể bắt đầu HSK ${higher}.`;
   // Chữ minh họa: từ sắp gặp trong lượt này
   const next = words.find(isDue) || words.find(w => !card(w)) || words[0] || WORDS[0];
   $('heroWord').innerHTML = cellsOf(next);
@@ -698,7 +701,7 @@ async function importData(file) {
 // ---------- Sự kiện ----------
 // Bản cũ chỉ có HSK 1 nên lưu tên chủ đề không kèm cấp
 if (store.topic in TOPICS_1) store.topic = `1:${store.topic}`;
-if (!['*all', '*star', '*hard', '*1', '*2'].includes(store.topic) && !WORDS.some(inScope(store.topic || '*'))) store.topic = '*1';
+if (!SCOPES[store.topic] && !WORDS.some(inScope(store.topic || '*'))) store.topic = '*1';
 $('listTopic').innerHTML = topicOptions(false);
 $('listTopic').onchange = $('listState').onchange = () => renderList();
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
@@ -706,7 +709,7 @@ $('start').onclick = () => start(false);
 $('free').onclick = () => start(true);
 $('undo').onclick = undo;
 $('doneUndo').onclick = undoLast;
-$('heroNext').onclick = () => { store.topic = '*2'; save(false); start(false); };
+$('heroNext').onclick = () => { store.topic = `*${nextLevel()}`; save(false); start(false); };
 $('doneMissed').onclick = () => start(true, lastMissed);
 $('doneMore').onclick = () => start(false);
 $('donePlay').onclick = $('heroPlay').onclick = () => show('games');

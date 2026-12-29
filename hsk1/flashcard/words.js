@@ -78,7 +78,7 @@ const TOPICS_1 = {
 个|gè|cái, người… (lượng từ chung)|三个杯子|sān ge bēizi|ba cái cốc
 本|běn|quyển (lượng từ cho sách)|这本书很好。|Zhè běn shū hěn hǎo.|Quyển sách này rất hay.
 件|jiàn|chiếc, việc (lượng từ)|我买了一件衣服。|Wǒ mǎi le yí jiàn yīfu.|Tôi đã mua một chiếc áo.
-只|zhī|con, chiếc (lượng từ cho con vật)|我家有两只狗。|Wǒ jiā yǒu liǎng zhī gǒu.|Nhà tôi có hai con chó.
+只|zhī|con, chiếc (lượng từ cho con vật; đọc zhǐ là "chỉ")|我家有两只狗。|Wǒ jiā yǒu liǎng zhī gǒu.|Nhà tôi có hai con chó.
 口|kǒu|miệng; người (đếm người trong nhà)|我家有四口人。|Wǒ jiā yǒu sì kǒu rén.|Nhà tôi có bốn người.
 块|kuài|đồng, tệ; miếng|这个五块钱。|Zhège wǔ kuài qián.|Cái này 5 tệ.
 元|yuán|đồng, tệ (đơn vị tiền)|这本书二十元。|Zhè běn shū èrshí yuán.|Quyển sách này 20 tệ.
@@ -220,7 +220,7 @@ const TOPICS_1 = {
 想|xiǎng|muốn; nhớ|我想妈妈。|Wǒ xiǎng māma.|Tôi nhớ mẹ.
 要|yào|muốn, cần|我要一杯水。|Wǒ yào yì bēi shuǐ.|Tôi muốn một cốc nước.
 不要|búyào|đừng; không muốn|上课不要说话。|Shàngkè búyào shuōhuà.|Trong giờ học đừng nói chuyện.
-会|huì|biết (qua học tập); sẽ|你会开车吗？|Nǐ huì kāi chē ma?|Bạn biết lái xe không?
+会|huì|biết (qua học tập); sẽ; cuộc họp|你会开车吗？|Nǐ huì kāi chē ma?|Bạn biết lái xe không?
 能|néng|có thể|你能来吗？|Nǐ néng lái ma?|Bạn có thể đến không?
 可以|kěyǐ|có thể, được phép|我可以坐这儿吗？|Wǒ kěyǐ zuò zhèr ma?|Tôi ngồi đây được không?
 看|kàn|nhìn, xem, đọc|我喜欢看书。|Wǒ xǐhuan kàn shū.|Tôi thích đọc sách.
@@ -315,7 +315,7 @@ const TOPICS_1 = {
 有点儿|yǒudiǎnr|hơi, có chút|今天有点儿冷。|Jīntiān yǒudiǎnr lěng.|Hôm nay hơi lạnh.
 都|dōu|đều|我们都是学生。|Wǒmen dōu shì xuésheng.|Chúng tôi đều là học sinh.
 也|yě|cũng|我也是学生。|Wǒ yě shì xuésheng.|Tôi cũng là học sinh.
-还|hái|vẫn, còn|他还在睡觉。|Tā hái zài shuìjiào.|Anh ấy vẫn đang ngủ.
+还|hái|vẫn, còn (đọc huán là "trả lại")|他还在睡觉。|Tā hái zài shuìjiào.|Anh ấy vẫn đang ngủ.
 再|zài|lại, nữa|请再说一次。|Qǐng zài shuō yí cì.|Hãy nói lại một lần nữa.
 正在|zhèngzài|đang (nhấn mạnh)|我正在写字。|Wǒ zhèngzài xiě zì.|Tôi đang viết chữ.
 和|hé|và|我和你|wǒ hé nǐ|tôi và bạn

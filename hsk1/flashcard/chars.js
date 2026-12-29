@@ -387,4 +387,276 @@ const CHARS = `
 报|báo|báo chí, báo cáo||Tay (扌) cầm tờ tin: báo.
 纸|chỉ||纟+氏*|Giấy xưa làm từ sợi (纟).
 助|trợ|hỗ trợ, trợ lý|且*+力|Góp thêm sức (力): giúp.
+阿|a||阝+可*|Âm "a" gọi thân mật: 阿姨 là cô, dì.
+姨|di|dì|女+夷*|Người phụ nữ (女) là em của mẹ: dì.
+叔|thúc|thúc phụ||Phần bên phải là bàn tay (又): chú nắm tay cháu.
+咱|ta||口+自|Miệng (口) nói về chính mình (自): chúng ta.
+邻|lân|lân cận|令*+阝|Khu dân cư (阝) ở ngay cạnh: hàng xóm.
+居|cư|cư trú, định cư|尸+古*|Ở lâu (古) dưới một mái nhà: cư trú.
+理|lý|lý do, quản lý|王+里*|Viên ngọc (王) có đường vân rõ ràng: có lý lẽ.
+留|lưu|lưu trú, lưu luyến|卯*+田|Ở lại với thửa ruộng (田): giữ lại.
+发|phát|phát triển, xuất phát||Phần dưới có bàn tay (又) đang ném ra: phát đi.
+脸|kiểm (liễm)||月+佥*|Bộ 月 chỉ cơ thể: khuôn mặt.
+耳|nhĩ|mộc nhĩ||Hình cái tai.
+朵|đóa|đóa hoa|几+木|Bông hoa nở trên ngọn cây (木).
+嘴|chủy||口+觜*|Có bộ miệng (口): cái miệng.
+牙|nha|nha khoa, nha sĩ||Hình răng trên và răng dưới cắn vào nhau.
+脚|cước|cước phí, căn cước|月+却*|Bộ 月 chỉ cơ thể: bàn chân.
+腿|thoái||月+退*|Phần cơ thể (月) để lùi lại (退): chân.
+层|tầng|tầng lớp, thượng tầng|尸+云|Mái nhà cao tới tận mây (云): có nhiều tầng.
+斤|cân|cân||Hình cây rìu. Nay dùng để đếm cân nặng.
+角|giác (giốc)|tam giác, giác độ||Hình cái sừng con vật: góc.
+毛|mao|lông mao||Sợi lông có các nhánh nhỏ.
+刻|khắc|khắc họa, thời khắc|亥*+刂|Dùng dao (刂) khắc vạch lên đồng hồ nước: 15 phút.
+遍|biến|phổ biến|辶+扁*|Đi (辶) khắp một lượt từ đầu đến cuối.
+段|đoạn|giai đoạn, thủ đoạn||Tay cầm búa (殳) đập ra từng khúc.
+封|phong|phong bì, phong tỏa|圭+寸|Bàn tay (寸) đắp đất (圭) bịt kín: niêm phong.
+节|tiết|thời tiết, tiết kiệm||Có bộ cỏ (艹): đốt cây, chia thành từng phần.
+句|cú (câu)|câu, cú pháp|勹+口|Lời nói từ miệng (口) được gói lại (勹): một câu.
+辆|lượng||车+两*|Đếm xe (车) thì dùng chữ này.
+双|song|song song, song ngữ|又+又|Hai bàn tay (又) đi với nhau: một đôi.
+页|hiệt||丆+贝|Xưa là hình cái đầu. Nay là trang sách.
+张|trương|khai trương, khoa trương|弓+长*|Kéo cung (弓) cho dài (长) ra: mở rộng, tấm phẳng.
+种|chủng (chúng)|chủng loại, chủng tộc|禾+中*|Hạt lúa (禾) giống: từng loại.
+声|thanh|âm thanh, thanh điệu||Phần trên là 士, ngày xưa vẽ nhạc cụ đang gõ: âm thanh.
+码|mã|mật mã, mã số|石+马*|Dùng viên đá (石) nhỏ để đếm: con số.
+春|xuân|thanh xuân, mùa xuân||Ba người đi chơi dưới nắng (日): mùa xuân.
+夏|hạ|mùa hạ||Phần dưới là bàn chân (夂) đi chậm vì trời nóng.
+秋|thu|mùa thu, trung thu|禾+火|Lúa (禾) vàng như lửa (火): mùa thu.
+冬|đông|mùa đông||Hai chấm ở dưới là băng đá: mùa đông.
+季|quý|quý một, tứ quý|禾+子|Lúa (禾) mới lên như đứa con (子): một mùa.
+末|mạt|mạt vận, mạt kỳ|木+一|Nét ngang dài ở ngọn cây (木): phần cuối.
+假|giả (giá)|giả dối, nghỉ giá|亻+叚*|Người (亻) không thật. Đọc jià là kỳ nghỉ.
+平|bình|bình an, hòa bình||Cái cân thăng bằng hai bên.
+刚|cương|cương quyết, kim cương|冈*+刂|Dao (刂) cứng cáp. Nay còn nghĩa là vừa mới.
+才|tài|tài năng||Mầm cây vừa mới nhú khỏi mặt đất: mới.
+世|thế|thế giới, thế kỷ||Ngày xưa là ba chục năm ghép lại: một đời.
+界|giới|thế giới, biên giới|田+介*|Ruộng (田) có đường ngăn (介): ranh giới.
+城|thành|thành phố, thành trì|土+成*|Tường đất (土) xây thành.
+方|phương|phương hướng, địa phương||Một chấm trên đầu chỉ hướng đi.
+附|phụ|phụ lục, phụ cận|阝+付*|Gò đất (阝) nằm sát bên: gần đó.
+区|khu|khu vực, đặc khu|匚+乂|Một khoảng được khoanh lại: khu vực.
+屋|ốc|ốc xá|尸+至|Đến (至) dưới mái nhà: căn phòng.
+办|biện (bạn)|biện pháp|力+八|Bỏ sức (力) ra hai bên để làm việc.
+卫|vệ|bảo vệ, vệ sinh||Người lính đứng canh trên mặt đất: bảo vệ.
+图|đồ|bản đồ, đồ thị|囗+冬|Khung giấy (囗) vẽ cảnh mùa đông (冬): bức vẽ.
+育|dục|giáo dục, thể dục||Phần dưới là 月 (cơ thể): nuôi cho lớn.
+园|viên|công viên, hoa viên|囗+元*|Khu đất có rào quanh (囗): vườn.
+初|sơ|sơ cấp, ban sơ|衤+刀|Dùng dao (刀) cắt vải may áo (衤): bước đầu tiên.
+银|ngân|ngân hàng, ngân sách|钅+艮*|Kim loại (钅) màu trắng: bạc.
+行|hành (hàng)|hành động, ngân hàng|彳+亍|Bước chân trái rồi chân phải: đi.
+物|vật|động vật, sự vật|牛+勿*|Con trâu (牛) là tài sản quý: đồ vật.
+街|nhai||行+圭*|Có chữ đi (行) ở hai bên: con phố.
+马|mã|mã lực, kỵ mã||Hình con ngựa có bờm và đuôi.
+梯|thê||木+弟*|Dụng cụ bằng gỗ (木) có từng bậc: cái thang.
+南|nam|phương nam, Việt Nam||Xưa là hình nhạc cụ của người phương nam.
+向|hướng|phương hướng, hướng dẫn||Ngôi nhà có cửa sổ (口) quay về một phía.
+心|tâm|trung tâm, quan tâm||Hình trái tim với các giọt máu.
+山|sơn|sơn hà, giang sơn||Ba ngọn núi, ngọn giữa cao nhất.
+河|hà|sơn hà, Hồng Hà|氵+可*|Có nước (氵): con sông.
+海|hải|hải quân, hàng hải|氵+每*|Mỗi (每) giọt nước (氵) đều đổ về biển.
+树|thụ|cổ thụ|木+对*|Cây (木) đứng đối (对) nhau hai bên đường.
+草|thảo|thảo nguyên, thảo dược|艹+早*|Cây (艹) mọc từ sáng sớm (早): cỏ.
+阳|dương|thái dương, dương lịch|阝+日|Phía có mặt trời (日): sáng, dương.
+风|phong|phong cảnh, phong trào|几+乂|Gió thổi vào trong cánh buồm (几).
+刮|quát||舌*+刂|Dao (刂) cạo trên bề mặt. Gió 刮 là gió thổi mạnh.
+环|hoàn|tuần hoàn, hoàn cảnh|王+不*|Viên ngọc (王) hình vòng: bao quanh.
+境|cảnh|hoàn cảnh, nhập cảnh|土+竟*|Vùng đất (土) tới tận ranh giới.
+熊|hùng||能+灬|Con gấu (能) có bốn chân (灬).
+单|đơn|đơn giản, cô đơn||Một cây nỏ có hai chấm ở đầu: chỉ có một.
+糕|cao||米+羔*|Làm từ bột gạo (米): bánh.
+冰|băng|băng giá, đóng băng|冫+水|Nước (水) gặp lạnh (冫) thành băng.
+激|kích|kích thích, kích động|氵+敫*|Nước (氵) bắn lên mạnh.
+凌|lăng|lăng nhục|冫+夌*|Bộ băng (冫): lớp băng dày.
+糖|đường|đường|米+唐*|Làm từ hạt (米) lên mật ngọt: đường.
+饮|ẩm|ẩm thực|饣+欠|Há miệng (欠) để ăn uống (饣): uống.
+料|liệu|nguyên liệu, tài liệu|米+斗|Dùng cái đấu (斗) đong gạo (米): nguyên liệu.
+矿|khoáng|khoáng sản|石+广*|Đá (石) nằm trong hầm (广): mỏ.
+泉|tuyền|suối tuyền|白+水|Nước (水) trong trắng (白) chảy ra: suối.
+啤|ti||口+卑*|Có miệng (口) để uống, đọc gần giống "beer": bia.
+香|hương|hương vị, hương thơm|禾+日|Lúa (禾) phơi nắng (日) tỏa mùi thơm.
+蕉|tiêu||艹+焦*|Bộ cây cỏ (艹): cây chuối.
+碗|oản||石+宛*|Đồ làm từ đất đá (石): cái bát.
+盘|bàn||舟+皿|Bộ 皿 là đồ đựng: cái đĩa.
+筷|khoái||竹+快*|Hai que tre (竹) gắp nhanh (快): đôi đũa.
+勺|thược||勹+丶|Cái thìa múc được một chút (丶).
+瓶|bình|bình hoa|并*+瓦|Đồ làm bằng đất nung (瓦): cái bình.
+尝|thường||尚*+云|Nếm thử, thấy ngon như ở trên mây (云).
+饱|bão|bão hòa|饣+包*|Ăn (饣) đến khi bụng tròn như cái bao (包): no.
+饿|ngạ|ngạ quỷ|饣+我*|Tôi (我) cần đồ ăn (饣): đói.
+渴|khát|khát nước, khát vọng|氵+曷*|Cần nước (氵): khát. Khác 喝 (uống) có miệng 口.
+甜|điềm||舌+甘|Lưỡi (舌) thấy ngọt (甘).
+鲜|tiên||鱼+羊|Cá (鱼) và cừu (羊) mới bắt: tươi ngon.
+衬|sấn||衤+寸*|Áo (衤) mặc bên trong.
+衫|sam||衤+彡*|Có bộ áo (衤): áo mỏng.
+裙|quần|hồng quần|衤+君*|Có bộ áo (衤): cái váy.
+短|đoản|đoản mệnh, sở đoản|矢+豆*|Mũi tên (矢) chỉ cao bằng hạt đậu (豆): ngắn.
+鞋|hài|đôi hài|革+圭*|Làm bằng da (革): giày.
+伞|tản (tán)|||Hình cái ô có mái che và cán.
+箱|tương||竹+相*|Hộp đan bằng tre (竹): cái hòm.
+李|lý|họ Lý|木+子|Cây (木) có quả con (子): cây mận. 行李 là hành lý.
+礼|lễ|lễ vật, lễ phép|礻+乚|Bộ thần (礻): cúng lễ.
+刷|loát|ấn loát||Khăn (巾) và dao (刂) cọ cho sạch: chải.
+灯|đăng|hải đăng, hoa đăng|火+丁*|Ngọn lửa (火) trên cây đinh (丁): cái đèn.
+空|không|không khí, hàng không|穴+工*|Cái hang (穴) trống rỗng.
+调|điều (điệu)|điều chỉnh, giai điệu|讠+周*|Dùng lời (讠) thu xếp chu toàn (周): điều hòa.
+沙|sa|sa mạc|氵+少|Nước (氵) cạn ít (少) đi thì lộ ra cát.
+相|tương (tướng)|tương tự, tướng mạo|木+目|Mắt (目) nhìn cái cây (木): quan sát nhau.
+照|chiếu|chiếu sáng, hộ chiếu|昭*+灬|Lửa (灬) soi sáng: chiếu.
+片|phiến|phiến đá||Nửa thân cây bổ đôi: miếng mỏng.
+护|hộ|bảo hộ, hộ chiếu|扌+户*|Tay (扌) che trước cửa (户): bảo vệ.
+卡|tạp (ca)||上+卜|Mắc giữa trên (上) và dưới (下): bị kẹt. Nay là cái thẻ.
+信|tín|tín nhiệm, uy tín|亻+言|Người (亻) giữ lời nói (言): đáng tin.
+用|dụng|sử dụng, công dụng||Hình cái thùng có quai: đồ để dùng.
+船|thuyền|thuyền trưởng|舟+几+口|Chiếc thuyền (舟) chở nhiều miệng ăn (口).
+骑|kỵ|kỵ binh, kỵ sĩ|马+奇*|Ngồi trên lưng ngựa (马): cưỡi.
+检|kiểm|kiểm tra|木+佥*|Tra xem các thẻ gỗ (木): kiểm tra.
+典|điển|từ điển, kinh điển|曲+八|Quyển sách đặt trang trọng trên cái bàn.
+板|bản|tấm bản|木+反*|Tấm gỗ (木): tấm bảng.
+言|ngôn|ngôn ngữ, phát ngôn||Lời nói từ miệng (口) bay lên.
+数|số (sổ)|số học, thiểu số|娄*+攵|Tay cầm que (攵) đếm từng cái.
+历|lịch|lịch sử, kinh lịch|厂+力*|Trải qua năm tháng bằng sức (力) của mình.
+史|sử|lịch sử, sử sách||Bàn tay cầm bút ghi chép.
+化|hóa|văn hóa, biến hóa|亻+匕|Người đứng (亻) đổi thành người ngồi (匕): biến đổi.
+级|cấp|cấp bậc, giai cấp|纟+及*|Sợi tơ (纟) xếp theo thứ bậc.
+成|thành|thành công, hoàn thành||Có cây giáo (戈): giữ được nên thành công.
+绩|tích|thành tích|纟+责*|Dệt từng sợi (纟) nên thành quả.
+业|nghiệp|sự nghiệp, tốt nghiệp||Hình giá treo nhạc cụ: công việc.
+难|nan (nạn)|nan giải, tai nạn|又+隹|Bàn tay (又) bắt con chim (隹): thật khó.
+法|pháp|phương pháp, pháp luật|氵+去|Nước (氵) chảy đi (去) luôn theo quy luật.
+议|nghị|hội nghị, đề nghị|讠+义*|Dùng lời (讠) bàn điều đúng (义).
+邮|bưu|bưu điện, bưu phẩm|由*+阝|Thư đi từ (由) thành phố (阝) này sang nơi khác.
+放|phóng|giải phóng, phóng sinh|方*+攵|Tay (攵) thả ra bốn phương (方).
+迟|trì|trì hoãn|尺*+辶|Đi (辶) từng thước (尺): chậm, muộn.
+复|phục|phục hồi, phục hưng||Phần dưới là bàn chân (夂) quay lại đường cũ: lặp lại.
+练|luyện|luyện tập, huấn luyện||Có bộ sợi tơ (纟): ngâm tơ nhiều lần, tập đi tập lại.
+活|hoạt|sinh hoạt, hoạt động|氵+舌|Lưỡi (舌) có nước (氵) là còn sống.
+健|kiện|kiện toàn, tráng kiện|亻+建*|Người (亻) được xây (建) vững: khỏe.
+康|khang|khang trang, an khang|广+隶|Nhà (广) có đủ thóc gạo: yên khỏe.
+惯|quán|tập quán|忄+贯*|Trong lòng (忄) đã thông suốt: quen.
+感|cảm|cảm xúc, cảm động|咸*+心|Trái tim (心) rung động: cảm thấy.
+冒|mạo|mạo hiểm, cảm mạo||Mũ che trên mắt (目) mà vẫn đi: liều.
+烧|thiêu|thiêu đốt|火+尧*|Lửa (火) bốc cao: đốt, sốt.
+查|tra|điều tra, kiểm tra|木+旦|Xem kỹ cái cây (木) từ sáng sớm (旦).
+锻|đoán||钅+段*|Đập kim loại (钅) từng đoạn (段): rèn.
+炼|luyện|tôi luyện, rèn luyện||Có bộ lửa (火): nung cho chắc hơn.
+澡|táo||氵+喿*|Có nước (氵): tắm.
+扫|tảo|tảo mộ|扌+彐|Tay (扌) cầm chổi (彐): quét.
+搬|ban||扌+般*|Dùng tay (扌) chuyển đồ đi.
+结|kết|kết hôn, đoàn kết|纟+吉*|Buộc hai sợi dây (纟) điều lành (吉): kết lại.
+婚|hôn|kết hôn, hôn nhân|女+昏*|Đón cô dâu (女) lúc hoàng hôn (昏): cưới.
+急|cấp|cấp cứu, khẩn cấp|刍*+心|Trái tim (心) đập vội.
+担|đảm|đảm nhận, đảm đang|扌+旦*|Dùng tay (扌) gánh lấy.
+害|hại|tai hại, độc hại||Dưới mái nhà (宀) có lời nói (口) làm hại nhau.
+怕|phạ||忄+白*|Trong lòng (忄) sợ, mặt trắng (白) bệch.
+哭|khốc||口+口+犬|Hai cái miệng (口) gào, giọt lệ là dấu chấm của 犬.
+顾|cố|cố vấn, chiếu cố|厄+页|Quay đầu (页) lại nhìn: để ý tới.
+养|dưỡng|nuôi dưỡng, dưỡng sinh||Phần trên là con cừu (羊): chăn nuôi.
+变|biến|biến đổi, biến hóa|亦*+又|Bàn tay (又) làm cho khác đi.
+较|giảo||车+交*|Hai xe (车) đi ngang nhau để so sánh.
+参|tham (sâm)|tham gia, nhân sâm|厶+大+彡|Nhiều nét chụm lại một chỗ: tham gia.
+加|gia|gia tăng, tham gia|力+口|Góp sức (力) và góp lời (口): thêm vào.
+算|toán|toán học, tính toán|竹+具|Dùng que tre (竹) làm dụng cụ (具) để tính.
+带|đới|nhiệt đới, liên đới||Phần dưới là khăn (巾), như thắt lưng luôn mang theo.
+丢|đâu||丿+去|Đi (去) mất rồi: đánh rơi.
+展|triển|phát triển, triển lãm||Dưới mái nhà mở rộng quần áo ra xem.
+干|can (cán)|can thiệp, cán bộ|一+十|Đọc gàn là làm, đọc gān là khô.
+趣|thú|hứng thú, thú vị|走+取*|Chạy (走) đi lấy (取) thứ mình thích.
+注|chú|chú ý, chú thích|氵+主*|Nước (氵) rót vào một chỗ (主): tập trung.
+迎|nghênh|hoan nghênh, nghênh đón|卬*+辶|Bước ra (辶) đón khách.
+换|hoán|hoán đổi, giao hoán|扌+奂*|Hai tay (扌) trao đổi đồ.
+答|đáp|đáp án, vấn đáp|竹+合|Mảnh tre (竹) khớp (合) với câu hỏi: trả lời.
+坚|kiên|kiên trì, kiên cố||Phần dưới là đất (土) nện chặt: vững.
+持|trì|duy trì, kiên trì|扌+寺*|Tay (扌) giữ chặt không buông.
+讲|giảng|giảng bài, giảng viên|讠+井|Nói (讠) nhiều như nước giếng (井).
+接|tiếp|tiếp nhận, trực tiếp|扌+妾*|Đưa tay (扌) ra đón.
+束|thúc|kết thúc, câu thúc|木+口|Bó củi (木) được buộc lại (口): bó, kết.
+解|giải|giải thích, giải quyết|角+刀+牛|Dùng dao (刀) xẻ sừng (角) con trâu (牛): tách ra.
+决|quyết|quyết định, giải quyết|冫+夬*|Đã dứt khoát thì lạnh lùng như băng (冫).
+借|tá|tá túc|亻+昔*|Người (亻) quen từ xưa (昔) mới cho mượn.
+定|định|quyết định, ổn định||Ở yên dưới mái nhà (宀): cố định.
+聊|liêu||耳+卯*|Ghé tai (耳) nghe nhau nói chuyện.
+努|nỗ|nỗ lực|奴*+力|Dốc hết sức (力): cố gắng.
+力|lực|nỗ lực, động lực||Cánh tay gồng lên có sức.
+爬|ba||爪+巴*|Dùng móng vuốt (爪) để leo.
+拍|phách|nhịp phách|扌+白*|Tay (扌) vỗ: đập, chụp ảnh.
+收|thu|thu hoạch, thu nhập|丩*+攵|Tay (攵) gom về: thu.
+受|thụ (thọ)|thụ động, hưởng thụ|爫+冖+又|Tay trên (爫) đưa, tay dưới (又) nhận.
+提|đề|đề nghị, đề cao|扌+是*|Tay (扌) nhấc lên.
+像|tượng|thần tượng|亻+象*|Người (亻) và bức tượng trông giống nhau.
+需|nhu|nhu cầu, nhu yếu phẩm|雨+而|Trời mưa (雨) thì cần chỗ trú.
+选|tuyển|tuyển chọn, tuyển cử|先*+辶|Đi (辶) trước (先) để được chọn.
+择|trạch|tuyển trạch||Đưa tay (扌) chọn lấy cái tốt.
+求|cầu|yêu cầu, cầu nguyện||Bàn tay chìa ra xin.
+响|hưởng|ảnh hưởng, âm hưởng|口+向*|Tiếng từ miệng (口) vang ra mọi hướng (向).
+遇|ngộ|hội ngộ, cảnh ngộ|禺*+辶|Đi (辶) đường tình cờ gặp.
+愿|nguyện|nguyện vọng, tình nguyện|原*+心|Điều trái tim (心) mong.
+音|âm|âm nhạc, âm thanh|立+日|Đứng (立) hát dưới nắng (日): âm thanh.
+故|cố|cố hương, sự cố|古*+攵|Chuyện cũ xưa (古): câu chuyện, lý do.
+目|mục|mục tiêu, tiết mục||Hình con mắt dựng đứng.
+闻|văn|tân văn, kiến văn|门*+耳|Ghé tai (耳) vào cửa (门) nghe tin.
+演|diễn|biểu diễn, diễn viên|氵+寅*|Trôi chảy như nước (氵): trình diễn.
+戏|hí|hí kịch, du hí|又+戈|Tay (又) cầm giáo (戈) múa: diễn trò.
+赛|tái|||Phần dưới là 贝 (tiền): thi để giành giải thưởng.
+羽|vũ|lông vũ|习+习|Hai chiếc cánh chim cạnh nhau: lông vũ.
+矮|ải||矢+委*|Mũi tên (矢) ngắn: thấp.
+胖|bàn (phán)||月+半*|Cơ thể (月) to thêm một nửa (半): béo.
+瘦|sấu||疒+叟*|Bộ bệnh (疒): ốm nên gầy.
+轻|khinh|khinh khí cầu, khinh suất|车+工|Xe (车) không chở hàng thì nhẹ.
+旧|cựu|cựu học sinh, kỳ cựu|丨+日|Đã qua một ngày (日): cũ.
+安|an|an toàn, bình an|宀+女|Người phụ nữ (女) ở trong nhà (宀): yên ổn.
+静|tĩnh|yên tĩnh, tĩnh tâm|青*+争|Hết tranh cãi (争) thì yên tĩnh.
+全|toàn|an toàn, toàn bộ|人+王|Người (人) giữ trọn viên ngọc (王): đầy đủ.
+聪|thông|thông minh|耳+总*|Tai (耳) lúc nào cũng (总) lắng nghe: thông minh.
+满|mãn|thỏa mãn, mãn nguyện|氵+艹+两|Nước (氵) dâng đầy.
+容|dung|dung lượng, dung nhan|宀+谷*|Nhà (宀) rộng như thung lũng (谷): chứa được.
+易|dị (dịch)|dung dị, giao dịch|日+勿|Mặt trời (日) đổi chỗ mỗi ngày: thay đổi dễ dàng.
+简|giản|đơn giản, giản dị|竹+间*|Thẻ tre (竹) ghi ngắn gọn.
+净|tịnh|thanh tịnh|冫+争*|Trong như băng (冫): sạch.
+脏|tảng (tạng)|nội tạng|月+庄*|Đọc zāng là bẩn, đọc zàng là nội tạng.
+清|thanh|thanh khiết, thanh minh|氵+青*|Nước (氵) trong xanh (青): rõ ràng.
+楚|sở||林+疋|Đi (疋) ra khỏi rừng cây (林) thì nhìn rõ.
+重|trọng (trùng)|trọng lượng, quan trọng|千+里|Gánh đồ đi nghìn (千) dặm (里): nặng.
+主|chủ|chủ nhân, chủ yếu|丶+王|Vua (王) có ngọn đèn trên đầu: người chủ.
+合|hợp|hợp tác, phù hợp||Cái nắp đậy khít lên miệng (口) hộp.
+适|thích|thích hợp, thích nghi|舌*+辶|Đi (辶) đúng chỗ mình cần: vừa hợp.
+奇|kỳ|kỳ lạ, hiếu kỳ|大+可*|To (大) đến mức khó tin: kỳ lạ.
+怪|quái|quái vật, kỳ quái|忄+圣|Trong lòng (忄) thấy lạ.
+特|đặc|đặc biệt, đặc sắc|牛+寺*|Con trâu (牛) to khác hẳn các con khác.
+般|ban (bàn)|vạn ban||Chiếc thuyền (舟) như mọi chiếc khác: bình thường.
+突|đột|đột nhiên, xung đột|穴+犬|Con chó (犬) lao ra khỏi hang (穴): bất ngờ.
+久|cửu|vĩnh cửu, trường cửu||Người bị níu chân phía sau: đi rất lâu.
+差|sai|sai lệch|羊+工|Đọc chà là kém. Có 羊 ở trên, 工 ở dưới.
+凉|lương|thê lương|冫+京*|Có băng (冫): mát lạnh.
+蓝|lam|xanh lam|艹+监*|Cây (艹) dùng để nhuộm màu xanh.
+黄|hoàng|hoàng hôn||Giữa chữ có 由, như thửa ruộng lúa chín vàng.
+把|bả||扌+巴*|Tay (扌) nắm lấy: cầm.
+被|bị|bị động|衤+皮*|Tấm vải (衤) phủ lên người: bị phủ, bị.
+如|như|như ý, ví như|女*+口|Nói (口) giống như người phụ nữ (女) đã nói.
+必|tất|tất nhiên, tất yếu||Trái tim (心) có một nét gạch chắc chắn: nhất định.
+须|tu|||Bộ 页 (đầu) và 彡 (râu tóc). Nay nghĩa là phải.
+其|kỳ|kỳ thực||Xưa là hình cái sàng. Nay là "của nó".
+而|nhi|||Xưa là hình chòm râu. Nay là từ nối: mà.
+且|thả|||Hình cái kệ xếp nhiều tầng: thêm nữa.
+除|trừ|loại trừ, trừ phi|阝+余*|Bước qua bậc thềm (阝), bỏ phần dư (余).
+概|khái|đại khái, khái niệm|木+既*|Thanh gỗ (木) gạt bằng đấu gạo: đại khái.
+当|đương (đáng)|đương nhiên, chính đáng||Đứng đúng chỗ của mình: đảm nhận.
+处|xứ (xử)|xứ sở, xử lý|夂+卜|Bàn chân (夂) dừng lại ở một nơi.
+该|cai|||Bộ lời nói (讠): nhắc rằng nên làm.
+应|ứng (ưng)|ứng dụng, thích ứng||Dưới mái nhà (广) có tiếng đáp lại.
+根|căn|căn bản, căn cứ|木+艮*|Phần gốc của cây (木): rễ.
+据|cứ|căn cứ, chứng cứ|扌+居*|Tay (扌) giữ bằng chứng.
+更|canh (cánh)|canh tân||Đọc gèng là càng, hơn nữa.
+于|vu (ư)|||Chữ rất ít nét, nghĩa là ở, tại.
+或|hoặc|hoặc giả|戈+口+一|Cầm giáo (戈) giữ đất, có thể thắng hoặc thua.
+者|giả|tác giả, học giả|耂+日|Người già (耂) ngồi dưới nắng (日): người làm việc gì đó.
+乎|hồ|||Hơi thở bay ra ở cuối câu.
+极|cực|cực kỳ, tích cực|木+及*|Đến (及) tận ngọn cây (木): cao nhất.
+实|thực|thực tế, sự thực|宀+头|Dưới mái nhà (宀) có của cải thật.
+挺|đĩnh||扌+廷*|Vươn thẳng người lên. Nay còn nghĩa là khá.
+直|trực|trực tiếp, chính trực||Mắt (目) nhìn theo một đường thẳng.
+又|hựu|||Hình bàn tay phải: làm lại lần nữa.
+越|việt|siêu việt, Việt Nam|走+戉*|Chạy (走) vượt qua. Cũng là chữ Việt trong 越南.
+终|chung|chung kết, thủy chung|纟+冬*|Sợi chỉ (纟) đến cuối, năm đến mùa đông (冬): kết thúc.
+总|tổng|tổng thống, tổng cộng|丷+口+心|Gom mọi lời (口) vào lòng (心): tất cả, luôn luôn.
 `;
