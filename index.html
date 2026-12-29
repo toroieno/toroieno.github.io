@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ứng dụng học tập</title>
-<meta name="description" content="Các ứng dụng học tiếng Trung: flashcard từ vựng và bài luyện HSK 1.">
+<title>toroieno</title>
+<meta name="description" content="Tổng hợp các dự án của toroieno: ứng dụng học tập, trang thiệp cưới và nhiều loại khác.">
 <meta name="theme-color" content="#e9efeb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101815" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231f6b4f' d='M2 6a2 2 0 0 1 2-2h5l2 2.5h9a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z'/%3E%3C/svg%3E">
@@ -12,12 +12,16 @@
 :root {
   color-scheme: light dark;
   --bg: #e9efeb; --card: #fcfdfb; --ink: #17231f; --muted: #54655e;
-  --line: #c6d3cc; --green: #1f6b4f; --on-green: #fff; --tab: #8fbca6;
+  --line: #c6d3cc; --green: #1f6b4f;
+  --rule: #dbe6e0; --back: #17523c; --front: #2b8262; --on: #fcfdfb;
+  --shadow: 0 1px 2px #17231f14, 0 8px 24px -12px #17231f40;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #101815; --card: #1a2521; --ink: #e6eeea; --muted: #9db0a7;
-    --line: #31423b; --green: #7cc9a6; --on-green: #0d1f17; --tab: #3f6b58;
+    --line: #31423b; --green: #7cc9a6;
+    --rule: #24332d; --back: #1b4a38; --front: #2f7a5e; --on: #46594f;
+    --shadow: 0 1px 2px #0006;
   }
 }
 * { box-sizing: border-box; margin: 0; }
@@ -25,45 +29,81 @@ body {
   background: var(--bg); color: var(--ink); min-height: 100vh;
   font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-main { max-width: 900px; margin: 0 auto; padding: 20px 16px 40px; }
+main { max-width: 860px; margin: 0 auto; padding: clamp(16px, 5vw, 48px) 16px 48px; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
-/* Đường dẫn thư mục */
-nav ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; padding: 0; }
-nav li + li::before { content: "/"; color: var(--muted); }
-nav a, nav h1 { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 1.05rem; }
-nav li:first-child > * { padding-left: 0; }
-nav a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-
-/* Nút đổi kiểu xem */
-.view { display: flex; flex: none; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
-.view button { display: grid; place-items: center; width: 46px; height: 44px; border: 0; background: none; color: var(--muted); cursor: pointer; }
-.view button:focus-visible { outline-offset: -3px; }
-.view button[aria-pressed=true] { background: var(--green); color: var(--on-green); }
+/* Đầu trang: đường dẫn, tên thư mục, nút đổi kiểu xem */
+nav ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; padding: 0; color: var(--muted); }
+nav li { display: flex; align-items: center; }
+nav li + li::before { content: ""; width: 7px; height: 7px; margin: 0 10px 0 2px; border: solid; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+nav a { display: flex; align-items: center; min-height: 44px; padding-right: 8px; }
+nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+nav svg { width: 20px; height: 20px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+h1 { font-size: clamp(1.75rem, 7vw, 2.25rem); line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.top p { color: var(--muted); margin-top: 4px; }
+.view { display: flex; flex: none; padding: 3px; border-radius: 13px; background: var(--line); }
+.view button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+.view button[aria-pressed=true] { background: var(--on); color: var(--green); box-shadow: 0 1px 3px #0003; }
 .view svg { width: 20px; height: 20px; fill: currentColor; }
 
-/* Danh sách thư mục và ứng dụng */
-#items { list-style: none; padding: 0; display: grid; }
-.item { display: flex; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 14px; transition: border-color .15s; }
-.item:hover { border-color: var(--green); }
-.item:active { background: var(--bg); }
-.item .icon { flex: none; border-radius: 22%; }
+/* Hình thư mục: lưng, biểu tượng dự án bên trong, mặt trước. Mọi cỡ tính theo --w */
+.folder { position: relative; flex: none; width: var(--w); height: calc(var(--w) * .78); }
+.folder::before, .folder::after, .folder i { content: ""; position: absolute; }
+.folder::before { inset: 14% 0 0; background: var(--back); border-radius: calc(var(--w) * .08); }
+.folder i { left: 0; top: 4%; width: 44%; height: 30%; background: var(--back); border-radius: calc(var(--w) * .08); }
+.folder::after { inset: 54% 0 0; background: var(--front); border-radius: calc(var(--w) * .08); box-shadow: 0 -1px 0 #fff3 inset, 0 -2px 6px #0003; }
+.folder .in { position: absolute; inset: 7% 8% auto; display: flex; justify-content: center; gap: 6%; transition: transform .2s ease-out; }
+.folder .in > * { width: 38%; height: auto; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 0 0 1px #ffffff40; }
+.app { flex: none; display: block; width: var(--w); height: var(--w); border-radius: 22%; box-shadow: var(--shadow); transition: transform .2s ease-out; }
+
+#items { list-style: none; padding: 0; }
 .item b, .item small { display: block; overflow-wrap: anywhere; }
-.item small { color: var(--muted); font-size: .875rem; }
-.grid { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 12px; }
-.grid .item { flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 20px 12px; }
-.grid .icon { width: 72px; height: 72px; }
-.list { gap: 8px; }
-.list .item { align-items: center; gap: 14px; padding: 10px 14px; min-height: 64px; }
-.list .icon { width: 44px; height: 44px; }
+.item b { line-height: 1.3; }
+.item small { color: var(--muted); font-size: .875rem; line-height: 1.4; margin-top: 2px; }
+.go { display: none; }
+
+/* Dạng lưới: khung giấy ô vuông tập viết, chữ nằm dưới */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr)); gap: 24px 16px; }
+.grid li:only-child { grid-column: 1 / -1; width: 100%; max-width: 360px; }
+.grid .item { display: block; border-radius: 20px; }
+.grid .art {
+  --w: 84px; display: grid; place-items: center; height: 152px; margin-bottom: 12px;
+  border-radius: 20px; box-shadow: var(--shadow);
+  background: linear-gradient(var(--rule) 1px, transparent 1px) center / 100% 25.4px,
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) center / 25.4px 100%, var(--card);
+}
+.grid .art:has(.folder) { --w: 112px; }
+.grid .txt { display: block; padding: 0 4px; }
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px; }
+  .grid .art { height: 190px; --w: 100px; }
+  .grid .art:has(.folder) { --w: 140px; }
+}
+
+/* Dạng danh sách: một khối, ngăn bằng đường kẻ */
+.list { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); }
+.list .item { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 20px; }
+.list .art { --w: 48px; display: grid; flex: none; place-items: center; width: 52px; height: 48px; }
+.list .txt { flex: 1; min-width: 0; padding: 4px 0; }
+.list li + li { background: linear-gradient(var(--line), var(--line)) 84px 0 / calc(100% - 100px) 1px no-repeat; }
+.list .go { display: block; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+
+@media (hover: hover) {
+  .item:hover b { color: var(--green); }
+  .item:hover .in { transform: translateY(-14%); }
+  .grid .item:hover .app { transform: translateY(-4px); }
+}
+.item:active .art { opacity: .75; }
+@media (prefers-reduced-motion: reduce) { .in, .app { transition: none; } }
 </style>
 </head>
 <body>
 <main>
+  <nav id="nav" aria-label="Đường dẫn"><ol id="path"></ol></nav>
   <div class="top">
-    <nav aria-label="Đường dẫn"><ol id="path"></ol></nav>
+    <div><h1 id="title"></h1><p id="note"></p></div>
     <div class="view" role="group" aria-label="Kiểu xem">
       <button type="button" data-view="grid" aria-label="Xem dạng lưới" title="Dạng lưới">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></svg>
@@ -74,29 +114,36 @@ nav a { color: var(--muted); text-decoration: underline; text-underline-offset: 
     </div>
   </div>
   <ul id="items"></ul>
-  <noscript>Trang này cần bật JavaScript. Mở trực tiếp: <a href="hsk1/flashcard/">flashcard</a>, <a href="hsk1/exam/tiengtrungnhatanh/">exam</a>.</noscript>
+  <noscript>Trang này cần bật JavaScript. Mở trực tiếp: <a href="hsk1/flashcard/">flashcard</a>, <a href="hsk1/exam/tiengtrungnhatanh/">exam</a>, <a href="wedding/bau-kieu/">bau-kieu</a>.</noscript>
 </main>
 <script>
 /* Cây thư mục. Tên phải trùng với tên thư mục thật.
    Có `items`: là thư mục, bấm vào để xem bên trong.
-   Không có `items`: là ứng dụng, bấm vào để mở index.html của thư mục đó. */
-const ROOT = { items: [
+   Không có `items`: là dự án, bấm vào để mở index.html của thư mục đó. */
+const ROOT = { name: 'hey!', note: 'Tổng hợp các app', items: [
   { name: 'hsk1', note: 'Tiếng Trung HSK 1', items: [
     { name: 'flashcard', note: 'Học từ vựng bằng thẻ và trò chơi', icon: 'hsk1/flashcard/icons/icon-192.png' },
     { name: 'exam', note: 'Bài luyện HSK 1', items: [
       { name: 'tiengtrungnhatanh', note: 'Luyện HSK 1 (3.0), 15 bài', text: '汉' },
     ] },
   ] },
+  { name: 'wedding', note: 'Trang thiệp cưới', items: [
+    { name: 'bau-kieu', note: 'Đám cưới Báu & Kiều, 22/07/2025', icon: 'wedding/bau-kieu/assets/images/web/icon.webp' },
+  ] },
 ] };
 
-const FOLDER = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--tab)" d="M2 6a2 2 0 0 1 2-2h5l2 2.5h9a2 2 0 0 1 2 2V11H2z"/><path fill="var(--green)" d="M2 10a1.5 1.5 0 0 1 1.5-1.5h17A1.5 1.5 0 0 1 22 10v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>';
 const KEY = 'home-view';
 const $ = id => document.getElementById(id);
 
-function icon(it) {
-  if (it.items) return FOLDER;
-  if (it.icon) return `<img class="icon" src="${it.icon}" alt="" width="72" height="72">`;
-  return `<svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#385e49"/><text x="16" y="22.5" font-size="18" text-anchor="middle" fill="#fff">${it.text || it.name[0]}</text></svg>`;
+const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-5.5h-5V20H4z"/></svg>';
+
+/* Mọi dự án nằm trong một thư mục, kể cả trong thư mục con */
+const apps = it => it.items ? it.items.flatMap(apps) : [it];
+
+function icon(it, cls) {
+  if (it.items) return `<span class="folder"><i></i><span class="in">${apps(it).slice(0, 2).map(a => icon(a, '')).join('')}</span></span>`;
+  if (it.icon) return `<img class="${cls}" src="${it.icon}" alt="" width="100" height="100">`;
+  return `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#a8402f"/><text x="16" y="22.5" font-size="18" text-anchor="middle" fill="#fff">${it.text || it.name[0]}</text></svg>`;
 }
 
 /* Thư mục đang mở nằm trong địa chỉ (#/hsk1/exam) nên nút Quay lại của máy vẫn dùng được */
@@ -108,15 +155,17 @@ function render() {
     if (!next) break;
     dir = next; path.push(name);
   }
-  const names = ['Ứng dụng', ...path];
-  $('path').innerHTML = names.map((n, i) => i === path.length
-    ? `<li><h1>${n}</h1></li>`
-    : `<li><a href="#/${path.slice(0, i).join('/')}">${n}</a></li>`).join('');
+  $('title').textContent = dir.name;
+  $('note').textContent = dir.note;
+  // Đường dẫn chỉ gồm các thư mục cha, thư mục đang mở đã có ở tiêu đề
+  $('nav').hidden = !path.length;
+  $('path').innerHTML = [ROOT.name, ...path].slice(0, path.length).map((n, i) =>
+    `<li><a href="#/${path.slice(0, i).join('/')}">${i ? '' : HOME}${n}</a></li>`).join('');
   // Mở bằng file:// thì phải ghi rõ index.html
   const end = location.protocol === 'file:' ? '/index.html' : '/';
   $('items').innerHTML = dir.items.map(it => {
     const p = [...path, it.name].join('/');
-    return `<li><a class="item" href="${it.items ? '#/' + p : p + end}">${icon(it)}<span><b>${it.name}</b><small>${it.note}</small></span></a></li>`;
+    return `<li><a class="item" href="${it.items ? '#/' + p : p + end}"><span class="art">${icon(it, 'app')}</span><span class="txt"><b>${it.name}</b><small>${it.note}${it.items ? ` · ${it.items.length} mục` : ''}</small></span><span class="go"></span></a></li>`;
   }).join('');
 }
 
