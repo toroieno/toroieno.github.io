@@ -140,9 +140,9 @@ function makeWriter(el, char, onError) {
 const NO_STROKES = 'Không tải được dữ liệu nét của chữ này.';
 
 let dlg = {};
-async function openStrokes(hanzi) {
+async function openStrokes(hanzi, title) {
   const w = byHanzi.get(hanzi);
-  $('strokesTitle').textContent = `${w.pinyin}: ${w.meaning}`;
+  $('strokesTitle').textContent = title || `${w.pinyin}: ${w.meaning}`;
   $('strokesChars').innerHTML = [...hanzi].map((c, i) => `<button data-i="${i}">${c}</button>`).join('');
   $('strokesChars').hidden = [...hanzi].length < 2;
   $('strokesPad').innerHTML = '';
@@ -302,6 +302,18 @@ const KEYS = {
   write: 'Vẽ từng nét bằng chuột. Enter tiếp tục sau khi viết xong'
 };
 const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>';
+// Icon đi kèm chữ trên nút
+const ICONS = {
+  pen: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+  info: 'M12 11v6M12 7.500v.01M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0',
+  close: 'M6 6l12 12M18 6L6 18',
+  back: 'M11 5l-7 7 7 7M4 12h16',
+  cards: 'M4 7h11v13H4zM8 7V4h12v13h-5',
+  flag: 'M5 21V4h13l-3 4 3 4H5',
+  layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+  sound: 'M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11'
+};
+const icon = name => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
 const cellsOf = w => `<div class="cells zh" lang="zh-CN">${[...w.hanzi].map(c => `<span>${c}</span>`).join('')}</div>`;
 const starButton = w => `<button class="icon star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}" aria-label="Đánh dấu sao ${w.pinyin}">${isStar(w) ? '★' : '☆'}</button>`;
 function toggleStar(button) {
@@ -310,7 +322,7 @@ function toggleStar(button) {
   store.stars[h] = on ? Date.now() : -Date.now();
   save();
   button.setAttribute('aria-pressed', on);
-  button.textContent = on ? '★' : '☆';
+  (button.querySelector('b') || button).textContent = on ? '★' : '☆'; // nút có kèm chữ thì sao nằm trong <b>
 }
 
 let session = null, q; // q: trạng thái của thẻ đang hiện
@@ -368,16 +380,17 @@ function renderCard() {
         ${cellsOf(w)}
         <p class="pinyin">${w.pinyin}</p>
         <p class="meaning">${w.meaning}</p>
-        <div class="tools">
-          <button class="say" data-say="hanzi">Nghe từ</button>
-          <button class="say" data-strokes="${w.hanzi}">Cách viết</button>
+        <div class="tools trio">
+          <button class="say" data-say="hanzi">${icon('sound')}Nghe từ</button>
+          <button class="say" data-strokes="${w.hanzi}">${icon('pen')}Cách viết</button>
+          <button class="say" data-detail="${w.hanzi}">${icon('info')}Chi tiết</button>
         </div>
         <div class="ex">
           <p class="zh" lang="zh-CN">${w.ex}</p>
           <p>${w.exPinyin}</p>
           <p class="muted">${w.exMeaning}</p>
-          <button class="link" data-say="ex">Nghe câu</button>
-          <button class="link" data-report="${w.hanzi}">Báo lỗi từ này</button>
+          <button class="link" data-say="ex">${icon('sound')}Nghe câu</button>
+          <button class="link" data-report="${w.hanzi}">${icon('flag')}Báo lỗi từ này</button>
         </div>
       </div>
     </div></div>`;
@@ -586,14 +599,15 @@ function renderList() {
   const s = plain($('search').value.trim());
   const tight = s.replace(/\s/g, '');
   const [topic, state] = [inScope($('listTopic').value), STATES[$('listState').value]];
-  const found = WORDS.filter(w => topic(w) && state(w)).filter(w => !s || w.hanzi.includes(s) || plain(w.meaning).includes(s) ||
+  const hanViet = matchHanViet($('search').value);
+  const found = WORDS.filter(w => topic(w) && state(w)).filter(w => !s || w.hanzi.includes(s) || plain(w.meaning).includes(s) || hanViet(w) ||
     plain(w.pinyin).replace(/[\s']/g, '').includes(tight));
-  $('found').textContent = found.length ? `${found.length} từ. Bấm vào chữ Hán để xem cách viết.` : 'Không có từ nào khớp. Thử đổi bộ lọc, hoặc gõ pinyin không dấu như "pengyou".';
+  $('found').textContent = found.length ? `${found.length} từ. Bấm vào từ để xem chi tiết.` : 'Không có từ nào khớp. Thử đổi bộ lọc, hoặc gõ pinyin không dấu như "pengyou", Hán Việt như "bằng hữu".';
   $('rows').innerHTML = found.map(w => {
     const c = card(w);
     const label = [c && (c.level >= KNOWN ? 'Đã thuộc' : 'Đang học'), isHard(w) && 'Hay sai'].filter(Boolean).join(', ');
-    return `<li><button class="open zh" lang="zh-CN" data-strokes="${w.hanzi}">${w.hanzi}<span class="sr" lang="vi"> xem cách viết</span></button>
-      <div><div>${w.pinyin}</div><div class="muted">${w.meaning}</div><div class="state">${label}</div></div>
+    return `<li><button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${w.hanzi}<span class="sr" lang="vi"> xem chi tiết</span></button>
+      <div data-detail="${w.hanzi}"><div>${w.pinyin} <span class="hv">${hanVietOf(w)}</span></div><div class="muted">${w.meaning}</div><div class="state">${label}</div></div>
       ${starButton(w)}
       <button class="icon" data-word="${w.hanzi}" aria-label="Nghe ${w.pinyin}">${SPEAKER}</button></li>`;
   }).join('');
@@ -701,10 +715,10 @@ $('doneSignup').onclick = () => openForm('signup');
 $('quit').onclick = $('toHome').onclick = () => show('home');
 $('search').oninput = renderList;
 $('rows').onclick = e => {
-  const b = e.target.closest('button');
+  const b = e.target.closest('button, [data-detail]');
   if (b?.dataset.word) sayWord(byHanzi.get(b.dataset.word));
   else if (b?.dataset.star) toggleStar(b);
-  else if (b?.dataset.strokes) openStrokes(b.dataset.strokes);
+  else if (b?.dataset.detail) openDetail(b.dataset.detail);
 };
 $('study').onclick = e => {
   const b = e.target.closest('button');
@@ -713,6 +727,7 @@ $('study').onclick = e => {
   else if (b?.dataset.say) b.dataset.say === 'ex' ? speak(q.w.ex) : sayWord(q.w);
   else if (b?.dataset.star) toggleStar(b);
   else if (b?.dataset.strokes) openStrokes(b.dataset.strokes);
+  else if (b?.dataset.detail) openDetail(b.dataset.detail);
   else if (!b && q?.flip && e.target.closest('.card')) flip();
 };
 $('controls').onsubmit = e => { e.preventDefault(); answerPinyin(); };
@@ -753,8 +768,20 @@ document.addEventListener('keydown', e => {
     else if (q.mode === 'tone') act('tone', n);
   }
 });
+// Các hộp có thể chồng lên nhau: cách viết nằm trên chi tiết từ, chi tiết từ nằm trên bộ thủ
+function closeTop() {
+  if (!$('strokes').open && $('detail').open) return detailBack();
+  const top = ['strokes', 'radical'].find(id => $(id).open);
+  if (top) $(top).close();
+  else document.querySelectorAll('dialog[open]').forEach(d => d.close());
+}
 addEventListener('popstate', e => {
-  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  // Đang mở hộp thoại thì nút Back chỉ đóng hộp thoại, vẫn ở màn hiện tại
+  if (document.querySelector('dialog[open]')) {
+    closeTop();
+    try { history.pushState({ view }, '', TABS.includes(view) ? `#${view}` : location.hash); } catch {}
+    return;
+  }
   const name = e.state?.view || location.hash.slice(1);
   show(TABS.includes(name) ? name : 'home', true);
 });
@@ -763,5 +790,6 @@ initCommunity();
 initPwa();
 initPush();
 initRadicals();
+initDetail();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

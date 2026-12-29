@@ -36,6 +36,9 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 
 - **Từ vựng:** sửa trong `words.js` (HSK 1) và `words2.js` (HSK 2). Cách ghi mỗi dòng có ở đầu file `words.js`.
 - **Bộ thủ:** sửa trong `radicals.js`.
+- **Hán Việt, cấu tạo chữ, mẹo nhớ:** sửa trong `chars.js`, mỗi chữ Hán một dòng. Từ có âm riêng (như 爱好 là "ái hiếu") sửa trong bảng `HANVIET` của `detail.js`.
+- **Cách dùng (ngữ pháp):** sửa trong `grammar.js`, mỗi từ một dòng. Từ nào không có dòng thì trang chi tiết tự bỏ phần này.
+- Thêm từ có chữ Hán mới thì thêm một dòng cho chữ đó vào `chars.js`.
 - **Tiến độ:** lưu trong trình duyệt. Nếu đăng nhập thì đồng bộ qua Firebase, quy tắc truy cập nằm trong `firestore.rules`.
 - **Dùng khi mất mạng:** do `sw.js` xử lý. Thêm file mới vào app thì thêm tên file vào danh sách `CORE`.
 - **Từ trên màn hình khóa:** `push.js` đăng ký nhận thông báo, `push/send.mjs` gửi theo giờ. Xem phần bên dưới.
@@ -56,4 +59,5 @@ Không đưa hai khóa này vào mã nguồn. GitHub tự tắt lịch chạy n�
 
 - Giọng đọc: [Audio-CMN](https://github.com/hugolpz/audio-cmn), CC BY-SA 4.0. Chi tiết trong [LICENSE.txt](hsk1/flashcard/audio/LICENSE.txt).
 - Nét chữ: [Hanzi Writer](https://hanziwriter.org) (MIT) và Make Me a Hanzi ([Arphic Public License](hsk1/flashcard/vendor/strokes.LICENSE.txt)).
+- Cấu tạo chữ: tham khảo [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL 3.0), đã rút gọn và sửa đổi. Hán Việt: đối chiếu với [hanviet-pinyin-wordlist](https://github.com/ph0ngp/hanviet-pinyin-wordlist) (MIT).
 - Bài luyện HSK 1: nội dung, tranh và âm thanh gốc thuộc về Trung tâm Hán ngữ Nhật Anh.

@@ -61,16 +61,20 @@ function openRadical(char) {
   $('radicalMeaning').textContent = `Ý nghĩa: ${r.meaning}. Chữ có bộ này được tô màu.`;
   $('radicalStart').textContent = ready ? `Học ${ready} từ` : `Ôn tự do ${radicalWords.length} từ`;
   $('radicalWords').innerHTML = radicalWords.map(w => `<li>
-    <span class="zh" lang="zh-CN">${[...w.hanzi].map(c => r.chars.has(c) ? `<mark>${c}</mark>` : c).join('')}</span>
+    <button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${[...w.hanzi].map(c => r.chars.has(c) ? `<mark>${c}</mark>` : c).join('')}<span class="sr" lang="vi"> xem chi tiết</span></button>
     <div>${w.pinyin}<div class="muted">${w.meaning}</div></div>
     <button class="icon" data-word="${w.hanzi}" aria-label="Nghe ${w.pinyin}">${SPEAKER}</button></li>`).join('');
-  $('radical').showModal();
-  $('radical').scrollTop = 0;
+  if (!$('radical').open) $('radical').showModal();
+  $('radicalWords').scrollTop = 0;
 }
 function initRadicals() {
   $('openRadicals').onclick = $('listRadicals').onclick = () => show('radicals');
   $('radicalList').onclick = e => { const b = e.target.closest('[data-radical]'); if (b) openRadical(b.dataset.radical); };
-  $('radicalWords').onclick = e => { const b = e.target.closest('[data-word]'); if (b) sayWord(byHanzi.get(b.dataset.word)); };
+  $('radicalWords').onclick = e => {
+    const b = e.target.closest('button');
+    if (b?.dataset.detail) openDetail(b.dataset.detail);
+    else if (b?.dataset.word) sayWord(byHanzi.get(b.dataset.word));
+  };
   $('radicalStart').onclick = () => { $('radical').close(); start(radicalFree, radicalWords); };
   $('radicalClose').onclick = () => $('radical').close();
   $('radical').onclose = stopSound;

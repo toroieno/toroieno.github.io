@@ -120,7 +120,7 @@
   </section>
 
   <section id="list" hidden>
-    <label>Tìm từ <input type="search" id="search" placeholder="Chữ Hán, pinyin hoặc nghĩa" autocomplete="off"></label>
+    <label>Tìm từ <input type="search" id="search" placeholder="Chữ Hán, pinyin, Hán Việt, nghĩa" autocomplete="off"></label>
     <div class="filters">
       <label>Phạm vi <select id="listTopic"></select></label>
       <label>Trạng thái
@@ -215,19 +215,27 @@
     <details><summary>Nguồn dữ liệu và giấy phép</summary>
       <p class="muted">Giọng đọc từ: <a href="https://github.com/hugolpz/audio-cmn">Audio-CMN</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. Đã chọn một phần và đổi tên file.</p>
       <p class="muted">Nét chữ: <a href="https://hanziwriter.org">Hanzi Writer</a> (MIT) và Make Me a Hanzi (<a href="vendor/strokes.LICENSE.txt">Arphic Public License</a>).</p>
+      <p class="muted">Cấu tạo chữ: tham khảo dữ liệu <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> (<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0</a>), đã rút gọn và sửa đổi. Âm Hán Việt: đối chiếu với <a href="https://github.com/ph0ngp/hanviet-pinyin-wordlist">hanviet-pinyin-wordlist</a> (MIT). Mẹo nhớ và cách dùng do app tự viết. Mẹo nhớ là câu chuyện để dễ thuộc, không phải nguồn gốc chữ.</p>
     </details>
   </section>
 </main>
 
+<dialog id="detail" class="sheet" aria-labelledby="detailWord">
+  <div id="detailBody"></div>
+  <div class="two">
+    <button class="btn" id="detailClose">Đóng</button>
+    <button class="btn primary" id="detailLearn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11v13H4zM8 7V4h12v13h-5"/></svg>Ôn từ này</button>
+  </div>
+</dialog>
 <dialog id="strokes" aria-labelledby="strokesTitle">
   <p id="strokesTitle"></p>
   <div class="chars zh" lang="zh-CN" id="strokesChars"></div>
   <div class="pad" id="strokesPad"></div>
   <p class="muted" id="strokesMsg" role="status"></p>
-  <div class="tools">
-    <button class="btn" id="strokesPlay">Xem nét</button>
-    <button class="btn" id="strokesTry">Tập viết</button>
-    <button class="btn" id="strokesClose">Đóng</button>
+  <div class="tools trio">
+    <button class="btn" id="strokesPlay"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Xem nét</button>
+    <button class="btn" id="strokesTry"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>Tập viết</button>
+    <button class="btn" id="strokesClose"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Đóng</button>
   </div>
 </dialog>
 <dialog id="account" class="sheet" aria-labelledby="accTitle">
@@ -268,7 +276,7 @@
   </form>
 </dialog>
 <dialog id="radical" class="sheet" aria-labelledby="radicalName">
-  <div class="radical-top"><span class="emblem zh" lang="zh-CN" id="radicalChar"></span><h2 id="radicalName"></h2></div>
+  <div class="radical-top"><span class="emblem zh" lang="zh-CN" id="radicalChar"></span><h2 id="radicalName" tabindex="-1" autofocus></h2></div>
   <p class="muted" id="radicalMeaning"></p>
   <ul class="review" id="radicalWords"></ul>
   <div class="two">
@@ -310,6 +318,9 @@
 <script src="pwa.js"></script>
 <script src="push.js"></script>
 <script src="radicals.js"></script>
+<script src="chars.js"></script>
+<script src="grammar.js"></script>
+<script src="detail.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
