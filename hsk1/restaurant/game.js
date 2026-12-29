@@ -107,12 +107,11 @@ const totalOf = order => order.lines.reduce((sum, l) => sum + l.n * l.dish.price
 
 const changed = order => ({ ...order, lines: order.lines.map((l, i) => i === order.change.at ? order.change.line : l) });
 
-function makeOrder({ lines, forget, change, pay }, used, menu) {
+function makeOrder({ lines, forget, change, pay }, used, menu, need = () => 0) {
   let dishes, order;
   do {
-    // Ưu tiên món chưa ai gọi trong ván này để gặp nhiều món
-    dishes = [...shuffle(menu.filter(d => !used.has(d.id))), ...shuffle(menu.filter(d => used.has(d.id)))]
-      .filter(d => !forget || d.max > 1).slice(0, lines);
+    // Món cần ôn được gọi nhiều hơn. Món đã gọi rồi thì ít gặp lại, để vẫn gặp nhiều món.
+    dishes = draw(menu.filter(d => !forget || d.max > 1), lines, d => (1 + need(d)) * (used.has(d.id) ? need(d) ? .5 : .1 : 1));
     order = { pay, opener: pick(OPENERS), lines: dishes.map((dish, i) => ({ dish, n: 1 + Math.floor(Math.random() * dish.max), forgot: forget && i === lines - 1 })) };
     if (change) { // đổi một món đã nói đủ số lượng sang món khác
       const dish = pick(menu.filter(d => !dishes.includes(d)));
@@ -122,6 +121,41 @@ function makeOrder({ lines, forget, change, pay }, used, menu) {
   } while (totalOf(order) > 99 || order.change && totalOf(changed(order)) > 99);
   dishes.forEach(d => used.add(d.id));
   return order;
+}
+
+// ---------- Nối với app flashcard ----------
+// Hai trang cùng địa chỉ nên dùng chung localStorage. Luôn đọc lại ngay trước khi ghi, và chỉ sửa đúng phần cần sửa.
+// Dạng dữ liệu xem ở đầu ../flashcard/app.js. App flashcard tự nhận thay đổi và đồng bộ lên tài khoản.
+const CARDS_KEY = 'hsk1-flashcard';
+function readCards() {
+  try { const s = JSON.parse(localStorage.getItem(CARDS_KEY)); return s && typeof s === 'object' ? s : null; } catch { return null; }
+}
+function writeCards(edit) {
+  const s = readCards() || {};
+  edit(s);
+  s.dirty = true;
+  try { localStorage.setItem(CARDS_KEY, JSON.stringify(s)); } catch {}
+}
+function today() {
+  const d = new Date();
+  return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+}
+// Mức cần ôn của một món: hay sai nặng nhất, rồi đến đánh dấu sao và đến hạn ôn. 0 là không cần ưu tiên.
+function needOf(dish, s) {
+  if (!s) return 0;
+  const m = s.miss?.[dish.zh], c = s.cards?.[dish.zh];
+  return Math.min(typeof m === 'number' ? m : m?.n || 0, 3) * 2 + (s.stars?.[dish.zh] > 0 ? 2 : 0) + (c && c.due <= today() ? 2 : 0);
+}
+const isStarred = dish => readCards()?.stars?.[dish.zh] > 0;
+// Rút n món theo trọng số, không lặp
+function draw(dishes, n, weight) {
+  const left = [...dishes], out = [];
+  while (out.length < n && left.length) {
+    let r = Math.random() * left.reduce((sum, d) => sum + weight(d), 0), i = 0;
+    while (i < left.length - 1 && (r -= weight(left[i])) >= 0) i++;
+    out.push(...left.splice(i, 1));
+  }
+  return out;
 }
 
 // ---------- Âm thanh ----------
@@ -173,8 +207,9 @@ function startGame() {
   saved.art = $('optArt').checked;
   keep();
   const used = new Set();
-  const menu = day.menu ? day.menu.map(dishOf) : shuffle(DISHES).slice(0, 10);
-  G = { i: 0, money: 0, day, menu, orders: day.guests.map(p => makeOrder(p, used, menu)), log: [] };
+  const cards = readCards(), need = d => needOf(d, cards);
+  const menu = day.menu ? day.menu.map(dishOf) : draw(DISHES, 10, d => 1 + need(d));
+  G = { i: 0, money: 0, day, menu, orders: day.guests.map(p => makeOrder(p, used, menu, need)), log: [], wrong: new Set() };
   // iPhone chỉ cho phát tiếng nếu lần đầu được gọi ngay trong lúc chạm
   if (synth) synth.speak(new SpeechSynthesisUtterance(''));
   screen('play');
@@ -250,6 +285,7 @@ function serve() {
   const wrongCount = !wrongDish && lines.some(l => G.tray.get(l.dish.id) !== l.n);
   if (!wrongDish && !wrongCount) return askBill();
   G.misses++;
+  lines.filter(l => !G.tray.has(l.dish.id)).forEach(l => G.wrong.add(l.dish));
   lose();
   // Sai hai lần thì hiện chữ để không bị kẹt
   say(orderSpeech(G.order, true, [W.no]), G.misses > 1 ? 2 : saved.text ? 1 : 0);
@@ -300,11 +336,14 @@ function pay(n) {
   G.money += total;
   $('money').innerHTML = `Thu ${G.money} ${zh('块')}`;
   G.log.push({ order: G.order, hearts: G.hearts });
+  // Mỗi món tính là một lượt học trong ngày. Không đổi lịch ôn, giống các trò trong app flashcard.
+  if (readCards()) writeCards(s => { s.log = { ...s.log, [today()]: (s.log?.[today()] || 0) + G.order.lines.length }; });
   say({ ...join([W.thanks, W.bye]), vi: 'Cảm ơn! Tạm biệt!' }, 2);
   $('tools').innerHTML = '';
   $('panel').innerHTML = `<div class="paid" role="status"><p class="big">+${total} ${zh('块')}</p><p>${G.hearts >= 4 ? 'Khách rất hài lòng.' : G.hearts >= 2 ? 'Khách khá hài lòng.' : 'Lần sau nghe kỹ hơn nhé.'}</p>
     <button class="btn go" data-do="next">${G.i + 1 < GUEST_COUNT ? 'Đón khách tiếp theo' : 'Đóng cửa, xem kết quả'}</button></div>`;
 }
+const starButton = d => { const on = isStarred(d); return `<button class="btn" data-star="${d.id}" aria-pressed="${on}" aria-label="Đánh dấu sao ${d.py}">${on ? '★ Đã đánh dấu' : '☆ Đánh dấu'}</button>`; };
 function next() {
   hush();
   if (++G.i < GUEST_COUNT) return nextGuest();
@@ -317,6 +356,9 @@ function next() {
     ${open && old < PASS ? `<p class="unlock">Đã mở ngày ${day + 2}: <b>${DAYS[day + 1].name}</b></p>` : more && !open ? `<p class="unlock">Cần ${PASS} tim để mở ngày ${day + 2}.</p>` : ''}
     ${open ? `<button class="btn go" data-do="tomorrow">Sang ngày ${day + 2}</button>` : ''}
     <div class="row"><button class="btn${open ? '' : ' go'}" data-do="replay">Chơi lại ngày ${day + 1}</button><button class="btn" data-do="home">Chọn ngày khác</button></div>
+    ${G.wrong.size ? `<h2>Món cần ôn lại</h2><p class="small">Đánh dấu sao để ôn trong app flashcard, ở phạm vi "Từ đánh dấu sao".</p>
+    <ul class="log">${[...G.wrong].map(d => `<li><div><p class="zh" lang="zh-CN">${d.zh}</p><p class="py">${d.py}</p><p class="vi">${d.vi}</p></div>${starButton(d)}</li>`).join('')}</ul>` : ''}
+    <p><a href="../flashcard/">Mở app flashcard</a></p>
     <h2>Các câu khách đã gọi</h2>
     <ul class="log">${G.log.map((l, i) => { const s = orderSpeech(l.order, true); return `<li><div><p class="zh" lang="zh-CN">${s.zh}</p><p class="py">${s.py}</p><p class="vi">${s.vi}</p><p class="mood" role="img" aria-label="Hài lòng ${l.hearts}/${HEARTS}">${'♥'.repeat(l.hearts)}${'♡'.repeat(HEARTS - l.hearts)}</p></div><button class="btn" data-hear="${i}" aria-label="Nghe câu ${i + 1}">Nghe</button></li>`; }).join('')}</ul>`;
   screen('end');
@@ -340,6 +382,9 @@ function drawDays() {
   $('fresh').hidden = !fresh.length;
   $('freshTitle').textContent = saved.day ? `${fresh.length} món mới hôm nay, chạm để nghe` : 'Món hôm nay, chạm để nghe';
   $('freshList').innerHTML = fresh.map(d => `<button data-taste="${d.id}">${DISH_ART[d.id]}<span class="zh" lang="zh-CN">${d.zh}</span><small>${d.py}</small><small>${d.vi}</small></button>`).join('');
+  // Món trong ngày mà người học cần ôn, lấy từ app flashcard
+  const cards = readCards(), weak = (DAYS[saved.day].menu?.map(dishOf) || DISHES).filter(d => needOf(d, cards)).sort((a, b) => needOf(b, cards) - needOf(a, cards));
+  $('weak').innerHTML = weak.length ? `Khách sẽ gọi nhiều hơn các món bạn cần ôn trong flashcard: ${weak.slice(0, 6).map(d => zh(d.zh)).join(', ')}${weak.length > 6 ? '…' : ''}` : '';
   $('open').textContent = `Mở cửa ngày ${saved.day + 1}`;
   $('lockNote').textContent = locked < 0 ? '' : `Đạt ${PASS}/${MAX} tim ở ngày ${locked} để mở ngày ${locked + 1}.`;
 }
@@ -358,6 +403,12 @@ document.addEventListener('click', e => {
   if (d.day) { saved.day = +d.day; keep(); return drawDays(); }
   if (d.taste) { const x = dishOf(d.taste); return speak(join([...amount(x, 1), x])); }
   if (!G) return;
+  if (d.star) {
+    const x = dishOf(d.star), on = !isStarred(x);
+    writeCards(s => { s.stars = { ...s.stars, [x.zh]: on ? Date.now() : -Date.now() }; }); // số âm là lúc bỏ dấu
+    b.outerHTML = starButton(x);
+    return $('end').querySelector(`[data-star="${x.id}"]`).focus();
+  }
   if (d.do) ACTIONS[d.do]();
   else if (d.add) {
     const n = (G.tray.get(d.add) || 0) + 1;
@@ -386,6 +437,8 @@ setInterval(() => {
   if (++G.waited % G.day.wait === 0 && G.hearts > 1) lose();
 }, 1000);
 
+// Quay lại từ app flashcard thì cập nhật danh sách món cần ôn
+addEventListener('pageshow', () => { if (!$('start').hidden) drawDays(); });
 saved.days ||= {};
 saved.day = DAYS[saved.day] && unlocked(saved.day) ? saved.day : 0;
 $('optText').checked = !!saved.text;

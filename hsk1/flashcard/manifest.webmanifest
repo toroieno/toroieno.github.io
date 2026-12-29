@@ -4,7 +4,7 @@
   "description": "Học từ vựng tiếng Trung HSK 1, 2, 3 theo chuẩn HSK 3.0",
   "lang": "vi",
   "start_url": "./",
-  "scope": "./",
+  "scope": "../",
   "display": "standalone",
   "background_color": "#e9efeb",
   "theme_color": "#1f6b4f",

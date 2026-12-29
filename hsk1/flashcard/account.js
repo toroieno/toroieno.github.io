@@ -267,6 +267,8 @@ function initAccount() {
     if (store.uid) loadFirebase().catch(() => {});
     renderAccount();
   });
+  // Quay lại bằng nút Back: trang được lấy từ bộ nhớ với tiến độ cũ, có thể ghi đè phần trò Quán ăn nhỏ vừa lưu, nên tải lại
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   if (store.uid) loadFirebase().catch(renderAccount);
   renderAccount();
 }

@@ -41,6 +41,9 @@ a { color: var(--paper); }
 .fresh .zh { font-size: 1.35rem; }
 .fresh small { color: var(--soft); }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+#weak:empty { display: none; }
+#weak .zh { font-size: 1.2rem; color: var(--paper); }
+.log .btn { flex: none; }
 .unlock { padding: 10px 14px; border: 1px solid var(--paper); border-radius: 10px; color: var(--paper); }
 h1 { font-size: 1.8rem; line-height: 1.2; }
 h2 { font-size: 1.15rem; }
