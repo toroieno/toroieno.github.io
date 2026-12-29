@@ -34,7 +34,14 @@ const token = await accessToken();
 const API = `${FIRESTORE_URL || 'https://firestore.googleapis.com'}/v1/`;
 async function firestore(path, options = {}) {
   const r = await fetch(API + path, { ...options, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } });
-  if (!r.ok && !(r.status === 404 && options.method)) throw new Error(`Firestore ${options.method || 'GET'}: ${r.status}`);
+  if (!r.ok && !(r.status === 404 && options.method)) {
+    // Chỉ in mã lỗi của Google, không in cả câu vì có thể chứa mã dự án
+    const { error } = await r.json().catch(() => ({}));
+    const reason = error?.details?.find(x => x.reason)?.reason;
+    const hint = r.status !== 403 ? '' : reason === 'SERVICE_DISABLED' ? '. Dự án trong FIREBASE_SERVICE_ACCOUNT chưa bật Firestore, kiểm tra có đúng dự án không'
+      : '. Tài khoản trong FIREBASE_SERVICE_ACCOUNT chưa có quyền, thêm vai trò Cloud Datastore User trong Google Cloud IAM';
+    throw new Error(`Firestore ${options.method || 'GET'}: ${[r.status, error?.status, reason].filter(Boolean).join(' ')}${hint}`);
+  }
   return r.json();
 }
 async function* devices() {
