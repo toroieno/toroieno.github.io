@@ -61,9 +61,43 @@ const FOES = {
     fill('M42 34c0-14 9-24 23-24s23 9 22 21c0 6-3 9-5 11l1 11c-6 4-17 5-24 2l-2-7c-9-1-15-6-15-14z', '#f4ead2') + `<ellipse cx="72" cy="31" rx="6" ry="6.500" fill="${INK}"/><circle cx="73" cy="31" r="2" fill="${RED}"/><ellipse cx="57" cy="32" rx="4" ry="5" fill="${INK}"/><path d="M83 38l3 4h-5zM64 48v7M70 48v8M76 47v7" stroke="${INK}" stroke-width="2"/>` +
     `<g class="arm"><path d="M64 66l16 14 16-2" fill="none" stroke="#f4ead2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 78l10-6M96 78l12 0M96 78l9 6" stroke="#f4ead2" stroke-width="3" stroke-linecap="round"/></g>`)
 };
-// Núi và cây hai bên màn
-const SCENERY = `<svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <path d="M0 200v-62c22-30 40-52 58-54 14 2 22 26 38 30 18-22 34-46 52-48 22 4 34 44 58 52 20-16 36-40 56-40 22 2 34 34 52 40 24-18 52-40 86-34v116z" fill="#a8641f" opacity=".28"/>
-  <path d="M0 200v-26c60-14 120-6 200-8s140-8 200 4v30z" fill="#4a2413" opacity=".75"/>
-  <g fill="none" stroke="#4a2413" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M16 178c4-30-6-50 6-86M20 128c-8-8-14-10-22-10M20 112c8-8 16-10 24-8"/></g>
-  <g fill="#4a2413" opacity=".8"><path d="M-10 118c4-12 18-14 26-4-8 6-18 8-26 4zM36 106c2-12 16-16 26-8-6 8-18 12-26 8zM6 92c0-14 14-22 28-16-2 12-16 20-28 16z"/></g></svg>`;
+// ---------- Hỏa Diệm Sơn ----------
+const FAN = fill('M92 92l8-14 5 3-8 14z', '#5b351c') + fill('M100 80C84 60 88 26 116 10c22 20 20 52 2 72-6 4-12 4-18-2z', '#2f7d4f') + cut('M106 80c0-24 4-46 10-64M104 62l-10-10M106 48l-10-12M109 60l12-8M112 44l11-9', 1.4);
+const CLUB = `<path d="M66 128L118 44" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>${cut('M74 115l5 3M80 105l5 3M104 66l5 3M110 56l5 3', 1.5)}`;
+Object.assign(FOES, {
+  flame: puppet(torso('#8c2318', GOLD) + fill('M40 44C30 26 44 18 42 2c12 6 14 14 14 20C58 8 68 2 68-14c14 12 12 24 10 32 6-4 8-8 9-14 10 14 8 28 2 40-4 10-14 16-25 15-12 0-21-6-24-15z', '#e0561b') + fill('M50 44c-4-10 4-14 4-22 8 6 8 10 8 14 4-4 6-8 6-14 8 8 8 14 6 20 4-1 6-3 7-6 4 8 2 14-2 18-6 6-24 6-29-10z', '#f2a52c') +
+    eye(72, 40, RED) + eye(58, 40, RED) + cut('M58 50c5 4 12 4 17 0') + arm('#8c2318', '#e0561b', FORK)),
+  ox: puppet(torso('#5a3a20', RED) + fill('M46 24C30 24 24 12 28-2c6 10 14 12 26 14zM74 16c8-4 12-12 10-22 10 10 10 24-2 32z', '#ead9b5') + fill('M42 34c0-14 10-22 23-22 12 0 20 7 21 16l12 12c4 6 0 14-8 14l-10 1c-6 5-14 6-21 4-10-2-17-12-17-25z', '#7a4a2a') + fill('M42 30l-14-2c2 8 8 12 15 11z', '#7a4a2a') +
+    fill('M84 38l12 4c3 5 0 10-6 10l-10 0z', '#d9a57c') + eye(72, 30, RED) + `<circle cx="92" cy="45" r="1.800" fill="${INK}"/><path d="M90 50a5 5 0 1 0 8 0" fill="none" stroke="#e8b02e" stroke-width="2.200"/>` + cut('M48 20c6-4 16-6 26-4', 1.3) + arm('#5a3a20', '#7a4a2a', BLADE)),
+  carp: puppet(fill('M36 84C22 78 12 84 4 74c0 14 0 24-4 36 14-4 26-2 38-8z', '#2b6f8a') + cut('M6 84c8 6 18 6 28 4M6 100c8-4 18-4 28-4', 1.3) + torso('#24566e', GOLD) +
+    fill('M52 16C46 6 50-6 60-10c10 6 18 14 20 26z', RED) + cut('M58-4l4 16M66 0l4 12', 1.3) + fill('M42 38c0-16 12-26 26-25 12 1 20 8 26 18 3 5 2 8-3 9l5 5c-6 8-18 14-30 13-14 0-24-8-24-20z', '#2f86a3') + eye(74, 29, INK) + cut('M52 26c5 6 5 18 0 26M58 24c5 8 5 18 0 28', 1.3) + cut('M80 44l12-3') +
+    `<path d="M88 46c6 4 8 10 6 16M84 48c2 6 2 10-2 14" fill="none" stroke="${RED}" stroke-width="2" stroke-linecap="round"/>` + arm('#24566e', '#2f86a3', FORK)),
+  fox: puppet(fill('M40 104C18 112 0 98-4 74c10 8 14 6 18-2 4 12 14 18 28 16z', '#e6ded0') + fill('M-4 74c10 8 14 6 18-2 2 6 4 9 8 12-8 6-18 6-23 2z', '#c65a22') + torso('#7d3f7a', JADE, '#4b2a5c') +
+    fill('M44 22L42-6l18 14zM68 10L84-8l2 28z', '#c65a22') + fill('M47 14l0-12 8 7zM74 9l7-9 1 14z', INK) + fill('M42 44c-4-20 6-34 23-34 12 0 20 8 21 18l14 10c1 4-2 6-6 6l-12 4c-4 8-10 12-18 11-10 0-20-4-22-15z', '#c65a22') + fill('M66 40c8 0 18-4 26-8l8 6c1 4-2 6-6 6l-12 4c-4 8-10 12-18 11 2-6 2-12 2-19z', '#f3e8d6') +
+    eye(75, 28, RED) + `<circle cx="99" cy="38" r="2.500" fill="${INK}"/><circle cx="54" cy="12" r="4" fill="${RED}"/><circle cx="62" cy="9" r="3" fill="#e8b02e"/>` + arm('#7d3f7a', '#c65a22', BLADE)),
+  princess: puppet(torso('#1f6b57', '#e8b02e', '#144536') + fill('M44 18c-4-12 6-24 18-24s20 10 16 22z', INK) + fill('M42 46c-4-22 8-34 22-34s22 12 18 24c-10-2-18-6-22-10-4 8-2 26-6 34-6-2-10-8-12-14z', INK) + fill('M58 28c10-4 22 0 23 10l4 5-4 2c-1 8-8 12-16 10-8-1-11-20-7-27z', '#e8b48c') + eye(73, 36) + fill('M65 32c4-4 9-3 13 0l1-3c-5-3-11-2-14 3z', INK) + `<circle cx="77" cy="46" r="2.500" fill="${RED}"/>` +
+    fill('M42 14l6-14 6 9 6-15 6 13 9-8 2 15c-10-5-24-5-35 0z', '#e8b02e') + cut('M48 9c8-4 18-4 26-1', 1.3) + arm('#1f6b57', '#e8b48c', FAN)),
+  // Ngưu Ma Vương: hình người, hóa gấu, rồi hiện nguyên hình là trâu trắng
+  bullking: puppet(fill('M44 60C26 74 20 104 16 132c14 6 24 2 34-6z', RED) + torso('#3a3f52', '#e8b02e') + cut('M44 72c4 4 8 4 12 0M64 72c4 4 8 4 12 0M42 80c4 4 8 4 12 0M66 80c4 4 8 4 12 0', 1.3) +
+    fill('M46 22C22 26 10 10 14-12c8 16 20 18 38 18zM72 12c14-2 24-12 24-28 14 18 8 40-14 44z', '#f0e2c0') + fill('M42 36c-2-16 10-26 24-26 12 0 21 7 22 17l12 12c4 6 0 14-8 14l-10 2c-6 5-14 6-22 4-10-2-17-12-18-23z', '#4a2a1c') + fill('M85 38l12 4c3 5 0 10-6 10l-10 1z', '#b87a55') + eye(73, 30, RED) + fill('M64 24l16 3-1-5c-5-2-10-2-15 2z', INK) +
+    fill('M44 22c8-12 30-14 41-2l-2 5c-11-7-27-7-37 2z', '#e8b02e') + `<circle cx="66" cy="13" r="4" fill="${RED}"/><path d="M91 50a5 5 0 1 0 8 0" fill="none" stroke="#e8b02e" stroke-width="2.500"/>` + arm('#3a3f52', '#4a2a1c', CLUB)),
+  bear: puppet(torso('#4a2f1c', INK, '#3a2415') + `<circle cx="46" cy="14" r="9" fill="#3a2415"/><circle cx="46" cy="14" r="4" fill="#8a5a32"/><circle cx="76" cy="10" r="8" fill="#3a2415"/>` + fill('M38 38c-2-18 10-29 27-29 14 0 23 9 24 19 8 1 12 6 11 12-2 6-8 7-13 7-5 9-14 12-24 11-14-1-23-8-25-20z', '#4a2f1c') + fill('M80 32c8-3 19 0 19 8-1 7-10 8-18 7z', '#a8743f') + fill('M92 30c5 0 9 3 8 7l-8 0z', INK) + eye(74, 27, RED) + fill('M80 45l2 7 3-7zM88 45l2 6 3-7z', L) + cut('M46 30l-5 5M50 40l-6 6M52 50l-5 5') +
+    arm('#4a2f1c', '#3a2415', `<path d="M96 80l12-8M98 85l14-2M97 90l12 5" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`)),
+  bull: puppet(fill('M12 82C-6 84-12 104-8 126l6 2c0-18 4-30 16-34z', '#d9c9a8') + `<g>${fill('M6 80c8-18 36-26 62-20 10-14 28-18 40-8l20 24c5 8 0 16-9 16l-16 2c-4 12-10 18-18 20l2 36H72l-4-32c-12 3-24 3-34 0l-3 32H16l-1-42C6 100 2 90 6 80z', '#f4ead2')}${fill('M16 142h15v7H14zM72 142h15v7H70z', INK)}
+    ${fill('M88 54C70 40 70 14 90-2c-4 18 2 32 18 44zM106 48c-2-18 8-34 26-40-6 14-6 26-4 44z', '#c8871a')}${fill('M116 74l14 4c3 6 0 12-7 12l-10 1z', '#e0a58a')}${eye(106, 66, RED)}<path d="M122 90a5 5 0 1 0 9-1" fill="none" stroke="${RED}" stroke-width="2.500"/>
+    <path d="M20 86c10-8 24-10 36-6M24 98c12-6 26-6 38-2M76 74c4 8 4 18 0 26M84 70c4 8 5 20 1 30" fill="none" stroke="#a88a52" stroke-width="1.800" stroke-linecap="round"/></g>`)
+});
+
+// ---------- Cảnh ----------
+const scene = body => `<svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${body}</svg>`;
+const flame = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="flame" style="animation-delay:-${(x * 7 % 13) / 10}s"><path d="M0 0c-16-10-16-30-4-42-1 10 4 12 6 16 4-8 2-18-2-28 16 12 26 36 12 52-3 3-8 4-12 2z" fill="#d8401a"/><path d="M1-2c-9-6-8-18-2-24 1 6 4 7 5 10 3-3 3-7 2-11 8 8 11 18 4 25-3 2-6 2-9 0z" fill="#ffc24a"/></g></g>`;
+const SCENERY = {
+  tiger: scene(`<path d="M0 200v-62c22-30 40-52 58-54 14 2 22 26 38 30 18-22 34-46 52-48 22 4 34 44 58 52 20-16 36-40 56-40 22 2 34 34 52 40 24-18 52-40 86-34v116z" fill="#a8641f" opacity=".28"/>
+    <path d="M0 200v-26c60-14 120-6 200-8s140-8 200 4v30z" fill="#4a2413" opacity=".75"/>
+    <g fill="none" stroke="#4a2413" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M16 178c4-30-6-50 6-86M20 128c-8-8-14-10-22-10M20 112c8-8 16-10 24-8"/></g>
+    <g fill="#4a2413" opacity=".8"><path d="M-10 118c4-12 18-14 26-4-8 6-18 8-26 4zM36 106c2-12 16-16 26-8-6 8-18 12-26 8zM6 92c0-14 14-22 28-16-2 12-16 20-28 16z"/></g>`),
+  fire: scene(`<path d="M0 200v-80l34-46 22 26 38-62 34 54 26-30 40 62 32-52 30 34 44-70 36 60 24-26 40 48v82z" fill="#9c2c12" opacity=".4"/>
+    <g class="flames">${flame(94, 112, .7)}${flame(300, 116, .8)}${flame(154, 122, .6)}${flame(228, 118, .7)}${flame(34, 116, .6)}${flame(364, 114, .6)}</g>
+    <path d="M0 200v-26l50-6 40 6 60-8 50 6 60-6 60 8 80-6v32z" fill="#3d120a" opacity=".85"/>
+    <g class="flames">${flame(12, 178, .7)}${flame(190, 178, .5)}${flame(212, 180, .7)}${flame(388, 178, .7)}</g>`)
+};
