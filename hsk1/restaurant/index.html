@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quán ăn nhỏ: nghe gọi món tiếng Trung</title>
+<meta name="description" content="Trò chơi luyện nghe tiếng Trung: khách gọi món, bạn chọn đúng món, đúng số lượng rồi tính tiền.">
+<meta name="theme-color" content="#0f3a37">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="start">
+  <div class="sign zh" lang="zh-CN" aria-hidden="true"><span>小</span><span>饭</span><span>馆</span></div>
+  <h1>Quán ăn nhỏ</h1>
+  <p class="lead">Khách gọi món bằng tiếng Trung. Bạn nghe, bưng đúng món rồi tính tiền.</p>
+  <div class="days" id="days" role="group" aria-label="Chọn ngày"></div>
+  <p class="small" id="lockNote"></p>
+  <p id="dayNote" role="status"></p>
+  <section id="fresh"><h2 id="freshTitle"></h2><div class="fresh" id="freshList"></div></section>
+  <button class="btn go" id="open"></button>
+  <details><summary>Cách chơi</summary>
+  <ol class="how">
+    <li><b>Nghe khách gọi</b> rồi chạm vào món trên bảng. Chạm nhiều lần để thêm số lượng.</li>
+    <li><b>Khách quên nói số lượng?</b> Bấm "Hỏi lại" và chọn câu hỏi đúng.</li>
+    <li><b>Mang món ra</b>, cộng tiền và chọn số tiền bằng chữ Hán.</li>
+    <li><b>Mỗi khách có 5 tim.</b> Xem chữ, xem nghĩa, làm sai hoặc để khách chờ lâu thì mất tim.</li>
+  </ol>
+  </details>
+  <fieldset>
+    <legend>Mức trợ giúp</legend>
+    <label class="switch"><input type="checkbox" id="optText"><span>Luôn hiện chữ Hán và pinyin của câu gọi món</span></label>
+    <label class="switch"><input type="checkbox" id="optArt" checked><span>Hiện hình món ăn trên bảng</span></label>
+  </fieldset>
+  <p class="small">Một ván có 6 khách, khoảng 3 đến 5 phút. Hãy bật âm thanh.</p>
+  <p class="small"><a href="../../">Về trang chính</a></p>
+</main>
+
+<main id="play" hidden>
+  <header>
+    <button class="plain" id="quit">Thoát</button>
+    <span id="count"></span>
+    <span id="money"></span>
+  </header>
+  <section class="scene" aria-label="Khách hàng">
+    <div id="guest" aria-hidden="true"></div>
+    <div class="bubble" id="bubble" role="status"></div>
+    <div class="mood" id="mood" role="img"></div>
+    <div class="counter" aria-hidden="true"></div>
+  </section>
+  <div class="tools" id="tools"></div>
+  <section id="panel"></section>
+</main>
+
+<main id="end" hidden></main>
+<noscript><p class="lead">Trò chơi này cần bật JavaScript.</p></noscript>
+<script src="../flashcard/audio/index.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
