@@ -21,7 +21,10 @@
     <button data-view="rank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h5v7M9 20V6h6v14M15 20v-10h5v10M3 20h18"/></svg><span>Xếp hạng</span></button>
     <button data-view="stats-view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9M15 7h5v5"/></svg><span>Tiến độ</span></button>
   </nav>
-  <button class="link" id="openFeedback">Góp ý</button>
+  <div class="head-tools">
+    <button id="openSetup" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5M9 14.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5"/></svg>Cài đặt</button>
+    <button id="openFeedback" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>Góp ý</button>
+  </div>
 </header>
 <main>
   <section id="home">
@@ -34,6 +37,7 @@
         </div>
         <div id="heroWord" class="zh" lang="zh-CN" aria-hidden="true"></div>
       </div>
+      <button class="setup-line" id="setupLine" aria-haspopup="dialog" title="Đổi cài đặt"></button>
       <button class="btn" id="start"></button>
       <button class="btn" id="heroNext" hidden>Bắt đầu HSK 2</button>
       <button class="btn" id="heroPlay" hidden>Chơi một ván</button>
@@ -54,28 +58,6 @@
         <li><button id="openPush"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg></span>
           <span class="way-text"><b>Từ mới trên màn hình khóa</b><span class="muted" id="pushNote"></span></span></button></li>
       </ul>
-    </div>
-    <h3>Tùy chỉnh lượt học</h3>
-    <div class="fields">
-      <label>Từ cần học <select id="topic"></select></label>
-      <label>Cách học
-        <select id="mode">
-          <optgroup label="Lật thẻ">
-            <option value="zh">Xem chữ Hán, nhớ nghĩa</option>
-            <option value="vi">Xem nghĩa, nhớ chữ Hán</option>
-            <option value="audio">Nghe, nhớ từ</option>
-          </optgroup>
-          <optgroup label="Bài tập">
-            <option value="quiz">Trắc nghiệm</option>
-            <option value="pinyin">Gõ pinyin</option>
-            <option value="tone">Luyện thanh điệu</option>
-            <option value="write">Viết chữ Hán</option>
-          </optgroup>
-        </select>
-      </label>
-      <label>Số từ mới mỗi lượt
-        <select id="limit"><option>5</option><option>10</option><option>20</option><option>30</option></select>
-      </label>
     </div>
     <p class="muted">Từ đã nhớ sẽ quay lại sau 1, 2, 4, 7 rồi 15 ngày. Ôn tự do không làm thay đổi lịch này.</p>
     <p class="muted">Bộ từ theo đề cương HSK 3.0 (2025): HSK 1 có 300 từ, học thêm HSK 2 là khoảng 500 từ. Từ bạn đã học vẫn được giữ tiến độ.</p>
@@ -226,6 +208,15 @@
   </section>
 </main>
 
+<dialog id="setup" class="sheet" aria-labelledby="setupTitle">
+  <div class="setup-top"><h2 id="setupTitle" tabindex="-1" autofocus>Cài đặt lượt học</h2><button class="icon" id="setupClose" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="setupBody">
+    <label>Từ cần học <select id="topic"></select></label>
+    <div role="group" aria-labelledby="modeLabel"><h3 id="modeLabel">Cách học</h3><div id="modes"></div><p class="muted" id="modeNote" role="status"></p></div>
+    <div role="group" aria-labelledby="limitLabel"><h3 id="limitLabel">Số từ mới mỗi lượt</h3><div class="segments" id="limits"></div><p class="muted">Từ đến ngày ôn được cộng thêm vào.</p></div>
+  </div>
+  <div class="setup-foot"><p id="setupResult" role="status"></p><button class="btn primary" id="setupDone">Xong</button></div>
+</dialog>
 <dialog id="detail" class="sheet" aria-labelledby="detailWord">
   <div id="detailBody"></div>
   <div class="two">
@@ -327,6 +318,7 @@
 <script src="chars.js"></script>
 <script src="grammar.js"></script>
 <script src="detail.js"></script>
+<script src="setup.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

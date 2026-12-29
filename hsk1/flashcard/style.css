@@ -42,8 +42,6 @@ nav button[aria-current] { color: var(--ink); font-weight: 600; background: var(
 .bar i { background: var(--green); }
 .bar i + i { background: var(--grid); }
 .stats { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; font-variant-numeric: tabular-nums; }
-.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-.fields label { font-weight: 600; }
 select, input[type=search] {
   display: block; width: 100%; margin-top: 6px; padding: 11px 12px; min-height: 48px;
   background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-weight: 400;
@@ -237,7 +235,7 @@ button { touch-action: manipulation; }
 /* ---------- Khung trang ---------- */
 nav button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#openFeedback, #quit, #gameQuit { min-width: 44px; min-height: 44px; }
+#quit, #gameQuit { min-width: 44px; min-height: 44px; }
 summary { padding: 10px 0; cursor: pointer; }
 h3 { font-size: 1.1rem; }
 .tip { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
@@ -339,9 +337,9 @@ a { color: var(--green); }
 .radical-top { display: flex; align-items: center; gap: 14px; }
 .radical-top .emblem { flex: none; }
 /* Chỉ phần nội dung cuộn, thanh nút nằm ngoài vùng cuộn nên không bị kéo theo khi cuộn quá cuối */
-#radical[open], #detail[open] { display: flex; flex-direction: column; gap: 12px; overflow: hidden; max-height: calc(100dvh - 16px); }
-#radical[open] > *, #detail[open] > * { flex: none; }
-#radical #radicalWords, #detail #detailBody { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+#radical[open], #detail[open], #setup[open] { display: flex; flex-direction: column; gap: 12px; overflow: hidden; max-height: calc(100dvh - 16px); }
+#radical[open] > *, #detail[open] > *, #setup[open] > * { flex: none; }
+#radical #radicalWords, #detail #detailBody, #setup #setupBody { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 html:has(dialog[open]) { overflow: hidden; }
 #radical .two { margin: 0 -20px -20px; padding: 12px 20px 16px; background: var(--card); border-top: 1px solid var(--line); }
 #radical .two .btn { min-height: 48px; padding-inline: 8px; }
@@ -365,6 +363,45 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* Địa chỉ có #home, #list… thì trình duyệt tự cuộn tới mục đó khi mở app. Chừa khoảng trên để vẫn thấy đầu trang */
 main > section { scroll-margin-top: 100vh; }
+
+/* Nút Cài đặt và Góp ý trên đầu trang */
+.head-tools { display: flex; gap: 6px; }
+.head-tools button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: .9375rem; white-space: nowrap; }
+.head-tools .ico { width: 18px; height: 18px; }
+h1 { white-space: nowrap; }
+@media (max-width: 359px) { .head-tools button { padding: 0 9px; gap: 4px; font-size: .875rem; } header { gap: 6px; } h1 { font-size: 1rem; } }
+
+/* Dòng tóm tắt cài đặt trong khung xanh */
+.setup-line { display: flex; flex-wrap: wrap; min-height: 44px; align-items: center; margin: -8px 0; padding: 4px 0; border: 0; background: none; color: #fff; font-weight: 600; text-align: left; }
+.setup-line span:not(:last-child)::after { content: "·"; margin: 0 8px; color: var(--hero-soft); }
+
+/* Bảng cài đặt: trượt từ dưới lên trên điện thoại, hộp giữa màn hình trên máy tính */
+#setup { width: min(520px, 100vw); max-width: none; padding: 16px 16px 0; }
+#setup[open] { gap: 8px; }
+.setup-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#setupBody { margin: 0 -16px; padding: 4px 16px 16px; }
+#setupBody > * + * { margin-top: 20px; }
+#setupBody > label { display: block; font-size: 1.1rem; }
+#setupBody select { font-size: 1rem; }
+#modes .muted { margin: 6px 0; font-size: .9375rem; }
+#modeNote, #limits + .muted { margin-top: 8px; font-size: .9375rem; }
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mode-grid button { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 50px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: none; text-align: left; line-height: 1.25; }
+.mode-grid.three-up { grid-template-columns: repeat(3, 1fr); }
+.three-up button { flex-direction: column; justify-content: center; gap: 4px; min-height: 64px; padding: 6px 4px; text-align: center; }
+.mode-grid .ico { color: var(--green); }
+.segments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.segments button { min-height: 48px; border: 1px solid var(--line); border-radius: 12px; background: none; }
+:is(.mode-grid, .segments) [aria-pressed=true] { border-color: var(--green); background: var(--green); color: var(--on-green); font-weight: 600; }
+.mode-grid [aria-pressed=true] .ico { color: inherit; }
+.setup-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.setup-foot .btn { flex: none; min-width: 110px; }
+@media (max-width: 599px) {
+  #setup { margin: auto 0 0; border-width: 1px 0 0; border-radius: 20px 20px 0 0; }
+  #setup[open] { max-height: 92dvh; animation: rise .22s ease-out; }
+}
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #setup[open] { animation: none; } }
 
 /* Các cách học khác ở trang chính */
 .ways { list-style: none; padding: 0; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
@@ -405,7 +442,7 @@ main > section { scroll-margin-top: 100vh; }
 .detail-main { text-align: center; }
 .detail-main > * + * { margin-top: 6px; }
 .detail-main h2 { font-weight: 500; }
-.detail-main h2:focus, #radicalName:focus { outline: none; }
+.detail-main h2:focus, #radicalName:focus, #setupTitle:focus { outline: none; }
 .detail-main .tools { margin-top: 16px; }
 .pattern { padding: 10px 12px; border-radius: 10px; background: var(--bg); font-weight: 600; }
 .sample { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }

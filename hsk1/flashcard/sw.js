@@ -6,7 +6,7 @@ importScripts('audio/index.js'); // AUDIO
 
 const CACHE = 'flashcard-hsk';
 const CORE = [
-  './', 'style.css', 'words.js', 'words2.js', 'audio/index.js', 'games.js', 'account.js', 'community.js', 'pwa.js', 'push.js', 'radicals.js', 'chars.js', 'grammar.js', 'detail.js', 'app.js',
+  './', 'style.css', 'words.js', 'words2.js', 'audio/index.js', 'games.js', 'account.js', 'community.js', 'pwa.js', 'push.js', 'radicals.js', 'chars.js', 'grammar.js', 'detail.js', 'setup.js', 'app.js',
   'vendor/hanzi-writer.min.js', 'vendor/strokes.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'
 ];
 

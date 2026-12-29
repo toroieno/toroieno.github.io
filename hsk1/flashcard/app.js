@@ -223,11 +223,11 @@ function topicOptions(mine) {
     `<optgroup label="Theo bộ thủ">${RADICALS.map(r => opt(`r:${r.char}`, `${r.char} ${r.name}`)).join('')}</optgroup>`;
 }
 function renderTopics() {
-  $('topic').innerHTML = $('gameTopic').innerHTML = topicOptions(true);
-  $('topic').value = $('gameTopic').value = store.topic;
+  $('gameTopic').innerHTML = topicOptions(true);
+  $('gameTopic').value = store.topic;
 }
 function renderHome() {
-  renderTopics();
+  renderSummary();
   const words = inTopic();
   const seen = words.filter(card);
   const known = seen.filter(w => card(w).level >= KNOWN).length;
@@ -245,7 +245,7 @@ function renderHome() {
   $('start').textContent = `Học ${due + fresh} từ`;
   $('start').hidden = !(due + fresh);
   // Mô tả của các cách học khác
-  $('freeNote').textContent = `${words.length} từ, không đổi lịch ôn`;
+  $('freeNote').textContent = `${scopeName(store.topic)}, ${words.length} từ`;
   $('radicalNote').textContent = `${RADICALS.length} bộ, nhớ mặt chữ theo nhóm`;
   renderPushNote();
   $('free').parentElement.hidden = !words.length;
@@ -701,10 +701,6 @@ if (store.topic in TOPICS_1) store.topic = `1:${store.topic}`;
 if (!['*all', '*star', '*hard', '*1', '*2'].includes(store.topic) && !WORDS.some(inScope(store.topic || '*'))) store.topic = '*1';
 $('listTopic').innerHTML = topicOptions(false);
 $('listTopic').onchange = $('listState').onchange = () => renderList();
-for (const id of ['topic', 'mode', 'limit']) {
-  if (id !== 'topic') $(id).value = store[id];
-  $(id).onchange = e => { store[id] = e.target.value; save(false); renderHome(); };
-}
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
 $('start').onclick = () => start(false);
 $('free').onclick = () => start(true);
@@ -794,5 +790,6 @@ initPwa();
 initPush();
 initRadicals();
 initDetail();
+initSetup();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();
