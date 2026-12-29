@@ -1,38 +1,6 @@
 // Các trò chơi ôn từ. File này chỉ khai báo, app.js gọi initGames() khi khởi động.
 // Trò chơi tính vào lịch học hằng ngày nhưng không thay đổi lịch ôn.
 
-// Các cách xếp khác cũng đúng, vì tiếng Trung cho phép đổi chỗ một số từ. Khóa là từ vựng của câu ví dụ.
-const ALT_ORDER = {
-  '上午': ['上午我学习'], '中午': ['我中午吃米饭'], '下午': ['我下午去商店'], '九': ['九点我睡觉'],
-  '回': ['六点我回家'], '来': ['明天他来'], '现在': ['现在他在学校'], '时候': ['什么时候你来'],
-  '早上': ['我早上喝咖啡'], '晚上': ['我们晚上看电影'], '去年': ['去年他来中国'], '就': ['现在我就去'], '牛奶': ['每天我喝牛奶'],
-  '每': ['每天我跑步'], '鸡蛋': ['我早上吃两个鸡蛋'], '上班': ['八点爸爸上班'], '开始': ['七点电影开始'], '穿': ['今天她穿红衣服'],
-  '起床': ['六点我起床'], '跑步': ['他早上去跑步'], '累': ['今天我很累'],
-  '今年': ['今年我二十岁'], '明年': ['明年我去中国'], '面包': ['早饭我吃面包'], '上课': ['八点我们上课'], '事': ['今天我有事'],
-  '睡': ['昨天我睡得很好'], '晚饭': ['六点我们吃晚饭'], '午饭': ['午饭你吃什么'], '下班': ['六点爸爸下班'], '星期日': ['星期日我休息'],
-  '星期天': ['星期天你做什么'], '一半': ['我吃了一半苹果'], '有些': ['我不认识有些字'], '包子': ['早上我吃包子'],
-  '出门': ['每天我八点出门', '每天八点我出门'], '开学': ['九月我们开学'], '还是': ['你喝水还是喝茶'], '回去': ['什么时候你回去'],
-  '小时候': ['小时候我住在北京'], '有时': ['有时我在家做饭'], '从小': ['从小她喜欢跳舞'],
-  '少': ['人今天很少'], '天气': ['天气今天很好'], '和': ['你和我']
-};
-
-// Tách câu ví dụ thành các mảnh, dựa vào khoảng trắng trong pinyin:
-// "我想喝水。" + "Wǒ xiǎng hē shuǐ." -> {tiles: ['我', '想', '喝', '水'], end: '。'}
-function splitSentence(w) {
-  const chars = [...w.ex], tiles = [];
-  const isMark = c => /[，。！？、]/.test(c || '');
-  for (const word of w.exPinyin.replace(/[.,!?]/g, '').split(/\s+/)) {
-    const syl = syllables(word);
-    let tile = chars.splice(0, syl.length).join('');
-    if (/r$/.test(syl.at(-1)?.text) && syl.at(-1).text !== 'er' && chars[0] === '儿') tile += chars.shift();
-    if (!tile || [...tile].some(isMark)) return null;
-    if (isMark(chars[0]) && chars.length > 1) tile += chars.shift();
-    tiles.push(tile);
-  }
-  const end = chars.join('');
-  return end.length > 1 || (end && !isMark(end)) ? null : { tiles, end };
-}
-
 // low: true nghĩa là điểm càng thấp càng tốt
 const GAMES = {
   daily:    { name: 'Ô chữ mỗi ngày', char: '今', desc: 'Mỗi ngày một từ hai chữ, đoán trong 6 lần', low: true, unit: 'lần đoán', play: playDaily, note: dailyNote },
@@ -61,7 +29,8 @@ function renderGames() {
   $('gameList').innerHTML = Object.entries(GAMES).map(([id, g]) => `<li><button data-game="${id}">
     <span class="emblem zh" aria-hidden="true">${g.char}</span><b>${g.name}</b><span class="muted">${g.desc}</span>
     ${g.note?.() ? `<span class="best">${g.note()}</span>` : store.best[id] === undefined ? '' : `<span class="best">Kỷ lục: ${scoreText(id, store.best[id])}</span>`}</button></li>`).join('') +
-    `<li><a href="../restaurant/"><span class="emblem zh" aria-hidden="true">饭</span><b>Quán ăn nhỏ</b><span class="muted">Nghe khách gọi món, bưng đúng món rồi tính tiền, 6 ngày khó dần</span></a></li>`;
+    `<li><a href="../restaurant/"><span class="emblem zh" aria-hidden="true">饭</span><b>Quán ăn nhỏ</b><span class="muted">Nghe khách gọi món, bưng đúng món rồi tính tiền, 6 ngày khó dần</span></a></li>
+    <li><a href="../journey/"><span class="emblem zh" aria-hidden="true">西</span><b>Tây Du Ký</b><span class="muted">Đánh yêu quái bằng nghĩa, thanh điệu và câu, ưu tiên từ bạn hay sai</span></a></li>`;
 }
 function startGame(id) {
   stopGame();
@@ -232,55 +201,6 @@ function playTruth() {
 }
 
 // ---------- 3. Xếp câu và nghe câu ----------
-// Các bản thu ghép thành câu ví dụ của từ. Thiếu một bản thu thì trả về null.
-function clipsOf(w) {
-  const name = list => list.map(s => s.text.replace('ü', 'v') + s.tone).join('');
-  const out = w.exPinyin.replace(/[.,!?]/g, '').split(/\s+/).flatMap(word => {
-    const syl = syllables(word);
-    return AUDIO.has(name(syl)) ? [name(syl)] : syl.map(s => name([s]));
-  });
-  return out.every(n => AUDIO.has(n)) ? out : null;
-}
-// Giọng tiếng Trung của máy. Mất mạng thì bỏ qua các giọng phải đọc qua mạng.
-const zhVoice = () => {
-  const list = (synth?.getVoices() || []).filter(v => /^(zh|cmn)/i.test(v.lang) && (navigator.onLine || v.localService));
-  return list.find(v => /CN|Hans/i.test(v.lang)) || list[0];
-};
-async function playClips(names, slow) {
-  const mine = turn;
-  for (const n of names) {
-    sound.src = `audio/${n}.mp3`;
-    sound.playbackRate = slow ? .9 : 1.2;
-    try { await sound.play(); } catch (e) { if (e.name === 'NotAllowedError' || mine !== turn) return; continue; }
-    // Cuối mỗi bản thu có khoảng lặng, bỏ 0,2 giây để câu liền hơn
-    await new Promise(done => setTimeout(done, ((sound.duration || 1.2) - .2) / sound.playbackRate * 1000 + (slow ? 250 : 0)));
-    if (mine !== turn) return;
-  }
-}
-function saySentence(w, slow = false) {
-  stopSound();
-  const mine = turn, voice = zhVoice(), clips = clipsOf(w);
-  if (!voice) return clips ? playClips(clips, slow) : speak(w.ex);
-  const u = new SpeechSynthesisUtterance(w.ex);
-  u.lang = voice.lang;
-  u.voice = voice;
-  u.rate = slow ? .5 : .85;
-  u.onerror = e => { if (clips && mine === turn && !['interrupted', 'canceled'].includes(e.error)) playClips(clips, slow); };
-  synth.speak(u);
-}
-// Từ gây nhiễu cho trò nghe: khác âm với mọi từ trong câu
-function extraTiles(w, s, n, words) {
-  const taken = new Set(w.exPinyin.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/)), out = [];
-  for (const x of [...shuffle(words), ...shuffle(WORDS.filter(x => x.level === w.level))]) {
-    if (out.length === n) break;
-    const sound = x.pinyin.toLowerCase();
-    if ([...x.hanzi].length > 2 || w.ex.includes(x.hanzi) || taken.has(sound) || taken.has(sound.replace(/ /g, ''))) continue;
-    taken.add(sound);
-    out.push(x.hanzi);
-  }
-  return out;
-}
-
 function playSentence() { playOrder(false); }
 function playHear() { playOrder(true); }
 // hear: nghe câu rồi xếp lại, có thêm 2 từ gây nhiễu. Không thì xem nghĩa rồi xếp.

@@ -6,6 +6,7 @@ Tổng hợp các dự án cá nhân, chạy trên GitHub Pages: <https://toroie
 |---|---|---|
 | `hsk1/flashcard` | Học từ vựng HSK 1, 2, 3 (chuẩn HSK 3.0) bằng thẻ, bài tập và trò chơi | [Mở](https://toroieno.github.io/hsk1/flashcard/) |
 | `hsk1/restaurant` | Trò chơi luyện nghe: khách gọi món bằng tiếng Trung, bạn mang món và tính tiền, 6 ngày khó dần. Dùng chung bản thu âm với `hsk1/flashcard` | [Mở](https://toroieno.github.io/hsk1/restaurant/) |
+| `hsk1/journey` | Bản thử trò nhập vai: Ngộ Không đánh yêu quái bằng nghĩa, thanh điệu và câu. Dùng từ vựng và bản thu của `hsk1/flashcard` | [Mở](https://toroieno.github.io/hsk1/journey/) |
 | `hsk1/exam/tiengtrungnhatanh` | Bài luyện HSK 1 (3.0), 15 bài. [Nguồn và ghi chú](hsk1/exam/tiengtrungnhatanh/README.md) | [Mở](https://toroieno.github.io/hsk1/exam/tiengtrungnhatanh/) |
 | `wedding/bau-kieu` | Trang cưới Báu & Kiều | [Mở](https://toroieno.github.io/wedding/bau-kieu/) |
 
@@ -41,7 +42,8 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 - **Cách dùng (ngữ pháp):** sửa trong `grammar.js`, mỗi từ một dòng. Từ nào không có dòng thì trang chi tiết tự bỏ phần này.
 - Thêm từ có chữ Hán mới thì thêm một dòng cho chữ đó vào `chars.js`.
 - **Tiến độ:** lưu trong trình duyệt. Nếu đăng nhập thì đồng bộ qua Firebase, quy tắc truy cập nằm trong `firestore.rules`.
-- **Dùng khi mất mạng:** do `sw.js` xử lý. Thêm file mới vào app thì thêm tên file vào danh sách `CORE`. Trò Quán ăn nhỏ có `restaurant/sw.js` riêng, dùng chung phần lưu file `sw-cache.js`.
+- **Dùng khi mất mạng:** do `sw.js` xử lý. Thêm file mới vào app thì thêm tên file vào danh sách `CORE`. Hai trò `restaurant` và `journey` có `sw.js` riêng, dùng chung phần lưu file `sw-cache.js`.
+- **Mã dùng chung:** `lang.js` (từ vựng, pinyin, âm thanh, tách câu) dùng cho flashcard và `journey`. `link.js` giúp hai trò đọc và ghi dữ liệu học của flashcard.
 - **Từ trên màn hình khóa:** `push.js` đăng ký nhận thông báo, `push/send.mjs` gửi theo giờ. Xem phần bên dưới.
 
 ### Cài đặt gửi thông báo

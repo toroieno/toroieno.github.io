@@ -22,6 +22,7 @@ function initPwa() {
   navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
   navigator.serviceWorker.ready.then(r => {
     if (!navigator.connection?.saveData) r.active.postMessage('audio'); // người dùng bật tiết kiệm dữ liệu thì không tải trước
-    navigator.serviceWorker.register('../restaurant/sw.js').catch(e => console.warn('SW', e)); // lưu sẵn trò Quán ăn nhỏ
+    // Lưu sẵn các trò chơi ở thư mục riêng
+    for (const game of ['restaurant', 'journey']) navigator.serviceWorker.register(`../${game}/sw.js`).catch(e => console.warn('SW', e));
   });
 }

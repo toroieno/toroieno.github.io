@@ -1,14 +1,4 @@
 const $ = id => document.getElementById(id);
-// Gộp dữ liệu của words.js (HSK 1), words2.js (HSK 2, từ chuẩn cũ) và words3.js (HSK 3). Cấp 9 là từ không còn trong chuẩn mới
-const LEVELS = { 1: TOPICS_1, 2: TOPICS_2, 3: TOPICS_3, 9: TOPICS_OLD };
-const WORDS = Object.entries(LEVELS).flatMap(([level, topics]) => Object.entries(topics).flatMap(([topic, text]) =>
-  text.trim().split('\n').map(line => {
-    const [hanzi, pinyin, meaning, ex, exPinyin, exMeaning] = line.trim().split('|');
-    const senses = meaning.replace(/\(.*?\)/g, '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
-    return { hanzi, pinyin, meaning, senses, ex, exPinyin, exMeaning, topic, level: +level };
-  })));
-// Hai từ có chung một nghĩa (那里/那儿, 学/学习) thì không được cùng làm đáp án
-const sameSense = (a, b) => a.senses.some(s => b.senses.includes(s));
 const KEY = 'hsk1-flashcard';
 const DAYS = [0, 1, 2, 4, 7, 15]; // số ngày chờ theo cấp nhớ 0..5
 const KNOWN = 4;                  // từ cấp này trở lên coi là đã thuộc
@@ -44,65 +34,7 @@ function note(text) {
   clearTimeout(note.timer);
   note.timer = setTimeout(() => $('note').hidden = true, 5000);
 }
-function shuffle(a) {
-  a = [...a];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-const byHanzi = new Map(WORDS.map(w => [w.hanzi, w]));
-
-const synth = window.speechSynthesis;
-synth?.getVoices(); // kích hoạt tải danh sách giọng
-function speak(text) {
-  if (!synth) return note('Trình duyệt này không hỗ trợ phát âm.');
-  const voices = synth.getVoices();
-  const zh = voices.filter(v => /^(zh|cmn)/i.test(v.lang));
-  if (voices.length && !zh.length) return note('Máy chưa có giọng đọc tiếng Trung. Hãy cài thêm giọng này trong cài đặt hệ thống.');
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'zh-CN';
-  u.rate = 0.8;
-  const voice = zh.find(v => /CN|Hans/i.test(v.lang)) || zh[0];
-  if (voice) u.voice = voice;
-  synth.cancel();
-  synth.speak(u);
-}
-
-// Phát âm một từ: dùng bản thu giọng người nếu có, không thì dùng giọng đọc của máy
-const sound = new Audio();
-const audioName = w => syllables(w.pinyin).map(s => s.text.replace('ü', 'v') + s.tone).join('');
-const hasAudio = w => AUDIO.has(audioName(w));
-let turn = 0; // tăng mỗi lần dừng, để chuỗi bản thu đang phát tự ngừng
-function stopSound() {
-  turn++;
-  synth?.cancel();
-  sound.pause();
-}
-function sayWord(w) {
-  stopSound();
-  if (!hasAudio(w)) return speak(w.hanzi);
-  sound.src = `audio/${audioName(w)}.mp3`;
-  sound.play().catch(e => {
-    // AbortError: đã chuyển sang từ khác. NotAllowedError: trình duyệt chặn tự phát, bấm nút nghe là được.
-    if (!['AbortError', 'NotAllowedError'].includes(e.name)) speak(w.hanzi);
-  });
-}
-
 // ---------- Pinyin ----------
-const TONE_OF = { '\u0304': 1, '\u0301': 2, '\u030c': 3, '\u0300': 4 };
-const SYLLABLE = /(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|ai|ei|ao|ou|an|en|in|un|ia|ie|iu|ua|ue|ui|uo|er|a|e|i|o|u)r?(?![aeiou])/g;
-// "xièxie" -> [{text: 'xie', tone: 4}, {text: 'xie', tone: 5}], thanh 5 là thanh nhẹ
-function syllables(pinyin) {
-  return pinyin.toLowerCase().normalize('NFC').split(/[\s']+/).flatMap(part =>
-    [...plain(part).matchAll(SYLLABLE)].map(m => {
-      const marked = part.slice(m.index, m.index + m[0].length);
-      const tone = [...marked.normalize('NFD')].map(c => TONE_OF[c]).find(Boolean) || 5;
-      return { text: marked.normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g, '').normalize('NFC'), tone };
-    }));
-}
 // Nhận cả "xièxie", "xie4xie" và "xiexie"; ü gõ là v hoặc u
 function checkPinyin(typed, pinyin) {
   const letters = s => plain(s).replace(/v/g, 'u').replace(/[^a-z]/g, '');

@@ -1,5 +1,5 @@
-// Phần lưu file dùng chung cho service worker của flashcard và của quán ăn (../restaurant/sw.js).
-// Hai bên chung một kho nên âm thanh chỉ tải một lần.
+// Phần lưu file dùng chung cho service worker của flashcard và của các trò chơi (../restaurant/sw.js, ../journey/sw.js).
+// Tất cả chung một kho nên âm thanh chỉ tải một lần.
 const CACHE = 'flashcard-hsk';
 const save = files => caches.open(CACHE).then(c => c.addAll(files.map(u => new Request(u, { cache: 'reload' }))));
 // Tải dần các file chưa có, mỗi lần 6 file. File nào lỗi thì cuối cùng thử lại một lần, vẫn lỗi thì để lần mở app sau.
@@ -41,4 +41,22 @@ async function audio(request) {
     status: 206,
     headers: { 'Content-Type': 'audio/mpeg', 'Content-Range': `bytes ${from}-${to}/${size}`, 'Content-Length': to - from + 1, 'Accept-Ranges': 'bytes' }
   });
+}
+
+// Toàn bộ service worker của một trò chơi ở thư mục riêng. core: các file cần để mở trò chơi.
+function gameWorker(core) {
+  self.addEventListener('install', e => {
+    self.skipWaiting();
+    e.waitUntil(save(core));
+  });
+  self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+  self.addEventListener('fetch', e => {
+    const { request } = e, url = new URL(request.url);
+    if (request.method !== 'GET' || url.origin !== location.origin) return;
+    if (url.pathname.endsWith('.mp3')) return e.respondWith(audio(request));
+    const root = new URL('./', location.href).href;
+    e.respondWith(request.mode === 'navigate' ? networkFirst(root, root) : networkFirst(request, request.url));
+  });
+  // Trang gửi danh sách bản thu cần lưu sẵn
+  self.addEventListener('message', e => { if (e.data?.audio) e.waitUntil(saveSlowly(e.data.audio)); });
 }

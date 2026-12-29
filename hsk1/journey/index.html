@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tây Du Ký: đánh yêu quái bằng tiếng Trung</title>
+<meta name="description" content="Trò chơi nhập vai ôn từ vựng tiếng Trung: Ngộ Không đánh yêu quái bằng nghĩa, thanh điệu và câu nghe được.">
+<meta name="theme-color" content="#1b1220">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="start">
+  <div class="stage poster" id="poster" aria-hidden="true"></div>
+  <h1>Tây Du Ký</h1>
+  <p>Yêu quái giữ chữ Hán của Đường Tăng. Trả lời đúng thì Ngộ Không ra đòn, trả lời sai thì bị đánh.</p>
+  <fieldset><legend>Từ vựng</legend><div class="levels" id="levels"></div></fieldset>
+  <p id="plan" class="small" role="status"></p>
+  <button class="btn go" id="open">Vào Bạch Hổ Lĩnh</button>
+  <details><summary>Cách chơi</summary>
+  <ul class="how">
+    <li>Mỗi quái giữ 3 từ. Bạn xem từ rồi chọn đòn: <b>Gậy</b> hỏi nghĩa, <b>Phép</b> hỏi thanh điệu, <b>Cân đẩu vân</b> bắt nghe và xếp câu.</li>
+    <li>Đúng bằng Gậy hoặc Phép thì được 1 khí. Đủ 3 khí thì dùng được Cân đẩu vân, đòn mạnh nhất.</li>
+    <li>Gặp từ chưa biết thì hỏi Sư phụ, được 3 lần mỗi chuyến.</li>
+    <li>Qua 5 quái là gặp Bạch Cốt Tinh. Nó biến hình ba lần, mỗi lần bạn phải xếp đúng một câu.</li>
+  </ul></details>
+  <p class="small">Một chuyến khoảng 3 đến 5 phút. Hãy bật âm thanh.</p>
+  <p class="small"><a href="../flashcard/">Học từ trong app flashcard</a></p>
+  <p class="small"><a href="../../">Về trang chính</a></p>
+</main>
+
+<main id="play" hidden>
+  <header><button class="plain" id="quit">Thoát</button><ol class="path" id="path"></ol><span id="place"></span></header>
+  <div class="stage" id="stage">
+    <div class="bars"><div id="heroBar"></div><div id="foeBar"></div></div>
+    <div class="who hero" id="hero" aria-hidden="true"></div>
+    <div class="who foe" id="foe" aria-hidden="true"></div>
+  </div>
+  <p id="say" role="status"></p>
+  <section id="panel"></section>
+</main>
+
+<main id="end" hidden></main>
+<p id="note" role="status" hidden></p>
+
+<script src="../flashcard/words.js"></script>
+<script src="../flashcard/words2.js"></script>
+<script src="../flashcard/words3.js"></script>
+<script src="../flashcard/audio/index.js"></script>
+<script src="../flashcard/lang.js"></script>
+<script src="../flashcard/link.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
