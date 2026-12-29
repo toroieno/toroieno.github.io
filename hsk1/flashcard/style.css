@@ -217,6 +217,51 @@ button { touch-action: manipulation; }
 .review li { display: grid; grid-template-columns: 5.6rem 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .review .zh { font-size: 1.7rem; }
 
+/* Lắp chữ */
+.tile small, .chip small { display: block; font: .8125rem/1.3 system-ui, sans-serif; color: var(--muted); }
+.parts-line { justify-content: center; }
+.parts-line i { font: 1.2rem system-ui, sans-serif; color: var(--muted); }
+.parts-line .chip:disabled { opacity: 1; }
+.part-gap { width: 52px; height: 52px; border: 2px dashed var(--grid); border-radius: 12px; }
+.ask .cells .found { color: var(--green); }
+
+/* Vuốt thanh điệu */
+.tone-ask { min-height: 0; }
+.tone-slots { display: flex; gap: 12px; }
+.tone-slots span { display: grid; min-width: 84px; padding: 6px 12px; font-size: 1.3rem; border: 2px solid var(--line); border-radius: 12px; }
+.tone-slots .now { border-color: var(--green); }
+.tone-slots b { font-size: 1.3rem; }
+.swipe { position: relative; display: grid; place-items: center; text-align: center; height: clamp(150px, 34dvh, 280px); background: var(--card); border: 2px dashed var(--grid); border-radius: 16px; touch-action: none; cursor: crosshair; }
+.swipe p { pointer-events: none; padding: 12px; }
+.swipe svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.swipe polyline { fill: none; stroke: var(--green); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+.swipe-word { display: grid; gap: 4px; }
+.swipe-word .zh { font-size: 2.6rem; line-height: 1.2; }
+.tone-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+.tone-keys .btn { padding: 4px 0; font-size: .8125rem; }
+.tone-keys b { display: block; font-size: 1.4rem; line-height: 1.1; }
+
+/* Ô chữ mỗi ngày */
+.daily > * + * { margin-top: 12px; }
+#clue:empty { display: none; }
+#clue .link { padding: 4px 0; min-height: 44px; }
+#guess { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; min-height: 48px; font-size: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.picks { font-size: 1rem; }
+.picks:empty { display: none; }
+.guess-legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: .875rem; }
+.guess-legend span { padding: 2px 10px; }
+.guesses { list-style: none; padding: 0; display: grid; gap: 12px; }
+.guesses li { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 420px; margin: 0 auto; width: 100%; }
+.guess-char { display: grid; gap: 6px; justify-items: center; padding: 8px 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.guess-char > .zh { font-size: 2rem; line-height: 1.2; font-weight: 400; padding: 2px 10px; }
+.guess-char > div { display: flex; gap: 4px; }
+.guess-char > div > span { min-width: 32px; padding: 2px 6px; text-align: center; }
+.guess-char i { font-style: normal; font-weight: 700; }
+:is(.guesses, .guess-legend) :is(.ok, .near, .off) { border: 2px solid transparent; border-radius: 8px; }
+:is(.guesses, .guess-legend) .ok { background: var(--green); color: var(--on-green); }
+:is(.guesses, .guess-legend) .near { border: 2px dashed var(--green); }
+:is(.guesses, .guess-legend) .off { color: var(--muted); }
+
 /* ---------- Tài khoản ---------- */
 #accUser > * + *, #accGuest > * + * { margin-top: 10px; }
 #accName, #accEmail { overflow-wrap: anywhere; }

@@ -35,6 +35,7 @@ function splitSentence(w) {
 
 // low: true nghĩa là điểm càng thấp càng tốt
 const GAMES = {
+  daily:    { name: 'Ô chữ mỗi ngày', char: '今', desc: 'Mỗi ngày một từ hai chữ, đoán trong 6 lần', low: true, unit: 'lần đoán', play: playDaily, note: dailyNote },
   match:    { name: 'Ghép cặp', char: '对', desc: 'Nối chữ Hán với nghĩa, càng nhanh càng tốt', low: true, unit: 'giây', play: playMatch },
   truth:    { name: 'Đúng hay sai', char: '是', desc: '60 giây xem nghĩa có đúng với chữ không', unit: 'điểm', play: playTruth },
   sentence: { name: 'Xếp câu', char: '句', desc: 'Chạm các từ theo thứ tự để thành câu', unit: '/8 câu', play: playSentence },
@@ -42,7 +43,9 @@ const GAMES = {
   listen:   { name: 'Nghe và chạm', char: '听', desc: 'Nghe từ rồi chạm vào chữ đúng', unit: '/10 từ', play: playListen },
   build:    { name: 'Ghép chữ', char: '字', desc: 'Ghép các chữ Hán thành từ', unit: '/10 từ', play: playBuild },
   mole:     { name: 'Đập chuột', char: '打', desc: '45 giây chạm chữ đúng khi nó hiện ra', unit: 'điểm', play: playMole },
-  rain:     { name: 'Mưa chữ', char: '雨', desc: 'Gõ pinyin trước khi chữ rơi xuống đất', unit: 'điểm', play: playRain }
+  rain:     { name: 'Mưa chữ', char: '雨', desc: 'Gõ pinyin trước khi chữ rơi xuống đất', unit: 'điểm', play: playRain },
+  parts:    { name: 'Lắp chữ', char: '好', desc: 'Ghép các bộ phận thành chữ Hán', unit: '/10 chữ', play: playParts },
+  tone:     { name: 'Vuốt thanh điệu', char: '声', desc: 'Nghe từ rồi vuốt theo hướng của thanh', unit: '/10 từ', play: playTone }
 };
 const isBetter = (id, n) => store.best[id] === undefined || (GAMES[id].low ? n < store.best[id] : n > store.best[id]);
 const scoreText = (id, n) => `${String(n).replace('.', ',')}${GAMES[id].unit[0] === '/' ? '' : ' '}${GAMES[id].unit}`;
@@ -56,7 +59,7 @@ function renderGames() {
   $('gameNote').textContent = `${learned ? `Ưu tiên ${learned} từ bạn đã học, thiếu thì thêm từ mới.` : 'Bạn chưa học từ nào ở đây nên sẽ chơi với từ mới.'} Trò chơi tính vào lịch học nhưng không thay đổi lịch ôn.`;
   $('gameList').innerHTML = Object.entries(GAMES).map(([id, g]) => `<li><button data-game="${id}">
     <span class="emblem zh" aria-hidden="true">${g.char}</span><b>${g.name}</b><span class="muted">${g.desc}</span>
-    ${store.best[id] === undefined ? '' : `<span class="best">Kỷ lục: ${scoreText(id, store.best[id])}</span>`}</button></li>`).join('');
+    ${g.note?.() ? `<span class="best">${g.note()}</span>` : store.best[id] === undefined ? '' : `<span class="best">Kỷ lục: ${scoreText(id, store.best[id])}</span>`}</button></li>`).join('');
 }
 function startGame(id) {
   stopGame();
@@ -496,6 +499,224 @@ function playRain() {
   });
   G.onKey = type;
   G.onTap = b => { if (b.dataset.key) type(b.dataset.key); else if (b.dataset.del) type(''); };
+}
+
+// ---------- 9. Lắp chữ ----------
+// Chỉ dùng chữ mà mọi phần đều là một chữ có tên hoặc một chữ đã có trong app
+const bareParts = c => (CHAR.get(c)?.parts || []).map(p => p.replace('*', ''));
+const canAssemble = c => { const p = bareParts(c); return p.length > 1 && p.every(x => [...x].length === 1 && (partName(x) || CHAR.has(x))); };
+function playParts() {
+  const words = pickWords(10, w => [...w.hanzi].some(canAssemble));
+  const goals = words.map(w => shuffle([...w.hanzi].filter(canAssemble))[0]);
+  let i = 0, right = 0;
+  const ask = () => {
+    const w = words[i], c = goals[i], need = bareParts(c), extra = new Set();
+    const spare = shuffle([...goals, ...[...CHAR.keys()].filter(canAssemble).slice(0, 80)].flatMap(bareParts));
+    for (const p of spare) if (need.length + extra.size < 6 && !need.includes(p)) extra.add(p);
+    const tiles = shuffle([...need, ...extra]), placed = [];
+    let over = false;
+    info(`Chữ ${i + 1}/${words.length}`, i / words.length);
+    $('board').innerHTML = `<div class="ask"><div class="cells zh" lang="zh-CN" id="goalWord">${[...w.hanzi].map(x => `<span>${x === c ? '?' : x}</span>`).join('')}</div>
+      <p class="pinyin">${w.pinyin}</p><p class="meaning">${w.meaning}</p></div>
+      <div class="line parts-line zh" lang="zh-CN" id="line"></div>
+      <div class="grid three" id="bank">${tiles.map((p, k) => `<button class="tile" data-k="${k}">${zhSpan(p)}<small>${partName(p)}</small></button>`).join('')}</div><div id="after"></div>`;
+    const draw = () => {
+      $('line').innerHTML = need.map((_, k) => placed[k] === undefined ? '<span class="part-gap"></span>'
+        : `<button class="chip" data-out="${k}" aria-label="Bỏ ${tiles[placed[k]]}">${tiles[placed[k]]}</button>`).join('<i>+</i>');
+      $('bank').querySelectorAll('[data-k]').forEach(b => b.disabled = placed.includes(+b.dataset.k));
+    };
+    draw();
+    G.onTap = b => {
+      if (b.dataset.next) { i++; return i < words.length ? ask() : finish(right); }
+      if (b.dataset.say) return sayWord(w);
+      if (over) return;
+      if (b.dataset.k) placed.push(+b.dataset.k);
+      else if (b.dataset.out) placed.splice(+b.dataset.out, 1);
+      else return;
+      draw();
+      if (placed.length < need.length) return;
+      over = true;
+      // Xếp phần nào trước cũng được
+      const ok = placed.map(k => tiles[k]).sort().join() === [...need].sort().join();
+      if (ok) right++;
+      record(w, ok);
+      $('goalWord').innerHTML = [...w.hanzi].map(x => `<span${x === c ? ' class="found"' : ''}>${x}</span>`).join('');
+      $('line').classList.add(ok ? 'yes' : 'no');
+      $('line').querySelectorAll('button').forEach(x => x.disabled = true);
+      $('bank').hidden = true;
+      $('after').innerHTML = `<p class="${ok ? 'yes' : 'no'}" role="status"><b>${ok ? 'Đúng!' : 'Chưa đúng.'}</b> ${zhSpan(`${need.join(' + ')} = ${c}`)}</p>
+        <p>Hán Việt: <b>${CHAR.get(c).hv}</b>. ${CHAR.get(c).tip}</p>
+        <div class="two"><button class="btn" data-say="1">Nghe từ</button><button class="btn primary" data-next="1">Tiếp tục</button></div>`;
+    };
+  };
+  ask();
+}
+
+// ---------- 10. Vuốt thanh điệu ----------
+const SWIPES = [[1, 'ā', 'Thanh 1'], [2, 'á', 'Thanh 2'], [3, 'ǎ', 'Thanh 3'], [4, 'à', 'Thanh 4'], [5, 'a', 'Nhẹ']];
+const toneName = n => n === 5 ? 'thanh nhẹ' : `thanh ${n}`;
+// Đổi đường vuốt thành số thanh: ngang 1, lên 2, xuống rồi lên 3, xuống 4, chạm 5. Trục y hướng xuống.
+function toneOfSwipe(points) {
+  const [x0, y0] = points[0], [x1, y1] = points.at(-1);
+  const far = Math.max(...points.map(([x, y]) => Math.hypot(x - x0, y - y0)));
+  if (far < 12) return 5;
+  if (far < 30) return 0; // vuốt quá ngắn, không tính
+  const low = Math.max(...points.map(p => p[1])), bend = Math.max(18, far * .2);
+  if (low - y0 > bend && low - y1 > bend) return 3;
+  const dx = Math.abs(x1 - x0), dy = y1 - y0;
+  return Math.abs(dy) < dx * .36 ? 1 : dy < 0 ? 2 : 4;
+}
+function playTone() {
+  // Chỉ lấy từ có bản thu giọng người. Bỏ từ có hai thanh 3 liền nhau vì khi đọc thanh đầu đổi thành thanh 2.
+  const words = pickWords(10, w => {
+    const s = syllables(w.pinyin);
+    return hasAudio(w) && s.length < 3 && s.length === [...w.hanzi].length && !(s[0].tone === 3 && s[1]?.tone === 3);
+  });
+  let i = 0, right = 0;
+  const ask = () => {
+    const w = words[i], syl = syllables(w.pinyin), picks = [];
+    info(`Từ ${i + 1}/${words.length}`, i / words.length);
+    $('board').innerHTML = `<div class="ask tone-ask"><button class="btn primary" data-say="1">Nghe lại</button><div class="tone-slots" id="tones"></div><p id="say" role="status"></p></div>
+      <div class="swipe" id="pad"><svg aria-hidden="true"><polyline/></svg><p>Vuốt theo hướng của thanh<br><span class="muted">Thanh nhẹ thì chạm một cái</span></p></div>
+      <div class="tone-keys">${SWIPES.map(([n, mark, name]) => `<button class="btn" data-tone="${n}"><b aria-hidden="true">${mark}</b>${name}</button>`).join('')}</div>`;
+    const draw = () => {
+      $('tones').innerHTML = syl.map((s, k) => {
+        const done = picks[k] !== undefined, ok = picks[k] === s.tone;
+        return `<span class="${done ? (ok ? 'yes' : 'no') : k === picks.length ? 'now' : ''}">${s.text}<b>${done ? `${SWIPES[s.tone - 1][1]} ${ok ? '✓' : '✗'}` : '?'}</b></span>`;
+      }).join('');
+    };
+    const pick = tone => {
+      if (picks.length === syl.length) return;
+      const s = syl[picks.length], ok = tone === s.tone;
+      picks.push(tone);
+      draw();
+      $('say').className = ok ? 'yes' : 'no';
+      $('say').textContent = ok ? 'Đúng!' : `Bạn chọn ${toneName(tone)}, đáp án là ${toneName(s.tone)}`;
+      if (picks.length < syl.length) return;
+      const all = syl.every((x, k) => x.tone === picks[k]);
+      if (all) right++;
+      record(w, all);
+      $('pad').innerHTML = `<p class="swipe-word">${zhSpan(w.hanzi)}<b>${w.pinyin}</b><span>${w.meaning}</span></p>`;
+      if (!all) sayWord(w);
+      later(() => { i++; i < words.length ? ask() : finish(right); }, all ? 1400 : 2800);
+    };
+    draw();
+    sayWord(w);
+    // Đường vuốt
+    const pad = $('pad'), line = pad.querySelector('polyline');
+    let points = null;
+    const at = e => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    pad.onpointerdown = e => { if (points || picks.length === syl.length) return; points = [at(e)]; pad.setPointerCapture(e.pointerId); line.setAttribute('points', ''); };
+    pad.onpointermove = e => { if (!points) return; points.push(at(e)); line.setAttribute('points', points.join(' ')); };
+    pad.onpointercancel = () => { points = null; };
+    pad.onpointerup = e => {
+      if (!points) return;
+      const tone = toneOfSwipe([...points, at(e)]);
+      points = null;
+      if (tone) return pick(tone);
+      $('say').className = '';
+      $('say').textContent = 'Vuốt dài hơn một chút nhé.';
+    };
+    G.onTap = b => { if (b.dataset.say) sayWord(w); else if (b.dataset.tone) pick(+b.dataset.tone); };
+  };
+  ask();
+}
+
+// ---------- 11. Ô chữ mỗi ngày ----------
+// Mỗi ngày một từ hai chữ, ai học cùng cấp HSK thì có cùng từ. Các lần đoán lưu riêng trên máy, không đồng bộ.
+const DAILY_KEY = 'hsk1-flashcard-daily', TRIES = 6;
+const twoChars = w => [...w.hanzi].length === 2 && syllables(w.pinyin).length === 2;
+function dailyAnswer(level, day) {
+  const pool = WORDS.filter(w => w.level === level && twoChars(w) && w.hanzi[0] !== w.hanzi[1]);
+  // Xáo theo hạt giống cố định, mỗi vòng xáo lại một lần, để đi hết các từ rồi mới lặp
+  let seed = level * 7919 + Math.floor(day / pool.length) * 104729;
+  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return pool[day % pool.length];
+}
+// Ván của hôm nay: {day, word, guesses}. Từ được giữ nguyên cả ngày dù người chơi đổi phạm vi học.
+function dailyState(create) {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(DAILY_KEY)); } catch {}
+  if (s?.day === today() && byHanzi.has(s.word) && Array.isArray(s.guesses)) return { ...s, guesses: s.guesses.filter(h => byHanzi.has(h)).slice(0, TRIES) };
+  if (!create) return null;
+  const inside = inTopic().map(w => w.level).filter(n => n !== 9), level = Math.min(...(inside.length ? inside : [1]));
+  return { day: today(), word: dailyAnswer(level, today()).hanzi, guesses: [] };
+}
+const dailyOver = s => s.guesses.includes(s.word) || s.guesses.length >= TRIES;
+function dailyNote() {
+  const s = dailyState();
+  return !s?.guesses.length ? '' : s.guesses.includes(s.word) ? `Hôm nay: xong sau ${s.guesses.length} lần` : dailyOver(s) ? 'Hôm nay: chưa đoán ra' : `Đang chơi: ${s.guesses.length}/${TRIES} lần`;
+}
+// Mỗi chữ gồm: chữ Hán, âm đầu, vần, thanh
+const pieces = w => syllables(w.pinyin).map((s, k) => {
+  const start = s.text.match(/^(?:[zcs]h|[bpmfdtnlgkhjqxrzcsyw])?/)[0];
+  return [[...w.hanzi][k], start, s.text.slice(start.length), s.tone];
+});
+// So từng loại: 'ok' đúng chỗ, 'near' có nhưng ở chữ kia, 'off' không có
+function compareWords(guess, answer) {
+  const a = pieces(guess), b = pieces(answer);
+  return a.map((p, k) => p.map((x, t) => x === b[k][t] ? 'ok' : x === b[1 - k][t] && a[1 - k][t] !== x ? 'near' : 'off'));
+}
+function playDaily() {
+  const s = dailyState(true), answer = byHanzi.get(s.word);
+  const keep = () => { try { localStorage.setItem(DAILY_KEY, JSON.stringify(s)); } catch {} };
+  const SAY = { ok: 'đúng chỗ', near: 'có ở chữ kia', off: 'không có' };
+  const row = h => {
+    const g = byHanzi.get(h), marks = compareWords(g, answer);
+    return `<li>${pieces(g).map((p, k) => `<div class="guess-char"><b class="zh ${marks[k][0]}" lang="zh-CN">${p[0]}<span class="sr" lang="vi"> ${SAY[marks[k][0]]}</span></b>
+      <div>${p.slice(1).map((x, t) => t === 0 && !x ? '' : `<span class="${marks[k][t + 1]}">${t === 2 ? `<i aria-hidden="true">${SWIPES[x - 1][1]}</i><span class="sr">${SWIPES[x - 1][2]}</span>` : x}<span class="sr"> ${SAY[marks[k][t + 1]]}</span></span>`).join('')}</div></div>`).join('')}</li>`;
+  };
+  const rows = () => `<ol class="guesses" reversed>${[...s.guesses].reverse().map(row).join('')}</ol>`;
+  const legend = `<p class="guess-legend"><span class="ok">Đúng chỗ</span><span class="near">Có ở chữ kia</span><span class="off">Không có</span></p>`;
+  const end = () => {
+    const won = s.guesses.includes(s.word), n = s.guesses.length;
+    info('', 1);
+    $('board').innerHTML = `<div class="over"><h2>${won ? `Đoán đúng sau ${n} lần!` : 'Hết lượt đoán'}</h2>
+      <div class="ask">${cellsOf(answer)}<p class="pinyin">${answer.pinyin}</p><p class="meaning">${answer.meaning}</p></div>
+      <p class="muted">Ngày mai có từ mới.${store.best.daily ? ` Kỷ lục: ${scoreText('daily', store.best.daily)}.` : ''}</p>
+      <div class="actions"><button class="btn primary" data-leave>Trò khác</button><button class="btn" data-info="1">Xem chi tiết từ</button></div>${rows()}</div>`;
+    G.onTap = b => { if (b.dataset.info) openDetail(answer.hanzi); };
+    scrollTo(0, 0);
+  };
+  if (dailyOver(s)) return end();
+  const pool = WORDS.filter(twoChars);
+  $('board').innerHTML = `<div class="daily"><p>Đoán từ hai chữ. Gợi ý: <b>HSK ${answer.level}, ${answer.topic}</b></p>
+    <p id="clue"></p>
+    <label>Gõ pinyin hoặc nghĩa, rồi chọn từ<input type="search" id="guess" placeholder="Ví dụ: xuesheng" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+    <div class="bank picks" id="picks" aria-live="polite"></div>${legend}<div id="guessRows"></div></div>`;
+  const draw = () => {
+    info(`Lần ${s.guesses.length + 1}/${TRIES}`, s.guesses.length / TRIES);
+    $('guessRows').innerHTML = rows();
+    $('clue').innerHTML = s.guesses.length < 3 ? '' : s.clue ? `Nghĩa: <b>${answer.meaning}</b>` : '<button class="link" data-clue="1">Khó quá? Xem nghĩa của từ</button>';
+  };
+  const suggest = () => {
+    const text = $('guess').value.trim(), key = typed(text), vi = plain(text);
+    // Từ có pinyin bắt đầu bằng chữ đã gõ đứng trước, rồi đến từ có nghĩa hoặc chữ Hán khớp
+    const score = w => typed(w.pinyin) === key && key ? 0 : key && typed(w.pinyin).startsWith(key) ? 1 : w.hanzi.includes(text) || ` ${plain(w.meaning)}`.includes(` ${vi}`) ? 2 : 9;
+    const found = !text ? [] : pool.filter(w => !s.guesses.includes(w.hanzi)).map(w => [score(w), w]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 6);
+    $('picks').innerHTML = found.map(([, w]) => `<button class="chip" data-guess="${w.hanzi}">${zhSpan(w.hanzi)}<small>${w.pinyin}</small></button>`).join('') ||
+      (text ? '<p class="muted">Không có từ hai chữ nào khớp, hoặc bạn đã đoán từ đó.</p>' : '');
+  };
+  $('guess').oninput = suggest;
+  draw();
+  G.onTap = b => {
+    if (b.dataset.clue) { s.clue = true; keep(); return draw(); }
+    if (!b.dataset.guess) return;
+    s.guesses.push(b.dataset.guess);
+    keep();
+    if (dailyOver(s)) {
+      const won = s.guesses.includes(s.word), n = s.guesses.length;
+      if (won && isBetter('daily', n)) store.best.daily = n;
+      record(answer, won);
+      syncIfNeeded();
+      return end();
+    }
+    $('guess').value = '';
+    suggest();
+    draw();
+    $('guess').focus({ preventScroll: true });
+  };
 }
 
 function initGames() {

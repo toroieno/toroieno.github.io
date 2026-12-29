@@ -16,6 +16,8 @@ const weekCount = () => {
   for (let d = weekId() * 7 - 3; d <= today(); d++) n += store.log[d] || 0;
   return Math.min(n, 9999);
 };
+// Trò không có ở đây (daily, parts, tone) thì chưa lên bảng. Muốn thêm phải sửa và Publish validBest trong firestore.rules trước,
+// nếu không máy chủ sẽ từ chối cả dòng của người học.
 const RANGE = { match: [5, 3600], memory: [6, 1000], truth: [1, 7000], mole: [1, 5000], sentence: [1, 8], listen: [1, 10], build: [1, 10], rain: [1, 5000] };
 const myRow = () => ({
   name: store.name || 'Người học',
@@ -158,7 +160,7 @@ async function sendFeedback() {
 
 function initCommunity() {
   $('rankBoard').innerHTML = `<optgroup label="Học tập">${Object.entries(rankBoards).map(([id, b]) => `<option value="${id}">${b.label}</option>`).join('')}</optgroup>
-    <optgroup label="Trò chơi">${Object.entries(GAMES).map(([id, g]) => `<option value="${id}">${g.name}</option>`).join('')}</optgroup>`;
+    <optgroup label="Trò chơi">${Object.entries(GAMES).filter(([id]) => RANGE[id]).map(([id, g]) => `<option value="${id}">${g.name}</option>`).join('')}</optgroup>`;
   $('rankBoard').onchange = $('rankRetry').onclick = () => renderRank();
   $('rankSignup').onclick = () => openForm('signup');
   $('rankJoin').onclick = () => setJoined(true);

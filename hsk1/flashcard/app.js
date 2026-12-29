@@ -746,6 +746,7 @@ $('file').onchange = async e => { if (e.target.files[0]) await importData(e.targ
 $('reset').onclick = () => {
   if (!confirm((store.uid ? 'Tiến độ trong tài khoản cũng sẽ bị xóa. ' : '') + 'Xóa toàn bộ tiến độ, dấu sao, lịch học và kỷ lục trò chơi? Không thể khôi phục, hãy xuất file trước nếu cần.')) return;
   Object.assign(store, EMPTY());
+  localStorage.removeItem(DAILY_KEY);
   if (store.uid) store.reset = Date.now(); // để máy khác cũng xóa, không trộn lại bản cũ
   save();
   syncIfNeeded();
