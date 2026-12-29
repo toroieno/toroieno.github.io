@@ -363,6 +363,23 @@ html:has(dialog[open]) { overflow: hidden; }
 .key:active { background: var(--line); }
 .wide-key { flex-basis: 16%; }
 
+/* Địa chỉ có #home, #list… thì trình duyệt tự cuộn tới mục đó khi mở app. Chừa khoảng trên để vẫn thấy đầu trang */
+main > section { scroll-margin-top: 100vh; }
+
+/* Các cách học khác ở trang chính */
+.ways { list-style: none; padding: 0; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.ways li + li { border-top: 1px solid var(--line); }
+.ways button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; min-height: 72px; padding: 12px 16px 12px 12px; border: 0; background: none; text-align: left; }
+.ways button:active { background: var(--bg); }
+@media (hover: hover) { .ways button:hover { background: var(--bg); } }
+.ways button:focus-visible { outline-offset: -3px; border-radius: 14px; }
+.ways button::after { content: ""; width: 9px; height: 9px; border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.way-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--green); color: var(--on-green); }
+.way-ico .ico { width: 24px; height: 24px; }
+.way-text b { display: block; line-height: 1.35; }
+.way-text .muted { display: block; font-size: .9375rem; line-height: 1.4; }
+.way-text .on { color: var(--green); font-weight: 600; }
+
 /* Icon đi kèm chữ trên nút */
 .ico { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :is(.btn, .say, .link):has(> .ico) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }

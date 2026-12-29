@@ -114,12 +114,18 @@ function openPush() {
   $('push').showModal();
 }
 
+// Trạng thái hiện ngay trên trang chính
+function renderPushNote() {
+  $('pushNote').textContent = push.on ? `Đang bật, mỗi ${push.gap < 60 ? `${push.gap} phút` : `${push.gap / 60} giờ`}` : 'Xem từ mà không cần mở app';
+  $('pushNote').classList.toggle('on', !!push.on);
+}
 function initPush() {
   const hours = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => `<option value="${a + i}">${a + i}:00</option>`).join('');
   $('pushFrom').innerHTML = hours(0, 23);
   $('pushTo').innerHTML = hours(1, 24);
   $('openPush').onclick = openPush;
   $('pushClose').onclick = () => $('push').close();
+  $('push').addEventListener('close', renderPushNote);
   $('pushOn').onclick = turnOn;
   $('pushOff').onclick = turnOff;
   $('pushTry').onclick = () => pushTask('', tryPush);

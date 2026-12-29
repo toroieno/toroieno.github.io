@@ -244,8 +244,11 @@ function renderHome() {
       : 'Hôm nay không còn từ nào cần ôn';
   $('start').textContent = `Học ${due + fresh} từ`;
   $('start').hidden = !(due + fresh);
-  $('free').textContent = `Ôn tự do ${words.length} từ`;
-  $('free').hidden = !words.length;
+  // Mô tả của các cách học khác
+  $('freeNote').textContent = `${words.length} từ, không đổi lịch ôn`;
+  $('radicalNote').textContent = `${RADICALS.length} bộ, nhớ mặt chữ theo nhóm`;
+  renderPushNote();
+  $('free').parentElement.hidden = !words.length;
   $('heroPlay').hidden = due + fresh > 0;
   $('heroSub').textContent = Object.keys(store.cards).length ? '' : 'Lật thẻ rồi tự chấm đã nhớ hay chưa. App sẽ nhắc bạn ôn đúng lúc.';
   const passed = store.topic === '*1' && seen.length === words.length && !due;
