@@ -75,7 +75,9 @@ function speak(text) {
 const sound = new Audio();
 const audioName = w => syllables(w.pinyin).map(s => s.text.replace('ü', 'v') + s.tone).join('');
 const hasAudio = w => AUDIO.has(audioName(w));
+let turn = 0; // tăng mỗi lần dừng, để chuỗi bản thu đang phát tự ngừng
 function stopSound() {
+  turn++;
   synth?.cancel();
   sound.pause();
 }
