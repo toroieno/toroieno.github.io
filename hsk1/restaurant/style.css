@@ -21,6 +21,9 @@ a { color: var(--paper); }
 .go { width: 100%; background: var(--red); border-color: var(--red); color: #fff; font-size: 1.05rem; }
 .plain { border: 0; background: none; min-height: 44px; min-width: 44px; padding: 0; text-align: left; text-decoration: underline; }
 .lead { text-wrap: balance; }
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-right: 12px; font-weight: 600; text-decoration: none; }
+.back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#start > .back + * { margin-top: 4px; }
 .small { color: var(--soft); font-size: .9375rem; }
 .small:empty { display: none; }
 

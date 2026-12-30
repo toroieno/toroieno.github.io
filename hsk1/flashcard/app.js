@@ -122,7 +122,15 @@ const TABS = ['home', 'games', 'list', 'radicals', 'stories', 'hard', 'rank', 's
 function remember(name) {
   if (name === view) return;
   const method = !view || !TABS.includes(view) ? 'replaceState' : 'pushState';
-  try { history[method]({ view: name }, '', TABS.includes(name) ? `#${name}` : location.hash || '#home'); } catch {}
+  // from: màn đứng ngay trước trong lịch sử, cho nút Quay lại
+  const from = method === 'pushState' ? view : history.state?.from;
+  try { history[method]({ view: name, from }, '', TABS.includes(name) ? `#${name}` : location.hash || '#home'); } catch {}
+}
+// Nút Quay lại: về đúng màn vừa rời đi, không biết là màn nào thì về màn cha
+function goBack() {
+  const from = history.state?.from;
+  if (TABS.includes(from) && from !== view) history.back();
+  else show(view === 'radicals' ? 'list' : 'home');
 }
 function show(name, fromBack) {
   if (!fromBack) remember(name);
@@ -664,6 +672,7 @@ checkTopic();
 $('listTopic').innerHTML = topicOptions(false);
 $('listTopic').onchange = $('listState').onchange = () => renderList();
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = goBack);
 $('start').onclick = () => start(false);
 $('free').onclick = () => start(true);
 $('undo').onclick = undo;

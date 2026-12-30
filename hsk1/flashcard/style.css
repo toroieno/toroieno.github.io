@@ -467,6 +467,7 @@ h1 { white-space: nowrap; }
 .way-text .on { color: var(--green); font-weight: 600; }
 
 /* Icon đi kèm chữ trên nút */
+.go-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 0; border: 0; background: none; font-weight: 600; }
 .ico { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :is(.btn, .say, .link):has(> .ico) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .ex .link:has(.ico) + .link { margin-left: 16px; }
