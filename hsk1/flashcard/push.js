@@ -6,7 +6,7 @@ const PUSH_KEY = 'hsk1-push';
 const PUSH_WORDS = 40;           // số từ gửi lên, sender lấy lần lượt
 const PUSH_RENEW = 6 * 3600e3;   // mở app sau khoảng này thì gửi lại danh sách từ theo tiến độ mới
 // Lưu riêng, vì cài đặt này thuộc về máy, không thuộc về tài khoản
-let push = { on: false, gap: 60, from: 7, to: 22, at: 0 };
+let push = { on: false, gap: 60, from: 7, to: 22, at: 0, lang: 'vi' }; // lang: ngôn ngữ của danh sách từ đã gửi lên
 try { push = { ...push, ...JSON.parse(localStorage.getItem(PUSH_KEY)) }; } catch {}
 const savePush = () => { try { localStorage.setItem(PUSH_KEY, JSON.stringify(push)); } catch {} };
 
@@ -48,6 +48,7 @@ async function uploadPush() {
     }, { merge: true });
   });
   push.at = Date.now();
+  push.lang = LANG;
   savePush();
 }
 
@@ -60,13 +61,13 @@ async function pushTask(doing, task) {
   try { text = await task() || ''; }
   catch (e) {
     console.warn('Push', e);
-    text = navigator.onLine ? 'Chưa thực hiện được. Hãy thử lại sau.' : 'Bạn đang không có mạng. Hãy thử lại khi có mạng.';
+    text = navigator.onLine ? tr('Chưa thực hiện được. Hãy thử lại sau.') : tr('Bạn đang không có mạng. Hãy thử lại khi có mạng.');
   }
   pushBusy = false;
   renderPush(text);
 }
-const turnOn = () => pushTask('Đang bật…', async () => {
-  if (await Notification.requestPermission() !== 'granted') return Notification.permission === 'denied' ? '' : 'Bạn chưa cho phép thông báo.';
+const turnOn = () => pushTask(tr('Đang bật…'), async () => {
+  if (await Notification.requestPermission() !== 'granted') return Notification.permission === 'denied' ? '' : tr('Bạn chưa cho phép thông báo.');
   try { await uploadPush(); }
   catch (e) {
     (await (await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe();
@@ -75,16 +76,16 @@ const turnOn = () => pushTask('Đang bật…', async () => {
   push.on = true;
   savePush();
   await tryPush();
-  return 'Đã bật. Một thông báo mẫu vừa được gửi tới máy này.';
+  return tr('Đã bật. Một thông báo mẫu vừa được gửi tới máy này.');
 });
-const turnOff = () => pushTask('Đang tắt…', async () => {
+const turnOff = () => pushTask(tr('Đang tắt…'), async () => {
   const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
   push.on = false;
   savePush();
   if (!sub) return;
   await sub.unsubscribe(); // từ lúc này máy không nhận nữa, kể cả khi bước xóa bên dưới lỗi
   await online(async () => { await loadFirebase(); await fb.D.deleteDoc(await pushRef(sub)); }).catch(e => console.warn('Push', e));
-  return 'Đã tắt thông báo.';
+  return tr('Đã tắt thông báo.');
 });
 async function tryPush() {
   const worker = (await navigator.serviceWorker.ready).active;
@@ -99,11 +100,11 @@ function renderPush(text = '') {
   $('pushTry').hidden = $('pushOff').hidden = !on;
   for (const id of ['pushOn', 'pushTry', 'pushOff', 'pushGap', 'pushFrom', 'pushTo']) $(id).disabled = pushBusy;
   $('pushHelp').textContent = phone
-    ? 'Trên iPhone (iOS 16.4 trở lên), hãy mở trang này bằng Safari, bấm Chia sẻ, chọn "Thêm vào MH chính". Sau đó mở app từ màn hình chính và vào lại đây để bật.'
-    : !web ? 'Trình duyệt này không hỗ trợ thông báo. Hãy mở bằng Chrome trên Android, hoặc cài app lên màn hình chính trên iPhone.'
-    : denied ? 'Thông báo đang bị chặn. Hãy mở cài đặt của trình duyệt hoặc của app này trên máy, cho phép thông báo rồi mở lại app.'
-    : on ? 'Đang bật. Từ được lấy theo tiến độ của bạn, ưu tiên từ hay sai và từ cần ôn. Giờ gửi có thể chậm vài phút.'
-    : 'Từ mới sẽ hiện trên màn hình khóa theo giờ bạn chọn, không cần mở app. Trên Android có thể bấm "Từ khác" ngay trên thông báo để xem tiếp.';
+    ? tr('Trên iPhone (iOS 16.4 trở lên), hãy mở trang này bằng Safari, bấm Chia sẻ, chọn "Thêm vào MH chính". Sau đó mở app từ màn hình chính và vào lại đây để bật.')
+    : !web ? tr('Trình duyệt này không hỗ trợ thông báo. Hãy mở bằng Chrome trên Android, hoặc cài app lên màn hình chính trên iPhone.')
+    : denied ? tr('Thông báo đang bị chặn. Hãy mở cài đặt của trình duyệt hoặc của app này trên máy, cho phép thông báo rồi mở lại app.')
+    : on ? tr('Đang bật. Từ được lấy theo tiến độ của bạn, ưu tiên từ hay sai và từ cần ôn. Giờ gửi có thể chậm vài phút.')
+    : tr('Từ mới sẽ hiện trên màn hình khóa theo giờ bạn chọn, không cần mở app. Trên Android có thể bấm "Từ khác" ngay trên thông báo để xem tiếp.');
   $('pushMsg').textContent = text;
 }
 function openPush() {
@@ -116,7 +117,7 @@ function openPush() {
 
 // Trạng thái hiện ngay trên trang chính
 function renderPushNote() {
-  $('pushNote').textContent = push.on ? `Đang bật, mỗi ${push.gap < 60 ? `${push.gap} phút` : `${push.gap / 60} giờ`}` : 'Xem từ mà không cần mở app';
+  $('pushNote').textContent = push.on ? tr`Đang bật, mỗi ${push.gap < 60 ? tr`${push.gap} phút` : tr`${push.gap / 60} giờ`}` : tr('Xem từ mà không cần mở app');
   $('pushNote').classList.toggle('on', !!push.on);
 }
 function initPush() {
@@ -133,13 +134,13 @@ function initPush() {
     const next = { gap: +$('pushGap').value, from: +$('pushFrom').value, to: +$('pushTo').value };
     if (next.from >= next.to) {
       e.target.value = push[e.target === $('pushFrom') ? 'from' : 'to'];
-      return renderPush('Giờ kết thúc phải sau giờ bắt đầu.');
+      return renderPush(tr('Giờ kết thúc phải sau giờ bắt đầu.'));
     }
     Object.assign(push, next);
     savePush();
-    if (push.on) pushTask('Đang lưu…', async () => { await uploadPush(); return 'Đã lưu.'; });
+    if (push.on) pushTask(tr('Đang lưu…'), async () => { await uploadPush(); return tr('Đã lưu.'); });
   };
   // Cập nhật danh sách từ theo tiến độ mới, cũng để đăng ký lại nếu trình duyệt đã đổi địa chỉ nhận
-  if (push.on && canPush() && Notification.permission === 'granted' && Date.now() - push.at > PUSH_RENEW)
+  if (push.on && canPush() && Notification.permission === 'granted' && (push.lang !== LANG || Date.now() - push.at > PUSH_RENEW))
     uploadPush().catch(e => console.warn('Push', e));
 }

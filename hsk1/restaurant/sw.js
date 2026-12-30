@@ -4,6 +4,6 @@
 importScripts('../flashcard/sw-cache.js');
 
 gameWorker([
-  './', 'icon.png', 'style.css', 'art.js', 'game.js', '../flashcard/audio/index.js', '../flashcard/link.js',
+  './', 'icon.png', 'style.css', 'art.js', 'game.js', '../flashcard/audio/index.js', '../flashcard/link.js', '../flashcard/i18n.js', '../flashcard/en/ui.js',
   'audio/pan2.mp3', 'audio/bei1.mp3', 'audio/ping2.mp3', 'audio/yi2.mp3', 'audio/yi4.mp3', 'audio/ni2.mp3'
 ]);

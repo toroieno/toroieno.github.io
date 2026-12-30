@@ -21,7 +21,7 @@ function save(progress = true) {
   if (Object.keys(store.cards).length) store.hist[today()] = WORDS.filter(w => store.cards[w.hanzi]?.level >= KNOWN).length;
   checkTopic();
   try { localStorage.setItem(KEY, JSON.stringify(store)); }
-  catch { note('Trình duyệt không cho lưu, tiến độ sẽ mất khi đóng trang.'); }
+  catch { note(tr('Trình duyệt không cho lưu, tiến độ sẽ mất khi đóng trang.')); }
 }
 // Mục tiêu đã bị bỏ, ở máy này hoặc máy khác, thì quay về học HSK 1
 function checkTopic() { if (store.topic === '*goal' && !goal()) store.topic = '*1'; }
@@ -30,7 +30,7 @@ function today(d = new Date()) {
   return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 }
 const dateText = (day, opt = { weekday: 'long', day: 'numeric', month: 'numeric' }) =>
-  new Date(day * 864e5).toLocaleDateString('vi-VN', { ...opt, timeZone: 'UTC' });
+  new Date(day * 864e5).toLocaleDateString(DATE_LANG, { ...opt, timeZone: 'UTC' });
 
 // ---------- Tiện ích ----------
 function note(text) {
@@ -76,7 +76,7 @@ function makeWriter(el, char, onError) {
     onLoadCharDataError: onError
   });
 }
-const NO_STROKES = 'Không tải được dữ liệu nét của chữ này.';
+const NO_STROKES = tr('Không tải được dữ liệu nét của chữ này.');
 
 let dlg = {};
 async function openStrokes(hanzi, title) {
@@ -102,15 +102,15 @@ function playStrokes() {
   dlg.writer.cancelQuiz();
   dlg.writer.showOutline();
   dlg.writer.animateCharacter();
-  $('strokesMsg').textContent = 'Xem thứ tự nét';
+  $('strokesMsg').textContent = tr('Xem thứ tự nét');
 }
 function tryStrokes() {
   if (!dlg.writer) return;
   dlg.writer.showOutline();
-  $('strokesMsg').textContent = 'Viết theo nét mờ';
+  $('strokesMsg').textContent = tr('Viết theo nét mờ');
   dlg.writer.quiz({
     showHintAfterMisses: 2,
-    onComplete: r => $('strokesMsg').textContent = r.totalMistakes ? `Viết xong, sai ${r.totalMistakes} lần` : 'Viết đúng hết!'
+    onComplete: r => $('strokesMsg').textContent = r.totalMistakes ? tr`Viết xong, sai ${r.totalMistakes} lần` : tr('Viết đúng hết!')
   });
 }
 
@@ -156,11 +156,10 @@ const isDue = w => card(w) && card(w).due <= today();
 
 function topicOptions(mine) {
   const opt = (value, label) => `<option value="${value.replace('&', '&amp;')}">${label.replace('&', '&amp;')} (${WORDS.filter(inScope(value)).length})</option>`;
-  return (mine && goal() ? opt('*goal', `Theo mục tiêu HSK ${goal().level}`) : '') + opt('*all', 'Tất cả từ') +
-    (mine ? `<optgroup label="Của bạn">${opt('*star', 'Từ đánh dấu sao')}${opt('*hard', 'Từ hay sai')}</optgroup>` : '') +
-    Object.entries(LEVELS).map(([n, topics]) => n === '9' ? `<optgroup label="Ngoài chuẩn mới">${opt('*9', 'Từ của chuẩn cũ')}</optgroup>` : `<optgroup label="HSK ${n}">${opt(`*${n}`, `Toàn bộ HSK ${n}`)}${
-      Object.keys(topics).map(t => opt(`${n}:${t}`, t)).join('')}</optgroup>`).join('') +
-    `<optgroup label="Theo bộ thủ">${RADICALS.map(r => opt(`r:${r.char}`, `${r.char} ${r.name}`)).join('')}</optgroup>`;
+  return (mine && goal() ? opt('*goal', tr`Theo mục tiêu HSK ${goal().level}`) : '') + opt('*all', tr('Tất cả từ')) +
+    (mine ? `<optgroup label="${tr('Của bạn')}">${opt('*star', tr('Từ đánh dấu sao'))}${opt('*hard', tr('Từ hay sai'))}</optgroup>` : '') +
+    Object.entries(LEVELS).map(([n, topics]) => n === '9' ? `<optgroup label="${tr('Ngoài chuẩn mới')}">${opt('*9', tr('Từ của chuẩn cũ'))}</optgroup>` : `<optgroup label="HSK ${n}">${opt(`*${n}`, tr`Toàn bộ HSK ${n}`)}${Object.keys(topics).map(t => opt(`${n}:${t}`, tr(t))).join('')}</optgroup>`).join('') +
+    `<optgroup label="${tr('Theo bộ thủ')}">${RADICALS.map(r => opt(`r:${r.char}`, `${r.char} ${r.name}`)).join('')}</optgroup>`;
 }
 function renderTopics() {
   $('gameTopic').innerHTML = topicOptions(true);
@@ -178,30 +177,30 @@ function renderHome() {
   const pct = n => (words.length ? n / words.length * 100 : 0) + '%';
   $('barKnown').style.width = pct(known);
   $('barLearning').style.width = pct(seen.length - known);
-  $('stats').innerHTML = `<span>${known} đã thuộc</span><span>${seen.length - known} đang học</span><span>${words.length - seen.length} chưa học</span>`;
+  $('stats').innerHTML = `<span>${tr`${known} đã thuộc`}</span><span>${tr`${seen.length - known} đang học`}</span><span>${tr`${words.length - seen.length} chưa học`}</span>`;
   $('headline').textContent = !words.length
-    ? (store.topic === '*star' ? 'Chưa có từ nào được đánh dấu sao' : `Chưa có từ nào sai từ ${HARD} lượt trở lên`)
+    ? (store.topic === '*star' ? tr('Chưa có từ nào được đánh dấu sao') : tr`Chưa có từ nào sai từ ${HARD} lượt trở lên`)
     : due + fresh
-      ? 'Hôm nay: ' + [due && `${due} từ cần ôn`, fresh && `${fresh} từ mới`].filter(Boolean).join(', ')
-      : byGoal ? 'Bạn đã xong phần hôm nay của mục tiêu' : 'Hôm nay không còn từ nào cần ôn';
-  $('start').textContent = `Học ${due + fresh} từ`;
+      ? `${tr('Hôm nay:')} ` + [due && tr`${due} từ cần ôn`, fresh && tr`${fresh} từ mới`].filter(Boolean).join(', ')
+      : byGoal ? tr('Bạn đã xong phần hôm nay của mục tiêu') : tr('Hôm nay không còn từ nào cần ôn');
+  $('start').textContent = tr`Học ${due + fresh} từ`;
   $('start').hidden = !(due + fresh);
   // Mô tả của các cách học khác
-  $('freeNote').textContent = `${scopeName(store.topic)}, ${words.length} từ`;
+  $('freeNote').textContent = tr`${scopeName(store.topic)}, ${words.length} từ`;
   $('storyNote').textContent = readNote();
-  $('radicalNote').textContent = `${RADICALS.length} bộ, nhớ mặt chữ theo nhóm`;
+  $('radicalNote').textContent = tr`${RADICALS.length} bộ, nhớ mặt chữ theo nhóm`;
   renderPushNote();
   $('goalHome').innerHTML = goalRow();
   $('free').parentElement.hidden = !words.length;
   $('heroPlay').hidden = due + fresh > 0;
-  $('heroSub').textContent = Object.keys(store.cards).length ? '' : 'Lật thẻ rồi tự chấm đã nhớ hay chưa. App sẽ nhắc bạn ôn đúng lúc.';
+  $('heroSub').textContent = Object.keys(store.cards).length ? '' : tr('Lật thẻ rồi tự chấm đã nhớ hay chưa. App sẽ nhắc bạn ôn đúng lúc.');
   const higher = nextLevel(), passed = higher && seen.length === words.length && !due;
   $('heroNext').hidden = !passed;
   if (passed) $('heroPlay').hidden = true;
-  if (passed) $('heroNext').textContent = `Bắt đầu HSK ${higher}`;
-  if (passed) $('heroSub').textContent = `Bạn đã học qua hết từ HSK ${higher - 1}. Có thể bắt đầu HSK ${higher}.`;
+  if (passed) $('heroNext').textContent = tr`Bắt đầu HSK ${higher}`;
+  if (passed) $('heroSub').textContent = tr`Bạn đã học qua hết từ HSK ${higher - 1}. Có thể bắt đầu HSK ${higher}.`;
   const more = byGoal && !(due + fresh) ? goalMore().length : 0;
-  if (more) { $('heroNext').hidden = false; $('heroNext').textContent = `Học thêm ${more} từ mới`; }
+  if (more) { $('heroNext').hidden = false; $('heroNext').textContent = tr`Học thêm ${more} từ mới`; }
   // Chữ minh họa: từ sắp gặp trong lượt này
   const next = words.find(isDue) || words.find(w => !card(w)) || words[0] || WORDS[0];
   $('heroWord').innerHTML = cellsOf(next);
@@ -228,7 +227,7 @@ function renderWeek() {
   const now = today(), monday = now - (now + 3) % 7;
   const { n: streak, shields, saved } = streakInfo();
   let html = '', days = 0, kept = 0;
-  ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach((label, i) => {
+  [tr('T2'), tr('T3'), tr('T4'), tr('T5'), tr('T6'), tr('T7'), tr('CN')].forEach((label, i) => {
     const on = !!store.log[monday + i];
     const shield = saved.has(monday + i);
     if (on) days++;
@@ -236,20 +235,20 @@ function renderWeek() {
     html += `<span class="${on ? 'on' : shield ? 'kept' : ''} ${monday + i === now ? 'now' : ''}"><i>${on ? '✓' : shield ? SHIELD : ''}</i>${label}</span>`;
   });
   $('week').innerHTML = html;
-  $('week').setAttribute('aria-label', `Tuần này đã học ${days} ngày${kept ? `, khiên giữ chuỗi ${kept} ngày` : ''}`);
-  $('heroStreak').textContent = !streak ? 'Học hôm nay để bắt đầu chuỗi ngày.'
-    : store.log[now] ? `Chuỗi ${streak} ngày. Hôm nay bạn đã học ${store.log[now]} lượt.` : `Chuỗi ${streak} ngày. ${saved.has(now - 1) ? 'Khiên đã giữ chuỗi cho ngày hôm qua. ' : ''}${shields ? 'Hãy học hôm nay nhé.' : 'Học hôm nay để giữ chuỗi.'}`;
-  if (shields) $('heroStreak').textContent += ` Bạn có ${shields} khiên.`;
+  $('week').setAttribute('aria-label', tr`Tuần này đã học ${days} ngày${kept ? tr`, khiên giữ chuỗi ${kept} ngày` : ''}`);
+  $('heroStreak').textContent = !streak ? tr('Học hôm nay để bắt đầu chuỗi ngày.')
+    : store.log[now] ? tr`Chuỗi ${streak} ngày. Hôm nay bạn đã học ${store.log[now]} lượt.` : tr`Chuỗi ${streak} ngày. ${saved.has(now - 1) ? `${tr('Khiên đã giữ chuỗi cho ngày hôm qua.')} ` : ''}${shields ? tr('Hãy học hôm nay nhé.') : tr('Học hôm nay để giữ chuỗi.')}`;
+  if (shields) $('heroStreak').textContent += ` ${tr`Bạn có ${shields} khiên.`}`;
 }
 
 // ---------- Lượt học ----------
 const FLIP = ['zh', 'vi', 'audio'];
 const KEYS = {
-  flip: 'Phím tắt: Space lật thẻ, 1 chưa nhớ, 2 đã nhớ, S nghe, Z hoàn tác',
-  quiz: 'Phím tắt: 1 đến 4 chọn đáp án, Enter tiếp tục',
-  pinyin: 'Phím tắt: Enter kiểm tra và tiếp tục',
-  tone: 'Phím tắt: 1 đến 4 chọn thanh, 5 thanh nhẹ, S nghe lại, Enter tiếp tục',
-  write: 'Vẽ từng nét bằng chuột. Enter tiếp tục sau khi viết xong'
+  flip: tr('Phím tắt: Space lật thẻ, 1 chưa nhớ, 2 đã nhớ, S nghe, Z hoàn tác'),
+  quiz: tr('Phím tắt: 1 đến 4 chọn đáp án, Enter tiếp tục'),
+  pinyin: tr('Phím tắt: Enter kiểm tra và tiếp tục'),
+  tone: tr('Phím tắt: 1 đến 4 chọn thanh, 5 thanh nhẹ, S nghe lại, Enter tiếp tục'),
+  write: tr('Vẽ từng nét bằng chuột. Enter tiếp tục sau khi viết xong')
 };
 const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>';
 // Icon đi kèm chữ trên nút
@@ -265,7 +264,7 @@ const ICONS = {
 };
 const icon = name => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
 const cellsOf = w => `<div class="cells zh" lang="zh-CN" data-hanzi="${w.hanzi}">${[...w.hanzi].map(c => `<span>${c}</span>`).join('')}</div>`;
-const starButton = w => `<button class="icon star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}" aria-label="Đánh dấu sao ${w.pinyin}">${isStar(w) ? '★' : '☆'}</button>`;
+const starButton = w => `<button class="icon star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}" aria-label="${tr`Đánh dấu sao ${w.pinyin}`}">${isStar(w) ? '★' : '☆'}</button>`;
 function toggleStar(button) {
   const h = button.dataset.star;
   const on = !(store.stars[h] > 0);
@@ -300,7 +299,7 @@ function renderCard() {
   const front = {
     zh: () => cellsOf(w),
     vi: () => `<p class="meaning">${w.meaning}</p>`,
-    audio: () => '<p class="muted">Nghe và đoán từ</p><button class="btn" data-say="hanzi">Nghe lại</button>',
+    audio: () => `<p class="muted">${tr('Nghe và đoán từ')}</p><button class="btn" data-say="hanzi">${tr('Nghe lại')}</button>`,
     quiz: () => {
       q.toMeaning = Math.random() < 0.5;
       const others = [...shuffle(WORDS.filter(x => x.topic === w.topic && x.level === w.level)), ...shuffle(WORDS.filter(x => x.level === w.level))];
@@ -310,16 +309,16 @@ function renderCard() {
         if (q.options.every(o => o.hanzi !== x.hanzi && !sameSense(o, x))) q.options.push(x);
       }
       q.options = shuffle(q.options);
-      return q.toMeaning ? `<p class="muted">Từ này nghĩa là gì?</p>${cellsOf(w)}` : `<p class="muted">Chọn từ có nghĩa</p><p class="meaning">${w.meaning}</p>`;
+      return q.toMeaning ? `<p class="muted">${tr('Từ này nghĩa là gì?')}</p>${cellsOf(w)}` : `<p class="muted">${tr('Chọn từ có nghĩa')}</p><p class="meaning">${w.meaning}</p>`;
     },
-    pinyin: () => `<p class="muted">Từ này đọc thế nào?</p>${cellsOf(w)}<p>${w.meaning}</p>`,
+    pinyin: () => `<p class="muted">${tr('Từ này đọc thế nào?')}</p>${cellsOf(w)}<p>${w.meaning}</p>`,
     tone: () => {
       q.syl = syllables(w.pinyin);
       q.picks = q.syl.map(() => 0);
       q.active = 0;
-      return `<p class="muted">Chọn thanh điệu cho từng âm</p>${cellsOf(w)}<div class="slots" id="slots"></div><button class="say" data-say="hanzi">Nghe lại</button>`;
+      return `<p class="muted">${tr('Chọn thanh điệu cho từng âm')}</p>${cellsOf(w)}<div class="slots" id="slots"></div><button class="say" data-say="hanzi">${tr('Nghe lại')}</button>`;
     },
-    write: () => `<p class="meaning">${w.meaning}</p><p>${w.pinyin}</p><p class="muted" id="writeStep" role="status">Đang tải…</p><div class="pad" id="pad"></div>`
+    write: () => `<p class="meaning">${w.meaning}</p><p>${w.pinyin}</p><p class="muted" id="writeStep" role="status">${tr('Đang tải…')}</p><div class="pad" id="pad"></div>`
   }[mode]();
   // Tạo thẻ mới mỗi lần để đáp án không lộ ra trong lúc lật ngược về
   $('cardBox').innerHTML = `
@@ -331,16 +330,16 @@ function renderCard() {
         <p class="pinyin">${w.pinyin}</p>
         <p class="meaning">${w.meaning}</p>
         <div class="tools trio">
-          <button class="say" data-say="hanzi">${icon('sound')}Nghe từ</button>
-          <button class="say" data-strokes="${w.hanzi}">${icon('pen')}Cách viết</button>
-          <button class="say" data-detail="${w.hanzi}">${icon('info')}Chi tiết</button>
+          <button class="say" data-say="hanzi">${icon('sound')}${tr('Nghe từ')}</button>
+          <button class="say" data-strokes="${w.hanzi}">${icon('pen')}${tr('Cách viết')}</button>
+          <button class="say" data-detail="${w.hanzi}">${icon('info')}${tr('Chi tiết')}</button>
         </div>
         <div class="ex">
           <p class="zh" lang="zh-CN">${w.ex}</p>
           <p>${w.exPinyin}</p>
           <p class="muted">${w.exMeaning}</p>
-          <button class="link" data-say="ex">${icon('sound')}Nghe câu</button>
-          <button class="link" data-report="${w.hanzi}">${icon('flag')}Báo lỗi từ này</button>
+          <button class="link" data-say="ex">${icon('sound')}${tr('Nghe câu')}</button>
+          <button class="link" data-report="${w.hanzi}">${icon('flag')}${tr('Báo lỗi từ này')}</button>
         </div>
       </div>
     </div></div>`;
@@ -357,25 +356,25 @@ function renderCard() {
 }
 
 function renderControls() {
-  const skip = '<button class="link wide" data-act="skip">Không biết, xem đáp án</button>';
+  const skip = `<button class="link wide" data-act="skip">${tr('Không biết, xem đáp án')}</button>`;
   $('controls').innerHTML = q.answered
     ? `<p class="verdict ${q.ok ? 'ok' : 'bad'}" role="status">${q.verdict}</p>
-       <button class="btn primary wide" id="next" data-act="next">Tiếp tục</button>
-       <button class="link wide" data-act="override">${q.ok ? 'Tính là chưa nhớ' : 'Tính là đã nhớ'}</button>`
+       <button class="btn primary wide" id="next" data-act="next">${tr('Tiếp tục')}</button>
+       <button class="link wide" data-act="override">${q.ok ? tr('Tính là chưa nhớ') : tr('Tính là đã nhớ')}</button>`
     : {
       flip: () => q.seen
-        ? '<button class="btn again" data-act="bad">Chưa nhớ</button><button class="btn primary" data-act="good">Đã nhớ</button>'
-        : '<button class="btn primary wide" data-act="flip">Lật thẻ</button>',
+        ? `<button class="btn again" data-act="bad">${tr('Chưa nhớ')}</button><button class="btn primary" data-act="good">${tr('Đã nhớ')}</button>`
+        : `<button class="btn primary wide" data-act="flip">${tr('Lật thẻ')}</button>`,
       quiz: () => `<div class="options">${q.options.map((o, i) =>
         `<button class="btn" data-act="option" data-i="${i}">${q.toMeaning ? o.meaning : `<span class="zh" lang="zh-CN">${o.hanzi}</span>`}</button>`).join('')}</div>${skip}`,
       pinyin: () => `<form class="typing" id="typing">
-          <input id="typed" aria-label="Pinyin" placeholder="Ví dụ: ni3hao3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-          <button class="btn primary">Kiểm tra</button>
+          <input id="typed" aria-label="Pinyin" placeholder="${tr('Ví dụ: ni3hao3')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button class="btn primary">${tr('Kiểm tra')}</button>
         </form>
-        <p class="wide muted">Thanh điệu không bắt buộc, ghi bằng số 1 đến 4. Gõ ü là v. Nhớ tắt bộ gõ tiếng Việt.</p>${skip}`,
-      tone: () => `<div class="tones">${[['ā', 'Thanh 1'], ['á', 'Thanh 2'], ['ǎ', 'Thanh 3'], ['à', 'Thanh 4'], ['a', 'Nhẹ']].map(([a, name], i) =>
+        <p class="wide muted">${tr('Thanh điệu không bắt buộc, ghi bằng số 1 đến 4. Gõ ü là v. Nhớ tắt bộ gõ tiếng Việt.')}</p>${skip}`,
+      tone: () => `<div class="tones">${[['ā', tr('Thanh 1')], ['á', tr('Thanh 2')], ['ǎ', tr('Thanh 3')], ['à', tr('Thanh 4')], ['a', tr('Nhẹ')]].map(([a, name], i) =>
         `<button class="btn" data-act="tone" data-i="${i + 1}"><b>${a}</b><small>${name}</small></button>`).join('')}</div>${skip}`,
-      write: () => `<button class="btn wide" data-act="outline">Hiện nét mờ</button>${skip}`
+      write: () => `<button class="btn wide" data-act="outline">${tr('Hiện nét mờ')}</button>${skip}`
     }[q.flip ? 'flip' : q.mode]();
   if (q.answered) $('next').focus({ preventScroll: true });
   else if (q.mode === 'pinyin') $('typed').focus();
@@ -404,7 +403,7 @@ function answer(ok, verdict) {
 
 function answerQuiz(o) {
   if (!q.toMeaning) sayWord(o); // đáp án là chữ Hán thì đọc từ vừa chọn
-  answer(o === q.w, o === q.w ? 'Đúng!' : `Chưa đúng. Bạn chọn ${o.hanzi} (${o.pinyin}): ${o.meaning}`);
+  answer(o === q.w, o === q.w ? tr('Đúng!') : tr`Chưa đúng. Bạn chọn ${o.hanzi} (${o.pinyin}): ${o.meaning}`);
 }
 function answerPinyin() {
   const typed = $('typed').value.trim();
@@ -412,10 +411,10 @@ function answerPinyin() {
   const r = checkPinyin(typed, q.w.pinyin);
   const verdict = document.createElement('span');
   verdict.textContent = {
-    ok: 'Đúng cả thanh điệu!',
-    noTone: 'Đúng! Xem lại thanh điệu ở trên.',
-    wrongTone: `Đúng chữ nhưng sai thanh điệu. Bạn gõ: ${typed}`,
-    wrong: `Chưa đúng. Bạn gõ: ${typed}`
+    ok: tr('Đúng cả thanh điệu!'),
+    noTone: tr('Đúng! Xem lại thanh điệu ở trên.'),
+    wrongTone: tr`Đúng chữ nhưng sai thanh điệu. Bạn gõ: ${typed}`,
+    wrong: tr`Chưa đúng. Bạn gõ: ${typed}`
   }[r];
   answer(r === 'ok' || r === 'noTone', verdict.innerHTML);
 }
@@ -423,7 +422,7 @@ function answerPinyin() {
 const MARK = ['', 'ˉ', 'ˊ', 'ˇ', 'ˋ', '·'];
 function renderSlots() {
   $('slots').innerHTML = q.syl.map((s, i) =>
-    `<button data-act="slot" data-i="${i}" ${i === q.active ? 'aria-current="true"' : ''} aria-label="${s.text}, ${q.picks[i] ? 'đã chọn ' + (q.picks[i] === 5 ? 'thanh nhẹ' : 'thanh ' + q.picks[i]) : 'chưa chọn'}">${s.text} ${MARK[q.picks[i]] || '?'}</button>`).join('');
+    `<button data-act="slot" data-i="${i}" ${i === q.active ? 'aria-current="true"' : ''} aria-label="${s.text}, ${q.picks[i] ? `${tr('đã chọn')} ` + (q.picks[i] === 5 ? tr('thanh nhẹ') : `${tr('thanh')} ` + q.picks[i]) : tr('chưa chọn')}">${s.text} ${MARK[q.picks[i]] || '?'}</button>`).join('');
 }
 function pickTone(n) {
   q.picks[q.active] = n;
@@ -435,9 +434,9 @@ function pickTone(n) {
   // Hai thanh 3 liền nhau: âm trước đọc thành thanh 2, nên chấp nhận cả hai cách chọn
   const spoken = right.map((t, i) => t === 3 && right[i + 1] === 3 ? 2 : t);
   const ok = [right, spoken].some(a => a.join() === q.picks.join());
-  const name = t => t === 5 ? 'nhẹ' : t;
-  answer(ok, (ok ? 'Đúng!' : `Chưa đúng. Bạn chọn: ${q.picks.map(name).join(', ')}. Đáp án: ${right.map(name).join(', ')}.`) +
-    (right.join() !== spoken.join() ? ' Hai thanh 3 liền nhau thì âm trước đọc thành thanh 2.' : ''));
+  const name = t => t === 5 ? tr('nhẹ') : t;
+  answer(ok, (ok ? tr('Đúng!') : tr`Chưa đúng. Bạn chọn: ${q.picks.map(name).join(', ')}. Đáp án: ${right.map(name).join(', ')}.`) +
+    (right.join() !== spoken.join() ? ` ${tr('Hai thanh 3 liền nhau thì âm trước đọc thành thanh 2.')}` : ''));
 }
 
 async function startWriting() {
@@ -447,7 +446,7 @@ async function startWriting() {
   try { await loadWriter(); } catch { return fail(); }
   const next = i => {
     if (q !== mine || !session || q.answered) return;
-    $('writeStep').textContent = chars.length > 1 ? `Viết chữ ${i + 1}/${chars.length}` : 'Viết chữ này';
+    $('writeStep').textContent = chars.length > 1 ? tr`Viết chữ ${i + 1}/${chars.length}` : tr('Viết chữ này');
     const writer = session.writer = makeWriter($('pad'), chars[i], fail);
     if (q.outline) writer.showOutline();
     writer.quiz({
@@ -458,8 +457,8 @@ async function startWriting() {
           if (q !== mine || !session || q.answered) return;
           if (i + 1 < chars.length) return next(i + 1);
           const ok = !q.outline && mistakes <= 2 * chars.length;
-          answer(ok, (mistakes ? `Viết xong, sai ${mistakes} lần.` : 'Viết đúng hết!') +
-            (q.outline ? ' Đã dùng nét mờ nên tính là chưa nhớ.' : ok ? '' : ' Sai nhiều hơn 2 lần mỗi chữ nên tính là chưa nhớ.'));
+          answer(ok, (mistakes ? tr`Viết xong, sai ${mistakes} lần.` : tr('Viết đúng hết!')) +
+            (q.outline ? ` ${tr('Đã dùng nét mờ nên tính là chưa nhớ.')}` : ok ? '' : ` ${tr('Sai nhiều hơn 2 lần mỗi chữ nên tính là chưa nhớ.')}`));
         }, 700);
       }
     });
@@ -515,17 +514,17 @@ function grade(ok) {
   }
   if (session.queue.length) { renderCard(); return scrollTo(0, 0); }
   const { total, missed } = session;
-  $('result').textContent = `Bạn đã học ${total} từ, nhớ ngay ${total - missed.size} từ.` +
-    (missed.size ? ` Các từ cần chú ý: ${[...missed].join('、')}.` : '') + (store.topic === '*goal' && !inTopic().some(isDue) && !freshWords(inTopic()).length ? ' Bạn đã xong phần hôm nay của mục tiêu.' : '');
+  $('result').textContent = tr`Bạn đã học ${total} từ, nhớ ngay ${total - missed.size} từ.` +
+    (missed.size ? ` ${tr`Các từ cần chú ý: ${[...missed].join('、')}.`}` : '') + (store.topic === '*goal' && !inTopic().some(isDue) && !freshWords(inTopic()).length ? ` ${tr('Bạn đã xong phần hôm nay của mục tiêu.')}` : '');
   lastMissed = [...missed].map(h => byHanzi.get(h));
   const good = !missed.size;
   $('doneWord').innerHTML = cellsOf({ hanzi: good ? '棒' : '好' });
-  $('doneTitle').textContent = good ? 'Tuyệt vời, nhớ hết!' : 'Xong lượt này!';
+  $('doneTitle').textContent = good ? tr('Tuyệt vời, nhớ hết!') : tr('Xong lượt này!');
   const left = inTopic().some(isDue) || freshWords(inTopic()).length;
   $('doneMissed').hidden = good;
-  $('doneMissed').textContent = `Ôn lại ${missed.size} từ sai`;
+  $('doneMissed').textContent = tr`Ôn lại ${missed.size} từ sai`;
   $('doneMore').hidden = !good || !left;
-  $('doneMore').textContent = 'Học tiếp';
+  $('doneMore').textContent = tr('Học tiếp');
   $('doneGuest').hidden = !!store.uid;
   lastSession = session;
   show('done');
@@ -535,7 +534,7 @@ function act(name, i) {
   ({
     flip, good: () => grade(true), bad: () => grade(false),
     next: () => grade(q.ok), override: () => grade(!q.ok),
-    skip: () => answer(false, 'Xem đáp án ở trên, từ này sẽ quay lại.'),
+    skip: () => answer(false, tr('Xem đáp án ở trên, từ này sẽ quay lại.')),
     option: () => answerQuiz(q.options[i]),
     tone: () => pickTone(i),
     slot: () => { q.active = i; renderSlots(); },
@@ -555,14 +554,14 @@ function renderList() {
   const hanViet = matchHanViet($('search').value);
   const found = WORDS.filter(w => topic(w) && state(w)).filter(w => !s || w.hanzi.includes(s) || plain(w.meaning).includes(s) || hanViet(w) ||
     plain(w.pinyin).replace(/[\s']/g, '').includes(tight));
-  $('found').textContent = found.length ? `${found.length} từ. Bấm vào từ để xem chi tiết.` : 'Không có từ nào khớp. Thử đổi bộ lọc, hoặc gõ pinyin không dấu như "pengyou", Hán Việt như "bằng hữu".';
+  $('found').textContent = found.length ? tr`${found.length} từ. Bấm vào từ để xem chi tiết.` : tr('Không có từ nào khớp. Thử đổi bộ lọc, hoặc gõ pinyin không dấu như "pengyou", Hán Việt như "bằng hữu".');
   $('rows').innerHTML = found.map(w => {
     const c = card(w);
-    const label = [c && (c.level >= KNOWN ? 'Đã thuộc' : 'Đang học'), isHard(w) && 'Hay sai'].filter(Boolean).join(', ');
-    return `<li><button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${w.hanzi}<span class="sr" lang="vi"> xem chi tiết</span></button>
-      <div data-detail="${w.hanzi}"><div>${w.pinyin} <span class="hv">${hanVietOf(w)}</span></div><div class="muted">${w.meaning}</div><div class="state">${label}</div></div>
+    const label = [c && (c.level >= KNOWN ? tr('Đã thuộc') : tr('Đang học')), isHard(w) && tr('Hay sai')].filter(Boolean).join(', ');
+    return `<li><button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${w.hanzi}<span class="sr" lang="${LANG}"> ${tr('xem chi tiết')}</span></button>
+      <div data-detail="${w.hanzi}"><div>${w.pinyin}${EN ? '' : ` <span class="hv">${hanVietOf(w)}</span>`}</div><div class="muted">${w.meaning}</div><div class="state">${label}</div></div>
       ${starButton(w)}
-      <button class="icon" data-word="${w.hanzi}" aria-label="Nghe ${w.pinyin}">${SPEAKER}</button></li>`;
+      <button class="icon" data-word="${w.hanzi}" aria-label="${tr`Nghe ${w.pinyin}`}">${SPEAKER}</button></li>`;
   }).join('');
 }
 
@@ -572,11 +571,11 @@ function renderStats() {
   renderDashboard();
   const now = today(), log = store.log;
   const { n: streak, shields, saved } = streakInfo();
-  $('streak').textContent = streak ? `Chuỗi ${streak} ngày học liên tiếp` : 'Chưa có chuỗi ngày học';
-  $('streakNote').textContent = log[now] ? `Hôm nay bạn đã học ${log[now]} lượt.`
-    : streak ? 'Học 1 thẻ hoặc chơi 1 ván hôm nay để giữ chuỗi.' : 'Học 1 thẻ hoặc chơi 1 ván hôm nay để bắt đầu.';
+  $('streak').textContent = streak ? tr`Chuỗi ${streak} ngày học liên tiếp` : tr('Chưa có chuỗi ngày học');
+  $('streakNote').textContent = log[now] ? tr`Hôm nay bạn đã học ${log[now]} lượt.`
+    : streak ? tr('Học 1 thẻ hoặc chơi 1 ván hôm nay để giữ chuỗi.') : tr('Học 1 thẻ hoặc chơi 1 ván hôm nay để bắt đầu.');
   const wait = SHIELD_EVERY - streak % SHIELD_EVERY;
-  $('shieldNote').innerHTML = `${SHIELD}<span><b>${shields} khiên giữ chuỗi.</b> Nghỉ một ngày thì khiên tự giữ chuỗi cho bạn. ${shields < SHIELD_MAX ? `Học thêm ${wait} ngày để nhận 1 khiên.` : `Bạn đã có số khiên tối đa.`}</span>`;
+  $('shieldNote').innerHTML = `${SHIELD}<span><b>${tr`${shields} khiên giữ chuỗi.`}</b> ${tr`Nghỉ một ngày thì khiên tự giữ chuỗi cho bạn. ${shields < SHIELD_MAX ? tr`Học thêm ${wait} ngày để nhận 1 khiên.` : tr('Bạn đã có số khiên tối đa.')}`}</span>`;
 
   const weekday = (now + 3) % 7; // 0 là thứ Hai
   const first = now - weekday - (WEEKS - 1) * 7;
@@ -588,13 +587,13 @@ function renderStats() {
     if (n) { active++; table = `<tr><td>${dateText(d)}</td><td>${n}</td></tr>` + table; }
   }
   $('heat').innerHTML = cells;
-  $('heat').setAttribute('aria-label', `Lịch học ${WEEKS} tuần gần nhất, có học ${active} ngày. Chi tiết ở bảng bên dưới.`);
-  $('heatTable').innerHTML = table || '<tr><td colspan="2">Chưa có dữ liệu</td></tr>';
-  const range = `Từ ${dateText(first, { day: 'numeric', month: 'numeric' })} đến hôm nay`;
+  $('heat').setAttribute('aria-label', tr`Lịch học ${WEEKS} tuần gần nhất, có học ${active} ngày. Chi tiết ở bảng bên dưới.`);
+  $('heatTable').innerHTML = table || `<tr><td colspan="2">${tr('Chưa có dữ liệu')}</td></tr>`;
+  const range = tr`Từ ${dateText(first, { day: 'numeric', month: 'numeric' })} đến hôm nay`;
   $('heatInfo').textContent = range;
   const info = e => {
     const d = e.target.dataset.day;
-    $('heatInfo').textContent = d ? `${dateText(+d)}: ${saved.has(+d) ? 'nghỉ, khiên đã giữ chuỗi' : `${log[d] || 0} lượt`}` : range;
+    $('heatInfo').textContent = d ? `${dateText(+d)}: ${saved.has(+d) ? tr('nghỉ, khiên đã giữ chuỗi') : tr`${log[d] || 0} lượt`}` : range;
   };
   $('heat').onmouseover = $('heat').onclick = info;
   $('heat').onmouseleave = () => $('heatInfo').textContent = range;
@@ -643,11 +642,11 @@ function mergeData(data) {
 async function importData(file) {
   let data;
   try { data = JSON.parse(await file.text()); } catch {}
-  if (data?.app !== KEY) return note('File này không phải file tiến độ của app.');
+  if (data?.app !== KEY) return note(tr('File này không phải file tiến độ của app.'));
   const changed = mergeData(data);
   save();
   renderStats();
-  note(`Đã nhập xong, cập nhật ${changed} từ.`);
+  note(tr`Đã nhập xong, cập nhật ${changed} từ.`);
 }
 
 // ---------- Sự kiện ----------
@@ -698,7 +697,7 @@ $('export').onclick = exportData;
 $('import').onclick = () => $('file').click();
 $('file').onchange = async e => { if (e.target.files[0]) await importData(e.target.files[0]); e.target.value = ''; };
 $('reset').onclick = () => {
-  if (!confirm((store.uid ? 'Tiến độ trong tài khoản cũng sẽ bị xóa. ' : '') + 'Xóa toàn bộ tiến độ, dấu sao, lịch học và kỷ lục trò chơi? Không thể khôi phục, hãy xuất file trước nếu cần.')) return;
+  if (!confirm((store.uid ? `${tr('Tiến độ trong tài khoản cũng sẽ bị xóa.')} ` : '') + tr('Xóa toàn bộ tiến độ, dấu sao, lịch học và kỷ lục trò chơi? Không thể khôi phục, hãy xuất file trước nếu cần.'))) return;
   Object.assign(store, EMPTY());
   localStorage.removeItem(DAILY_KEY);
   if (store.uid) store.reset = Date.now(); // để máy khác cũng xóa, không trộn lại bản cũ

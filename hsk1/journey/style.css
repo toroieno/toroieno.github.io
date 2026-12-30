@@ -81,6 +81,9 @@ legend { padding: 0 0 6px; font-weight: 600; }
 .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 :is(.levels, .zones) .btn[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--shadow); }
 .zones .btn[aria-pressed="true"] small { color: #4a3010; }
+.lang-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lang-pick button { min-height: 48px; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; }
+.lang-pick [aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--shadow); }
 .opened { padding: 10px 14px; border: 1px solid var(--gold); border-radius: 8px; color: var(--gold); }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
 .how { padding-left: 1.2em; display: grid; gap: 8px; }

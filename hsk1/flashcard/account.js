@@ -25,7 +25,7 @@ function loadFirebase() {
     const [App, A, D] = await Promise.all(['app', 'auth', 'firestore-lite'].map(m => import(`${SDK}${m}.js`)));
     const app = App.initializeApp(FIREBASE);
     const auth = A.initializeAuth(app, { persistence: [A.indexedDBLocalPersistence, A.browserLocalPersistence] });
-    auth.languageCode = 'vi';
+    auth.languageCode = LANG;
     fb = { A, D, auth, db: D.getFirestore(app) };
     A.onAuthStateChanged(auth, onUser);
     await auth.authStateReady();
@@ -73,7 +73,7 @@ async function runSync(rename) {
     if (snap.exists() && store.joined && !store.dirty && !rename) return; // chỉ tải về, không có gì để ghi
     const { cards, stars, miss, log, best, hist, goal, read } = store;
     tx.set(ref, {
-      name: rename || store.name || 'Người học', cards, stars, miss, log, best,
+      name: rename || store.name || tr('Người học'), cards, stars, miss, log, best,
       updatedAt: { saved: Date.now(), reset: store.reset || 0, hist, goal, read } // hist, goal, read nằm ở đây vì Rules không cho thêm trường mới ở ngoài
     });
   });
@@ -87,7 +87,7 @@ async function runSync(rename) {
 async function sync(rename) {
   while (syncing) await syncing;
   if (!user || leaving) return false;
-  syncNote = 'Đang đồng bộ…';
+  syncNote = tr('Đang đồng bộ…');
   renderAccount();
   let ok = false;
   // Firebase tự thử lại rất lâu khi mất mạng, nên phải tự giới hạn thời gian chờ
@@ -95,10 +95,10 @@ async function sync(rename) {
   syncing = Promise.race([runSync(rename), limit]).then(() => {
     ok = true;
     lastSync = Date.now();
-    syncNote = `Đã đồng bộ lúc ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+    syncNote = tr`Đã đồng bộ lúc ${new Date().toLocaleTimeString(DATE_LANG, { hour: '2-digit', minute: '2-digit' })}`;
   }, e => {
     console.warn('Sync', e);
-    syncNote = 'Chưa đồng bộ được. Tiến độ vẫn lưu trên máy và sẽ gửi lại sau.';
+    syncNote = tr('Chưa đồng bộ được. Tiến độ vẫn lưu trên máy và sẽ gửi lại sau.');
   });
   await syncing;
   syncing = null;
@@ -117,42 +117,42 @@ function syncIfNeeded() {
 
 // ---------- Giao diện ----------
 const FORMS = {
-  signup: { title: 'Đăng ký', submit: 'Đăng ký', fields: ['name', 'email', 'password'], links: ['login'],
-    text: 'Tiến độ đang có trên máy này sẽ được lưu vào tài khoản.' },
-  login: { title: 'Đăng nhập', submit: 'Đăng nhập', fields: ['email', 'password'], links: ['signup', 'forgot'],
-    text: 'Tiến độ trên máy này sẽ được gộp với tiến độ trong tài khoản.' },
-  forgot: { title: 'Quên mật khẩu', submit: 'Gửi link đặt lại', fields: ['email'], links: ['login'],
-    text: 'Nhập email đã đăng ký, bạn sẽ nhận được link để đặt mật khẩu mới.' },
-  rename: { title: 'Đổi tên hiển thị', submit: 'Lưu', fields: ['name'], links: [], text: '' },
-  remove: { title: 'Xóa tài khoản', submit: 'Xóa vĩnh viễn', fields: ['password'], links: [],
-    text: 'Xóa tài khoản, tiến độ trên mạng và tên trên bảng xếp hạng, không thể khôi phục. Tiến độ trên máy này vẫn được giữ. Nhập mật khẩu để xác nhận.' }
+  signup: { title: tr('Đăng ký'), submit: tr('Đăng ký'), fields: ['name', 'email', 'password'], links: ['login'],
+    text: tr('Tiến độ đang có trên máy này sẽ được lưu vào tài khoản.') },
+  login: { title: tr('Đăng nhập'), submit: tr('Đăng nhập'), fields: ['email', 'password'], links: ['signup', 'forgot'],
+    text: tr('Tiến độ trên máy này sẽ được gộp với tiến độ trong tài khoản.') },
+  forgot: { title: tr('Quên mật khẩu'), submit: tr('Gửi link đặt lại'), fields: ['email'], links: ['login'],
+    text: tr('Nhập email đã đăng ký, bạn sẽ nhận được link để đặt mật khẩu mới.') },
+  rename: { title: tr('Đổi tên hiển thị'), submit: tr('Lưu'), fields: ['name'], links: [], text: '' },
+  remove: { title: tr('Xóa tài khoản'), submit: tr('Xóa vĩnh viễn'), fields: ['password'], links: [],
+    text: tr('Xóa tài khoản, tiến độ trên mạng và tên trên bảng xếp hạng, không thể khôi phục. Tiến độ trên máy này vẫn được giữ. Nhập mật khẩu để xác nhận.') }
 };
-const LINKS = { signup: 'Chưa có tài khoản? Đăng ký', login: 'Đã có tài khoản? Đăng nhập', forgot: 'Quên mật khẩu?' };
+const LINKS = { signup: tr('Chưa có tài khoản? Đăng ký'), login: tr('Đã có tài khoản? Đăng nhập'), forgot: tr('Quên mật khẩu?') };
 const ERRORS = {
-  'auth/email-already-in-use': 'Email này đã có tài khoản. Hãy đăng nhập.',
-  'auth/invalid-email': 'Email không hợp lệ.',
-  'auth/weak-password': 'Mật khẩu quá yếu, hãy dùng ít nhất 8 ký tự.',
-  'auth/password-does-not-meet-requirements': 'Mật khẩu chưa đủ mạnh, hãy thêm chữ hoa, số hoặc ký tự đặc biệt.',
-  'auth/invalid-credential': 'Email hoặc mật khẩu không đúng.',
-  'auth/wrong-password': 'Mật khẩu không đúng.',
-  'auth/user-not-found': 'Email hoặc mật khẩu không đúng.',
-  'auth/user-disabled': 'Tài khoản này đã bị khóa.',
-  'auth/too-many-requests': 'Thử quá nhiều lần. Hãy chờ vài phút rồi thử lại.',
-  'auth/network-request-failed': 'Không có mạng. Hãy kiểm tra kết nối rồi thử lại.'
+  'auth/email-already-in-use': tr('Email này đã có tài khoản. Hãy đăng nhập.'),
+  'auth/invalid-email': tr('Email không hợp lệ.'),
+  'auth/weak-password': tr('Mật khẩu quá yếu, hãy dùng ít nhất 8 ký tự.'),
+  'auth/password-does-not-meet-requirements': tr('Mật khẩu chưa đủ mạnh, hãy thêm chữ hoa, số hoặc ký tự đặc biệt.'),
+  'auth/invalid-credential': tr('Email hoặc mật khẩu không đúng.'),
+  'auth/wrong-password': tr('Mật khẩu không đúng.'),
+  'auth/user-not-found': tr('Email hoặc mật khẩu không đúng.'),
+  'auth/user-disabled': tr('Tài khoản này đã bị khóa.'),
+  'auth/too-many-requests': tr('Thử quá nhiều lần. Hãy chờ vài phút rồi thử lại.'),
+  'auth/network-request-failed': tr('Không có mạng. Hãy kiểm tra kết nối rồi thử lại.')
 };
-const errorText = e => ERRORS[e?.code] || (navigator.onLine ? 'Có lỗi xảy ra, hãy thử lại.' : ERRORS['auth/network-request-failed']);
+const errorText = e => ERRORS[e?.code] || (navigator.onLine ? tr('Có lỗi xảy ra, hãy thử lại.') : ERRORS['auth/network-request-failed']);
 
 function renderAccount() {
   $('hello').hidden = !store.uid || !store.name;
-  $('hello').textContent = `Chào ${store.name}!`;
+  $('hello').textContent = tr`Chào ${store.name}!`;
   $('accGuest').hidden = !!store.uid;
   $('accUser').hidden = !store.uid;
   if (!store.uid) return;
-  $('accName').textContent = store.name || 'Người học';
+  $('accName').textContent = store.name || tr('Người học');
   $('accEmail').textContent = user?.email || '';
   const expired = !user && !!fb;
-  $('accSync').textContent = expired ? 'Phiên đăng nhập đã hết. Hãy đăng nhập lại để tiếp tục đồng bộ.'
-    : user ? syncNote : navigator.onLine ? 'Đang kết nối…' : 'Đang không có mạng. Tiến độ vẫn lưu trên máy.';
+  $('accSync').textContent = expired ? tr('Phiên đăng nhập đã hết. Hãy đăng nhập lại để tiếp tục đồng bộ.')
+    : user ? syncNote : navigator.onLine ? tr('Đang kết nối…') : tr('Đang không có mạng. Tiến độ vẫn lưu trên máy.');
   $('accLogin').hidden = !expired;
   for (const id of ['accNow', 'accRename', 'accRemove']) $(id).hidden = !user;
 }
@@ -183,7 +183,7 @@ function openForm(name) {
 }
 async function submitForm() {
   const name = $('f_name').value.trim(), email = $('f_email').value.trim(), password = $('f_password').value;
-  if (['signup', 'rename'].includes(form) && !name) return $('accError').textContent = 'Hãy nhập tên hiển thị.';
+  if (['signup', 'rename'].includes(form) && !name) return $('accError').textContent = tr('Hãy nhập tên hiển thị.');
   const task = form;
   $('accError').textContent = '';
   $('accSubmit').disabled = true;
@@ -193,16 +193,16 @@ async function submitForm() {
     if (task === 'signup') {
       newName = name;
       await A.createUserWithEmailAndPassword(auth, email, password);
-      note(`Đã tạo tài khoản. Chào ${name}!`);
+      note(tr`Đã tạo tài khoản. Chào ${name}!`);
     } else if (task === 'login') {
       await A.signInWithEmailAndPassword(auth, email, password);
-      note('Đã đăng nhập.');
+      note(tr('Đã đăng nhập.'));
     } else if (task === 'forgot') {
       await A.sendPasswordResetEmail(auth, email);
-      note('Nếu email này có tài khoản, link đặt lại mật khẩu đã được gửi. Hãy xem cả thư rác.');
+      note(tr('Nếu email này có tài khoản, link đặt lại mật khẩu đã được gửi. Hãy xem cả thư rác.'));
     } else if (task === 'rename') {
       if (!await sync(name)) throw new Error('rename');
-      note('Đã đổi tên hiển thị.');
+      note(tr('Đã đổi tên hiển thị.'));
     } else {
       await A.reauthenticateWithCredential(user, A.EmailAuthProvider.credential(user.email, password));
       while (syncing) await syncing;
@@ -212,7 +212,7 @@ async function submitForm() {
       await A.deleteUser(user);
       for (const k of ['uid', 'name', 'joined', 'reset', 'dirty']) delete store[k]; // trở lại làm khách, giữ tiến độ
       save(false);
-      note('Đã xóa tài khoản. Tiến độ trên máy này vẫn còn.');
+      note(tr('Đã xóa tài khoản. Tiến độ trên máy này vẫn còn.'));
     }
     $('f_password').value = '';
     $('account').close();
@@ -230,15 +230,15 @@ async function submitForm() {
 }
 async function logOut() {
   if (user && store.dirty) await sync();
-  const lost = store.dirty ? ' Tiến độ mới nhất CHƯA đồng bộ được và sẽ mất.' : '';
-  if (!confirm(`Đăng xuất và xóa tiến độ khỏi máy này? Bản trong tài khoản vẫn còn.${lost}`)) return;
+  const lost = store.dirty ? ` ${tr('Tiến độ mới nhất CHƯA đồng bộ được và sẽ mất.')}` : '';
+  if (!confirm(tr`Đăng xuất và xóa tiến độ khỏi máy này? Bản trong tài khoản vẫn còn.${lost}`)) return;
   leaving = true;
   try {
     await loadFirebase(); // cần có thư viện để xóa phiên đăng nhập đã lưu
     await fb.A.signOut(fb.auth);
     clearLocal();
-    note('Đã đăng xuất.');
-  } catch { note('Chưa đăng xuất được. Hãy kiểm tra mạng rồi thử lại.'); }
+    note(tr('Đã đăng xuất.'));
+  } catch { note(tr('Chưa đăng xuất được. Hãy kiểm tra mạng rồi thử lại.')); }
   leaving = false;
   renderStats();
 }

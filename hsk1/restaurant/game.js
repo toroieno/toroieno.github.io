@@ -8,41 +8,41 @@ const PASS = 18; // số tim cần có để mở ngày tiếp theo
 // ---------- Dữ liệu ----------
 // mw: lượng từ. max: số lượng nhiều nhất trong một lần gọi
 const MW = {
-  碗: { py: 'wǎn', a: 'wan3', vi: 'bát' }, 盘: { py: 'pán', a: 'pan2', vi: 'đĩa' }, 个: { py: 'ge', a: 'ge4', vi: 'cái' },
-  条: { py: 'tiáo', a: 'tiao2', vi: 'con' }, 杯: { py: 'bēi', a: 'bei1', vi: 'cốc' }, 瓶: { py: 'píng', a: 'ping2', vi: 'chai' },
-  块: { py: 'kuài', a: 'kuai4', vi: 'miếng' }, 根: { py: 'gēn', a: 'gen1', vi: 'quả' }
+  碗: { py: 'wǎn', a: 'wan3', vi: tr('bát') }, 盘: { py: 'pán', a: 'pan2', vi: tr('đĩa') }, 个: { py: 'ge', a: 'ge4', vi: tr('cái') },
+  条: { py: 'tiáo', a: 'tiao2', vi: tr('con') }, 杯: { py: 'bēi', a: 'bei1', vi: tr('cốc') }, 瓶: { py: 'píng', a: 'ping2', vi: tr('chai') },
+  块: { py: 'kuài', a: 'kuai4', vi: tr('miếng') }, 根: { py: 'gēn', a: 'gen1', vi: tr('quả') }
 };
 const DISHES = [
-  { id: 'rice', zh: '米饭', py: 'mǐfàn', a: ['mi3fan4'], vi: 'cơm', mw: '碗', price: 3, max: 4 },
-  { id: 'noodle', zh: '面条', py: 'miàntiáo', a: ['mian4', 'tiao2'], vi: 'mì', mw: '碗', price: 12, max: 3 },
-  { id: 'dumpling', zh: '饺子', py: 'jiǎozi', a: ['jiao3zi5'], vi: 'sủi cảo', mw: '盘', price: 15, max: 2 },
-  { id: 'bun', zh: '包子', py: 'bāozi', a: ['bao1zi5'], vi: 'bánh bao', mw: '个', price: 2, max: 4 },
-  { id: 'egg', zh: '鸡蛋', py: 'jīdàn', a: ['ji1dan4'], vi: 'trứng gà', mw: '个', mwVi: 'quả', price: 1, max: 4 },
-  { id: 'fish', zh: '鱼', py: 'yú', a: ['yu2'], vi: 'cá', mw: '条', price: 30, max: 1 },
-  { id: 'tea', zh: '茶', py: 'chá', a: ['cha2'], vi: 'trà', mw: '杯', price: 5, max: 4 },
-  { id: 'milk', zh: '牛奶', py: 'niúnǎi', a: ['niu2nai3'], vi: 'sữa', mw: '杯', price: 6, max: 3 },
-  { id: 'water', zh: '水', py: 'shuǐ', a: ['shui3'], vi: 'nước', mw: '瓶', price: 2, max: 4 },
-  { id: 'beer', zh: '啤酒', py: 'píjiǔ', a: ['pi2jiu3'], vi: 'bia', mw: '瓶', price: 8, max: 3 },
-  { id: 'lamb', zh: '羊肉', py: 'yángròu', a: ['yang2', 'rou4'], vi: 'thịt cừu', mw: '盘', price: 25, max: 2 },
-  { id: 'coffee', zh: '咖啡', py: 'kāfēi', a: ['ka1fei1'], vi: 'cà phê', mw: '杯', price: 10, max: 3 },
-  { id: 'apple', zh: '苹果', py: 'píngguǒ', a: ['ping2guo3'], vi: 'táo', mw: '个', mwVi: 'quả', price: 3, max: 4 },
-  { id: 'bread', zh: '面包', py: 'miànbāo', a: ['mian4bao1'], vi: 'bánh mì', mw: '个', price: 4, max: 4 },
-  { id: 'cake', zh: '蛋糕', py: 'dàngāo', a: ['dan4gao1'], vi: 'bánh ngọt', mw: '块', price: 9, max: 3 },
-  { id: 'melon', zh: '西瓜', py: 'xīguā', a: ['xi1gua1'], vi: 'dưa hấu', mw: '块', price: 3, max: 4 },
-  { id: 'banana', zh: '香蕉', py: 'xiāngjiāo', a: ['xiang1jiao1'], vi: 'chuối', mw: '根', price: 2, max: 4 },
-  { id: 'soda', zh: '饮料', py: 'yǐnliào', a: ['yin3liao4'], vi: 'nước ngọt', mw: '瓶', price: 7, max: 3 }
+  { id: 'rice', zh: '米饭', py: 'mǐfàn', a: ['mi3fan4'], vi: tr('cơm'), mw: '碗', price: 3, max: 4 },
+  { id: 'noodle', zh: '面条', py: 'miàntiáo', a: ['mian4', 'tiao2'], vi: tr('mì'), mw: '碗', price: 12, max: 3 },
+  { id: 'dumpling', zh: '饺子', py: 'jiǎozi', a: ['jiao3zi5'], vi: tr('sủi cảo'), mw: '盘', price: 15, max: 2 },
+  { id: 'bun', zh: '包子', py: 'bāozi', a: ['bao1zi5'], vi: tr('bánh bao'), mw: '个', price: 2, max: 4 },
+  { id: 'egg', zh: '鸡蛋', py: 'jīdàn', a: ['ji1dan4'], vi: tr('trứng gà'), mw: '个', mwVi: tr('quả'), price: 1, max: 4 },
+  { id: 'fish', zh: '鱼', py: 'yú', a: ['yu2'], vi: tr('cá'), mw: '条', price: 30, max: 1 },
+  { id: 'tea', zh: '茶', py: 'chá', a: ['cha2'], vi: tr('trà'), mw: '杯', price: 5, max: 4 },
+  { id: 'milk', zh: '牛奶', py: 'niúnǎi', a: ['niu2nai3'], vi: tr('sữa'), mw: '杯', price: 6, max: 3 },
+  { id: 'water', zh: '水', py: 'shuǐ', a: ['shui3'], vi: tr('nước'), mw: '瓶', price: 2, max: 4 },
+  { id: 'beer', zh: '啤酒', py: 'píjiǔ', a: ['pi2jiu3'], vi: tr('bia'), mw: '瓶', price: 8, max: 3 },
+  { id: 'lamb', zh: '羊肉', py: 'yángròu', a: ['yang2', 'rou4'], vi: tr('thịt cừu'), mw: '盘', price: 25, max: 2 },
+  { id: 'coffee', zh: '咖啡', py: 'kāfēi', a: ['ka1fei1'], vi: tr('cà phê'), mw: '杯', price: 10, max: 3 },
+  { id: 'apple', zh: '苹果', py: 'píngguǒ', a: ['ping2guo3'], vi: tr('táo'), mw: '个', mwVi: tr('quả'), price: 3, max: 4 },
+  { id: 'bread', zh: '面包', py: 'miànbāo', a: ['mian4bao1'], vi: tr('bánh mì'), mw: '个', price: 4, max: 4 },
+  { id: 'cake', zh: '蛋糕', py: 'dàngāo', a: ['dan4gao1'], vi: tr('bánh ngọt'), mw: '块', price: 9, max: 3 },
+  { id: 'melon', zh: '西瓜', py: 'xīguā', a: ['xi1gua1'], vi: tr('dưa hấu'), mw: '块', price: 3, max: 4 },
+  { id: 'banana', zh: '香蕉', py: 'xiāngjiāo', a: ['xiang1jiao1'], vi: tr('chuối'), mw: '根', price: 2, max: 4 },
+  { id: 'soda', zh: '饮料', py: 'yǐnliào', a: ['yin3liao4'], vi: tr('nước ngọt'), mw: '瓶', price: 7, max: 3 }
 ];
 const dishOf = id => DISHES.find(d => d.id === id);
 const mwVi = d => d.mwVi || MW[d.mw].vi;
 // Các ngày, khó dần. guests: mỗi khách một mã gồm số món, thêm f là quên nói số lượng, c là đổi ý, p là đưa tiền chẵn để thối lại.
 // menu: món có trên bảng (không ghi thì lấy ngẫu nhiên 10 món). wait: số giây trước khi mất một tim. rate: tốc độ nói.
 const DAYS = [
-  { name: 'Khai trương', note: 'Khách gọi một hoặc hai món, nói chậm.', menu: 'rice noodle dumpling bun egg tea milk water', guests: '1 1 1 1 2 2', wait: 60, rate: .8 },
-  { name: 'Khách hay quên', note: 'Khách có lúc quên nói số lượng. Bấm "Hỏi lại" để hỏi.', menu: 'rice noodle dumpling bun egg fish tea milk water beer', guests: '1 1f 2 2f 2 2f', wait: 55, rate: .85 },
-  { name: 'Món mới', note: 'Bảng có món mới, khách gọi tới ba món.', menu: 'rice noodle dumpling fish lamb bread apple coffee tea beer', guests: '1 2 2f 3 3 3f', wait: 55, rate: .85 },
-  { name: 'Khách đổi ý', note: 'Bạn đang lấy món thì khách đổi món khác. Nghe kỹ và bỏ món cũ khỏi khay.', menu: 'noodle dumpling bun fish lamb cake melon coffee milk water', guests: '1c 2 2c 2f 3c 3', wait: 50, rate: .9 },
-  { name: 'Trả tiền thừa', note: 'Khách đưa 50 hoặc 100 块. Tính tiền xong, chọn số tiền thối lại.', menu: 'rice dumpling egg lamb cake apple banana soda tea beer', guests: '1p 2p 2cp 2fp 3p 3cp', wait: 50, rate: .9 },
-  { name: 'Quán đông', note: 'Mọi thử thách cùng lúc, khách nói nhanh hơn. Mỗi lần chơi có bảng món khác.', guests: '2c 2f 3p 3c 3fp 3cp', wait: 40, rate: 1 }
+  { name: tr('Khai trương'), note: tr('Khách gọi một hoặc hai món, nói chậm.'), menu: 'rice noodle dumpling bun egg tea milk water', guests: '1 1 1 1 2 2', wait: 60, rate: .8 },
+  { name: tr('Khách hay quên'), note: tr('Khách có lúc quên nói số lượng. Bấm "Hỏi lại" để hỏi.'), menu: 'rice noodle dumpling bun egg fish tea milk water beer', guests: '1 1f 2 2f 2 2f', wait: 55, rate: .85 },
+  { name: tr('Món mới'), note: tr('Bảng có món mới, khách gọi tới ba món.'), menu: 'rice noodle dumpling fish lamb bread apple coffee tea beer', guests: '1 2 2f 3 3 3f', wait: 55, rate: .85 },
+  { name: tr('Khách đổi ý'), note: tr('Bạn đang lấy món thì khách đổi món khác. Nghe kỹ và bỏ món cũ khỏi khay.'), menu: 'noodle dumpling bun fish lamb cake melon coffee milk water', guests: '1c 2 2c 2f 3c 3', wait: 50, rate: .9 },
+  { name: tr('Trả tiền thừa'), note: tr('Khách đưa 50 hoặc 100 块. Tính tiền xong, chọn số tiền thối lại.'), menu: 'rice dumpling egg lamb cake apple banana soda tea beer', guests: '1p 2p 2cp 2fp 3p 3cp', wait: 50, rate: .9 },
+  { name: tr('Quán đông'), note: tr('Mọi thử thách cùng lúc, khách nói nhanh hơn. Mỗi lần chơi có bảng món khác.'), guests: '2c 2f 3p 3c 3fp 3cp', wait: 40, rate: 1 }
 ].map(d => ({ ...d, menu: d.menu?.split(' '), guests: d.guests.split(' ').map(g => ({ lines: +g[0], forget: g.includes('f'), change: g.includes('c'), pay: g.includes('p') })) }));
 // Món lần đầu xuất hiện ở ngày đó
 const newDishes = day => (DAYS[day].menu || []).filter(id => !DAYS.slice(0, day).some(d => d.menu?.includes(id))).map(dishOf);
@@ -59,9 +59,9 @@ const W = {
   howMuch: { zh: '一共多少钱？', py: 'Yígòng duōshao qián?', a: ['yi2gong4', 'duo1shao5', 'qian2'] }
 };
 const OPENERS = [
-  { zh: '我要', py: 'wǒ yào', a: ['wo3', 'yao4'], vi: 'Tôi muốn' },
-  { zh: '我想要', py: 'wǒ xiǎng yào', a: ['wo3', 'xiang3', 'yao4'], vi: 'Tôi muốn' },
-  { zh: '请给我', py: 'qǐng gěi wǒ', a: ['qing3', 'gei3', 'wo3'], vi: 'Cho tôi' }
+  { zh: '我要', py: 'wǒ yào', a: ['wo3', 'yao4'], vi: tr('Tôi muốn') },
+  { zh: '我想要', py: 'wǒ xiǎng yào', a: ['wo3', 'xiang3', 'yao4'], vi: tr('Tôi muốn') },
+  { zh: '请给我', py: 'qǐng gěi wǒ', a: ['qing3', 'gei3', 'wo3'], vi: tr('Cho tôi') }
 ];
 
 // ---------- Câu nói ----------
@@ -80,7 +80,13 @@ function numberPart(n, mw) {
 }
 const mwPart = d => ({ zh: d.mw, py: MW[d.mw].py, a: [MW[d.mw].a] });
 const amount = (d, n) => [numberPart(n, d.mw), mwPart(d)];
-const viAmount = (d, n) => `${[, 'một', 'hai', 'ba', 'bốn'][n]} ${mwVi(d)} ${d.vi}`;
+// Tiếng Anh: "two bowls of rice", món đếm được từng cái thì là "two eggs". Tên món đếm được ghi ở số nhiều
+function enAmount(d, n) {
+  const count = [, tr('một'), tr('hai'), tr('ba'), tr('bốn')][n];
+  if ('个条根'.includes(d.mw)) return `${count} ${n === 1 ? d.vi.replace(/s$/, '') : d.vi}`;
+  return `${count} ${mwVi(d)}${n > 1 ? 's' : ''} of ${d.vi}`;
+}
+const viAmount = (d, n) => EN ? enAmount(d, n) : `${[, tr('một'), tr('hai'), tr('ba'), tr('bốn')][n]} ${mwVi(d)} ${d.vi}`;
 // full: nói đủ số lượng, kể cả món mà lúc đầu khách quên nói
 function orderSpeech(order, full, before = []) {
   const parts = [...before, order.opener], vi = [];
@@ -92,13 +98,13 @@ function orderSpeech(order, full, before = []) {
     vi.push(said ? viAmount(l.dish, l.n) : l.dish.vi);
   });
   parts.push(mark('。'));
-  const list = vi.length > 1 ? `${vi.slice(0, -1).join(', ')} và ${vi.at(-1)}` : vi[0];
-  return { ...join(parts), vi: `${before.length ? (before[0] === W.no ? 'Không đúng. ' : 'Xin chào! ') : ''}${order.opener.vi} ${list}.` };
+  const list = vi.length > 1 ? tr`${vi.slice(0, -1).join(', ')} và ${vi.at(-1)}` : vi[0];
+  return { ...join(parts), vi: `${before.length ? (before[0] === W.no ? `${tr('Không đúng.')} ` : `${tr('Xin chào!')} `) : ''}${order.opener.vi} ${list}.` };
 }
 // Khách đổi ý: "对不起，不要茶了，要两瓶水。"
 function changeSpeech({ from, line }) {
   return { ...join([W.sorry, W.dontWant, from, { zh: '了，', py: 'le,' }, { zh: '要', py: 'yào', a: ['yao4'] }, ...amount(line.dish, line.n), line.dish, mark('。')]),
-    vi: `Xin lỗi, không lấy ${from.vi} nữa, cho tôi ${viAmount(line.dish, line.n)}.` };
+    vi: tr`Xin lỗi, không lấy ${from.vi} nữa, cho tôi ${viAmount(line.dish, line.n)}.` };
 }
 const chain = (a, b) => ({ zh: a.zh + b.zh, py: `${a.py} ${b.py}`, vi: `${a.vi} ${b.vi}`, a: [...a.a, ...b.a] });
 const DIGITS = '〇一二三四五六七八九';
@@ -210,8 +216,8 @@ function nextGuest() {
   const order = G.orders[G.i];
   Object.assign(G, { order, hearts: HEARTS, tray: new Map(), misses: 0, waited: 0, shown: saved.text ? 1 : 0, asking: false, step: 'order', pending: !!order.change });
   G.speech = G.first = orderSpeech(order, false, [W.hello]);
-  $('count').textContent = `Ngày ${saved.day + 1}, khách ${G.i + 1}/${GUEST_COUNT}`;
-  $('money').innerHTML = `Thu ${G.money} ${zh('块')}`;
+  $('count').textContent = tr`Ngày ${saved.day + 1}, khách ${G.i + 1}/${GUEST_COUNT}`;
+  $('money').innerHTML = tr`Thu ${G.money} ${zh('块')}`;
   $('guest').innerHTML = guestArt(G.i, HEARTS);
   $('guest').className = 'in';
   drawMood();
@@ -221,33 +227,33 @@ function nextGuest() {
 function lose(n = 1) { G.hearts = Math.max(0, G.hearts - n); drawMood(); }
 function drawMood() {
   $('mood').textContent = '♥'.repeat(G.hearts) + '♡'.repeat(HEARTS - G.hearts);
-  $('mood').setAttribute('aria-label', `Hài lòng ${G.hearts}/${HEARTS}`);
+  $('mood').setAttribute('aria-label', tr`Hài lòng ${G.hearts}/${HEARTS}`);
   $('guest').innerHTML = guestArt(G.i, G.hearts);
 }
 // shown: 0 chỉ nghe, 1 hiện chữ và pinyin, 2 hiện cả nghĩa
 function say(speech, shown, spoken = speech) {
   G.speech = speech;
   G.shown = shown;
-  $('bubble').innerHTML = !shown ? '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Nghe khách nói</span>'
+  $('bubble').innerHTML = !shown ? `<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">${tr('Nghe khách nói')}</span>`
     : `<p class="zh" lang="zh-CN">${speech.zh}</p><p class="py">${speech.py}</p>${shown > 1 ? `<p class="vi">${speech.vi}</p>` : ''}`;
   if (spoken) speak(spoken);
   drawTools();
 }
 function drawTools() {
-  $('tools').innerHTML = `<button class="btn" data-do="again">Nghe lại</button>` +
-    (G.step === 'order' ? `<button class="btn" data-do="reveal" ${G.shown > 1 ? 'disabled' : ''}>${G.shown ? 'Xem nghĩa' : 'Xem chữ'}</button>
-      <button class="btn" data-do="ask" aria-expanded="${G.asking}">Hỏi lại</button>` : '');
+  $('tools').innerHTML = `<button class="btn" data-do="again">${tr('Nghe lại')}</button>` +
+    (G.step === 'order' ? `<button class="btn" data-do="reveal" ${G.shown > 1 ? 'disabled' : ''}>${G.shown ? tr('Xem nghĩa') : tr('Xem chữ')}</button>
+      <button class="btn" data-do="ask" aria-expanded="${G.asking}">${tr('Hỏi lại')}</button>` : '');
 }
 
 // Bảng món và khay
 function drawMenu(note = '') {
   if (G.asking) return drawAsk();
   const items = [...G.tray];
-  $('panel').innerHTML = `<div class="tray" aria-label="Khay">${items.length ? items.map(([id, n]) => { const d = dishOf(id); return `<button data-less="${id}" aria-label="Bớt một ${d.vi}, đang có ${n}">${DISH_ART[id]}<b>×${n}</b><i aria-hidden="true">−</i></button>`; }).join('')
-    : '<p>Khay đang trống. Chạm vào món để thêm.</p>'}</div>
+  $('panel').innerHTML = `<div class="tray" aria-label="${tr('Khay')}">${items.length ? items.map(([id, n]) => { const d = dishOf(id); return `<button data-less="${id}" aria-label="${tr`Bớt một ${d.vi}, đang có ${n}`}">${DISH_ART[id]}<b>×${n}</b><i aria-hidden="true">−</i></button>`; }).join('')
+    : `<p>${tr('Khay đang trống. Chạm vào món để thêm.')}</p>`}</div>
     <p class="note" role="status">${note}</p>
-    <div class="menu${saved.art ? '' : ' no-art'}" style="--cols:${Math.ceil(G.menu.length / 2)}">${G.menu.map(d => `<button data-add="${d.id}" aria-label="${d.py}, ${d.price} tệ">${saved.art ? DISH_ART[d.id] : ''}<span class="name zh" lang="zh-CN">${d.zh}</span><span class="price">${d.price}${zh('块')}</span></button>`).join('')}</div>
-    <button class="btn go" data-do="serve" ${items.length ? '' : 'disabled'}>Mang món ra</button>`;
+    <div class="menu${saved.art ? '' : ' no-art'}" style="--cols:${Math.ceil(G.menu.length / 2)}">${G.menu.map(d => `<button data-add="${d.id}" aria-label="${tr`${d.py}, ${d.price} tệ`}">${saved.art ? DISH_ART[d.id] : ''}<span class="name zh" lang="zh-CN">${d.zh}</span><span class="price">${d.price}${zh('块')}</span></button>`).join('')}</div>
+    <button class="btn go" data-do="serve" ${items.length ? '' : 'disabled'}>${tr('Mang món ra')}</button>`;
 }
 // Ba câu hỏi: hỏi số lượng món khách gọi, hỏi món khách không gọi, hỏi gọi thêm
 function questions() {
@@ -255,13 +261,13 @@ function questions() {
   const howMany = d => ({ zh: `您要几${d.mw}${d.zh}？`, py: `Nín yào jǐ ${MW[d.mw].py} ${d.py}?` });
   return shuffle([
     { ...howMany(mine.dish), line: mine, reply: { ...join([...amount(mine.dish, mine.n), mark('。')]), vi: `${viAmount(mine.dish, mine.n).replace(/^./, c => c.toUpperCase())}.` } },
-    { ...howMany(other), reply: { ...join([{ zh: '我', py: 'wǒ', a: ['wo3'] }, W.dontWant, other, mark('。')]), vi: `Tôi không gọi ${other.vi}.` } },
-    { zh: '还要别的吗？', py: 'Hái yào biéde ma?', reply: { ...join([W.dontWant, { zh: '了，', py: 'le,' }, { ...W.thanks, py: 'xièxie!' }]), vi: 'Không, cảm ơn!' } }
+    { ...howMany(other), reply: { ...join([{ zh: '我', py: 'wǒ', a: ['wo3'] }, W.dontWant, other, mark('。')]), vi: tr`Tôi không gọi ${other.vi}.` } },
+    { zh: '还要别的吗？', py: 'Hái yào biéde ma?', reply: { ...join([W.dontWant, { zh: '了，', py: 'le,' }, { ...W.thanks, py: 'xièxie!' }]), vi: tr('Không, cảm ơn!') } }
   ]);
 }
 function drawAsk() {
-  $('panel').innerHTML = `<p class="note">Bạn muốn hỏi khách câu nào?</p><div class="asks">${G.questions.map((q, i) => `<button class="btn" data-q="${i}">${zh(q.zh)}<small>${q.py}</small></button>`).join('')}</div>
-    <button class="btn" data-do="ask">Quay lại bảng món</button>`;
+  $('panel').innerHTML = `<p class="note">${tr('Bạn muốn hỏi khách câu nào?')}</p><div class="asks">${G.questions.map((q, i) => `<button class="btn" data-q="${i}">${zh(q.zh)}<small>${q.py}</small></button>`).join('')}</div>
+    <button class="btn" data-do="ask">${tr('Quay lại bảng món')}</button>`;
 }
 // Khách đổi ý ngay sau khi người chơi lấy món đầu tiên
 function changeMind() {
@@ -280,7 +286,7 @@ function serve() {
   lose();
   // Sai hai lần thì hiện chữ để không bị kẹt
   say(orderSpeech(G.order, true, [W.no]), G.misses > 1 ? 2 : saved.text ? 1 : 0);
-  drawMenu(wrongDish ? 'Chưa đúng món. Nghe lại nhé.' : 'Đúng món rồi, nhưng sai số lượng.');
+  drawMenu(wrongDish ? tr('Chưa đúng món. Nghe lại nhé.') : tr('Đúng món rồi, nhưng sai số lượng.'));
 }
 
 // Tính tiền
@@ -288,7 +294,7 @@ function askBill() {
   G.step = 'bill';
   G.due = totalOf(G.order);
   G.choices = sumChoices(G.due);
-  say({ ...W.howMuch, vi: 'Tất cả bao nhiêu tiền?' }, 2);
+  say({ ...W.howMuch, vi: tr('Tất cả bao nhiêu tiền?') }, 2);
   drawBill();
 }
 function sumChoices(total) {
@@ -306,12 +312,12 @@ function askChange() {
   G.due = given - total;
   G.choices = sumChoices(G.due);
   const paper = given === 50 ? { zh: '五十块', py: 'wǔshí kuài', a: ['wu3', 'shi2', 'kuai4'] } : { zh: '一百块', py: 'yìbǎi kuài', a: ['yi4', 'bai3', 'kuai4'] };
-  say({ ...join([W.give, paper, mark('。')]), vi: `Gửi bạn ${given} tệ.` }, 2);
+  say({ ...join([W.give, paper, mark('。')]), vi: tr`Gửi bạn ${given} tệ.` }, 2);
   drawBill();
 }
 function drawBill(note = '') {
-  $('panel').innerHTML = `<table class="bill"><caption>Hóa đơn</caption>${(G.step === 'change' ? [] : G.order.lines).map(l => `<tr><td>${zh(amount(l.dish, l.n).map(p => p.zh).join('') + l.dish.zh)}</td><td>${l.dish.price} × ${l.n}</td></tr>`).join('')}${G.step === 'change' ? `<tr><td>Tổng</td><td>${G.given - G.due}</td></tr><tr><td>Khách đưa</td><td>${G.given}</td></tr>` : ''}</table>
-    <p class="note" role="status">${note || (G.step === 'change' ? 'Thối lại cho khách bao nhiêu?' : 'Cộng lại rồi chọn số tiền.')}</p>
+  $('panel').innerHTML = `<table class="bill"><caption>${tr('Hóa đơn')}</caption>${(G.step === 'change' ? [] : G.order.lines).map(l => `<tr><td>${zh(amount(l.dish, l.n).map(p => p.zh).join('') + l.dish.zh)}</td><td>${l.dish.price} × ${l.n}</td></tr>`).join('')}${G.step === 'change' ? `<tr><td>${tr('Tổng')}</td><td>${G.given - G.due}</td></tr><tr><td>${tr('Khách đưa')}</td><td>${G.given}</td></tr>` : ''}</table>
+    <p class="note" role="status">${note || (G.step === 'change' ? tr('Thối lại cho khách bao nhiêu?') : tr('Cộng lại rồi chọn số tiền.'))}</p>
     <div class="sums">${G.choices.map(n => `<button class="btn" data-sum="${n}" ${G.tried?.has(n) ? 'disabled' : ''}>${zh(`${n === 2 ? '两' : hanNumber(n)}块`)}</button>`).join('')}</div>`;
 }
 function pay(n) {
@@ -319,39 +325,39 @@ function pay(n) {
   if (n !== G.due) {
     (G.tried ??= new Set()).add(n);
     lose();
-    return drawBill(`${zh(hanNumber(n))} là ${n}. ${G.step === 'change' ? 'Trừ' : 'Cộng'} lại xem nào.`);
+    return drawBill(tr`${zh(hanNumber(n))} là ${n}. ${G.step === 'change' ? tr('Trừ') : tr('Cộng')} lại xem nào.`);
   }
   G.tried = null;
   if (G.step === 'bill' && G.order.pay) return askChange();
   G.step = 'done';
   G.money += total;
-  $('money').innerHTML = `Thu ${G.money} ${zh('块')}`;
+  $('money').innerHTML = tr`Thu ${G.money} ${zh('块')}`;
   G.log.push({ order: G.order, hearts: G.hearts });
   // Mỗi món tính là một lượt học trong ngày. Không đổi lịch ôn, giống các trò trong app flashcard.
   if (readCards()) writeCards(s => { s.log = { ...s.log, [today()]: (s.log?.[today()] || 0) + G.order.lines.length }; });
-  say({ ...join([W.thanks, W.bye]), vi: 'Cảm ơn! Tạm biệt!' }, 2);
+  say({ ...join([W.thanks, W.bye]), vi: tr('Cảm ơn! Tạm biệt!') }, 2);
   $('tools').innerHTML = '';
-  $('panel').innerHTML = `<div class="paid" role="status"><p class="big">+${total} ${zh('块')}</p><p>${G.hearts >= 4 ? 'Khách rất hài lòng.' : G.hearts >= 2 ? 'Khách khá hài lòng.' : 'Lần sau nghe kỹ hơn nhé.'}</p>
-    <button class="btn go" data-do="next">${G.i + 1 < GUEST_COUNT ? 'Đón khách tiếp theo' : 'Đóng cửa, xem kết quả'}</button></div>`;
+  $('panel').innerHTML = `<div class="paid" role="status"><p class="big">+${total} ${zh('块')}</p><p>${G.hearts >= 4 ? tr('Khách rất hài lòng.') : G.hearts >= 2 ? tr('Khách khá hài lòng.') : tr('Lần sau nghe kỹ hơn nhé.')}</p>
+    <button class="btn go" data-do="next">${G.i + 1 < GUEST_COUNT ? tr('Đón khách tiếp theo') : tr('Đóng cửa, xem kết quả')}</button></div>`;
 }
-const starButton = d => { const on = isStarred(d); return `<button class="btn" data-star="${d.id}" aria-pressed="${on}" aria-label="Đánh dấu sao ${d.py}">${on ? '★ Đã đánh dấu' : '☆ Đánh dấu'}</button>`; };
+const starButton = d => { const on = isStarred(d); return `<button class="btn" data-star="${d.id}" aria-pressed="${on}" aria-label="${tr`Đánh dấu sao ${d.py}`}">${on ? tr('★ Đã đánh dấu') : tr('☆ Đánh dấu')}</button>`; };
 function next() {
   hush();
   if (++G.i < GUEST_COUNT) return nextGuest();
   const hearts = G.log.reduce((s, l) => s + l.hearts, 0), max = MAX, day = saved.day, old = saved.days[day] || 0, record = hearts > old, first = !old;
   if (record) { saved.days[day] = hearts; keep(); }
   const more = day + 1 < DAYS.length, open = more && unlocked(day + 1);
-  $('end').innerHTML = `<h1>Hết ngày ${day + 1}: ${DAYS[day].name}</h1>
-    <p class="result"><b>${hearts}/${max}</b> tim, thu ${G.money} ${zh('块')}</p>
-    <p class="lead">${record && !first ? 'Kỷ lục mới! ' : ''}${hearts >= max * .85 ? 'Quán của bạn được khen rất nhiều.' : hearts >= max * .55 ? 'Khách khá hài lòng. Nghe lại các câu bên dưới nhé.' : 'Hãy bật "Luôn hiện chữ Hán" cho dễ, rồi thử lại.'}</p>
-    ${open && old < PASS ? `<p class="unlock">Đã mở ngày ${day + 2}: <b>${DAYS[day + 1].name}</b></p>` : more && !open ? `<p class="unlock">Cần ${PASS} tim để mở ngày ${day + 2}.</p>` : ''}
-    ${open ? `<button class="btn go" data-do="tomorrow">Sang ngày ${day + 2}</button>` : ''}
-    <div class="row"><button class="btn${open ? '' : ' go'}" data-do="replay">Chơi lại ngày ${day + 1}</button><button class="btn" data-do="home">Chọn ngày khác</button></div>
-    ${G.wrong.size ? `<h2>Món cần ôn lại</h2><p class="small">Đánh dấu sao để ôn trong app flashcard, ở phạm vi "Từ đánh dấu sao".</p>
+  $('end').innerHTML = `<h1>${tr`Hết ngày ${day + 1}: ${DAYS[day].name}`}</h1>
+    <p class="result"><b>${hearts}/${max}</b> ${tr`tim, thu ${G.money} ${zh('块')}`}</p>
+    <p class="lead">${record && !first ? `${tr('Kỷ lục mới!')} ` : ''}${hearts >= max * .85 ? tr('Quán của bạn được khen rất nhiều.') : hearts >= max * .55 ? tr('Khách khá hài lòng. Nghe lại các câu bên dưới nhé.') : tr('Hãy bật "Luôn hiện chữ Hán" cho dễ, rồi thử lại.')}</p>
+    ${open && old < PASS ? `<p class="unlock">${tr`Đã mở ngày ${day + 2}:`} <b>${DAYS[day + 1].name}</b></p>` : more && !open ? `<p class="unlock">${tr`Cần ${PASS} tim để mở ngày ${day + 2}.`}</p>` : ''}
+    ${open ? `<button class="btn go" data-do="tomorrow">${tr`Sang ngày ${day + 2}`}</button>` : ''}
+    <div class="row"><button class="btn${open ? '' : ' go'}" data-do="replay">${tr`Chơi lại ngày ${day + 1}`}</button><button class="btn" data-do="home">${tr('Chọn ngày khác')}</button></div>
+    ${G.wrong.size ? `<h2>${tr('Món cần ôn lại')}</h2><p class="small">${tr('Đánh dấu sao để ôn trong app flashcard, ở phạm vi "Từ đánh dấu sao".')}</p>
     <ul class="log">${[...G.wrong].map(d => `<li><div><p class="zh" lang="zh-CN">${d.zh}</p><p class="py">${d.py}</p><p class="vi">${d.vi}</p></div>${starButton(d)}</li>`).join('')}</ul>` : ''}
-    <p><a href="../flashcard/">Mở app flashcard</a></p>
-    <h2>Các câu khách đã gọi</h2>
-    <ul class="log">${G.log.map((l, i) => { const s = orderSpeech(l.order, true); return `<li><div><p class="zh" lang="zh-CN">${s.zh}</p><p class="py">${s.py}</p><p class="vi">${s.vi}</p><p class="mood" role="img" aria-label="Hài lòng ${l.hearts}/${HEARTS}">${'♥'.repeat(l.hearts)}${'♡'.repeat(HEARTS - l.hearts)}</p></div><button class="btn" data-hear="${i}" aria-label="Nghe câu ${i + 1}">Nghe</button></li>`; }).join('')}</ul>`;
+    <p><a href="../flashcard/">${tr('Mở app flashcard')}</a></p>
+    <h2>${tr('Các câu khách đã gọi')}</h2>
+    <ul class="log">${G.log.map((l, i) => { const s = orderSpeech(l.order, true); return `<li><div><p class="zh" lang="zh-CN">${s.zh}</p><p class="py">${s.py}</p><p class="vi">${s.vi}</p><p class="mood" role="img" aria-label="${tr`Hài lòng ${l.hearts}/${HEARTS}`}">${'♥'.repeat(l.hearts)}${'♡'.repeat(HEARTS - l.hearts)}</p></div><button class="btn" data-hear="${i}" aria-label="${tr`Nghe câu ${i + 1}`}">${tr('Nghe')}</button></li>`; }).join('')}</ul>`;
   screen('end');
 }
 function home() {
@@ -366,18 +372,18 @@ const unlocked = day => day === 0 || (saved.days[day - 1] || 0) >= PASS;
 function drawDays() {
   $('days').innerHTML = DAYS.map((d, i) => {
     const open = unlocked(i), best = saved.days[i];
-    return `<button data-day="${i}" ${open ? '' : 'disabled'} aria-pressed="${i === saved.day}"><b>Ngày ${i + 1}</b><span>${d.name}</span><small>${!open ? 'Chưa mở' : best ? `♥ ${best}/${MAX}` : 'Chưa chơi'}</small></button>`;
+    return `<button data-day="${i}" ${open ? '' : 'disabled'} aria-pressed="${i === saved.day}"><b>${tr`Ngày ${i + 1}`}</b><span>${d.name}</span><small>${!open ? tr('Chưa mở') : best ? `♥ ${best}/${MAX}` : tr('Chưa chơi')}</small></button>`;
   }).join('');
   const fresh = newDishes(saved.day), locked = DAYS.findIndex((_, i) => !unlocked(i));
   $('dayNote').textContent = DAYS[saved.day].note;
   $('fresh').hidden = !fresh.length;
-  $('freshTitle').textContent = saved.day ? `${fresh.length} món mới hôm nay, chạm để nghe` : 'Món hôm nay, chạm để nghe';
+  $('freshTitle').textContent = saved.day ? tr`${fresh.length} món mới hôm nay, chạm để nghe` : tr('Món hôm nay, chạm để nghe');
   $('freshList').innerHTML = fresh.map(d => `<button data-taste="${d.id}">${DISH_ART[d.id]}<span class="zh" lang="zh-CN">${d.zh}</span><small>${d.py}</small><small>${d.vi}</small></button>`).join('');
   // Món trong ngày mà người học cần ôn, lấy từ app flashcard
   const cards = readCards(), weak = (DAYS[saved.day].menu?.map(dishOf) || DISHES).filter(d => needOf(d, cards)).sort((a, b) => needOf(b, cards) - needOf(a, cards));
-  $('weak').innerHTML = weak.length ? `Khách sẽ gọi nhiều hơn các món bạn cần ôn trong flashcard: ${weak.slice(0, 6).map(d => zh(d.zh)).join(', ')}${weak.length > 6 ? '…' : ''}` : '';
-  $('open').textContent = `Mở cửa ngày ${saved.day + 1}`;
-  $('lockNote').textContent = locked < 0 ? '' : `Đạt ${PASS}/${MAX} tim ở ngày ${locked} để mở ngày ${locked + 1}.`;
+  $('weak').innerHTML = weak.length ? tr`Khách sẽ gọi nhiều hơn các món bạn cần ôn trong flashcard: ${weak.slice(0, 6).map(d => zh(d.zh)).join(', ')}${weak.length > 6 ? '…' : ''}` : '';
+  $('open').textContent = tr`Mở cửa ngày ${saved.day + 1}`;
+  $('lockNote').textContent = locked < 0 ? '' : tr`Đạt ${PASS}/${MAX} tim ở ngày ${locked} để mở ngày ${locked + 1}.`;
 }
 
 // ---------- Sự kiện ----------
@@ -407,7 +413,7 @@ document.addEventListener('click', e => {
     G.tray.set(d.add, n);
     const twist = G.pending;
     if (twist) changeMind();
-    drawMenu(twist ? 'Khách vừa đổi ý! Nghe kỹ nhé.' : '');
+    drawMenu(twist ? tr('Khách vừa đổi ý! Nghe kỹ nhé.') : '');
     $('panel').querySelector(`[data-add="${d.add}"]`).focus({ preventScroll: true });
   } else if (d.less) {
     const n = G.tray.get(d.less) - 1;

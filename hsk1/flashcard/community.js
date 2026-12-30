@@ -20,7 +20,7 @@ const weekCount = () => {
 // nếu không máy chủ sẽ từ chối cả dòng của người học.
 const RANGE = { match: [5, 3600], memory: [6, 1000], truth: [1, 7000], mole: [1, 5000], sentence: [1, 8], listen: [1, 10], build: [1, 10], rain: [1, 5000] };
 const myRow = () => ({
-  name: store.name || 'Người học',
+  name: store.name || tr('Người học'),
   week: weekId() * WEEK + weekCount(),
   known: WORDS.filter(w => card(w)?.level >= KNOWN).length,
   best: Object.fromEntries(Object.entries(store.best).filter(([id, n]) => RANGE[id] && n >= RANGE[id][0] && n <= RANGE[id][1]))
@@ -46,10 +46,10 @@ async function setJoined(on) {
   try {
     await online(() => on ? fb.D.setDoc(rankRef(), myRow()) : fb.D.deleteDoc(rankRef()));
     joinedRank = on;
-    note(on ? 'Bạn đã có tên trên bảng xếp hạng.' : 'Đã xóa tên bạn khỏi bảng xếp hạng.');
+    note(on ? tr('Bạn đã có tên trên bảng xếp hạng.') : tr('Đã xóa tên bạn khỏi bảng xếp hạng.'));
   } catch (e) {
     console.warn('Rank', e);
-    note('Chưa thực hiện được. Hãy thử lại sau.');
+    note(tr('Chưa thực hiện được. Hãy thử lại sau.'));
   }
   $('rankJoin').disabled = $('rankLeave').disabled = false;
   renderRank();
@@ -62,8 +62,8 @@ async function removeRank() {
 }
 
 const rankBoards = {
-  week: { label: 'Lượt học tuần này', text: n => `${n} lượt`, mine: () => weekCount() },
-  known: { label: 'Số từ đã thuộc', text: n => `${n} từ`, mine: () => myRow().known }
+  week: { label: tr('Lượt học tuần này'), text: n => tr`${n} lượt`, mine: () => weekCount() },
+  known: { label: tr('Số từ đã thuộc'), text: n => tr`${n} từ`, mine: () => myRow().known }
 };
 function rankQuery(id) {
   const { D, db } = fb, from = D.collection(db, 'leaderboard');
@@ -84,7 +84,7 @@ async function renderRank() {
   renderJoin();
   $('rankRows').innerHTML = '';
   $('rankRetry').hidden = true;
-  say('Đang tải…');
+  say(tr('Đang tải…'));
   try {
     let rows;
     await online(async () => {
@@ -103,19 +103,19 @@ async function renderRank() {
       li.innerHTML = '<b class="place"></b><span class="who"></span><span class="score"></span>';
       li.classList.toggle('me', me);
       li.children[0].textContent = place;
-      li.children[1].textContent = d.name + (me ? ' (bạn)' : '');
+      li.children[1].textContent = d.name + (me ? ` ${tr('(bạn)')}` : '');
       li.children[2].textContent = board ? board.text(n) : scoreText(id, n);
       $('rankRows').append(li);
     });
     const mine = board ? board.mine() : myRow().best[id];
-    say(!rows.length ? 'Chưa có ai trên bảng này. Hãy là người đầu tiên!'
+    say(!rows.length ? tr('Chưa có ai trên bảng này. Hãy là người đầu tiên!')
       : joinedRank && !rows.some(r => r.id === user?.uid)
-        ? mine ? `Bạn: ${board ? board.text(mine) : scoreText(id, mine)}, chưa vào ${TOP} hạng đầu.` : 'Bạn chưa có kết quả ở bảng này.'
+        ? mine ? tr`Bạn: ${board ? board.text(mine) : scoreText(id, mine)}, chưa vào ${TOP} hạng đầu.` : tr('Bạn chưa có kết quả ở bảng này.')
         : '');
   } catch (e) {
     if (call !== rankCall) return;
     console.warn('Rank', e);
-    say(navigator.onLine ? 'Chưa tải được bảng xếp hạng.' : 'Bạn đang không có mạng.');
+    say(navigator.onLine ? tr('Chưa tải được bảng xếp hạng.') : tr('Bạn đang không có mạng.'));
     $('rankRetry').hidden = false;
   }
 }
@@ -126,7 +126,7 @@ function openFeedback(word = '') {
   fbWord = word;
   if (word) $('fbType').value = 'content';
   $('fbAbout').hidden = !word;
-  $('fbAbout').textContent = word ? `Về từ: ${word} (${byHanzi.get(word).pinyin})` : '';
+  $('fbAbout').textContent = word ? tr`Về từ: ${word} (${byHanzi.get(word).pinyin})` : '';
   $('fbError').textContent = '';
   $('feedback').showModal();
   $('fbText').focus();
@@ -134,8 +134,8 @@ function openFeedback(word = '') {
 async function sendFeedback() {
   const message = $('fbText').value.trim();
   const fail = text => $('fbError').textContent = text;
-  if (message.length < 5) return fail('Hãy viết ít nhất 5 ký tự.');
-  if (Date.now() - fbLast < 30e3) return fail('Bạn vừa gửi góp ý. Hãy chờ nửa phút rồi gửi tiếp.');
+  if (message.length < 5) return fail(tr('Hãy viết ít nhất 5 ký tự.'));
+  if (Date.now() - fbLast < 30e3) return fail(tr('Bạn vừa gửi góp ý. Hãy chờ nửa phút rồi gửi tiếp.'));
   fail('');
   $('fbSend').disabled = true;
   try {
@@ -150,17 +150,17 @@ async function sendFeedback() {
     fbLast = Date.now();
     $('fbText').value = '';
     $('feedback').close();
-    note('Đã gửi. Cảm ơn bạn đã góp ý!');
+    note(tr('Đã gửi. Cảm ơn bạn đã góp ý!'));
   } catch (e) {
     console.warn('Feedback', e);
-    fail(navigator.onLine ? 'Chưa gửi được. Nội dung vẫn còn ở đây, hãy thử lại sau.' : 'Bạn đang không có mạng. Hãy thử lại khi có mạng.');
+    fail(navigator.onLine ? tr('Chưa gửi được. Nội dung vẫn còn ở đây, hãy thử lại sau.') : tr('Bạn đang không có mạng. Hãy thử lại khi có mạng.'));
   }
   $('fbSend').disabled = false;
 }
 
 function initCommunity() {
-  $('rankBoard').innerHTML = `<optgroup label="Học tập">${Object.entries(rankBoards).map(([id, b]) => `<option value="${id}">${b.label}</option>`).join('')}</optgroup>
-    <optgroup label="Trò chơi">${Object.entries(GAMES).filter(([id]) => RANGE[id]).map(([id, g]) => `<option value="${id}">${g.name}</option>`).join('')}</optgroup>`;
+  $('rankBoard').innerHTML = `<optgroup label="${tr('Học tập')}">${Object.entries(rankBoards).map(([id, b]) => `<option value="${id}">${b.label}</option>`).join('')}</optgroup>
+    <optgroup label="${tr('Trò chơi')}">${Object.entries(GAMES).filter(([id]) => RANGE[id]).map(([id, g]) => `<option value="${id}">${g.name}</option>`).join('')}</optgroup>`;
   $('rankBoard').onchange = $('rankRetry').onclick = () => renderRank();
   $('rankSignup').onclick = () => openForm('signup');
   $('rankJoin').onclick = () => setJoined(true);

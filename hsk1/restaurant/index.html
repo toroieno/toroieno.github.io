@@ -9,6 +9,7 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="../flashcard/i18n.js" data-en="../flashcard/en/ui.js"></script>
 </head>
 <body>
 <main id="start">
@@ -34,6 +35,7 @@
     <label class="switch"><input type="checkbox" id="optText"><span>Luôn hiện chữ Hán và pinyin của câu gọi món</span></label>
     <label class="switch"><input type="checkbox" id="optArt" checked><span>Hiện hình món ăn trên bảng</span></label>
   </fieldset>
+  <fieldset><legend>Ngôn ngữ (Language)</legend><div class="lang-pick"></div></fieldset>
   <p class="small">Một ván có 6 khách, khoảng 3 đến 5 phút. Hãy bật âm thanh.</p>
   <p class="small"><a href="../flashcard/">Học từ trong app flashcard</a></p>
   <p class="small"><a href="../../">Về trang chính</a></p>
@@ -57,6 +59,7 @@
 
 <main id="end" hidden></main>
 <noscript><p class="lead">Trò chơi này cần bật JavaScript.</p></noscript>
+<script>translatePage();</script>
 <script src="../flashcard/audio/index.js"></script>
 <script src="../flashcard/link.js"></script>
 <script src="art.js"></script>

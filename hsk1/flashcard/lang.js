@@ -4,14 +4,17 @@
 // ---------- Từ vựng ----------
 // Gộp dữ liệu của words.js (HSK 1), words2.js (HSK 2, từ chuẩn cũ) và words3.js (HSK 3). Cấp 9 là từ không còn trong chuẩn mới
 const LEVELS = { 1: TOPICS_1, 2: TOPICS_2, 3: TOPICS_3, 9: TOPICS_OLD };
+// Tiếng Anh: nghĩa và bản dịch câu ví dụ lấy từ en/words.js, từ chưa có ở đó thì giữ tiếng Việt
+const WORDS_IN_EN = new Map(EN && typeof WORDS_EN !== 'undefined' ? WORDS_EN.trim().split('\n').map(line => { const [hanzi, ...rest] = line.trim().split('|'); return [hanzi, rest]; }) : []);
+const sensesOf = meaning => meaning.replace(/\(.*?\)/g, '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
 const WORDS = Object.entries(LEVELS).flatMap(([level, topics]) => Object.entries(topics).flatMap(([topic, text]) =>
   text.trim().split('\n').map(line => {
-    const [hanzi, pinyin, meaning, ex, exPinyin, exMeaning] = line.trim().split('|');
-    const senses = meaning.replace(/\(.*?\)/g, '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
-    return { hanzi, pinyin, meaning, senses, ex, exPinyin, exMeaning, topic, level: +level };
+    const [hanzi, pinyin, vi, ex, exPinyin, exVi] = line.trim().split('|');
+    const [meaning, exMeaning] = WORDS_IN_EN.get(hanzi) || [vi, exVi], senses = sensesOf(meaning);
+    return { hanzi, pinyin, meaning, senses, same: [...senses, ...sensesOf(vi)], ex, exPinyin, exMeaning, topic, level: +level };
   })));
-// Hai từ có chung một nghĩa (那里/那儿, 学/学习) thì không được cùng làm đáp án
-const sameSense = (a, b) => a.senses.some(s => b.senses.includes(s));
+// Hai từ có chung một nghĩa, ở một trong hai ngôn ngữ (那里/那儿, 学/学习), thì không được cùng làm đáp án
+const sameSense = (a, b) => a.same.some(s => b.same.includes(s));
 
 function shuffle(a) {
   a = [...a];
@@ -42,10 +45,10 @@ const AUDIO_DIR = new URL('audio/', document.currentScript.src).href;
 const synth = window.speechSynthesis;
 synth?.getVoices(); // kích hoạt tải danh sách giọng
 function speak(text) {
-  if (!synth) return note('Trình duyệt này không hỗ trợ phát âm.');
+  if (!synth) return note(tr('Trình duyệt này không hỗ trợ phát âm.'));
   const voices = synth.getVoices();
   const zh = voices.filter(v => /^(zh|cmn)/i.test(v.lang));
-  if (voices.length && !zh.length) return note('Máy chưa có giọng đọc tiếng Trung. Hãy cài thêm giọng này trong cài đặt hệ thống.');
+  if (voices.length && !zh.length) return note(tr('Máy chưa có giọng đọc tiếng Trung. Hãy cài thêm giọng này trong cài đặt hệ thống.'));
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'zh-CN';
   u.rate = 0.8;

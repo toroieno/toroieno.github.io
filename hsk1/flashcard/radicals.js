@@ -48,7 +48,8 @@ const RADICALS = `
 牛|ngưu|trâu bò|牛物特
 页|hiệt|cái đầu|页顾须题
 `.trim().split('\n').map(line => {
-  const [char, name, meaning, chars] = line.split('|');
+  const [char, ...vi] = line.split('|'), chars = vi.pop();
+  const [name, meaning] = EN && typeof RADICALS_EN !== 'undefined' && RADICALS_EN[char] || vi;
   return { char, name, meaning, chars: new Set(chars) };
 });
 const radicalOf = char => RADICALS.find(r => r.char === char);
@@ -59,7 +60,7 @@ function renderRadicals() {
     const words = WORDS.filter(w => hasRadical(w, r)), known = words.filter(w => card(w)?.level >= KNOWN).length;
     return `<li><button data-radical="${r.char}"><span class="emblem zh" lang="zh-CN">${r.char}</span>
       <b>${r.name}</b><span class="muted">${r.meaning}</span>
-      <span class="best">${words.length} từ${known ? `, thuộc ${known}` : ''}</span></button></li>`;
+      <span class="best">${tr`${words.length} từ${known ? tr`, thuộc ${known}` : ''}`}</span></button></li>`;
   }).join('');
 }
 let radicalWords = [], radicalFree = false;
@@ -69,13 +70,13 @@ function openRadical(char) {
   const ready = radicalWords.filter(isDue).length + Math.min(radicalWords.filter(w => !card(w)).length, +store.limit);
   radicalFree = !ready;
   $('radicalChar').textContent = char;
-  $('radicalName').textContent = `Bộ ${r.name}`;
-  $('radicalMeaning').textContent = `Ý nghĩa: ${r.meaning}. Chữ có bộ này được tô màu.`;
-  $('radicalStart').textContent = ready ? `Học ${ready} từ` : `Ôn tự do ${radicalWords.length} từ`;
+  $('radicalName').textContent = tr`Bộ ${r.name}`;
+  $('radicalMeaning').textContent = tr`Ý nghĩa: ${r.meaning}. Chữ có bộ này được tô màu.`;
+  $('radicalStart').textContent = ready ? tr`Học ${ready} từ` : tr`Ôn tự do ${radicalWords.length} từ`;
   $('radicalWords').innerHTML = radicalWords.map(w => `<li>
-    <button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${[...w.hanzi].map(c => r.chars.has(c) ? `<mark>${c}</mark>` : c).join('')}<span class="sr" lang="vi"> xem chi tiết</span></button>
+    <button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${[...w.hanzi].map(c => r.chars.has(c) ? `<mark>${c}</mark>` : c).join('')}<span class="sr" lang="${LANG}"> ${tr('xem chi tiết')}</span></button>
     <div>${w.pinyin}<div class="muted">${w.meaning}</div></div>
-    <button class="icon" data-word="${w.hanzi}" aria-label="Nghe ${w.pinyin}">${SPEAKER}</button></li>`).join('');
+    <button class="icon" data-word="${w.hanzi}" aria-label="${tr`Nghe ${w.pinyin}`}">${SPEAKER}</button></li>`).join('');
   if (!$('radical').open) $('radical').showModal();
   $('radicalWords').scrollTop = 0;
 }

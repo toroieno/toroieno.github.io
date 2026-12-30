@@ -5,7 +5,7 @@
 importScripts('audio/index.js', 'sw-cache.js'); // AUDIO, và các hàm lưu file
 
 const CORE = [
-  './', 'style.css', 'words.js', 'words2.js', 'words3.js', 'audio/index.js', 'lang.js', 'games.js', 'account.js', 'community.js', 'pwa.js', 'push.js', 'radicals.js', 'chars.js', 'grammar.js', 'detail.js', 'setup.js', 'dashboard.js', 'goal.js', 'stories.js', 'read.js', 'app.js',
+  './', 'style.css', 'i18n.js', 'en/ui.js', 'en/words.js', 'en/chars.js', 'en/grammar.js', 'en/stories.js', 'words.js', 'words2.js', 'words3.js', 'audio/index.js', 'lang.js', 'games.js', 'account.js', 'community.js', 'pwa.js', 'push.js', 'radicals.js', 'chars.js', 'grammar.js', 'detail.js', 'setup.js', 'dashboard.js', 'goal.js', 'stories.js', 'read.js', 'app.js',
   'vendor/hanzi-writer.min.js', 'vendor/strokes.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'
 ];
 
@@ -35,10 +35,12 @@ self.addEventListener('message', e => {
 // words: ["超市|chāoshì|siêu thị", ...]. Cùng tag nên từ mới thay thế từ cũ, không chất thành nhiều thông báo.
 function showWord(words, i = 0, quiet = false) {
   const [hanzi, pinyin, meaning] = words[i].split('|');
+  // Tin gửi tới không ghi ngôn ngữ. Nghĩa của cả nhóm từ không có chữ có dấu nào thì là tiếng Anh (xem i18n.js)
+  const en = words.length > 1 && !words.some(w => /[à-ỹđ]/i.test(w.split('|')[2]));
   return self.registration.showNotification(`${hanzi}  ${pinyin}`, {
-    body: meaning, lang: 'vi', tag: 'tu-vung', silent: quiet, renotify: !quiet,
+    body: meaning, lang: en ? 'en' : 'vi', tag: 'tu-vung', silent: quiet, renotify: !quiet,
     icon: 'icons/icon-192.png', badge: 'icons/badge.png', data: { words, i },
-    actions: words.length > 1 ? [{ action: 'next', title: 'Từ khác' }] : []
+    actions: words.length > 1 ? [{ action: 'next', title: en ? 'Next word' : 'Từ khác' }] : []
   });
 }
 self.addEventListener('push', e => {

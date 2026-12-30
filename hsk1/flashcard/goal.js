@@ -58,14 +58,14 @@ function mergeGoal(x) {
 const FLAG = '<span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg></span>';
 function goalRow() {
   const g = goal(), row = (title, text, more = '') => `<div class="ways"><button data-goal="open">${FLAG}<span class="way-text"><b>${title}</b><span class="muted">${text}</span>${more}</span></button></div>`;
-  if (!g) return ability().next ? row('Đặt mục tiêu', 'Chọn cấp và ngày đạt, app chia số từ cho mỗi ngày') : '';
-  const p = plan(g), title = `Đạt HSK ${g.level} vào ${goalDate(g.end)}`;
-  if (p.done) return row(`Đã đạt mục tiêu HSK ${g.level}`, 'Bạn đã thuộc đủ số từ cần. Bấm để đặt mục tiêu mới');
-  if (p.late) return row(title, `${p.days < 0 ? 'Đã qua hạn' : 'Không còn đủ ngày'}, còn ${p.missing} từ chưa thuộc. Bấm để đổi ngày`);
-  const text = !p.unseen ? `Đã học hết từ mới cần thiết. Ôn đúng ngày để thuộc nốt ${p.missing} từ`
-    : p.left ? `Hôm nay: ${p.fresh}/${p.per} từ mới. Còn ${p.days} ngày` : `Hôm nay đã học đủ ${p.fresh} từ mới. Còn ${p.days} ngày`;
+  if (!g) return ability().next ? row(tr('Đặt mục tiêu'), tr('Chọn cấp và ngày đạt, app chia số từ cho mỗi ngày')) : '';
+  const p = plan(g), title = tr`Đạt HSK ${g.level} vào ${goalDate(g.end)}`;
+  if (p.done) return row(tr`Đã đạt mục tiêu HSK ${g.level}`, tr('Bạn đã thuộc đủ số từ cần. Bấm để đặt mục tiêu mới'));
+  if (p.late) return row(title, tr`${p.days < 0 ? tr('Đã qua hạn') : tr('Không còn đủ ngày')}, còn ${p.missing} từ chưa thuộc. Bấm để đổi ngày`);
+  const text = !p.unseen ? tr`Đã học hết từ mới cần thiết. Ôn đúng ngày để thuộc nốt ${p.missing} từ`
+    : p.left ? tr`Hôm nay: ${p.fresh}/${p.per} từ mới. Còn ${p.days} ngày` : tr`Hôm nay đã học đủ ${p.fresh} từ mới. Còn ${p.days} ngày`;
   return row(title, text, p.unseen ? `<span class="meter"><i class="k" style="width:${Math.min(100, p.fresh / p.per * 100)}%"></i></span>` : '') +
-    (store.topic === '*goal' ? '' : '<button class="btn goal-use" data-goal="use">Học theo mục tiêu</button>');
+    (store.topic === '*goal' ? '' : `<button class="btn goal-use" data-goal="use">${tr('Học theo mục tiêu')}</button>`);
 }
 
 // ---------- Bảng đặt mục tiêu ----------
@@ -79,11 +79,11 @@ function monthsLater(n) {
 }
 function openGoal() {
   const g = goal(), next = ability().next, live = g && !plan(g).done;
-  if (!live && !next) return note('Bạn đã đạt cả ba cấp trong app.');
+  if (!live && !next) return note(tr('Bạn đã đạt cả ba cấp trong app.'));
   const low = live ? g.low : next;
   pick = { low, level: live ? g.level : next, end: live && !plan(g).late ? Math.max(g.end, today() + RIPE) : monthsLater(3) };
   $('goalLevels').innerHTML = HSK.map(n => `<button type="button" data-pick="${n}" ${n < low ? 'disabled' : ''}>HSK ${n}</button>`).join('');
-  $('goalQuick').innerHTML = [1, 2, 3, 6].map(n => `<button type="button" data-months="${n}">${n} tháng</button>`).join('');
+  $('goalQuick').innerHTML = [1, 2, 3, 6].map(n => `<button type="button" data-months="${n}">${tr`${n} tháng`}</button>`).join('');
   $('goalEnd').min = toInput(today() + RIPE);
   $('goalEnd').max = toInput(today() + 730);
   $('goalEnd').value = toInput(pick.end);
@@ -96,11 +96,11 @@ function renderPick() {
   $('goalLevels').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pick === pick.level));
   $('goalQuick').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', monthsLater(+b.dataset.months) === pick.end));
   $('goalSave').disabled = !ok;
-  if (!ok) { $('goalPlan').innerHTML = `<p>Hãy chọn ngày từ ${goalDate(now + RIPE)} trở đi, trong vòng 2 năm. Một từ mới cần ít nhất ${RIPE} ngày để thuộc.</p>`; return; }
+  if (!ok) { $('goalPlan').innerHTML = `<p>${tr`Hãy chọn ngày từ ${goalDate(now + RIPE)} trở đi, trong vòng 2 năm. Một từ mới cần ít nhất ${RIPE} ngày để thuộc.`}</p>`; return; }
   const p = plan({ ...pick, per: 0 }), reviews = p.per * REVIEWS.filter(d => d < pick.end - now).length, easy = now + RIPE + Math.ceil(p.unseen / 10) - 1;
-  $('goalPlan').innerHTML = `<b>${p.per ? `${p.per} từ mới mỗi ngày` : 'Không cần học thêm từ mới'}</b>
-    <p>Cần thuộc thêm ${p.missing} từ${p.unseen < p.missing ? `, trong đó ${p.missing - p.unseen} từ bạn đang học` : ''}.${reviews ? ` Sau vài tuần, mỗi ngày có thêm khoảng ${reviews} lượt ôn.` : ' Chỉ cần ôn đúng ngày.'}</p>
-    ${p.per > HEAVY ? `<p><b class="no">Mức này khá nặng.</b> Nếu học 10 từ mới mỗi ngày thì cần đến ${goalDate(easy)}.</p>` : ''}`;
+  $('goalPlan').innerHTML = `<b>${p.per ? tr`${p.per} từ mới mỗi ngày` : tr('Không cần học thêm từ mới')}</b>
+    <p>${tr`Cần thuộc thêm ${p.missing} từ${p.unseen < p.missing ? tr`, trong đó ${p.missing - p.unseen} từ bạn đang học` : ''}.${reviews ? ` ${tr`Sau vài tuần, mỗi ngày có thêm khoảng ${reviews} lượt ôn.`}` : ` ${tr('Chỉ cần ôn đúng ngày.')}`}`}</p>
+    ${p.per > HEAVY ? `<p><b class="no">${tr('Mức này khá nặng.')}</b> ${tr`Nếu học 10 từ mới mỗi ngày thì cần đến ${goalDate(easy)}.`}</p>` : ''}`;
 }
 function goalChanged() { if (view === 'stats-view') renderStats(); else if (view === 'home') renderHome(); syncIfNeeded(); }
 function initGoal() {
@@ -120,5 +120,5 @@ function initGoal() {
   $('goalEnd').oninput = e => { pick.end = e.target.value ? Date.parse(e.target.value) / 864e5 : 0; renderPick(); };
   $('goalForm').onsubmit = e => { e.preventDefault(); setGoal(pick.level, pick.low, pick.end); $('goalBox').close(); goalChanged(); };
   $('goalClose').onclick = () => $('goalBox').close();
-  $('goalDrop').onclick = () => { if (!confirm('Bỏ mục tiêu này? Tiến độ học vẫn được giữ.')) return; dropGoal(); $('goalBox').close(); goalChanged(); };
+  $('goalDrop').onclick = () => { if (!confirm(tr('Bỏ mục tiêu này? Tiến độ học vẫn được giữ.'))) return; dropGoal(); $('goalBox').close(); goalChanged(); };
 }

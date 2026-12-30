@@ -10,6 +10,7 @@
 <meta name="description" content="Học từ vựng tiếng Trung HSK 1, 2, 3 theo chuẩn HSK 3.0 bằng flashcard và bài tập.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f6b4f'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white'>字</text></svg>">
 <link rel="stylesheet" href="style.css">
+<script src="i18n.js" data-en="en/ui.js en/words.js en/chars.js en/grammar.js en/stories.js"></script>
 </head>
 <body>
 <header>
@@ -237,11 +238,12 @@
 </main>
 
 <dialog id="setup" class="sheet" aria-labelledby="setupTitle">
-  <div class="setup-top"><h2 id="setupTitle" tabindex="-1" autofocus>Cài đặt lượt học</h2><button class="icon" id="setupClose" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="setup-top"><h2 id="setupTitle" tabindex="-1" autofocus>Cài đặt</h2><button class="icon" id="setupClose" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="setupBody">
     <label>Từ cần học <select id="topic"></select></label>
     <div role="group" aria-labelledby="modeLabel"><h3 id="modeLabel">Cách học</h3><div id="modes"></div><p class="muted" id="modeNote" role="status"></p></div>
     <div role="group" aria-labelledby="limitLabel" id="limitSet"><h3 id="limitLabel">Số từ mới mỗi lượt</h3><div class="segments" id="limits"></div><p class="muted">Từ đến ngày ôn được cộng thêm vào.</p></div>
+    <div role="group" aria-labelledby="langLabel"><h3 id="langLabel">Ngôn ngữ (Language)</h3><div class="segments lang-pick"></div><p class="muted">Đổi chữ trong app, nghĩa của từ và bản dịch câu. Tiến độ học không thay đổi.</p></div>
   </div>
   <div class="setup-foot"><p id="setupResult" role="status"></p><button class="btn primary" id="setupDone">Xong</button></div>
 </dialog>
@@ -346,6 +348,7 @@
 </dialog>
 <div id="note" role="status" hidden></div>
 
+<script>translatePage();</script>
 <script src="words.js"></script>
 <script src="words2.js"></script>
 <script src="words3.js"></script>

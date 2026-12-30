@@ -1,12 +1,16 @@
 // Trang chi tiết của từ: Hán Việt, cách dùng, cấu tạo từng chữ, mẹo nhớ và từ liên quan.
 // Dữ liệu ở chars.js và grammar.js. File này chỉ khai báo, app.js gọi initDetail().
+// Tiếng Anh: chars.js được thay bằng en/chars.js (chữ | nghĩa | mẹo nhớ | cấu tạo nếu khác), không có âm Hán Việt
+const rowsOf = text => new Map(text.trim().split('\n').map(line => { const [key, ...rest] = line.trim().split('|'); return [key, rest]; }));
+const CHARS_IN_EN = rowsOf(EN && typeof CHARS_EN !== 'undefined' ? CHARS_EN : ''), GRAMMAR_IN_EN = rowsOf(EN && typeof GRAMMAR_EN !== 'undefined' ? GRAMMAR_EN : '');
 const CHAR = new Map(CHARS.trim().split('\n').map(line => {
-  const [char, hv, viet, parts, tip] = line.split('|');
-  return [char, { hv, viet, tip, parts: parts ? parts.split('+') : [] }];
+  const [char, hv, viet, parts, tip] = line.split('|'), [gloss, tipEn, partsEn] = CHARS_IN_EN.get(char) || [], made = partsEn || parts;
+  return [char, { hv, viet: gloss ? '' : viet, gloss, tip: tipEn || tip, parts: made ? made.split('+') : [] }];
 }));
 const USAGE = new Map(GRAMMAR.trim().split('\n').map(line => {
   const [word, use, pattern, ex, exPinyin, exMeaning, tip] = line.split('|');
-  return [word, { use, pattern, ex, exPinyin, exMeaning, tip }];
+  const en = GRAMMAR_IN_EN.get(word);
+  return [word, en ? { use: en[0], pattern: en[1], ex, exPinyin, exMeaning: en[2], tip: en[3] } : { use, pattern, ex, exPinyin, exMeaning, tip }];
 }));
 // Từ có âm Hán Việt khác với âm chính của từng chữ (chữ nhiều âm), và tên riêng
 const HANVIET = {
@@ -32,19 +36,19 @@ function matchHanViet(text) {
 
 // Tên các phần hay gặp mà không có trong radicals.js
 const PARTS = {
-  冫: 'băng', 广: 'mái hiên', 阝: 'gò đất, thành phố', 攵: 'tay cầm roi', 禾: 'lúa', 贝: 'vỏ sò, tiền', 页: 'cái đầu', 虫: 'côn trùng', 衤: 'áo',
-  礻: 'thần', 灬: 'lửa', 扌: 'tay', 巾: 'khăn', 力: 'sức', 田: 'ruộng', 刀: 'dao', 斤: 'rìu', 户: 'cửa', 立: 'đứng', 糸: 'sợi tơ', 矢: 'mũi tên',
-  匚: 'hộp', 戈: 'giáo', 欠: 'há miệng', 又: 'bàn tay', 寸: 'tấc', 穴: 'hang', 牙: 'răng', 舌: 'lưỡi', 隹: 'chim', 豕: 'lợn', 止: 'bàn chân',
-  冖: 'khăn phủ', 爫: 'bàn tay', 山: 'núi', 毛: 'lông', 酉: 'bình rượu', 夕: 'buổi tối', 厶: 'riêng tư', 耂: 'người già', 示: 'bày ra', 音: 'âm thanh', 勹: 'bao bọc',
-  马: 'ngựa', 鸟: 'chim', 羊: 'cừu', 鱼: 'cá', 犬: 'chó', 尸: 'mái nhà, thân người', 弓: 'cây cung', 云: 'mây', 水: 'nước', 斗: 'cái đấu', 舟: 'thuyền',
-  皿: 'đồ đựng', 瓦: 'đất nung', 甘: 'ngọt', 革: 'da thuộc', 言: 'lời nói', 爪: 'móng vuốt', 角: 'sừng', 彡: 'râu tóc, nét vẽ', 彐: 'cái chổi', 儿: 'đôi chân',
-  人: 'người', 大: 'to', 小: 'nhỏ', 少: 'ít', 白: 'trắng', 衣: 'áo', 林: 'rừng', 厂: 'vách đá', 千: 'nghìn', 里: 'dặm', 井: 'cái giếng', 夂: 'bàn chân'
+  冫: tr('băng'), 广: tr('mái hiên'), 阝: tr('gò đất, thành phố'), 攵: tr('tay cầm roi'), 禾: tr('lúa'), 贝: tr('vỏ sò, tiền'), 页: tr('cái đầu'), 虫: tr('côn trùng'), 衤: tr('áo'),
+  礻: tr('thần'), 灬: tr('lửa'), 扌: 'tay', 巾: tr('khăn'), 力: tr('sức'), 田: tr('ruộng'), 刀: 'dao', 斤: tr('rìu'), 户: tr('cửa'), 立: tr('đứng'), 糸: tr('sợi tơ'), 矢: tr('mũi tên'),
+  匚: tr('hộp'), 戈: tr('giáo'), 欠: tr('há miệng'), 又: tr('bàn tay'), 寸: tr('tấc'), 穴: 'hang', 牙: tr('răng'), 舌: tr('lưỡi'), 隹: 'chim', 豕: tr('lợn'), 止: tr('bàn chân'),
+  冖: tr('khăn phủ'), 爫: tr('bàn tay'), 山: tr('núi'), 毛: tr('lông'), 酉: tr('bình rượu'), 夕: tr('buổi tối'), 厶: tr('riêng tư'), 耂: tr('người già'), 示: tr('bày ra'), 音: tr('âm thanh'), 勹: tr('bao bọc'),
+  马: tr('ngựa'), 鸟: 'chim', 羊: tr('cừu'), 鱼: tr('cá'), 犬: tr('chó'), 尸: tr('mái nhà, thân người'), 弓: tr('cây cung'), 云: tr('mây'), 水: tr('nước'), 斗: tr('cái đấu'), 舟: tr('thuyền'),
+  皿: tr('đồ đựng'), 瓦: tr('đất nung'), 甘: tr('ngọt'), 革: tr('da thuộc'), 言: tr('lời nói'), 爪: tr('móng vuốt'), 角: tr('sừng'), 彡: tr('râu tóc, nét vẽ'), 彐: tr('cái chổi'), 儿: tr('đôi chân'),
+  人: tr('người'), 大: 'to', 小: tr('nhỏ'), 少: tr('ít'), 白: tr('trắng'), 衣: tr('áo'), 林: tr('rừng'), 厂: tr('vách đá'), 千: tr('nghìn'), 里: tr('dặm'), 井: tr('cái giếng'), 夂: tr('bàn chân')
 };
-const partName = c => radicalOf(c)?.meaning.split(/[;,]/)[0] || PARTS[c] || '';
+const partName = c => radicalOf(c)?.[EN ? 'name' : 'meaning'].split(/[;,]/)[0] || PARTS[c] || '';
 const partsOf = info => info.parts.map(p => {
   const sound = p.endsWith('*'), c = sound ? p.slice(0, -1) : p, name = partName(c);
   if (c.length > 1) return `<span>${c}</span>`; // phần không gõ được thành chữ, ghi bằng lời
-  return `<span><b class="zh" lang="zh-CN">${c}</b>${[name, sound && 'gợi âm đọc'].filter(Boolean).join(', ')}</span>`;
+  return `<span><b class="zh" lang="zh-CN">${c}</b>${[name, sound && tr('gợi âm đọc')].filter(Boolean).join(', ')}</span>`;
 }).join('<i>+</i>');
 
 // Các từ khác có cùng chữ, ưu tiên cùng cấp HSK. 儿 và 子 ở cuối từ chỉ là hậu tố nên bỏ qua
@@ -53,19 +57,19 @@ const relatedOf = (w, c) => w.hanzi.length > 1 && '儿子'.includes(c) && !w.han
   : WORDS.filter(x => x !== w && x.hanzi.includes(c)).sort((a, b) => (a.level !== w.level) - (b.level !== w.level)).slice(0, RELATED);
 
 const example = (zh, pinyin, meaning, say) => `<div class="sample"><div><p class="zh" lang="zh-CN">${zh}</p><p>${pinyin}</p><p class="muted">${meaning}</p></div>
-  <button class="icon" data-speak="${say}" aria-label="Nghe câu này">${SPEAKER}</button></div>`;
+  <button class="icon" data-speak="${say}" aria-label="${tr('Nghe câu này')}">${SPEAKER}</button></div>`;
 function charBlock(w, c) {
   const info = CHAR.get(c), radicals = RADICALS.filter(r => r.chars.has(c)), words = relatedOf(w, c);
   if (!info) return '';
   return `<details class="char">
     <summary><span class="emblem zh" lang="zh-CN">${c}</span>
-      <span class="char-name"><b>${info.hv}</b>${info.viet ? `<span class="muted">${info.viet}</span>` : ''}</span></summary>
+      <span class="char-name"><b>${info.gloss || info.hv}</b>${info.viet ? `<span class="muted">${info.viet}</span>` : ''}</span></summary>
     <div class="char-more">
-      ${info.parts.length ? `<div><h4>Cấu tạo</h4><p class="parts">${partsOf(info)}</p></div>` : ''}
-      <div><h4>Mẹo nhớ</h4><p>${info.tip}</p></div>
-      <p class="chips"><button data-write="${c}" aria-label="Xem nét và tập viết chữ ${c}">${icon('pen')}Tập viết</button>${radicals.map(r =>
-        `<button data-radical="${r.char}">${icon('layers')}<span>Bộ <span class="zh" lang="zh-CN">${r.char}</span> ${r.name}</span></button>`).join('')}</p>
-      ${words.length ? `<div><h4>Từ khác có chữ này</h4><ul class="same">${words.map(x =>
+      ${info.parts.length ? `<div><h4>${tr('Cấu tạo')}</h4><p class="parts">${partsOf(info)}</p></div>` : ''}
+      <div><h4>${tr('Mẹo nhớ')}</h4><p>${info.tip}</p></div>
+      <p class="chips"><button data-write="${c}" aria-label="${tr`Xem nét và tập viết chữ ${c}`}">${icon('pen')}${tr('Tập viết')}</button>${radicals.map(r =>
+        `<button data-radical="${r.char}">${icon('layers')}<span>${tr('Bộ')} <span class="zh" lang="zh-CN">${r.char}</span> ${r.name}</span></button>`).join('')}</p>
+      ${words.length ? `<div><h4>${tr('Từ khác có chữ này')}</h4><ul class="same">${words.map(x =>
         `<li><button data-detail="${x.hanzi}"><span class="zh" lang="zh-CN">${x.hanzi}</span><span>${x.pinyin}<span class="muted">${x.senses[0] || x.meaning}</span></span></button></li>`).join('')}</ul></div>` : ''}
     </div>
   </details>`;
@@ -85,21 +89,21 @@ function detailBack() {
 function renderDetail() {
   stopSound();
   const w = byHanzi.get(trail.at(-1)), c = card(w), use = USAGE.get(w.hanzi);
-  const state = [w.level === 9 ? 'Từ của chuẩn cũ' : `HSK ${w.level}`, w.topic, c ? (c.level >= KNOWN ? 'Đã thuộc' : `Đang học, ôn lại ${c.due <= today() ? 'hôm nay' : dateText(c.due, { day: 'numeric', month: 'numeric' })}`) : 'Chưa học', isHard(w) && 'Hay sai'].filter(Boolean).join(' · ');
+  const state = [w.level === 9 ? tr('Từ của chuẩn cũ') : `HSK ${w.level}`, tr(w.topic), c ? (c.level >= KNOWN ? tr('Đã thuộc') : tr`Đang học, ôn lại ${c.due <= today() ? tr('hôm nay') : dateText(c.due, { day: 'numeric', month: 'numeric' })}`) : tr('Chưa học'), isHard(w) && tr('Hay sai')].filter(Boolean).join(' · ');
   $('detailBody').innerHTML = `
     <div class="detail-top">${cellsOf(w)}</div>
     <div class="detail-main"><h2 id="detailWord" tabindex="-1">${w.pinyin}</h2>
     <p class="meaning">${w.meaning}</p>
-    <p>Hán Việt: <b>${hanVietOf(w)}</b></p>
+    ${EN ? '' : `<p>Hán Việt: <b>${hanVietOf(w)}</b></p>`}
     <p class="muted">${state.replace('&', '&amp;')}</p>
-    <div class="tools trio"><button class="say" data-word="${w.hanzi}">${icon('sound')}Nghe từ</button><button class="say" data-write="${w.hanzi}">${icon('pen')}Cách viết</button><button class="say star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}"><b aria-hidden="true">${isStar(w) ? '★' : '☆'}</b>Đánh dấu</button></div></div>
-    ${use ? `<h3>Cách dùng</h3><p>${use.use}</p><p class="pattern">${use.pattern}</p>${example(use.ex, use.exPinyin, use.exMeaning, 'use')}${use.tip ? `<p><b>Lưu ý:</b> ${use.tip}</p>` : ''}` : ''}
-    <h3>Ví dụ</h3>${example(w.ex, w.exPinyin, w.exMeaning, 'ex')}
-    <h3>${[...w.hanzi].length > 1 ? 'Từng chữ trong từ' : 'Về chữ này'}</h3>
-    <p class="muted">Bấm vào chữ để xem cấu tạo, mẹo nhớ và từ liên quan.</p>
+    <div class="tools trio"><button class="say" data-word="${w.hanzi}">${icon('sound')}${tr('Nghe từ')}</button><button class="say" data-write="${w.hanzi}">${icon('pen')}${tr('Cách viết')}</button><button class="say star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}"><b aria-hidden="true">${isStar(w) ? '★' : '☆'}</b>${tr('Đánh dấu')}</button></div></div>
+    ${use ? `<h3>${tr('Cách dùng')}</h3><p>${use.use}</p><p class="pattern">${use.pattern}</p>${example(use.ex, use.exPinyin, use.exMeaning, 'use')}${use.tip ? `<p><b>${tr('Lưu ý:')}</b> ${use.tip}</p>` : ''}` : ''}
+    <h3>${tr('Ví dụ')}</h3>${example(w.ex, w.exPinyin, w.exMeaning, 'ex')}
+    <h3>${[...w.hanzi].length > 1 ? tr('Từng chữ trong từ') : tr('Về chữ này')}</h3>
+    <p class="muted">${tr('Bấm vào chữ để xem cấu tạo, mẹo nhớ và từ liên quan.')}</p>
     ${[...new Set(w.hanzi)].map(x => charBlock(w, x)).join('')}
-    <button class="link" data-report="${w.hanzi}">${icon('flag')}Báo lỗi từ này</button>`;
-  $('detailClose').innerHTML = trail.length > 1 ? `${icon('back')}Quay lại` : `${icon('close')}Đóng`;
+    <button class="link" data-report="${w.hanzi}">${icon('flag')}${tr('Báo lỗi từ này')}</button>`;
+  $('detailClose').innerHTML = trail.length > 1 ? `${icon('back')}${tr('Quay lại')}` : `${icon('close')}${tr('Đóng')}`;
   $('detailLearn').hidden = view === 'study'; // đang học dở thì không cắt ngang
   $('detailBody').scrollTop = 0;
   $('detailWord').focus({ preventScroll: true });
@@ -111,7 +115,7 @@ function initDetail() {
     if (d.word) sayWord(w);
     else if (d.speak) { stopSound(); speak(d.speak === 'ex' ? w.ex : USAGE.get(w.hanzi).ex); }
     else if (d.star) { toggleStar(b); if (view === 'list') renderList(); }
-    else if (d.write) openStrokes(d.write, d.write === w.hanzi ? '' : `${d.write}: ${CHAR.get(d.write).hv}`);
+    else if (d.write) openStrokes(d.write, d.write === w.hanzi ? '' : `${d.write}: ${CHAR.get(d.write).gloss || CHAR.get(d.write).hv}`);
     else if (d.detail) openDetail(d.detail);
     else if (d.report) openFeedback(d.report);
     else if (d.radical) { $('detail').close(); openRadical(d.radical); }

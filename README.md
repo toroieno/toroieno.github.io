@@ -78,3 +78,11 @@ Khi token hết hạn, tạo token mới và thay secret trong Cloudflare. Worke
 - Nét chữ: [Hanzi Writer](https://hanziwriter.org) (MIT) và Make Me a Hanzi ([Arphic Public License](hsk1/flashcard/vendor/strokes.LICENSE.txt)).
 - Cấu tạo chữ: tham khảo [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL 3.0), đã rút gọn và sửa đổi. Hán Việt: đối chiếu với [hanviet-pinyin-wordlist](https://github.com/ph0ngp/hanviet-pinyin-wordlist) (MIT).
 - Bài luyện HSK 1: nội dung, tranh và âm thanh gốc thuộc về Trung tâm Hán ngữ Nhật Anh.
+
+## Tiếng Việt và tiếng Anh
+
+App flashcard và hai trò chơi dùng chung một cài đặt ngôn ngữ (nút Cài đặt, hoặc ở màn hình đầu của trò chơi).
+
+- Trong code viết tiếng Việt: `tr('Đóng')` hoặc ``tr`Học ${n} từ` ``. Thêm bản tiếng Anh vào `hsk1/flashcard/en/ui.js`, khóa là câu tiếng Việt.
+- Thêm hoặc sửa từ, chữ, ngữ pháp, đoạn văn thì sửa cả file cùng loại trong `hsk1/flashcard/en/`.
+- Phần nào chưa có bản tiếng Anh thì vẫn hiện tiếng Việt.

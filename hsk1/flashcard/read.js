@@ -2,9 +2,11 @@
 // store.read: {id: {n: số câu đúng cao nhất, t}}. File này chỉ khai báo, app.js gọi initRead().
 const LEARN_MAX = 10; // số từ mới nhiều nhất khi học từ của bài
 const storyOf = id => STORIES.find(s => s.id === id);
+const storyEn = s => EN && typeof STORIES_EN !== 'undefined' ? STORIES_EN[s.id] : null;
+const titleOf = s => storyEn(s)?.title || s.vi;
 
 // "爸爸 是 医生。" -> [{word, before, after}], word là từ trong WORDS hoặc từ thêm của bài {hanzi, pinyin, meaning, extra}
-const extraOf = s => new Map((s.extra || '').split('\n').filter(Boolean).map(line => { const [hanzi, pinyin, meaning] = line.split('|'); return [hanzi, { hanzi, pinyin, meaning, extra: true }]; }));
+const extraOf = s => new Map((s.extra || '').split('\n').filter(Boolean).map(line => { const [hanzi, pinyin, meaning] = line.split('|'); return [hanzi, { hanzi, pinyin, meaning: storyEn(s)?.extra[hanzi] || meaning, extra: true }]; }));
 function tokens(s, text) {
   const extra = extraOf(s), list = text.trim().split(/\s+/).map(t => {
     const [, before, hanzi, after] = /^([“]*)(.+?)([”，。！？、：]*)$/.exec(t);
@@ -25,14 +27,15 @@ function reading(list, i) {
 const parsed = new Map();
 function parseStory(s) {
   if (parsed.has(s.id)) return parsed.get(s.id);
+  const en = storyEn(s), left = { text: [...en?.text || []], ask: [...en?.ask || []] }; // bản dịch tiếng Anh, theo đúng thứ tự câu
   const sentences = [], asks = [];
   s.text.trim().split(/\n\s*\n/).forEach((part, para) => part.trim().split('\n').forEach(line => {
     const [zh, vi] = line.split('|');
-    sentences.push({ list: tokens(s, zh), vi, para });
+    sentences.push({ list: tokens(s, zh), vi: left.text.shift() || vi, para });
   }));
   for (const line of s.ask.trim().split('\n')) {
     const [zh, vi, options, from] = line.split('|');
-    asks.push({ list: tokens(s, zh), vi, options: options.split(' / ').map(o => tokens(s, o)), from: from - 1 });
+    asks.push({ list: tokens(s, zh), vi: left.ask.shift() || vi, options: options.split(' / ').map(o => tokens(s, o)), from: from - 1 });
   }
   const words = [...new Set(sentences.flatMap(x => x.list.map(t => t.word)))].filter(w => w && !w.extra);
   const out = { title: tokens(s, s.title), sentences, asks, words };
@@ -66,11 +69,11 @@ function renderStories() {
   $('storyList').innerHTML = HSK.map(level => `<h3>HSK ${level}</h3><ul class="stories">${STORIES.filter(s => s.level === level).map(s => {
     const { words, asks } = parseStory(s), seen = words.filter(card).length, done = store.read[s.id];
     return `<li><button data-story="${s.id}"><span class="emblem zh" lang="zh-CN">${s.char}</span>
-      <b class="zh" lang="zh-CN">${s.title.replace(/ /g, '')}</b><span>${s.vi}</span>
-      <span class="muted">${done ? `Đã đọc, đúng ${done.n}/${asks.length} câu` : `Đã học ${seen}/${words.length} từ của bài`}</span></button></li>`;
+      <b class="zh" lang="zh-CN">${s.title.replace(/ /g, '')}</b><span>${titleOf(s)}</span>
+      <span class="muted">${done ? tr`Đã đọc, đúng ${done.n}/${asks.length} câu` : tr`Đã học ${seen}/${words.length} từ của bài`}</span></button></li>`;
   }).join('')}</ul>`).join('');
 }
-const readNote = () => { const n = STORIES.filter(s => store.read[s.id]).length; return n ? `Đã đọc ${n}/${STORIES.length} bài` : `${STORIES.length} bài viết bằng từ HSK 1 đến 3`; };
+const readNote = () => { const n = STORIES.filter(s => store.read[s.id]).length; return n ? tr`Đã đọc ${n}/${STORIES.length} bài` : tr`${STORIES.length} bài viết bằng từ HSK 1 đến 3`; };
 
 // ---------- Màn hình đọc ----------
 let tale = null; // bài đang đọc: {s, p, right, left, at: câu đang chọn, playing}
@@ -90,12 +93,12 @@ function openStory(id) {
   let html = '', para = 0;
   p.sentences.forEach((x, n) => {
     if (x.para !== para) { html += '</p><p>'; para = x.para; }
-    html += `<span class="sen" data-line="${n}">${tapWords(x.list.map(t => ({ ...t, fresh: mark.has(t.word) })), n)}<span class="vi" lang="vi">${x.vi}</span></span>`;
+    html += `<span class="sen" data-line="${n}">${tapWords(x.list.map(t => ({ ...t, fresh: mark.has(t.word) })), n)}<span class="vi" lang="${LANG}">${x.vi}</span></span>`;
   });
   $('storyTitle').innerHTML = plainWords(p.title);
-  $('storyVi').textContent = `${s.vi}, HSK ${s.level}`;
+  $('storyVi').textContent = `${titleOf(s)}, HSK ${s.level}`;
   $('storyText').innerHTML = `<p>${html}</p>`;
-  $('storyHint').textContent = `Chạm vào từ để xem nghĩa.${mark.size ? ` Từ gạch chân là từ bạn chưa học (${mark.size} từ).` : ''}`;
+  $('storyHint').textContent = tr`Chạm vào từ để xem nghĩa.${mark.size ? ` ${tr`Từ gạch chân là từ bạn chưa học (${mark.size} từ).`}` : ''}`;
   $('storyAsk').innerHTML = p.asks.map((a, n) => `<li data-ask="${n}"><p class="zh" lang="zh-CN">${plainWords(a.list)}</p>
     <div class="story-options">${shuffle(a.options.map((o, i) => [o, i])).map(([o, i]) => `<button class="btn zh" lang="zh-CN" data-option="${i}">${plainWords(o)}</button>`).join('')}</div>
     <div class="story-why" role="status"></div></li>`).join('');
@@ -136,7 +139,7 @@ const sayWordOf = w => w.extra ? sayText(w.hanzi, clipsFor([{ word: w, pinyin: w
 const sayLine = n => { const { list } = tale.p.sentences[n]; return sayText(textOf(list), clipsFor(list)); };
 function setPlaying(on) {
   if (tale) tale.playing = on;
-  $('storyPlay').textContent = on ? 'Dừng' : 'Nghe cả bài';
+  $('storyPlay').textContent = on ? tr('Dừng') : tr('Nghe cả bài');
   $('storyPlay').setAttribute('aria-pressed', on);
 }
 async function playStory() {
@@ -161,7 +164,7 @@ function answerStory(b) {
   li.querySelectorAll('[data-option]').forEach(x => { x.disabled = true; if (x.dataset.option === '0') x.classList.add('yes'); });
   if (ok) tale.right++; else b.classList.add('no');
   const from = tale.p.sentences[a.from];
-  li.querySelector('.story-why').innerHTML = `<p><b>${ok ? 'Đúng.' : 'Chưa đúng.'}</b> ${a.vi}</p><p class="zh" lang="zh-CN">${plainWords(from.list)}</p><p class="muted">${from.vi}</p>`;
+  li.querySelector('.story-why').innerHTML = `<p><b>${ok ? tr('Đúng.') : tr('Chưa đúng.')}</b> ${a.vi}</p><p class="zh" lang="zh-CN">${plainWords(from.list)}</p><p class="muted">${from.vi}</p>`;
   if (!--tale.left) finishStory();
 }
 function finishStory() {
@@ -170,10 +173,10 @@ function finishStory() {
   store.log[today()] = (store.log[today()] || 0) + 1; // tính vào chuỗi ngày học như một ván chơi
   save();
   const next = STORIES[STORIES.indexOf(s) + 1];
-  $('storyDone').innerHTML = `<h2>Đọc xong!</h2><p>Bạn trả lời đúng ${right}/${p.asks.length} câu.</p>
-    <div class="actions">${fresh.length ? `<button class="btn primary" data-learn>Học ${fresh.length} từ mới của bài</button>` : ''}
-    ${next ? `<button class="btn${fresh.length ? '' : ' primary'}" data-story="${next.id}">Bài tiếp: ${next.vi}</button>` : ''}
-    <button class="btn" data-list>Danh sách bài</button></div>`;
+  $('storyDone').innerHTML = `<h2>${tr('Đọc xong!')}</h2><p>${tr`Bạn trả lời đúng ${right}/${p.asks.length} câu.`}</p>
+    <div class="actions">${fresh.length ? `<button class="btn primary" data-learn>${tr`Học ${fresh.length} từ mới của bài`}</button>` : ''}
+    ${next ? `<button class="btn${fresh.length ? '' : ' primary'}" data-story="${next.id}">${tr`Bài tiếp: ${titleOf(next)}`}</button>` : ''}
+    <button class="btn" data-list>${tr('Danh sách bài')}</button></div>`;
   $('storyDone').hidden = false;
 }
 

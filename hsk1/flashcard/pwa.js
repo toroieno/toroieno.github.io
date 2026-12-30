@@ -10,7 +10,7 @@ function renderInstall() {
 }
 function initPwa() {
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; renderInstall(); });
-  addEventListener('appinstalled', () => { installEvent = null; renderInstall(); note('Đã cài app lên máy.'); });
+  addEventListener('appinstalled', () => { installEvent = null; renderInstall(); note(tr('Đã cài app lên máy.')); });
   $('install').onclick = async () => {
     const e = installEvent;
     installEvent = null; // mỗi sự kiện chỉ dùng được một lần

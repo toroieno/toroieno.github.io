@@ -9,7 +9,7 @@ const ofLevel = n => WORDS.filter(w => w.level === n);
 const isKnown = w => card(w)?.level >= KNOWN;
 const amp = s => s.replace(/&/g, '&amp;');
 let dashLevel = 0; // cấp đang xem ở phần chủ đề, 0 là tự chọn
-const SPANS = { 30: '30 ngày', 90: '90 ngày', 0: 'Tất cả', goal: 'Mục tiêu' };
+const SPANS = { 30: tr('30 ngày'), 90: tr('90 ngày'), 0: tr('Tất cả'), goal: tr('Mục tiêu') };
 let dashSpan = null; // khoảng thời gian của biểu đồ, 0 là tất cả, 'goal' là đến hạn mục tiêu, null là tự chọn
 
 // ---------- Tính toán ----------
@@ -34,26 +34,26 @@ function ability() {
   return b && b.score > a.score ? { ...b, from: 'test' } : { ...a, from: 'cards' };
 }
 function levelName({ reached, next, p }) {
-  if (!next) return `Đạt HSK ${reached}`;
-  if (p >= .5) return `Sắp đạt HSK ${next}`;
-  if (p >= .1) return `Đang học HSK ${next}`;
-  return reached ? `Đạt HSK ${reached}` : 'Mới bắt đầu HSK 1';
+  if (!next) return tr`Đạt HSK ${reached}`;
+  if (p >= .5) return tr`Sắp đạt HSK ${next}`;
+  if (p >= .1) return tr`Đang học HSK ${next}`;
+  return reached ? tr`Đạt HSK ${reached}` : tr('Mới bắt đầu HSK 1');
 }
 
 // Các nhận xét ngắn, việc cần làm nhất đứng trước
 function advice(a) {
   const out = [], now = today(), due = WORDS.filter(isDue).length, hard = WORDS.filter(isHard);
-  if (due >= 30) out.push(`Có ${due} từ đang chờ ôn. Hãy ôn bớt trước khi học thêm từ mới.`);
+  if (due >= 30) out.push(tr`Có ${due} từ đang chờ ôn. Hãy ôn bớt trước khi học thêm từ mới.`);
   if (hard.length) {
     const topics = {};
     for (const w of hard) topics[w.topic] = (topics[w.topic] || 0) + 1;
     const [name, n] = Object.entries(topics).sort((x, y) => y[1] - x[1])[0];
-    out.push(`Có ${hard.length} từ hay sai${n > 1 ? `, nhiều nhất ở chủ đề ${amp(name)} (${n} từ)` : ''}.`);
+    out.push(tr`Có ${hard.length} từ hay sai${n > 1 ? tr`, nhiều nhất ở chủ đề ${amp(tr(name))} (${n} từ)` : ''}.`);
   }
   const days = [...Array(14)].filter((_, i) => store.log[now - i]).length;
-  if (days) out.push(days >= 10 ? `Bạn học đều: ${days} trong 14 ngày gần đây.` : `Bạn học ${days} trong 14 ngày gần đây. Học ít nhưng đều sẽ nhớ lâu hơn.`);
+  if (days) out.push(days >= 10 ? tr`Bạn học đều: ${days} trong 14 ngày gần đây.` : tr`Bạn học ${days} trong 14 ngày gần đây. Học ít nhưng đều sẽ nhớ lâu hơn.`);
   const level = a.next || 3, left = counts(ofLevel(level));
-  if (!goal() && left.total > left.seen) out.push(`Với ${store.limit} từ mới mỗi ngày, bạn sẽ gặp hết từ HSK ${level} sau khoảng ${Math.ceil((left.total - left.seen) / store.limit)} ngày.`);
+  if (!goal() && left.total > left.seen) out.push(tr`Với ${store.limit} từ mới mỗi ngày, bạn sẽ gặp hết từ HSK ${level} sau khoảng ${Math.ceil((left.total - left.seen) / store.limit)} ngày.`);
   return out;
 }
 
@@ -62,47 +62,47 @@ function renderDashboard() {
   const a = ability(), all = counts(WORDS), t = store.test, due = WORDS.filter(isDue).length, hard = WORDS.filter(isHard).length;
   const tips = advice(a), empty = !all.seen && !t, need = a.next && Math.ceil(ofLevel(a.next).length * PASS_SHARE) - counts(ofLevel(a.next)).known;
   const tile = (n, label, state) => `<button class="tile-stat" data-list="${state}"><b>${n}</b><span>${label}</span></button>`;
-  const testLine = t ? `Kiểm tra gần nhất, ${dateText(t.day, { day: 'numeric', month: 'numeric' })}: ${HSK.filter(n => n in t.share).map(n => `HSK ${n} khoảng ${Math.round(t.share[n] * 100)}%`).join(', ')}.` : '';
+  const testLine = t ? tr`Kiểm tra gần nhất, ${dateText(t.day, { day: 'numeric', month: 'numeric' })}: ${HSK.filter(n => n in t.share).map(n => tr`HSK ${n} khoảng ${Math.round(t.share[n] * 100)}%`).join(', ')}.` : '';
   $('dash').innerHTML = `
     <div class="rating">
-      <p>Trình độ từ vựng</p>
-      <h2>${empty ? 'Chưa đủ dữ liệu' : levelName(a)}</h2>
-      <p>${empty ? 'Học vài lượt, hoặc làm bài kiểm tra ngắn để biết mình đang ở đâu.'
-    : a.from === 'test' ? 'Theo bài kiểm tra gần đây của bạn.'
-    : a.next ? `Cần thuộc thêm ${need} từ để đạt HSK ${a.next}.` : 'Bạn đã thuộc phần lớn từ của cả ba cấp.'}</p>
-      <button class="btn" data-test>${t ? 'Kiểm tra lại' : 'Kiểm tra trình độ (3 phút)'}</button>
+      <p>${tr('Trình độ từ vựng')}</p>
+      <h2>${empty ? tr('Chưa đủ dữ liệu') : levelName(a)}</h2>
+      <p>${empty ? tr('Học vài lượt, hoặc làm bài kiểm tra ngắn để biết mình đang ở đâu.')
+    : a.from === 'test' ? tr('Theo bài kiểm tra gần đây của bạn.')
+    : a.next ? tr`Cần thuộc thêm ${need} từ để đạt HSK ${a.next}.` : tr('Bạn đã thuộc phần lớn từ của cả ba cấp.')}</p>
+      <button class="btn" data-test>${t ? tr('Kiểm tra lại') : tr('Kiểm tra trình độ (3 phút)')}</button>
       ${testLine ? `<p class="small">${testLine}</p>` : ''}
     </div>
-    <div class="tiles">${tile(all.known, 'Đã thuộc', 'known')}${tile(all.learning, 'Đang học', 'learning')}${tile(due, 'Cần ôn hôm nay', 'due')}${tile(hard, 'Hay sai', 'hard')}</div>
+    <div class="tiles">${tile(all.known, tr('Đã thuộc'), 'known')}${tile(all.learning, tr('Đang học'), 'learning')}${tile(due, tr('Cần ôn hôm nay'), 'due')}${tile(hard, tr('Hay sai'), 'hard')}</div>
     <div id="goalDash">${goalRow()}</div>
-    <h3>Lượng từ theo cấp</h3>
+    <h3>${tr('Lượng từ theo cấp')}</h3>
     <div class="by-level">${HSK.map(n => {
     const c = counts(ofLevel(n)), pct = x => `${x / c.total * 100}%`;
-    return `<div><p><b>HSK ${n}</b><span>${c.known} đã thuộc, ${c.learning} đang học / ${c.total}</span></p>
+    return `<div><p><b>HSK ${n}</b><span>${tr`${c.known} đã thuộc, ${c.learning} đang học / ${c.total}`}</span></p>
       <div class="meter"><i class="k" style="width:${pct(c.known)}"></i><i class="l" style="width:${pct(c.learning)}"></i><em style="left:${PASS_SHARE * 100}%"></em></div></div>`;
   }).join('')}</div>
-    <p class="dash-keys muted"><span><i class="k"></i>Đã thuộc</span><span><i class="l"></i>Đang học</span><span><i class="m"></i>Mốc đạt cấp (80%)</span></p>
+    <p class="dash-keys muted"><span><i class="k"></i>${tr('Đã thuộc')}</span><span><i class="l"></i>${tr('Đang học')}</span><span><i class="m"></i>${tr('Mốc đạt cấp (80%)')}</span></p>
 
-    ${all.seen ? `<h3>Số từ đã thuộc theo thời gian</h3><div id="growth"></div>
-    ${tips.length ? `<h3>Nhận xét</h3><ul class="advice">${tips.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-    <h3>Số từ cần ôn 7 ngày tới</h3>${forecast()}` : ''}
+    ${all.seen ? `<h3>${tr('Số từ đã thuộc theo thời gian')}</h3><div id="growth"></div>
+    ${tips.length ? `<h3>${tr('Nhận xét')}</h3><ul class="advice">${tips.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+    <h3>${tr('Số từ cần ôn 7 ngày tới')}</h3>${forecast()}` : ''}
 
-    <h3>Theo chủ đề</h3>
-    <div class="seg" role="group" aria-label="Chọn cấp">${HSK.map(n => `<button data-level="${n}">HSK ${n}</button>`).join('')}</div>
-    <p class="muted">Chủ đề còn yếu đứng trước. Bấm vào để học chủ đề đó.</p>
+    <h3>${tr('Theo chủ đề')}</h3>
+    <div class="seg" role="group" aria-label="${tr('Chọn cấp')}">${HSK.map(n => `<button data-level="${n}">HSK ${n}</button>`).join('')}</div>
+    <p class="muted">${tr('Chủ đề còn yếu đứng trước. Bấm vào để học chủ đề đó.')}</p>
     <ul class="topics" id="dashTopics"></ul>
-    <details><summary>Cách tính</summary>
-      <p class="muted">Một từ là "đã thuộc" khi bạn nhớ đúng ${KNOWN} lần liên tiếp, mỗi lần cách nhau lâu hơn. Biết từ 80% số từ của một cấp và các cấp dưới thì app coi là đạt cấp đó. Mốc 80% do app tự đặt.</p>
-      <p class="muted">Đánh giá này chỉ tính vốn từ. Kỳ thi HSK còn có nghe, đọc, viết và ngữ pháp, nên đây không phải kết quả thi.</p>
-      <p class="muted">Kết quả kiểm tra chỉ lưu trên máy này, và được dùng để xếp trình độ trong ${TEST_FRESH} ngày.</p>
-      <p class="muted">Biểu đồ theo thời gian ghi số từ đã thuộc vào cuối mỗi ngày bạn học. Nếu đã đăng nhập, số liệu này được đồng bộ cùng tiến độ.</p>
-      <p class="muted">Đường mục tiêu đi ngang trong ${RIPE} ngày đầu, vì một từ mới cần ít nhất ${RIPE} ngày mới tính là đã thuộc. Số từ mới mỗi ngày được tính lại theo số từ và số ngày còn lại.</p></details>`;
+    <details><summary>${tr('Cách tính')}</summary>
+      <p class="muted">${tr`Một từ là "đã thuộc" khi bạn nhớ đúng ${KNOWN} lần liên tiếp, mỗi lần cách nhau lâu hơn. Biết từ 80% số từ của một cấp và các cấp dưới thì app coi là đạt cấp đó. Mốc 80% do app tự đặt.`}</p>
+      <p class="muted">${tr('Đánh giá này chỉ tính vốn từ. Kỳ thi HSK còn có nghe, đọc, viết và ngữ pháp, nên đây không phải kết quả thi.')}</p>
+      <p class="muted">${tr`Kết quả kiểm tra chỉ lưu trên máy này, và được dùng để xếp trình độ trong ${TEST_FRESH} ngày.`}</p>
+      <p class="muted">${tr('Biểu đồ theo thời gian ghi số từ đã thuộc vào cuối mỗi ngày bạn học. Nếu đã đăng nhập, số liệu này được đồng bộ cùng tiến độ.')}</p>
+      <p class="muted">${tr`Đường mục tiêu đi ngang trong ${RIPE} ngày đầu, vì một từ mới cần ít nhất ${RIPE} ngày mới tính là đã thuộc. Số từ mới mỗi ngày được tính lại theo số từ và số ngày còn lại.`}</p></details>`;
   renderDashTopics(dashLevel || a.next || 3);
   if (all.seen) renderGrowth();
 }
 function forecast() {
   const now = today(), days = [...Array(7)].map((_, i) => WORDS.filter(w => card(w) && (i ? card(w).due === now + i : card(w).due <= now)).length), max = Math.max(...days, 1);
-  const name = i => i ? dateText(now + i, { weekday: 'short' }).replace(/Thứ |Th /, 'T') : 'Nay';
+  const name = i => i ? dateText(now + i, { weekday: 'short' }).replace(/Thứ |Th /, 'T') : tr('Nay');
   return `<ul class="columns">${days.map((n, i) => `<li><span>${n}</span><i style="height:${n / max * 84}px"></i><small>${name(i)}</small></li>`).join('')}</ul>`;
 }
 // Số từ đã thuộc của từng ngày: [{day, n, guess}].
@@ -135,24 +135,24 @@ function renderGrowth() {
   const x = d => left + (d - from) / (until - from) * (W - left - right), y = n => H - bottom - n / max * (H - top - bottom);
   const path = list => list.map((p, i) => `${i ? 'L' : 'M'}${x(p.day).toFixed(1)} ${y(p.n).toFixed(1)}`).join('');
   const real = data.filter(p => !p.guess), guess = data.filter(p => p.guess).concat(real[0]);
-  const line = data.length > 1 ? `Từ ${shortDate(data[0].day)} đến nay: ${gain > 0 ? `thêm ${gain} từ` : gain < 0 ? `giảm ${-gain} từ, vì có từ bị quên` : 'chưa thay đổi'}.` : 'Bắt đầu ghi từ hôm nay. Mỗi ngày học, biểu đồ có thêm một điểm.';
+  const line = data.length > 1 ? tr`Từ ${shortDate(data[0].day)} đến nay: ${gain > 0 ? tr`thêm ${gain} từ` : gain < 0 ? tr`giảm ${-gain} từ, vì có từ bị quên` : tr('chưa thay đổi')}.` : tr('Bắt đầu ghi từ hôm nay. Mỗi ngày học, biểu đồ có thêm một điểm.');
   const mid = Math.round((from + now) / 2), nx = x(now), ahead = until > now;
-  const text = span === 'goal' ? `Hiện có ${last.n} từ. Theo đường mục tiêu, hôm nay là ${Math.round(goalAt(g, now))} từ.` : line;
-  $('growth').innerHTML = `<div class="seg${g ? ' four' : ''}" role="group" aria-label="Khoảng thời gian">${[30, 90, 0, ...(g ? ['goal'] : [])].map(s => `<button data-span="${s}" aria-pressed="${s === span}">${SPANS[s]}</button>`).join('')}</div>
+  const text = span === 'goal' ? tr`Hiện có ${last.n} từ. Theo đường mục tiêu, hôm nay là ${Math.round(goalAt(g, now))} từ.` : line;
+  $('growth').innerHTML = `<div class="seg${g ? ' four' : ''}" role="group" aria-label="${tr('Khoảng thời gian')}">${[30, 90, 0, ...(g ? ['goal'] : [])].map(s => `<button data-span="${s}" aria-pressed="${s === span}">${SPANS[s]}</button>`).join('')}</div>
     <p id="growthInfo" class="muted">${text}</p>
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ số từ đã thuộc. ${line}${aim.length ? ` Mục tiêu ${g.to} từ vào ${goalDate(g.end)}.` : ''} Hiện có ${last.n} từ. Số liệu ở bảng bên dưới.">
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr`Biểu đồ số từ đã thuộc. ${line}${aim.length ? ` ${tr`Mục tiêu ${g.to} từ vào ${goalDate(g.end)}.`}` : ''} Hiện có ${last.n} từ. Số liệu ở bảng bên dưới.`}">
       ${[0, step, max].map(n => `<path class="rule" d="M${left} ${y(n)}H${W - right}"/><text x="${left - 8}" y="${y(n) + 4}" text-anchor="end">${n}</text>`).join('')}
-      ${ahead ? `${nx - left > 60 ? `<text x="${left}" y="${H - 6}">${shortDate(from)}</text>` : ''}${W - right - nx > 60 ? `<text x="${nx}" y="${H - 6}" text-anchor="middle">Nay</text>` : ''}<text x="${W - right}" y="${H - 6}" text-anchor="end">${shortDate(until)}</text>`
-    : `<text x="${left}" y="${H - 6}">${shortDate(from)}</text><text x="${x(mid)}" y="${H - 6}" text-anchor="middle">${shortDate(mid)}</text><text x="${W - right}" y="${H - 6}" text-anchor="end">Nay</text>`}
+      ${ahead ? `${nx - left > 60 ? `<text x="${left}" y="${H - 6}">${shortDate(from)}</text>` : ''}${W - right - nx > 60 ? `<text x="${nx}" y="${H - 6}" text-anchor="middle">${tr('Nay')}</text>` : ''}<text x="${W - right}" y="${H - 6}" text-anchor="end">${shortDate(until)}</text>`
+    : `<text x="${left}" y="${H - 6}">${shortDate(from)}</text><text x="${x(mid)}" y="${H - 6}" text-anchor="middle">${shortDate(mid)}</text><text x="${W - right}" y="${H - 6}" text-anchor="end">${tr('Nay')}</text>`}
       ${data.length > 1 ? `<path class="area" d="${path(data)}V${y(0)}H${x(data[0].day).toFixed(1)}Z"/>` : ''}
       ${guessed ? `<path class="line guess" d="${path(guess)}"/>` : ''}${real.length > 1 ? `<path class="line" d="${path(real)}"/>` : ''}
       ${aim.length ? `<path class="aim" d="${path(aim)}"/>` : ''}${ahead && W - right - nx > 90 ? `<circle class="flag" cx="${x(g.end)}" cy="${y(g.to)}" r="5"/><text class="now" x="${W - right}" y="${y(g.to) - 11}" text-anchor="end">${g.to}</text>` : ''}
       <circle class="dot" cx="${nx}" cy="${y(last.n)}" r="5"/><text class="now" x="${ahead ? nx : W - right}" y="${y(last.n) - 11}" text-anchor="${ahead ? 'middle' : 'end'}">${last.n}</text>
       <g id="growthMark" hidden><path class="cross" d="M0 ${top - 8}V${H - bottom}"/><circle class="dot" r="5"/></g>
     </svg>
-    ${aim.length ? '<p class="dash-keys muted"><span><i class="ln"></i>Đã thuộc</span><span><i class="ln aim"></i>Đường mục tiêu</span></p>' : ''}
-    ${guessed ? '<p class="muted small-note">Đoạn nét đứt là ước tính từ lần ôn gần nhất của các từ, có thể thấp hơn thực tế.</p>' : ''}
-    <details><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Số từ đã thuộc</th></tr></thead><tbody>${data.filter((p, i) => !i || p.n !== data[i - 1].n || p === last).reverse().map(p => `<tr><td>${dateText(p.day)}</td><td>${p.n}${p.guess ? ' (ước tính)' : ''}</td></tr>`).join('')}</tbody></table></details>`;
+    ${aim.length ? `<p class="dash-keys muted"><span><i class="ln"></i>${tr('Đã thuộc')}</span><span><i class="ln aim"></i>${tr('Đường mục tiêu')}</span></p>` : ''}
+    ${guessed ? `<p class="muted small-note">${tr('Đoạn nét đứt là ước tính từ lần ôn gần nhất của các từ, có thể thấp hơn thực tế.')}</p>` : ''}
+    <details><summary>${tr('Xem dạng bảng')}</summary><table><thead><tr><th>${tr('Ngày')}</th><th>${tr('Số từ đã thuộc')}</th></tr></thead><tbody>${data.filter((p, i) => !i || p.n !== data[i - 1].n || p === last).reverse().map(p => `<tr><td>${dateText(p.day)}</td><td>${p.n}${p.guess ? ` ${tr('(ước tính)')}` : ''}</td></tr>`).join('')}</tbody></table></details>`;
   // Rê chuột hoặc chạm để xem từng ngày
   const svg = $('growth').querySelector('svg'), mark = $('growthMark');
   svg.onpointermove = svg.onpointerdown = e => {
@@ -162,7 +162,7 @@ function renderGrowth() {
     mark.removeAttribute('hidden');
     mark.setAttribute('transform', `translate(${x(p.day)} 0)`);
     mark.querySelector('circle').setAttribute('cy', y(p.n));
-    $('growthInfo').textContent = `${dateText(p.day)}: ${future ? 'mục tiêu ' : ''}${p.n} từ${p.guess ? ' (ước tính)' : ''}${!future && want !== null ? `, mục tiêu ${want} từ` : ''}`;
+    $('growthInfo').textContent = tr`${dateText(p.day)}: ${future ? `${tr('mục tiêu')} ` : ''}${p.n} từ${p.guess ? ` ${tr('(ước tính)')}` : ''}${!future && want !== null ? tr`, mục tiêu ${want} từ` : ''}`;
   };
   svg.onpointerleave = e => { if (e.pointerType === 'mouse') { mark.setAttribute('hidden', ''); $('growthInfo').textContent = text; } };
 }
@@ -170,7 +170,7 @@ function renderDashTopics(level) {
   $('dash').querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.level === level));
   const score = c => (c.known + c.learning / 2) / c.total;
   $('dashTopics').innerHTML = Object.keys(LEVELS[level]).map(name => ({ name, ...counts(WORDS.filter(w => w.level === level && w.topic === name)) })).sort((x, y) => score(x) - score(y))
-    .map(c => `<li><button data-topic="${level}:${amp(c.name)}"><span>${amp(c.name)}</span><span class="muted">${c.known}/${c.total}</span>
+    .map(c => `<li><button data-topic="${level}:${amp(c.name)}"><span>${amp(tr(c.name))}</span><span class="muted">${c.known}/${c.total}</span>
       <span class="meter"><i class="k" style="width:${c.known / c.total * 100}%"></i><i class="l" style="width:${c.learning / c.total * 100}%"></i></span></button></li>`).join('');
 }
 
@@ -187,9 +187,9 @@ function startTest() {
   const ask = () => {
     const w = words[i];
     let over = false;
-    info(`HSK ${level}, câu ${i + 1}/${TEST_SIZE}`, i / TEST_SIZE);
-    $('board').innerHTML = `<div class="ask"><p class="test-word zh" lang="zh-CN">${w.hanzi}</p><p id="say" role="status">Từ này nghĩa là gì?</p></div>
-      <div class="test-options">${shuffle([w, ...decoys(w, 3, [])]).map(o => `<button class="btn" data-w="${o.hanzi}">${o.meaning}</button>`).join('')}<button class="btn skip" data-w="">Không biết</button></div>`;
+    info(tr`HSK ${level}, câu ${i + 1}/${TEST_SIZE}`, i / TEST_SIZE);
+    $('board').innerHTML = `<div class="ask"><p class="test-word zh" lang="zh-CN">${w.hanzi}</p><p id="say" role="status">${tr('Từ này nghĩa là gì?')}</p></div>
+      <div class="test-options">${shuffle([w, ...decoys(w, 3, [])]).map(o => `<button class="btn" data-w="${o.hanzi}">${o.meaning}</button>`).join('')}<button class="btn skip" data-w="">${tr('Không biết')}</button></div>`;
     G.onTap = b => {
       if (over || b.dataset.w === undefined) return;
       over = true;
@@ -212,11 +212,11 @@ function finishTest(share) {
   const a = byTest(store.test), wrong = [...G.wrong], study = a.next || 3;
   G.onTap = null;
   info('', 1);
-  $('board').innerHTML = `<div class="over"><p class="muted">Trình độ từ vựng</p><h2>${levelName(a)}</h2>
-    <ul class="test-result">${HSK.map(n => n in share ? `<li><b>HSK ${n}</b><span class="meter"><i class="k" style="width:${share[n] * 100}%"></i></span><span>khoảng ${Math.round(share[n] * ofLevel(n).length / 10) * 10}/${ofLevel(n).length} từ</span></li>` : `<li><b>HSK ${n}</b><span class="muted">chưa kiểm tra, vì cấp dưới chưa vững</span></li>`).join('')}</ul>
-    <p class="muted">Đây là ước tính từ ${TEST_SIZE} câu mỗi cấp, có thể lệch 20 đến 25%. Chỉ tính vốn từ, không phải kết quả thi HSK.</p>
-    <div class="actions"><button class="btn primary" data-topic="*${study}">Học từ HSK ${study}</button><button class="btn" data-dash>Xem tổng quan</button></div>
-    ${wrong.length ? `<h3>Từ chưa biết</h3><ul class="review">${wrong.map(w => `<li><span class="zh" lang="zh-CN" data-hanzi="${w.hanzi}">${w.hanzi}</span><div>${w.pinyin}<div class="muted">${w.meaning}</div></div>${starButton(w)}</li>`).join('')}</ul>` : ''}</div>`;
+  $('board').innerHTML = `<div class="over"><p class="muted">${tr('Trình độ từ vựng')}</p><h2>${levelName(a)}</h2>
+    <ul class="test-result">${HSK.map(n => n in share ? `<li><b>HSK ${n}</b><span class="meter"><i class="k" style="width:${share[n] * 100}%"></i></span><span>${tr`khoảng ${Math.round(share[n] * ofLevel(n).length / 10) * 10}/${ofLevel(n).length} từ`}</span></li>` : `<li><b>HSK ${n}</b><span class="muted">${tr('chưa kiểm tra, vì cấp dưới chưa vững')}</span></li>`).join('')}</ul>
+    <p class="muted">${tr`Đây là ước tính từ ${TEST_SIZE} câu mỗi cấp, có thể lệch 20 đến 25%. Chỉ tính vốn từ, không phải kết quả thi HSK.`}</p>
+    <div class="actions"><button class="btn primary" data-topic="*${study}">${tr`Học từ HSK ${study}`}</button><button class="btn" data-dash>${tr('Xem tổng quan')}</button></div>
+    ${wrong.length ? `<h3>${tr('Từ chưa biết')}</h3><ul class="review">${wrong.map(w => `<li><span class="zh" lang="zh-CN" data-hanzi="${w.hanzi}">${w.hanzi}</span><div>${w.pinyin}<div class="muted">${w.meaning}</div></div>${starButton(w)}</li>`).join('')}</ul>` : ''}</div>`;
   scrollTo(0, 0);
 }
 
