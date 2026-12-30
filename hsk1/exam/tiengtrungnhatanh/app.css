@@ -44,6 +44,10 @@ select,input[type=text],input[type=search],textarea{width:100%;border:1px solid 
 .self{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--nrb);border-radius:10px;padding:10px 12px}.self span{flex:1 1 220px}.self button,.res button{border:1px solid var(--g2);background:#fff;border-radius:10px;min-height:44px;padding:0 14px}.self [aria-pressed=true]{background:var(--g);color:#fff}
 .res{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin-top:12px}.res b{font-size:1.7em;color:var(--g)}.res div{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 .sub{margin-top:24px}.sub p{color:var(--mu);text-align:center}.sub .go{margin-top:8px}
+/* hoàn thành bài */
+.todo{color:var(--mu);text-align:center;margin-top:24px}.todo+.go{margin-top:8px}.go.alt{background:#fff;color:var(--g);border:1px solid var(--g2);margin-top:10px}.go.alt:hover{background:var(--gl)}
+.end{text-align:center;padding:20px 0}.end h2{font-size:1.7em;margin:4px 0;outline:none}.end b{display:block;font-size:3em;line-height:1.2;color:var(--g)}.end p{color:var(--mu)}
+.parts{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--ln);border-radius:12px;overflow:hidden}.parts li+li{border-top:1px solid var(--ln)}.parts button{display:flex;justify-content:space-between;width:100%;min-height:48px;align-items:center;padding:0 16px;border:0;background:none}.parts button:hover{background:var(--gl)}
 /* trang chủ */
 .home{max-width:1080px}.home header{padding:20px 0}.home h1{font-size:2em}.home h1 small{font-size:.5em;color:var(--mu);font-weight:400}.home header p{color:var(--mu)}.home header .go{display:inline-block;width:auto}
 .find{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.find input{flex:1 1 240px;width:auto}

@@ -36,10 +36,15 @@ var HSK1 = (function () {
   function good(r) { return r.st === 'ok' || r.self === 'ok'; }
   function tally(sec) { var ok = 0, n = 0, d = 0; each(sec, function (it) { n++; if (has(it)) d++; if (good(check(it))) ok++; }); return { ok: ok, n: n, d: d }; }
   function total() { var t = { ok: 0, n: 0, d: 0, g: 0 }; L.sections.forEach(function (s) { var x = tally(s); t.n += x.n; t.d += x.d; if (S.done[s.num]) { t.ok += x.ok; t.g++; } }); return t; }
+  /* Điểm của bài là điểm nộp lần đầu của từng phần (S.first), nên làm lại câu sai không làm tăng điểm và không làm mất kết quả */
+  function firstOk(s) { var f = S.first && S.first[s.num]; return f === undefined || f === null ? tally(s).ok : f; }
+  function mark(s) { if (!S.first) S.first = {}; if (!S.retry[s.num]) S.first[s.num] = tally(s).ok; }
+  function pending() { return L.sections.filter(function (s) { return !S.done[s.num]; }); }
+  function score() { var ok = 0, n = 0; L.sections.forEach(function (s) { ok += firstOk(s); n += tally(s).n; }); return Math.round(100 * ok / n); }
   function record() {
-    var t = total(), x = lesson(L.no);
-    if (t.g < L.sections.length || Object.keys(S.retry).length) return;
-    var p = Math.round(100 * t.ok / t.n);
+    var x = lesson(L.no), p;
+    if (pending().length) return;
+    p = score();
     if (S.logged !== p) { if (x.best == null || p > x.best) x.best = p; x.last = p; S.logged = p; }
   }
 
@@ -111,12 +116,13 @@ var HSK1 = (function () {
 
   /* ---------- màn hình bài học ---------- */
   var TABS = { 'on': 'Ôn', '一': 'Từ', '二': 'Ngữ pháp', '三': 'Đọc', '四': 'Viết', '五': 'Nghe' };
+  function label(s) { return s.num === '二' && L.no === 1 ? 'Mẫu câu' : TABS[s.num]; }
   function tabs() { return [{ num: 'on' }].concat(L.sections); }
   function view(keep) {
     var y = window.scrollY, s = tabs()[tab], h, t = total();
     document.title = 'Bài ' + L.no + ' · ' + L.cnp + ' – Luyện HSK 1';
     h = '<header class="bar"><div class="r1"><a href="#/" class="back" aria-label="Về trang chủ">‹</a><div class="ti"><b>Bài ' + L.no + '</b> <span lang="zh">' + L.cnp + '</span></div><span class="pg" title="Số câu đã làm" id="pg">' + t.d + '/' + t.n + '</span><button type="button" class="gear" data-act="set" aria-expanded="false" aria-label="Cài đặt hiển thị">Aa</button></div>'
-      + '<nav class="tabs" aria-label="Các phần">' + tabs().map(function (x, i) { return '<button type="button" data-tab="' + i + '"' + (i === tab ? ' aria-current="true"' : '') + (S.done[x.num] ? ' class="dn"' : '') + '>' + TABS[x.num === '二' && L.no === 1 ? '二' : x.num].replace('Ngữ pháp', L.no === 1 ? 'Mẫu câu' : 'Ngữ pháp') + '</button>'; }).join('') + '</nav>' + panel() + '</header><main class="wrap">';
+      + '<nav class="tabs" aria-label="Các phần">' + tabs().map(function (x, i) { return '<button type="button" data-tab="' + i + '"' + (i === tab ? ' aria-current="true"' : '') + (S.done[x.num] ? ' class="dn"' : '') + '>' + label(x) + '</button>'; }).join('') + '</nav>' + panel() + '</header><main class="wrap">';
     if (s.num === 'on') h += review(); else h += section(s);
     app.innerHTML = h + '</main>';
     if (keep) window.scrollTo(0, y); else window.scrollTo(0, 0);
@@ -137,9 +143,26 @@ var HSK1 = (function () {
       h += '<ol>' + e.items.map(function (it) { return item(it, e, ++n, g); }).join('') + '</ol></section>';
     });
     if (!g) h += '<div class="sub"><p id="left" role="status">' + left(t) + '</p><button type="button" class="go" data-act="submit">Nộp phần này</button></div>';
-    else if (tab < tabs().length - 1) h += '<button type="button" class="go" data-tab="' + (tab + 1) + '">Phần tiếp theo</button>';
-    else h += '<a class="go" href="#/">Về trang chủ</a>';
+    else h += next();
     return h;
+  }
+  /* Nút cuối phần đã nộp: sang phần chưa nộp gần nhất, hoặc hoàn thành khi đã nộp đủ */
+  function next() {
+    var p = pending(), i, to;
+    if (!p.length) return '<button type="button" class="go" data-act="finish">Hoàn thành bài ' + L.no + '</button>';
+    for (i = 0; i < p.length && !to; i++) if (tabs().indexOf(p[i]) > tab) to = p[i];
+    to = to || p[0];
+    return '<p class="todo">Còn ' + p.length + ' phần chưa nộp: ' + p.map(label).join(', ') + '. Nộp đủ ' + L.sections.length + ' phần là hoàn thành bài.</p><button type="button" class="go" data-tab="' + tabs().indexOf(to) + '">Làm tiếp phần ' + label(to) + '</button>';
+  }
+  function finish() {
+    var x = lesson(L.no), p = score(), no = L.no, again = L.sections.some(function (s) { return tally(s).ok < tally(s).n; });
+    halt(); record(); save();
+    app.querySelector('main').innerHTML = '<section class="end"><p>Bài ' + no + ' · <span lang="zh">' + L.cnp + '</span></p><h2 tabindex="-1">Đã hoàn thành!</h2><b>' + p + '%</b><p>' + (x.best > p ? 'Điểm tốt nhất: ' + x.best + '%. ' : '') + 'Điểm tính theo lần nộp đầu của mỗi phần.</p></section><ul class="parts">'
+      + L.sections.map(function (s, i) { var t = tally(s); return '<li><button type="button" data-tab="' + (i + 1) + '"><span>' + label(s) + '</span><span>' + firstOk(s) + '/' + t.n + '</span></button></li>'; }).join('') + '</ul>'
+      + (again ? '<p class="todo">Bấm vào một phần để xem đáp án hoặc làm lại câu sai.</p>' : '')
+      + (no < api.index.length ? '<a class="go" href="#/bai/' + (no + 1) + '">Sang bài ' + (no + 1) + '</a><a class="go alt" href="#/">Về trang chủ</a>' : '<a class="go" href="#/">Về trang chủ</a>');
+    app.querySelectorAll('.tabs [aria-current]').forEach(function (e) { e.removeAttribute('aria-current'); });
+    window.scrollTo(0, 0); app.querySelector('.end h2').focus({ preventScroll: true });
   }
   function left(t) { return t.d < t.n ? 'Còn ' + (t.n - t.d) + ' câu chưa làm. Bài làm được tự lưu.' : 'Đã làm hết ' + t.n + ' câu.'; }
   function bank(e) { var u = e.items.map(function (it) { return S.ans[it.id]; }); return perm(e.bv.length, 'b' + e.items[0].id).map(function (i) { return '<span' + (u.indexOf(e.bv[i]) >= 0 ? ' class="used"' : '') + '>' + R(e.bank[i]) + '</span>'; }).join(''); }
@@ -148,18 +171,23 @@ var HSK1 = (function () {
 
   /* ---------- trang chủ ---------- */
   var filt = 'all', word = '';
-  function state(n) { var x = ST.les[n], c = x && x.cur; return { best: x && x.best, doing: !!c && Object.keys(c.ans).length > 0 && Object.keys(c.done).length < 5, d: c ? Object.keys(c.ans).length : 0 }; }
+  /* fin: đã nộp đủ 5 phần. Bài hoàn thành ở bản cũ có thể chưa có điểm, mở bài ra thì điểm được tính */
+  function state(n) {
+    var x = ST.les[n], c = x && x.cur, d = c ? Object.keys(c.ans).length : 0, sent = c ? Object.keys(c.done).length : 0, best = x ? x.best : null, fin = best != null || sent >= 5;
+    return { best: best, fin: fin, sent: sent, doing: !!c && sent < 5 && d + sent > 0, d: d };
+  }
   function vn(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
   function cards() {
-    var w = vn(word.trim()), l = api.index.filter(function (x) { var s = state(x.no); if (filt === 'doing' && !s.doing) return false; if (filt === 'done' && s.best == null) return false; if (filt === 'new' && (s.d || s.best != null)) return false; return !w || vn('bai ' + x.no + ' ' + x.cnp + ' ' + x.vi + ' ' + x.vocab.join(' ')).indexOf(w) >= 0; });
+    var w = vn(word.trim()), l = api.index.filter(function (x) { var s = state(x.no); if (filt === 'doing' && !s.doing) return false; if (filt === 'done' && !s.fin) return false; if (filt === 'new' && (s.doing || s.fin)) return false; return !w || vn('bai ' + x.no + ' ' + x.cnp + ' ' + x.vi + ' ' + x.vocab.join(' ')).indexOf(w) >= 0; });
     return l.map(function (x) {
-      var s = state(x.no), p = s.best != null ? s.best : 0;
-      return '<a class="card" href="#/bai/' + x.no + '"><img src="assets/lesson-' + pad(x.no) + '.webp" alt="" loading="lazy" width="320" height="180"><div><small>Bài ' + x.no + ' · ' + x.words + ' từ · ' + x.count + ' câu</small><b lang="zh">' + x.cnp + '</b><span>' + esc(x.vi) + '</span><em class="' + (s.best != null ? 'dn' : '') + '">' + (s.best != null ? 'Tốt nhất ' + p + '%' : s.doing ? 'Đang làm ' + s.d + '/' + x.count : 'Chưa làm') + '</em></div></a>';
+      var s = state(x.no);
+      return '<a class="card" href="#/bai/' + x.no + '"><img src="assets/lesson-' + pad(x.no) + '.webp" alt="" loading="lazy" width="320" height="180"><div><small>Bài ' + x.no + ' · ' + x.words + ' từ · ' + x.count + ' câu</small><b lang="zh">' + x.cnp + '</b><span>' + esc(x.vi) + '</span><em class="' + (s.fin ? 'dn' : '') + '">' + (s.fin ? '✓ Đã xong' + (s.best != null ? ' · ' + s.best + '%' : '') : s.doing ? 'Đang làm ' + s.d + '/' + x.count + ' câu · đã nộp ' + s.sent + '/5 phần' : 'Chưa làm') + '</em></div></a>';
     }).join('') || '<p class="none">Không có bài phù hợp.</p>';
   }
   function home() {
     halt(); L = null; document.title = 'Luyện HSK 1 (3.0) – 15 bài';
-    var dn = api.index.filter(function (x) { return state(x.no).best != null; }).length, c = ST.last && api.index[ST.last - 1];
+    var dn = api.index.filter(function (x) { return state(x.no).fin; }).length, c = ST.last && api.index[ST.last - 1], st = c && state(c.no);
+    if (c && st.fin && !st.doing && api.index[c.no]) c = api.index[c.no]; // bài gần nhất đã xong thì gợi ý bài sau
     app.innerHTML = '<main class="wrap home"><header><h1>Luyện HSK 1 <small>bản 3.0</small></h1><p>15 bài: từ vựng, ngữ pháp, bài khoá, viết và nghe. Đã xong ' + dn + '/15 bài.</p>' + (c ? '<a class="go" href="#/bai/' + c.no + '">Tiếp tục bài ' + c.no + ' · <span lang="zh">' + c.cnp + '</span></a>' : '<a class="go" href="#/bai/1">Bắt đầu bài 1</a>') + '</header><div class="find"><input type="search" id="kw" placeholder="Tìm bài, từ hoặc nghĩa…" aria-label="Tìm bài học" value="' + esc(word) + '"><div class="seg">' + [['all', 'Tất cả'], ['new', 'Chưa làm'], ['doing', 'Đang làm'], ['done', 'Đã xong']].map(function (f) { return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (filt === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</div></div><div class="cards" id="cards">' + cards() + '</div><footer>Bản học cá nhân. Nội dung và âm thanh gốc: Trung tâm Hán ngữ Nhật Anh, theo giáo trình 新HSK教程 1. Tiến độ lưu trên trình duyệt này.</footer></main>';
     window.scrollTo(0, 0);
   }
@@ -174,7 +202,7 @@ var HSK1 = (function () {
   function route() {
     var m = /^#\/bai\/(\d+)/.exec(location.hash), n = m && +m[1]; halt();
     if (!n || n > 15 || n < 1) return home();
-    get(n, function (d) { if (location.hash.indexOf('#/bai/' + n) !== 0) return; L = d; S = lesson(n).cur; tab = S.tab || 0; ST.last = n; setKnown(n); save(); view(); });
+    get(n, function (d) { if (location.hash.indexOf('#/bai/' + n) !== 0) return; L = d; S = lesson(n).cur; tab = S.tab || 0; ST.last = n; setKnown(n); record(); save(); view(); });
   }
   function apply() { document.body.className = 'pm-' + ST.set.pm; document.documentElement.style.setProperty('--k', ST.set.k); }
   function go(i) { halt(); tab = i; S.tab = i; warn = false; save(); view(); }
@@ -191,18 +219,20 @@ var HSK1 = (function () {
       var nx = p.querySelector('.pool .chip') || p.querySelector('.line .chip'); if (nx) nx.focus({ preventScroll: true });
       return touch();
     }
-    if (d.self) { S.own[d.self] = d.v === '1'; record(); save(); return view(true); }
+    if (d.self) { S.own[d.self] = d.v === '1'; mark(s); record(); save(); return view(true); }
     if (d.act === 'set') { p = app.querySelector('.panel'); p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); return; }
+    if (d.act === 'finish') return finish();
     if (d.act === 'submit') {
       a = tally(s);
       if (a.d < a.n && !warn) {
         warn = true; document.getElementById('left').textContent = 'Còn ' + (a.n - a.d) + ' câu chưa làm. Bấm lần nữa để nộp luôn.'; b.textContent = 'Vẫn nộp';
         return;
       }
-      halt(); S.done[s.num] = 1; warn = false; record(); save(); return view();
+      halt(); S.done[s.num] = 1; warn = false; mark(s); record(); save(); return view();
     }
     if (d.act === 'again' || d.act === 'wrong') {
-      halt(); each(s, function (it) { if (d.act === 'again' || !good(check(it))) { delete S.ans[it.id]; delete S.own[it.id]; } });
+      halt(); if (d.act === 'again') { if (S.first) delete S.first[s.num]; } else if (!S.first || S.first[s.num] === undefined) mark(s);
+      each(s, function (it) { if (d.act === 'again' || !good(check(it))) { delete S.ans[it.id]; delete S.own[it.id]; } });
       delete S.done[s.num]; delete S.logged;
       if (d.act === 'wrong') S.retry[s.num] = 1; else { delete S.retry[s.num]; S.seed = S.seed.slice(0, 8) + Math.random().toString(36).slice(2, 6); }
       save(); view();
