@@ -102,7 +102,7 @@ function renderPush(text = '') {
     ? 'Trên iPhone (iOS 16.4 trở lên), hãy mở trang này bằng Safari, bấm Chia sẻ, chọn "Thêm vào MH chính". Sau đó mở app từ màn hình chính và vào lại đây để bật.'
     : !web ? 'Trình duyệt này không hỗ trợ thông báo. Hãy mở bằng Chrome trên Android, hoặc cài app lên màn hình chính trên iPhone.'
     : denied ? 'Thông báo đang bị chặn. Hãy mở cài đặt của trình duyệt hoặc của app này trên máy, cho phép thông báo rồi mở lại app.'
-    : on ? 'Đang bật. Từ được lấy theo tiến độ của bạn, ưu tiên từ hay sai và từ cần ôn. Giờ gửi có thể chậm hơn 10 đến 30 phút.'
+    : on ? 'Đang bật. Từ được lấy theo tiến độ của bạn, ưu tiên từ hay sai và từ cần ôn. Giờ gửi có thể chậm vài phút.'
     : 'Từ mới sẽ hiện trên màn hình khóa theo giờ bạn chọn, không cần mở app. Trên Android có thể bấm "Từ khác" ngay trên thông báo để xem tiếp.';
   $('pushMsg').textContent = text;
 }

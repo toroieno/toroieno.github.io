@@ -1,4 +1,4 @@
-// Gửi thông báo từ vựng. GitHub Actions chạy file này mỗi 30 phút (.github/workflows/flashcard-push.yml).
+// Gửi thông báo từ vựng. GitHub Actions chạy file này (.github/workflows/flashcard-push.yml), clock.js trên Cloudflare gọi mỗi 30 phút.
 // Đọc các máy đã đăng ký ở push/{mã} trong Firestore, máy nào đến giờ thì gửi.
 // Nhật ký của Actions ai cũng xem được, nên chỉ in số lượng, không in địa chỉ nhận.
 import { createSign } from 'node:crypto';
@@ -16,7 +16,9 @@ webpush.setVapidDetails('https://toroieno.github.io/', publicKey, VAPID_PRIVATE_
 
 const HOSTS = /^https:\/\/(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com)\//;
 const BATCH = 8;      // số từ trong một thông báo, để bấm "Từ khác"
-const EARLY = 10;     // Actions chạy không đúng phút, nên cho phép gửi sớm tối đa số phút này
+// Mỗi lần chạy lệch vài phút, nên cho phép gửi sớm tối đa 10 phút.
+// Lịch của GitHub chỉ để dự phòng: chỉ gửi cho máy đã trễ 20 phút, để không làm lệch giờ của clock.js
+const EARLY = GITHUB_EVENT_NAME === 'schedule' ? -20 : 10;
 
 // ---------- Firestore ----------
 async function accessToken() {

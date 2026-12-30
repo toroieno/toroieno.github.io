@@ -49,7 +49,7 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 
 ### Cài đặt gửi thông báo
 
-GitHub Actions chạy [flashcard-push.yml](.github/workflows/flashcard-push.yml) mỗi 30 phút. Làm một lần:
+GitHub Actions chạy [flashcard-push.yml](.github/workflows/flashcard-push.yml) để gửi. Làm một lần:
 
 1. Dán nội dung `hsk1/flashcard/firestore.rules` vào Firebase Console > Firestore > Rules, bấm Publish.
 2. Trong GitHub, mở Settings > Secrets and variables > Actions, thêm hai secret:
@@ -57,7 +57,18 @@ GitHub Actions chạy [flashcard-push.yml](.github/workflows/flashcard-push.yml)
    - `FIREBASE_SERVICE_ACCOUNT`: toàn bộ nội dung file JSON lấy ở Firebase Console > Project settings > Service accounts > Generate new private key.
 3. Mở tab Actions, chọn "Gửi từ vựng", bấm Run workflow để thử.
 
-Không đưa hai khóa này vào mã nguồn. GitHub tự tắt lịch chạy nếu kho không có thay đổi nào trong 60 ngày, khi đó vào tab Actions để bật lại.
+Không đưa hai khóa này vào mã nguồn.
+
+### Gửi đúng giờ
+
+Lịch hẹn của GitHub hay chậm hoặc bỏ lượt, nên dùng một Cloudflare Worker (gói miễn phí) gọi mỗi 30 phút. Lịch của GitHub chỉ để dự phòng.
+
+1. Trong GitHub, tạo fine-grained token: chỉ chọn kho này, quyền **Actions: Read and write**.
+2. Trong Cloudflare, tạo một Worker và dán nội dung [clock.js](hsk1/flashcard/push/clock.js).
+3. Trong Settings của Worker, thêm secret `GITHUB_TOKEN` và Cron Trigger `*/30 * * * *`.
+4. Sau tối đa 15 phút cộng một lượt hẹn, tab Actions có lần chạy mới. Lỗi xem ở Settings > Trigger Events > View events.
+
+Khi token hết hạn, tạo token mới và thay secret trong Cloudflare. Worker tự bật lại workflow nếu GitHub tắt vì kho không có thay đổi trong 60 ngày.
 
 ## Giấy phép dữ liệu
 

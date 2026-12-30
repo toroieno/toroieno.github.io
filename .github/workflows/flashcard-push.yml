@@ -1,6 +1,7 @@
 name: Gửi từ vựng
 
 on:
+  # clock.js trên Cloudflare gọi workflow_dispatch mỗi 30 phút. Lịch này chỉ để dự phòng, GitHub hay bỏ lượt
   schedule:
     - cron: '13,43 * * * *' # tránh phút 0 và 30 vì GitHub hay quá tải
   workflow_dispatch:
