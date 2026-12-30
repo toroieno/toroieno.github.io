@@ -7,7 +7,8 @@ const DAMAGE = { mean: 10, tone: 15, order: 30 };
 const REST = 20, CLOUD_HEAL = 15, FAN_USES = 2;
 // Các khu, qua khu trước mới mở khu sau.
 // hit, bossHit: máu mất khi sai. hp: máu của quái thường. recall: lửa che chữ Hán, chỉ thấy nghĩa và phải tự nhớ ra chữ.
-// foes: 5 quái thường (gift: tặng Quạt Ba Tiêu khi thắng). forms: ba lần biến hình của trùm. last: hình cuối khi trùm thua.
+// listen: tơ nhện bịt mắt, chỉ nghe được từ; câu của trùm luôn có từ thừa. item: vật dùng khi đánh trùm, do quái có gift để lại.
+// foes: 5 quái thường (gift: thắng thì được item của khu). forms: ba lần biến hình của trùm. last: hình cuối khi trùm thua.
 const ZONES = [
   { name: 'Bạch Hổ Lĩnh', boss: 'Bạch Cốt Tinh', note: 'Thấy chữ, chọn nghĩa', scenery: 'tiger', poster: 'bones', hit: 15, bossHit: 25, hp: 30,
     foes: [{ art: 'imp', name: 'Tiểu yêu' }, { art: 'wolf', name: 'Sói tinh' }, { art: 'bat', name: 'Dơi tinh' }, { art: 'snake', name: 'Rắn tinh' }, { art: 'tiger', name: 'Hổ tinh' }],
@@ -18,6 +19,7 @@ const ZONES = [
     ],
     last: { art: 'bones', say: 'Bạch Cốt Tinh hiện nguyên hình là bộ xương!' } },
   { name: 'Hỏa Diệm Sơn', boss: 'Ngưu Ma Vương', note: 'Thấy nghĩa, tự nhớ chữ', scenery: 'fire', poster: 'bullking', hit: 20, bossHit: 30, hp: 30, recall: true,
+    item: { name: 'Quạt Ba Tiêu', got: 'Thắng rồi! Ngộ Không mượn được Quạt Ba Tiêu.', how: 'quạt thổi bay từ thừa (nếu có)' },
     foes: [{ art: 'flame', name: 'Hỏa yêu' }, { art: 'ox', name: 'Lính trâu' }, { art: 'carp', name: 'Cá tinh' }, { art: 'fox', name: 'Hồ ly Ngọc Diện' },
       { art: 'princess', name: 'Thiết Phiến', say: 'Thiết Phiến công chúa giữ Quạt Ba Tiêu. Thắng thì mượn được quạt!', gift: true }],
     forms: [
@@ -25,7 +27,17 @@ const ZONES = [
       { art: 'bear', name: 'Gấu lớn', say: 'Ngưu Ma Vương hóa thành con gấu lớn.' },
       { art: 'bull', name: 'Trâu trắng', say: 'Nó hiện nguyên hình: một con trâu trắng khổng lồ!' }
     ],
-    last: { art: 'bull', cool: true, say: 'Ngưu Ma Vương chịu thua. Ngộ Không quạt tắt lửa, thầy trò đi tiếp!' } }
+    last: { art: 'bull', cool: true, say: 'Ngưu Ma Vương chịu thua. Ngộ Không quạt tắt lửa, thầy trò đi tiếp!' } },
+  { name: 'Động Bàn Tơ', boss: 'Nhện chúa', note: 'Nghe âm, nhận ra từ', scenery: 'web', poster: 'queen', hit: 20, bossHit: 30, hp: 30, listen: true,
+    item: { name: 'Kim thêu thần', got: 'Thắng rồi! Tỳ Lam Bà Bồ Tát cho Ngộ Không mượn cây kim thêu thần.', how: 'kim đâm rách tơ, bỏ hết từ thừa' },
+    foes: [{ art: 'bee', name: 'Ong tinh', say: 'Tơ nhện bịt mắt Ngộ Không. Hãy nghe để nhận ra từ!' }, { art: 'dragonfly', name: 'Chuồn chuồn' }, { art: 'beetle', name: 'Bọ hung tinh' }, { art: 'hopper', name: 'Cào cào tinh' },
+      { art: 'weaver', name: 'Nhện út', say: 'Nhện út là em gái Nhện chúa, giữ cửa động.', gift: true }],
+    forms: [
+      { art: 'queen', name: 'Nhện chúa', say: 'Nhện chúa phun tơ quấn vào câu. Câu nào cũng có từ thừa!' },
+      { art: 'spider', name: 'Nhện khổng lồ', say: 'Nó hiện nguyên hình: một con nhện khổng lồ!' },
+      { art: 'centipede', name: 'Đa Mục Quái', say: 'Sư huynh của nó tới cứu: Đa Mục Quái, con rết trăm mắt!' }
+    ],
+    last: { art: 'centipede', cool: true, say: 'Kim thần phá hết mắt của Đa Mục Quái. Tơ tan, Sư phụ được cứu!' } }
 ];
 
 const zh = (text, cls = '') => `<span class="zh ${cls}" lang="zh-CN">${text}</span>`;
@@ -51,8 +63,8 @@ const later = (fn, ms) => { const g = G; setTimeout(() => { if (G === g) fn(); }
 const tilesOf = w => splitSentence(w)?.tiles || [];
 const FITS = WORDS.filter(w => syllables(w.pinyin).length <= 3 && tilesOf(w).length >= 3 && tilesOf(w).length <= 7);
 // 15 từ: từ cần ôn trước, rồi từ đã học, rồi từ mới theo thứ tự trong danh sách
-function pickWords(level, n = 15) {
-  const cards = readCards(), all = FITS.filter(w => w.level === level), need = w => needOfWord(w.hanzi, cards);
+function pickWords(level, zone = ZONES[saved.zone], n = 15) {
+  const cards = readCards(), all = FITS.filter(w => w.level === level && (!zone.listen || hasAudio(w) || zhVoice())), need = w => needOfWord(w.hanzi, cards);
   const weak = shuffle(all.filter(need)).sort((a, b) => need(b) - need(a)), learned = shuffle(all.filter(w => !need(w) && cards?.cards?.[w.hanzi]));
   const fresh = all.filter(w => !weak.includes(w) && !learned.includes(w)), out = [];
   for (const w of [...weak, ...learned, ...shuffle(fresh.slice(0, 40)), ...fresh]) {
@@ -65,9 +77,12 @@ function decoys(w, n) {
   const out = [];
   // Khu phải tự nhớ chữ: có 1, 2 chữ nhìn gần giống (同学 và 学生)
   const alike = G.zone.recall ? shuffle(WORDS.filter(x => x.level === w.level && x !== w && [...x.hanzi].some(c => w.hanzi.includes(c)))).slice(0, 2) : [];
+  // Khu phải nghe: có 1, 2 từ nghe gần giống (水 và 睡), nhưng không được đọc y hệt vì sẽ không phân biệt được
+  const listen = G.zone.listen, sounds = x => syllables(x.pinyin).map(s => s.text);
+  if (listen) alike.push(...shuffle(WORDS.filter(x => x.level === w.level && x !== w && sounds(x).some(s => sounds(w).includes(s)))).slice(0, 2));
   for (const x of [...alike, ...shuffle(G.words), ...shuffle(WORDS.filter(x => x.level === w.level))]) {
     if (out.length === n) break;
-    if ([w, ...out].every(o => !sameSense(o, x))) out.push(x);
+    if ([w, ...out].every(o => !sameSense(o, x)) && !(listen && audioName(x) === audioName(w))) out.push(x);
   }
   return out;
 }
@@ -87,7 +102,7 @@ function bossWords(words) {
 
 // ---------- Diễn biến ----------
 function startTrip() {
-  const words = pickWords(saved.level), zone = ZONES[saved.zone];
+  const zone = ZONES[saved.zone], words = pickWords(saved.level, zone);
   G = { zone, words, foes: makeFoes(words, zone), fan: 0, boss: bossWords(words), at: 0, hp: HP, qi: 0, hints: HINTS, right: 0, total: 0, falls: 0, wrong: new Set() };
   if (synth) synth.speak(new SpeechSynthesisUtterance('')); // iPhone chỉ cho phát tiếng nếu lần đầu được gọi trong lúc chạm
   cacheSounds(words);
@@ -101,7 +116,7 @@ const isBoss = () => G.at >= G.foes.length;
 function dress(id, zone) {
   $(id).querySelector('.hills')?.remove();
   $(id).insertAdjacentHTML('afterbegin', SCENERY[zone.scenery]);
-  $(id).classList.toggle('fire', zone.scenery === 'fire');
+  for (const name in SCENERY) $(id).classList.toggle(name, name === zone.scenery);
   $(id).classList.remove('cool');
 }
 function meet() {
@@ -202,8 +217,8 @@ function advance() {
   $('panel').innerHTML = '';
   if (G.foe.gift) {
     G.fan = FAN_USES;
-    say('Thắng rồi! Ngộ Không mượn được Quạt Ba Tiêu.', 'yes');
-    $('panel').innerHTML = `<p class="center">Khi đánh trùm, bấm "Quạt Ba Tiêu" lúc đang xếp câu: quạt thổi bay từ thừa (nếu có) và đặt sẵn từ đầu tiên. Dùng được ${FAN_USES} lần.</p><button class="btn go" data-do="onward">Gặp ${G.zone.boss}</button>`;
+    say(G.zone.item.got, 'yes');
+    $('panel').innerHTML = `<p class="center">Khi đánh trùm, bấm "${G.zone.item.name}" lúc đang xếp câu: ${G.zone.item.how} và đặt sẵn từ đầu tiên. Dùng được ${FAN_USES} lần.</p><button class="btn go" data-do="onward">Gặp ${G.zone.boss}</button>`;
     return;
   }
   say(`Hạ được ${G.foe.name}! Ngộ Không nghỉ một lát.`, 'yes');
@@ -225,13 +240,17 @@ function revive() {
 
 // ---------- Chọn đòn ----------
 const wordHtml = w => zh(w.hanzi, [...w.hanzi].length > 3 ? 'long' : '');
-// Mặt của câu hỏi: chữ Hán, hoặc nghĩa khi chữ bị lửa che
-const face = w => G.zone.recall ? `<p class="veil">${w.meaning}</p>` : wordHtml(w);
-const answerText = w => `${G.zone.recall ? `${zh(w.hanzi)} ` : ''}${w.pinyin}: ${w.meaning}`;
+// Mặt của câu hỏi: chữ Hán, nghĩa khi chữ bị lửa che, hoặc nút nghe khi bị tơ bịt mắt.
+// Không nghe được thì bấm "Hiện pinyin": hiện âm không dấu, riêng câu hỏi thanh điệu thì hiện chữ Hán để không lộ đáp án
+const toneless = w => syllables(w.pinyin).map(s => s.text).join(' ');
+const face = (w, tone) => G.zone.recall ? `<p class="veil">${w.meaning}</p>` : !G.zone.listen ? wordHtml(w)
+  : `<div class="veil silk"><button class="btn" data-do="listen">Nghe lại</button>${G.peek ? tone ? wordHtml(w) : `<b>${toneless(w)}</b>` : `<button class="plain" data-do="peek">${tone ? 'Hiện chữ' : 'Hiện pinyin'}</button>`}</div>`;
+const answerText = w => `${G.zone.recall || G.zone.listen ? `${zh(w.hanzi)} ` : ''}${w.pinyin}: ${w.meaning}`;
 const canHear = w => !!(zhVoice() || clipsOf(w));
 function choose() {
   const w = G.w = isBoss() ? G.boss[G.foe.form] : G.foe.words[0];
   G.onTap = null;
+  G.peek = false;
   const skill = (id, name, about, em, off) => `<button class="btn skill" data-skill="${id}" ${off ? 'disabled' : ''}><span>${name}</span><small>${about}</small><em>${em}</em></button>`;
   if (isBoss()) {
     $('panel').innerHTML = `<p class="center">Xếp đúng câu để đánh trúng nó.</p><div class="skills">
@@ -240,12 +259,17 @@ function choose() {
     return;
   }
   const qi = `<span class="qi" role="img" aria-label="${G.qi} trên ${FULL_QI} khí">${[...Array(FULL_QI)].map((_, i) => `<i class="${i < G.qi ? 'on' : ''}"></i>`).join('')}</span>`;
-  $('panel').innerHTML = `<div class="word">${face(w)}<button class="plain" data-do="hint" ${G.hints ? '' : 'hidden'}>Hỏi Sư phụ (còn ${G.hints})</button></div>
+  $('panel').innerHTML = `<div class="word"><div id="face">${face(w)}</div><button class="plain" data-do="hint" ${G.hints ? '' : 'hidden'}>Hỏi Sư phụ (còn ${G.hints})</button></div>
     <div class="skills">
-      ${skill('mean', 'Gậy Như Ý', G.zone.recall ? 'Chọn chữ Hán có nghĩa này' : 'Chọn nghĩa của từ', `-${DAMAGE.mean}`)}
-      ${skill('tone', 'Phép 72 biến', 'Chọn thanh điệu', `-${DAMAGE.tone}`)}
+      ${skill('mean', 'Gậy Như Ý', G.zone.recall ? 'Chọn chữ Hán có nghĩa này' : G.zone.listen ? 'Chọn nghĩa của từ vừa nghe' : 'Chọn nghĩa của từ', `-${DAMAGE.mean}`)}
+      ${skill('tone', 'Phép 72 biến', G.zone.listen ? 'Chọn thanh điệu vừa nghe' : 'Chọn thanh điệu', `-${DAMAGE.tone}`)}
       ${skill('order', `Cân đẩu vân ${qi}`, G.qi < FULL_QI ? `Nghe và xếp câu. Cần đủ ${FULL_QI} khí` : canHear(w) ? 'Nghe và xếp câu có từ này' : 'Xếp câu có từ này', `-${DAMAGE.order}`, G.qi < FULL_QI)}
     </div>`;
+  if (G.zone.listen) sayWord(w);
+}
+function peek() {
+  G.peek = true;
+  $('face').innerHTML = face(G.w, G.asking === 'tone');
 }
 function hint() {
   const w = G.w;
@@ -262,15 +286,16 @@ const SKILLS = {
 };
 // Đúng thì đi tiếp ngay, sai thì dừng lại để xem đáp án
 function settle(ok) {
-  if (ok) return later(advance, 1000);
+  if (ok) return later(advance, G.zone.listen ? 1500 : 1000); // khu phải nghe: chờ đọc xong từ này rồi mới đọc từ sau
   $('panel').insertAdjacentHTML('beforeend', '<button class="btn go" data-do="next">Tiếp tục</button>');
 }
 
 // ---------- Ba kiểu hỏi ----------
 function askMeaning(w) {
+  G.asking = 'mean';
   const recall = G.zone.recall;
   say(recall ? 'Chữ nào có nghĩa này?' : 'Từ này nghĩa là gì?');
-  $('panel').innerHTML = `<div class="word">${face(w)}</div><div class="options">${shuffle([w, ...decoys(w, 3)]).map(o => `<button class="btn" data-w="${o.hanzi}">${recall ? zh(o.hanzi) : o.meaning}</button>`).join('')}</div>`;
+  $('panel').innerHTML = `<div class="word" id="face">${face(w)}</div><div class="options">${shuffle([w, ...decoys(w, 3)]).map(o => `<button class="btn" data-w="${o.hanzi}">${recall ? zh(o.hanzi) : o.meaning}</button>`).join('')}</div>`;
   G.onTap = b => {
     if (!b.dataset.w) return;
     G.onTap = null;
@@ -285,9 +310,10 @@ function askMeaning(w) {
 }
 const TONES = [['ā', 'ngang'], ['á', 'lên'], ['ǎ', 'xuống lên'], ['à', 'xuống'], ['a', 'nhẹ']];
 function askTone(w) {
+  G.asking = 'tone';
   const syl = syllables(w.pinyin), picked = [];
   say('Chọn thanh điệu cho từng âm');
-  $('panel').innerHTML = `<div class="word">${face(w)}</div><div class="tones" id="slots"></div>
+  $('panel').innerHTML = `<div class="word" id="face">${face(w, true)}</div><div class="tones" id="slots"></div>
     <div class="keys">${TONES.map(([a, name], i) => `<button class="btn" data-tone="${i + 1}">${a}<small>${name}</small></button>`).join('')}</div>`;
   const draw = () => { $('slots').innerHTML = syl.map((s, i) => `<span class="${i === picked.length ? 'now' : ''}">${s.text}${picked[i] ? ` ${TONES[picked[i] - 1][0]}` : ''}</span>`).join(''); };
   draw();
@@ -307,14 +333,18 @@ function askTone(w) {
   };
 }
 function askOrder(w, hear) {
-  const s = splitSentence(w), tiles = hear ? [...s.tiles, ...extraTiles(w, s, 2, G.words)] : s.tiles, placed = [];
+  const s = splitSentence(w), bound = isBoss() && G.zone.listen, placed = [];
+  // Từ thừa. Khi xếp theo nghĩa thì từ thừa không được cùng nghĩa với từ trong câu, vì thay vào vẫn đúng
+  const same = x => s.tiles.some(t => { const o = byHanzi.get(t.replace(/，/g, '')); return o && sameSense(o, byHanzi.get(x)); });
+  const extra = hear ? extraTiles(w, s, 2, G.words) : bound ? extraTiles(w, s, 12, G.words).filter(x => !same(x)).slice(0, 2) : [];
+  const tiles = [...s.tiles, ...extra];
   const bare = t => t.replace(/，/g, ''), answers = [bare(s.tiles.join('')), ...(!hear && ALT_ORDER[w.hanzi] || [])];
   let order, words = s.tiles.length; // words: số từ đúng, các từ thừa nằm sau
   do order = shuffle(tiles.map((_, k) => k)); while (answers.some(a => bare(order.map(k => tiles[k]).join('')).startsWith(a)));
-  say(hear ? 'Nghe rồi xếp lại câu. Có 2 từ thừa.' : 'Xếp thành câu');
+  say(`${hear ? 'Nghe rồi xếp lại câu.' : 'Xếp thành câu.'}${extra.length ? ` Có ${extra.length} từ thừa.` : ''}`);
   $('panel').innerHTML = `${hear ? `<div class="row" id="ears"><button class="btn" data-hear="1">Nghe lại</button><button class="btn" data-slow="1">Nghe chậm</button></div>` : `<p class="center"><b>${w.exMeaning}</b></p>`}
     <div class="line zh" lang="zh-CN" id="line"></div><div class="bank zh" lang="zh-CN" id="bank"></div>
-    ${isBoss() && G.fan ? `<button class="btn fan" data-fan="1">Quạt Ba Tiêu (còn ${G.fan})</button>` : ''}`;
+    ${isBoss() && G.fan ? `<button class="btn fan" data-fan="1">${G.zone.item.name} (còn ${G.fan})</button>` : ''}`;
   const draw = () => {
     $('line').innerHTML = placed.map(k => `<button class="chip" data-out="${k}">${tiles[k]}</button>`).join('') + `<span>${s.end}</span>`;
     $('bank').innerHTML = order.map(k => `<button class="chip" data-in="${k}" ${placed.includes(k) ? 'disabled' : ''}>${tiles[k]}</button>`).join('');
@@ -399,6 +429,8 @@ document.addEventListener('click', e => {
   else if (d.do === 'again') startTrip();
   else if (!G) return;
   else if (d.do === 'hint') hint();
+  else if (d.do === 'listen') sayWord(G.w);
+  else if (d.do === 'peek') peek();
   else if (d.do === 'next') { b.remove(); stopSound(); advance(); }
   else if (d.do === 'onward') onward();
   else if (d.do === 'revive') revive();

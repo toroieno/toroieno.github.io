@@ -6,7 +6,7 @@ Tổng hợp các dự án cá nhân, chạy trên GitHub Pages: <https://toroie
 |---|---|---|
 | `hsk1/flashcard` | Học từ vựng HSK 1, 2, 3 (chuẩn HSK 3.0) bằng thẻ, bài tập và trò chơi | [Mở](https://toroieno.github.io/hsk1/flashcard/) |
 | `hsk1/restaurant` | Trò chơi luyện nghe: khách gọi món bằng tiếng Trung, bạn mang món và tính tiền, 6 ngày khó dần. Dùng chung bản thu âm với `hsk1/flashcard` | [Mở](https://toroieno.github.io/hsk1/restaurant/) |
-| `hsk1/journey` | Trò nhập vai: Ngộ Không đánh yêu quái bằng nghĩa, thanh điệu và câu, có 2 khu (Bạch Hổ Lĩnh, Hỏa Diệm Sơn). Dùng từ vựng và bản thu của `hsk1/flashcard` | [Mở](https://toroieno.github.io/hsk1/journey/) |
+| `hsk1/journey` | Trò nhập vai: Ngộ Không đánh yêu quái bằng nghĩa, thanh điệu và câu, có 3 khu (Bạch Hổ Lĩnh, Hỏa Diệm Sơn, Động Bàn Tơ). Dùng từ vựng và bản thu của `hsk1/flashcard` | [Mở](https://toroieno.github.io/hsk1/journey/) |
 | `hsk1/exam/tiengtrungnhatanh` | Bài luyện HSK 1 (3.0), 15 bài. [Nguồn và ghi chú](hsk1/exam/tiengtrungnhatanh/README.md) | [Mở](https://toroieno.github.io/hsk1/exam/tiengtrungnhatanh/) |
 | `wedding/bau-kieu` | Trang cưới Báu & Kiều | [Mở](https://toroieno.github.io/wedding/bau-kieu/) |
 
