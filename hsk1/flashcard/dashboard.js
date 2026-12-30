@@ -75,19 +75,19 @@ function renderDashboard() {
     </div>
     <div class="tiles">${tile(all.known, tr('Đã thuộc'), 'known')}${tile(all.learning, tr('Đang học'), 'learning')}${tile(due, tr('Cần ôn hôm nay'), 'due')}${tile(hard, tr('Hay sai'), 'hard')}</div>
     <div id="goalDash">${goalRow()}</div>
-    <h3>${tr('Lượng từ theo cấp')}</h3>
+    <div class="panel"><h3>${tr('Lượng từ theo cấp')}</h3>
     <div class="by-level">${HSK.map(n => {
     const c = counts(ofLevel(n)), pct = x => `${x / c.total * 100}%`;
     return `<div><p><b>HSK ${n}</b><span>${tr`${c.known} đã thuộc, ${c.learning} đang học / ${c.total}`}</span></p>
       <div class="meter"><i class="k" style="width:${pct(c.known)}"></i><i class="l" style="width:${pct(c.learning)}"></i><em style="left:${PASS_SHARE * 100}%"></em></div></div>`;
   }).join('')}</div>
-    <p class="dash-keys muted"><span><i class="k"></i>${tr('Đã thuộc')}</span><span><i class="l"></i>${tr('Đang học')}</span><span><i class="m"></i>${tr('Mốc đạt cấp (80%)')}</span></p>
+    <p class="dash-keys muted"><span><i class="k"></i>${tr('Đã thuộc')}</span><span><i class="l"></i>${tr('Đang học')}</span><span><i class="m"></i>${tr('Mốc đạt cấp (80%)')}</span></p></div>
 
-    ${all.seen ? `<h3>${tr('Số từ đã thuộc theo thời gian')}</h3><div id="growth"></div>
-    ${tips.length ? `<h3>${tr('Nhận xét')}</h3><ul class="advice">${tips.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-    <h3>${tr('Số từ cần ôn 7 ngày tới')}</h3>${forecast()}` : ''}
+    ${all.seen ? `<div class="panel tall"><h3>${tr('Số từ đã thuộc theo thời gian')}</h3><div id="growth"></div></div>
+    ${tips.length ? `<div class="panel"><h3>${tr('Nhận xét')}</h3><ul class="advice">${tips.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+    <div class="panel"><h3>${tr('Số từ cần ôn 7 ngày tới')}</h3>${forecast()}</div>` : ''}
 
-    <h3>${tr('Theo chủ đề')}</h3>
+    <div class="panel full"><h3>${tr('Theo chủ đề')}</h3>
     <div class="seg" role="group" aria-label="${tr('Chọn cấp')}">${HSK.map(n => `<button data-level="${n}">HSK ${n}</button>`).join('')}</div>
     <p class="muted">${tr('Chủ đề còn yếu đứng trước. Bấm vào để học chủ đề đó.')}</p>
     <ul class="topics" id="dashTopics"></ul>
@@ -96,7 +96,7 @@ function renderDashboard() {
       <p class="muted">${tr('Đánh giá này chỉ tính vốn từ. Kỳ thi HSK còn có nghe, đọc, viết và ngữ pháp, nên đây không phải kết quả thi.')}</p>
       <p class="muted">${tr`Kết quả kiểm tra chỉ lưu trên máy này, và được dùng để xếp trình độ trong ${TEST_FRESH} ngày.`}</p>
       <p class="muted">${tr('Biểu đồ theo thời gian ghi số từ đã thuộc vào cuối mỗi ngày bạn học. Nếu đã đăng nhập, số liệu này được đồng bộ cùng tiến độ.')}</p>
-      <p class="muted">${tr`Đường mục tiêu đi ngang trong ${RIPE} ngày đầu, vì một từ mới cần ít nhất ${RIPE} ngày mới tính là đã thuộc. Số từ mới mỗi ngày được tính lại theo số từ và số ngày còn lại.`}</p></details>`;
+      <p class="muted">${tr`Đường mục tiêu đi ngang trong ${RIPE} ngày đầu, vì một từ mới cần ít nhất ${RIPE} ngày mới tính là đã thuộc. Số từ mới mỗi ngày được tính lại theo số từ và số ngày còn lại.`}</p></details></div>`;
   renderDashTopics(dashLevel || a.next || 3);
   if (all.seen) renderGrowth();
 }

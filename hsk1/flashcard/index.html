@@ -47,11 +47,12 @@
       <p id="heroStreak"></p>
     </div>
     <div id="goalHome"></div>
-    <div>
+    <div class="word-count">
+      <h3 class="wide-only">Tiến độ</h3>
       <div class="bar" aria-hidden="true"><i id="barKnown"></i><i id="barLearning"></i></div>
       <p class="stats muted" id="stats"></p>
     </div>
-    <div>
+    <div class="ways-box">
       <h3>Cách học khác</h3>
       <ul class="ways">
         <li><button id="free"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12a4 4 0 0 1 4 4M13 5l3 3-3 3M20 16H8a4 4 0 0 1-4-4M11 19l-3-3 3-3"/></svg></span>
@@ -215,6 +216,7 @@
 
   <section id="stats-view" hidden>
     <div id="dash"></div>
+    <div class="panel">
     <h3 id="streak"></h3>
     <p class="muted" id="streakNote"></p>
     <p id="shieldNote"></p>
@@ -224,7 +226,9 @@
       <span class="legend">Ít <i></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> Nhiều</span>
     </div>
     <details><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Số lượt</th></tr></thead><tbody id="heatTable"></tbody></table></details>
+    </div>
 
+    <div class="panel">
     <h3 id="accHead" tabindex="-1">Tài khoản</h3>
     <div id="accGuest">
       <p class="muted">Bạn đang học không cần tài khoản, tiến độ chỉ lưu trong trình duyệt này. Đăng ký để lưu lâu dài và học tiếp trên máy khác.</p>
@@ -244,20 +248,23 @@
       </div>
       <button class="link" id="accRemove">Xóa tài khoản</button>
     </div>
+    </div>
 
-    <div id="installBox" hidden>
+    <div class="panel" id="installBox" hidden>
       <h3>Cài lên máy</h3>
       <p class="muted">Mở nhanh từ màn hình chính và học được khi mất mạng.</p>
       <button class="btn" id="install">Cài app</button>
       <p id="installIos">Trên iPhone: mở bằng Safari, bấm nút Chia sẻ, chọn "Thêm vào MH chính".</p>
     </div>
 
+    <div class="panel">
     <h3>Sao lưu bằng file</h3>
     <p class="muted">Không muốn tạo tài khoản thì xuất file ở máy cũ, gửi sang máy mới rồi nhập vào. Khi nhập, app gộp hai bên và giữ kết quả mới hơn của từng từ.</p>
     <div class="actions">
       <button class="btn primary" id="export">Xuất tiến độ</button>
       <button class="btn" id="import">Nhập tiến độ</button>
       <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
     </div>
     <button class="link" id="reset">Xóa toàn bộ tiến độ học</button>
     <details><summary>Nguồn dữ liệu và giấy phép</summary>
