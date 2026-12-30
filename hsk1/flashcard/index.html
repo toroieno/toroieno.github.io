@@ -55,6 +55,8 @@
       <ul class="ways">
         <li><button id="free"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12a4 4 0 0 1 4 4M13 5l3 3-3 3M20 16H8a4 4 0 0 1-4-4M11 19l-3-3 3-3"/></svg></span>
           <span class="way-text"><b>Ôn tự do</b><span class="muted" id="freeNote"></span></span></button></li>
+        <li><button id="openHard"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></svg></span>
+          <span class="way-text"><b>Ôn từ hay sai</b><span class="muted" id="hardHome"></span></span></button></li>
         <li><button id="openStories"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg></span>
           <span class="way-text"><b>Đọc đoạn ngắn</b><span class="muted" id="storyNote"></span></span></button></li>
         <li><button id="openRadicals"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span>
@@ -160,6 +162,13 @@
       <div class="word-more"><button class="btn" id="wordLine">Nghe câu</button><button class="btn" id="wordTranslate">Dịch câu</button><button class="btn" id="wordDetail">Chi tiết</button></div>
       <p id="wordVi" role="status" hidden></p>
     </div>
+  </section>
+
+  <section id="hard" hidden>
+    <h2>Ôn từ hay sai</h2>
+    <p class="muted" id="hardNote"></p>
+    <button class="btn primary" id="hardStart"></button>
+    <ul class="review" id="hardRows"></ul>
   </section>
 
   <section id="rank" hidden>
@@ -368,6 +377,7 @@
 <script src="goal.js"></script>
 <script src="stories.js"></script>
 <script src="read.js"></script>
+<script src="hard.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

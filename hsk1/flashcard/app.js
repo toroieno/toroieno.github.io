@@ -116,7 +116,7 @@ function tryStrokes() {
 
 // ---------- Điều hướng ----------
 let view;
-const TABS = ['home', 'games', 'list', 'radicals', 'stories', 'rank', 'stats-view'];
+const TABS = ['home', 'games', 'list', 'radicals', 'stories', 'hard', 'rank', 'stats-view'];
 // Mỗi màn hình là một mục trong lịch sử, để nút Back của điện thoại quay về màn trước thay vì thoát app.
 // Lượt học và ván chơi không giữ lại khi rời đi: màn kế tiếp thay thế chúng trong lịch sử.
 function remember(name) {
@@ -127,8 +127,8 @@ function remember(name) {
 function show(name, fromBack) {
   if (!fromBack) remember(name);
   view = name;
-  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'radicals', 'stories', 'story', 'rank', 'stats-view']) $(id).hidden = id !== name;
-  const tab = { study: 'home', done: 'home', game: 'games', radicals: 'list', stories: 'home', story: 'home' }[name] || name;
+  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'radicals', 'stories', 'story', 'hard', 'rank', 'stats-view']) $(id).hidden = id !== name;
+  const tab = { study: 'home', done: 'home', game: 'games', radicals: 'list', stories: 'home', story: 'home', hard: 'home' }[name] || name;
   document.body.classList.toggle('playing', ['game', 'study', 'story'].includes(name));
   document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
   if (name !== 'study') { stopSound(); session?.writer?.cancelQuiz(); session = null; }
@@ -138,6 +138,7 @@ function show(name, fromBack) {
   if (name === 'list') renderList();
   if (name === 'radicals') renderRadicals();
   if (name === 'stories') renderStories();
+  if (name === 'hard') renderHard();
   if (name === 'rank') renderRank();
   if (name === 'stats-view') renderStats();
   if (name !== 'study' && name !== 'game') syncIfNeeded();
@@ -187,6 +188,8 @@ function renderHome() {
   $('start').hidden = !(due + fresh);
   // Mô tả của các cách học khác
   $('freeNote').textContent = tr`${scopeName(store.topic)}, ${words.length} từ`;
+  const hard = WORDS.filter(isHard).length;
+  $('hardHome').textContent = hard ? tr`${hard} từ, tập phân biệt với các từ dễ nhầm` : tr('Chưa có từ nào');
   $('storyNote').textContent = readNote();
   $('radicalNote').textContent = tr`${RADICALS.length} bộ, nhớ mặt chữ theo nhóm`;
   renderPushNote();
@@ -294,15 +297,15 @@ function start(free, list, extra) {
 function renderCard() {
   session.writer?.cancelQuiz();
   session.writer = null;
-  const w = session.queue[0], mode = store.mode;
+  const w = session.queue[0], mode = session.drill ? 'quiz' : store.mode; // drill: lượt ôn từ hay sai, xem hard.js
   q = { w, mode, flip: FLIP.includes(mode), flipped: false, answered: false, canHear: ['zh', 'audio', 'tone'].includes(mode) };
   const front = {
     zh: () => cellsOf(w),
     vi: () => `<p class="meaning">${w.meaning}</p>`,
     audio: () => `<p class="muted">${tr('Nghe và đoán từ')}</p><button class="btn" data-say="hanzi">${tr('Nghe lại')}</button>`,
     quiz: () => {
-      q.toMeaning = Math.random() < 0.5;
-      const others = [...shuffle(WORDS.filter(x => x.topic === w.topic && x.level === w.level)), ...shuffle(WORDS.filter(x => x.level === w.level))];
+      q.toMeaning = session.drill ? firstAsk() : Math.random() < 0.5;
+      const others = [...(session.drill ? lookalikes(w) : []), ...shuffle(WORDS.filter(x => x.topic === w.topic && x.level === w.level)), ...shuffle(WORDS.filter(x => x.level === w.level))];
       q.options = [w];
       for (const x of others) {
         if (q.options.length === 4) break;
@@ -329,6 +332,7 @@ function renderCard() {
         ${cellsOf(w)}
         <p class="pinyin">${w.pinyin}</p>
         <p class="meaning">${w.meaning}</p>
+        ${session.drill ? mixUpRows(w) : ''}
         <div class="tools trio">
           <button class="say" data-say="hanzi">${icon('sound')}${tr('Nghe từ')}</button>
           <button class="say" data-strokes="${w.hanzi}">${icon('pen')}${tr('Cách viết')}</button>
@@ -503,7 +507,8 @@ function grade(ok) {
     store.cards[h] = { level, due: today() + DAYS[level], t: Date.now(), ...(s && { s }) }; // Firestore không nhận undefined
   }
   // Mỗi lượt chỉ tính sai một lần; nhớ ngay từ đầu thì giảm một lần sai
-  if (!session.missed.has(h)) {
+  const half = ok && session.drill && session.queue.includes(w); // từ hay sai: mới đúng câu thứ nhất
+  if (!session.missed.has(h) && !half) {
     const n = store.miss[h]?.n || 0;
     if (n || !ok) store.miss[h] = { n: Math.max(0, n + (ok ? -1 : 1)), t: Date.now() };
   }
@@ -513,9 +518,11 @@ function grade(ok) {
     session.queue.splice(3, 0, w); // gặp lại sau 3 thẻ
   }
   if (session.queue.length) { renderCard(); return scrollTo(0, 0); }
-  const { total, missed } = session;
+  const { drill, missed } = session, total = drill ? drill.length : session.total, stillHard = WORDS.filter(isHard).length;
   $('result').textContent = tr`Bạn đã học ${total} từ, nhớ ngay ${total - missed.size} từ.` +
-    (missed.size ? ` ${tr`Các từ cần chú ý: ${[...missed].join('、')}.`}` : '') + (store.topic === '*goal' && !inTopic().some(isDue) && !freshWords(inTopic()).length ? ` ${tr('Bạn đã xong phần hôm nay của mục tiêu.')}` : '');
+    (missed.size ? ` ${tr`Các từ cần chú ý: ${[...missed].join('、')}.`}` : '') + (!drill && store.topic === '*goal' && !inTopic().some(isDue) && !freshWords(inTopic()).length ? ` ${tr('Bạn đã xong phần hôm nay của mục tiêu.')}` : '');
+  const out = drill ? drill.filter(w => !isHard(w)).length : 0;
+  if (out) $('result').textContent += ` ${tr`${out} từ không còn là từ hay sai.`}`;
   lastMissed = [...missed].map(h => byHanzi.get(h));
   const good = !missed.size;
   $('doneWord').innerHTML = cellsOf({ hanzi: good ? '棒' : '好' });
@@ -523,8 +530,8 @@ function grade(ok) {
   const left = inTopic().some(isDue) || freshWords(inTopic()).length;
   $('doneMissed').hidden = good;
   $('doneMissed').textContent = tr`Ôn lại ${missed.size} từ sai`;
-  $('doneMore').hidden = !good || !left;
-  $('doneMore').textContent = tr('Học tiếp');
+  $('doneMore').hidden = !good || !(drill ? stillHard : left);
+  $('doneMore').textContent = drill ? tr`Xem ${stillHard} từ hay sai còn lại` : tr('Học tiếp');
   $('doneGuest').hidden = !!store.uid;
   lastSession = session;
   show('done');
@@ -662,8 +669,8 @@ $('free').onclick = () => start(true);
 $('undo').onclick = undo;
 $('doneUndo').onclick = undoLast;
 $('heroNext').onclick = () => { if (store.topic === '*goal') return start(false, null, goalMore()); store.topic = `*${nextLevel()}`; save(false); start(false); };
-$('doneMissed').onclick = () => start(true, lastMissed);
-$('doneMore').onclick = () => start(false);
+$('doneMissed').onclick = () => lastSession?.drill ? startHard(lastMissed) : start(true, lastMissed);
+$('doneMore').onclick = () => lastSession?.drill ? show('hard') : start(false);
 $('donePlay').onclick = $('heroPlay').onclick = () => show('games');
 $('doneSignup').onclick = () => openForm('signup');
 $('quit').onclick = $('toHome').onclick = () => show('home');
@@ -751,5 +758,6 @@ initSetup();
 initDashboard();
 initGoal();
 initRead();
+initHard();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

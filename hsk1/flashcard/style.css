@@ -645,3 +645,14 @@ h1 { white-space: nowrap; }
 .word-more .btn { min-height: 46px; padding: 0 4px; font-size: 1rem; }
 .word-more .btn:disabled { opacity: .45; }
 #wordVi { margin-top: 10px; }
+
+/* ---------- Ôn từ hay sai ---------- */
+#hard > * + * { margin-top: 12px; }
+#hardStart { width: 100%; }
+#hardRows li { grid-template-columns: 5.6rem minmax(0, 1fr) auto; }
+#hardRows .open { border: 0; background: none; padding: 6px 0; text-align: left; }
+#hardRows li div .zh { font-size: 1.25rem; }
+.mix { width: 100%; padding: 10px 14px; border-radius: 12px; background: var(--bg); text-align: left; }
+.mix p + p { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 10px; align-items: center; margin-top: 6px; }
+.mix .zh { font-size: 1.5rem; }
+.mix p span .muted { display: block; }

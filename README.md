@@ -44,6 +44,7 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 - **Đánh giá trình độ:** mốc đạt cấp và số câu của bài kiểm tra nằm ở đầu `dashboard.js`.
 - **Mục tiêu theo ngày:** cách chia số từ mới nằm trong `goal.js`.
 - **Đọc đoạn ngắn:** bài đọc nằm trong `stories.js`. Sau khi sửa, gõ `storyErrors()` trong Console của trình duyệt, kết quả rỗng là đúng.
+- **Ôn từ hay sai:** cách chọn từ dễ nhầm và số từ mỗi lượt nằm trong `hard.js`. Từ vào danh sách khi số lượt sai đạt `HARD` trong `app.js`.
 - **Tiến độ:** lưu trong trình duyệt. Nếu đăng nhập thì đồng bộ qua Firebase, quy tắc truy cập nằm trong `firestore.rules`.
 - **Dùng khi mất mạng:** do `sw.js` xử lý. Thêm file mới vào app thì thêm tên file vào danh sách `CORE`. Hai trò `restaurant` và `journey` có `sw.js` riêng, dùng chung phần lưu file `sw-cache.js`.
 - **Mã dùng chung:** `lang.js` (từ vựng, pinyin, âm thanh, tách câu) dùng cho flashcard và `journey`. `link.js` giúp hai trò đọc và ghi dữ liệu học của flashcard.

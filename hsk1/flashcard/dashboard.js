@@ -233,6 +233,7 @@ function initDashboard() {
     else if (d.span) { dashSpan = d.span === 'goal' ? 'goal' : +d.span; renderGrowth(); $('growth').querySelector(`[data-span="${d.span}"]`).focus(); }
     else if (d.level) renderDashTopics(dashLevel = +d.level);
     else if (d.topic) { store.topic = d.topic; save(false); show('home'); }
+    else if (d.list === 'hard') show('hard');
     else if (d.list) { $('listTopic').value = '*all'; $('listState').value = d.list; $('search').value = ''; show('list'); }
   });
 }
