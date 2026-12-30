@@ -140,7 +140,7 @@ async function playClips(names, slow) {
 function saySentence(w, slow = false) { return sayText(w.ex, clipsOf(w), slow); }
 // Đọc một câu bất kỳ, clips là các bản thu dự phòng hoặc null. Trả về true khi đọc hết mà không bị dừng giữa chừng.
 let speaking = null; // giữ lại câu đang đọc, nếu không Chrome có thể bỏ mất sự kiện onend
-async function sayText(text, clips, slow = false) {
+async function sayText(text, clips, slow = false, pitch = 1) {
   stopSound();
   const mine = turn, voice = zhVoice(), recorded = async () => { await playClips(clips, slow); return mine === turn; };
   if (!voice) { if (clips) return recorded(); speak(text); return false; }
@@ -148,6 +148,7 @@ async function sayText(text, clips, slow = false) {
   u.lang = voice.lang;
   u.voice = voice;
   u.rate = slow ? .5 : .85;
+  u.pitch = pitch;
   return new Promise(done => {
     u.onend = () => done(mine === turn);
     u.onerror = e => done(clips && mine === turn && !['interrupted', 'canceled'].includes(e.error) ? recorded() : false);

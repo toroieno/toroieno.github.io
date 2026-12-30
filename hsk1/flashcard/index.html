@@ -10,7 +10,7 @@
 <meta name="description" content="Học từ vựng tiếng Trung HSK 1, 2, 3 theo chuẩn HSK 3.0 bằng flashcard và bài tập.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f6b4f'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white'>字</text></svg>">
 <link rel="stylesheet" href="style.css">
-<script src="i18n.js" data-en="en/ui.js en/words.js en/chars.js en/grammar.js en/stories.js"></script>
+<script src="i18n.js" data-en="en/ui.js en/words.js en/chars.js en/grammar.js en/stories.js en/exams.js"></script>
 </head>
 <body>
 <header>
@@ -59,6 +59,8 @@
           <span class="way-text"><b>Ôn từ hay sai</b><span class="muted" id="hardHome"></span></span></button></li>
         <li><button id="openStories"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg></span>
           <span class="way-text"><b>Đọc đoạn ngắn</b><span class="muted" id="storyNote"></span></span></button></li>
+        <li><button id="openExams"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12l2 2 4-4M9 18h6"/></svg></span>
+          <span class="way-text"><b>Thi thử HSK 1</b><span class="muted" id="examNote"></span></span></button></li>
         <li><button id="openRadicals"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span>
           <span class="way-text"><b>Học theo bộ thủ</b><span class="muted" id="radicalNote"></span></span></button></li>
         <li><button id="openPush"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg></span>
@@ -172,6 +174,22 @@
     <p class="muted" id="hardNote"></p>
     <button class="btn primary" id="hardStart"></button>
     <ul class="review" id="hardRows"></ul>
+  </section>
+
+  <section id="exams" hidden>
+    <button class="go-back" data-back><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Quay lại</button>
+    <h2>Thi thử HSK 1</h2>
+    <p class="muted">40 câu nghe và đọc theo dạng đề HSK 1 mới, làm trong 35 phút. Chỉ dùng từ HSK 1.</p>
+    <ul class="stories" id="examList"></ul>
+  </section>
+
+  <section id="exam" hidden>
+    <div class="top">
+      <button class="link" id="examQuit">Tạm dừng</button>
+      <progress id="examBar" max="40" value="0" aria-label="Số câu đã làm"></progress>
+      <span id="examClock" aria-label="Thời gian còn lại" role="timer"></span>
+    </div>
+    <div id="examBox"></div>
   </section>
 
   <section id="rank" hidden>
@@ -381,6 +399,8 @@
 <script src="stories.js"></script>
 <script src="read.js"></script>
 <script src="hard.js"></script>
+<script src="exams.js"></script>
+<script src="exam.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
