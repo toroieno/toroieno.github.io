@@ -73,6 +73,7 @@ const UI_EN = {
   'Ngày': 'Date',
   'Số lượt': 'Answers',
   'Tài khoản': 'Account',
+  'Tài khoản: {0}': 'Account: {0}',
   'Bạn đang học không cần tài khoản, tiến độ chỉ lưu trong trình duyệt này. Đăng ký để lưu lâu dài và học tiếp trên máy khác.': 'You are learning without an account, so progress is saved in this browser only. Sign up to keep it and continue on other devices.',
   'Đăng nhập': 'Sign in',
   'Đăng nhập lại': 'Sign in again',

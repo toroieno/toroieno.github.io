@@ -23,8 +23,9 @@
     <button data-view="stats-view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9M15 7h5v5"/></svg><span>Tiến độ</span></button>
   </nav>
   <div class="head-tools">
-    <button id="openSetup" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5M9 14.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5"/></svg>Cài đặt</button>
-    <button id="openFeedback" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>Góp ý</button>
+    <button id="openSetup" aria-haspopup="dialog" title="Cài đặt"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5M9 14.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5"/></svg><span class="sr">Cài đặt</span></button>
+    <button id="openFeedback" aria-haspopup="dialog" title="Góp ý"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span class="sr">Góp ý</span></button>
+    <button id="accTop"></button>
   </div>
 </header>
 <main>
@@ -224,7 +225,7 @@
     </div>
     <details><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Số lượt</th></tr></thead><tbody id="heatTable"></tbody></table></details>
 
-    <h3>Tài khoản</h3>
+    <h3 id="accHead" tabindex="-1">Tài khoản</h3>
     <div id="accGuest">
       <p class="muted">Bạn đang học không cần tài khoản, tiến độ chỉ lưu trong trình duyệt này. Đăng ký để lưu lâu dài và học tiếp trên máy khác.</p>
       <div class="actions">

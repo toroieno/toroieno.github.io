@@ -1,4 +1,4 @@
-// Cài đặt lượt học: từ cần học, cách học, số từ mới. Mở bằng nút Cài đặt cạnh nút Góp ý.
+// Cài đặt lượt học: từ cần học, cách học, số từ mới. Mở bằng nút Cài đặt trên đầu trang.
 // Chọn xong là lưu ngay. File này chỉ khai báo, app.js gọi initSetup().
 const MODES = {
   zh: { group: tr('Lật thẻ'), name: tr('Xem chữ Hán'), note: tr('Nhìn chữ, nhớ nghĩa') },

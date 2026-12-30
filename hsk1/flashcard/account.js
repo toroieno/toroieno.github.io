@@ -142,7 +142,23 @@ const ERRORS = {
 };
 const errorText = e => ERRORS[e?.code] || (navigator.onLine ? tr('Có lỗi xảy ra, hãy thử lại.') : ERRORS['auth/network-request-failed']);
 
+// Nút ở góc phải đầu trang: chưa đăng nhập (hoặc hết phiên) thì mở form, đã đăng nhập thì hiện chữ cái đầu của tên
+const needLogin = () => !store.uid || !user && !!fb;
+function renderAccTop() {
+  const b = $('accTop'), out = needLogin(), name = store.name || tr('Người học');
+  b.classList.toggle('in', !out);
+  b.textContent = out ? tr('Đăng nhập') : [...name.trim()][0].toUpperCase();
+  if (out) { b.removeAttribute('aria-label'); b.removeAttribute('title'); }
+  else { b.title = tr`Tài khoản: ${name}`; b.setAttribute('aria-label', b.title); }
+}
+function openAccount() {
+  if (needLogin()) return openForm('login');
+  show('stats-view');
+  $('accHead').scrollIntoView();
+  $('accHead').focus({ preventScroll: true });
+}
 function renderAccount() {
+  renderAccTop();
   $('hello').hidden = !store.uid || !store.name;
   $('hello').textContent = tr`Chào ${store.name}!`;
   $('accGuest').hidden = !!store.uid;
@@ -244,6 +260,7 @@ async function logOut() {
 }
 
 function initAccount() {
+  $('accTop').onclick = openAccount;
   $('accSignup').onclick = () => openForm('signup');
   $('accSignin').onclick = $('accLogin').onclick = () => openForm('login');
   $('accRename').onclick = () => openForm('rename');

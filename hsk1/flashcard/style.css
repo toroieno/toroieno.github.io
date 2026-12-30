@@ -348,6 +348,7 @@ img.emblem { border: 0; border-radius: 13px; background: none; } /* trò chơi �
 #rankRows .me { background: var(--card); border: 2px solid var(--green); border-radius: 10px; }
 @media (min-width: 760px) {
   h1, nav button { white-space: nowrap; }
+  nav button { padding: 10px 8px; }
   nav svg { display: none; }
 }
 
@@ -411,12 +412,15 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Địa chỉ có #home, #list… thì trình duyệt tự cuộn tới mục đó khi mở app. Chừa khoảng trên để vẫn thấy đầu trang */
 main > section { scroll-margin-top: 100vh; }
 
-/* Nút Cài đặt và Góp ý trên đầu trang */
+/* Nút Cài đặt, Góp ý (chỉ có hình) và tài khoản trên đầu trang */
 .head-tools { display: flex; gap: 6px; }
-.head-tools button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: .9375rem; white-space: nowrap; }
-.head-tools .ico { width: 18px; height: 18px; }
+.head-tools button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: .9375rem; white-space: nowrap; }
+.head-tools .ico { width: 20px; height: 20px; }
+.head-tools #accTop { padding: 0 14px; background: var(--green); border-color: var(--green); color: var(--on-green); font-weight: 600; }
+.head-tools #accTop.in { padding: 0; }
 h1 { white-space: nowrap; }
-@media (max-width: 359px) { .head-tools button { padding: 0 9px; gap: 4px; font-size: .875rem; } header { gap: 6px; } h1 { font-size: 1rem; } }
+@media (max-width: 389px) { .head-tools { gap: 4px; } .head-tools #accTop:not(.in) { padding: 0 10px; font-size: .875rem; } header { gap: 6px; } h1 { font-size: 1rem; } }
+@media (max-width: 359px) { header { padding-inline: 12px; } h1 { font-size: .9rem; } }
 
 /* Dòng tóm tắt cài đặt trong khung xanh */
 .setup-line { display: flex; flex-wrap: wrap; min-height: 44px; align-items: center; margin: -8px 0; padding: 4px 0; border: 0; background: none; color: #fff; font-weight: 600; text-align: left; }
