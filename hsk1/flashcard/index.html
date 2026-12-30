@@ -54,6 +54,8 @@
       <ul class="ways">
         <li><button id="free"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12a4 4 0 0 1 4 4M13 5l3 3-3 3M20 16H8a4 4 0 0 1-4-4M11 19l-3-3 3-3"/></svg></span>
           <span class="way-text"><b>Ôn tự do</b><span class="muted" id="freeNote"></span></span></button></li>
+        <li><button id="openStories"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg></span>
+          <span class="way-text"><b>Đọc đoạn ngắn</b><span class="muted" id="storyNote"></span></span></button></li>
         <li><button id="openRadicals"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span>
           <span class="way-text"><b>Học theo bộ thủ</b><span class="muted" id="radicalNote"></span></span></button></li>
         <li><button id="openPush"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg></span>
@@ -133,6 +135,30 @@
     <h2>Học theo bộ thủ</h2>
     <p class="muted">Bộ thủ là phần gợi ý nghĩa của chữ Hán. Học các từ có chung một bộ sẽ dễ nhớ mặt chữ hơn.</p>
     <ul id="radicalList"></ul>
+  </section>
+
+  <section id="stories" hidden>
+    <h2>Đọc đoạn ngắn</h2>
+    <p class="muted">Mỗi bài chỉ dùng từ của cấp đó và cấp dưới. Đọc xong có 3 câu hỏi.</p>
+    <div id="storyList"></div>
+  </section>
+
+  <section id="story" hidden>
+    <div class="story-top"><button class="link" id="storyBack">Danh sách bài</button><button class="btn" id="storyPlay">Nghe cả bài</button></div>
+    <div><h2 class="zh" lang="zh-CN" id="storyTitle"></h2><p class="muted" id="storyVi"></p></div>
+    <div class="story-help" role="group" aria-label="Trợ giúp khi đọc"><button data-help="pinyin">Hiện pinyin</button><button data-help="vi">Hiện bản dịch</button></div>
+    <p class="muted" id="storyHint"></p>
+    <div class="zh" lang="zh-CN" id="storyText"></div>
+    <h3>Trả lời câu hỏi</h3>
+    <ol id="storyAsk"></ol>
+    <div id="storyDone" role="status" hidden></div>
+    <div id="wordBar" hidden>
+      <div class="word-top"><div id="wordInfo" role="status"></div>
+        <button class="icon" id="wordSay" aria-label="Nghe từ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button>
+        <button class="icon" id="wordClose" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="word-more"><button class="btn" id="wordLine">Nghe câu</button><button class="btn" id="wordTranslate">Dịch câu</button><button class="btn" id="wordDetail">Chi tiết</button></div>
+      <p id="wordVi" role="status" hidden></p>
+    </div>
   </section>
 
   <section id="rank" hidden>
@@ -337,6 +363,8 @@
 <script src="setup.js"></script>
 <script src="dashboard.js"></script>
 <script src="goal.js"></script>
+<script src="stories.js"></script>
+<script src="read.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

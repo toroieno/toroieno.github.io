@@ -5,7 +5,7 @@
 importScripts('audio/index.js', 'sw-cache.js'); // AUDIO, và các hàm lưu file
 
 const CORE = [
-  './', 'style.css', 'words.js', 'words2.js', 'words3.js', 'audio/index.js', 'lang.js', 'games.js', 'account.js', 'community.js', 'pwa.js', 'push.js', 'radicals.js', 'chars.js', 'grammar.js', 'detail.js', 'setup.js', 'dashboard.js', 'goal.js', 'app.js',
+  './', 'style.css', 'words.js', 'words2.js', 'words3.js', 'audio/index.js', 'lang.js', 'games.js', 'account.js', 'community.js', 'pwa.js', 'push.js', 'radicals.js', 'chars.js', 'grammar.js', 'detail.js', 'setup.js', 'dashboard.js', 'goal.js', 'stories.js', 'read.js', 'app.js',
   'vendor/hanzi-writer.min.js', 'vendor/strokes.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'
 ];
 

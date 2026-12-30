@@ -9,7 +9,7 @@ const WEEKS = 18;                 // số tuần trên lịch nhiệt
 // cards: {từ: {level, due, t, s}} (s: ngày học lần đầu, từ cũ có thể không có), stars: {từ: lúc đánh dấu, số âm là lúc bỏ dấu}, miss: {từ: {n: số lượt sai, t}}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
 // test: kết quả kiểm tra trình độ gần nhất {day, share: {cấp: tỉ lệ biết}}, chỉ lưu trên máy
 // hist: {ngày: số từ đã thuộc cuối ngày đó}, ngày không học thì không ghi vì số từ không đổi
-const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, hist: {}, test: null, goal: null }); // goal: xem goal.js
+const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, hist: {}, read: {}, test: null, goal: null }); // goal: xem goal.js, read: xem read.js
 const missOf = v => typeof v === 'number' ? { n: v, t: 0 } : v; // bản cũ chỉ lưu con số
 let store = { ...EMPTY(), topic: '*1', mode: 'zh', limit: '10' };
 try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
@@ -116,7 +116,7 @@ function tryStrokes() {
 
 // ---------- Điều hướng ----------
 let view;
-const TABS = ['home', 'games', 'list', 'radicals', 'rank', 'stats-view'];
+const TABS = ['home', 'games', 'list', 'radicals', 'stories', 'rank', 'stats-view'];
 // Mỗi màn hình là một mục trong lịch sử, để nút Back của điện thoại quay về màn trước thay vì thoát app.
 // Lượt học và ván chơi không giữ lại khi rời đi: màn kế tiếp thay thế chúng trong lịch sử.
 function remember(name) {
@@ -127,9 +127,9 @@ function remember(name) {
 function show(name, fromBack) {
   if (!fromBack) remember(name);
   view = name;
-  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'radicals', 'rank', 'stats-view']) $(id).hidden = id !== name;
-  const tab = { study: 'home', done: 'home', game: 'games', radicals: 'list' }[name] || name;
-  document.body.classList.toggle('playing', name === 'game' || name === 'study');
+  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'radicals', 'stories', 'story', 'rank', 'stats-view']) $(id).hidden = id !== name;
+  const tab = { study: 'home', done: 'home', game: 'games', radicals: 'list', stories: 'home', story: 'home' }[name] || name;
+  document.body.classList.toggle('playing', ['game', 'study', 'story'].includes(name));
   document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
   if (name !== 'study') { stopSound(); session?.writer?.cancelQuiz(); session = null; }
   if (name !== 'game') stopGame();
@@ -137,6 +137,7 @@ function show(name, fromBack) {
   if (name === 'games') renderGames();
   if (name === 'list') renderList();
   if (name === 'radicals') renderRadicals();
+  if (name === 'stories') renderStories();
   if (name === 'rank') renderRank();
   if (name === 'stats-view') renderStats();
   if (name !== 'study' && name !== 'game') syncIfNeeded();
@@ -187,6 +188,7 @@ function renderHome() {
   $('start').hidden = !(due + fresh);
   // Mô tả của các cách học khác
   $('freeNote').textContent = `${scopeName(store.topic)}, ${words.length} từ`;
+  $('storyNote').textContent = readNote();
   $('radicalNote').textContent = `${RADICALS.length} bộ, nhớ mặt chữ theo nhóm`;
   renderPushNote();
   $('goalHome').innerHTML = goalRow();
@@ -599,8 +601,8 @@ function renderStats() {
 }
 
 function exportData() {
-  const { cards, stars, miss, log, best, hist, goal } = store;
-  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log, best, hist, goal })], { type: 'application/json' });
+  const { cards, stars, miss, log, best, hist, goal, read } = store;
+  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log, best, hist, goal, read })], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   const d = new Date(), two = n => String(n).padStart(2, '0');
@@ -632,6 +634,8 @@ function mergeData(data) {
   for (const [d, n] of Object.entries(data.log || {})) if (/^\d+$/.test(d) && count(n)) store.log[d] = Math.max(n, store.log[d] || 0);
   for (const [d, n] of Object.entries(data.hist || {})) if (/^\d+$/.test(d) && Number.isInteger(n) && n >= 0 && n <= WORDS.length) store.hist[d] = Math.max(n, store.hist[d] || 0);
   for (const [id, n] of Object.entries(data.best || {})) if (Object.hasOwn(GAMES, id) && Number.isFinite(n) && n > 0 && isBetter(id, n)) store.best[id] = n;
+  for (const [id, r] of Object.entries(data.read || {})) if (storyOf(id) && Number.isInteger(r?.n) && r.n >= 0 && r.n <= 3)
+    store.read[id] = { n: Math.max(r.n, store.read[id]?.n || 0), t: Math.max(Number(r.t) || 0, store.read[id]?.t || 0) };
   mergeGoal(data.goal);
   return changed;
 }
@@ -747,5 +751,6 @@ initDetail();
 initSetup();
 initDashboard();
 initGoal();
+initRead();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

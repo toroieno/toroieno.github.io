@@ -134,16 +134,22 @@ async function playClips(names, slow) {
     if (mine !== turn) return;
   }
 }
-function saySentence(w, slow = false) {
+function saySentence(w, slow = false) { return sayText(w.ex, clipsOf(w), slow); }
+// Đọc một câu bất kỳ, clips là các bản thu dự phòng hoặc null. Trả về true khi đọc hết mà không bị dừng giữa chừng.
+let speaking = null; // giữ lại câu đang đọc, nếu không Chrome có thể bỏ mất sự kiện onend
+async function sayText(text, clips, slow = false) {
   stopSound();
-  const mine = turn, voice = zhVoice(), clips = clipsOf(w);
-  if (!voice) return clips ? playClips(clips, slow) : speak(w.ex);
-  const u = new SpeechSynthesisUtterance(w.ex);
+  const mine = turn, voice = zhVoice(), recorded = async () => { await playClips(clips, slow); return mine === turn; };
+  if (!voice) { if (clips) return recorded(); speak(text); return false; }
+  const u = speaking = new SpeechSynthesisUtterance(text);
   u.lang = voice.lang;
   u.voice = voice;
   u.rate = slow ? .5 : .85;
-  u.onerror = e => { if (clips && mine === turn && !['interrupted', 'canceled'].includes(e.error)) playClips(clips, slow); };
-  synth.speak(u);
+  return new Promise(done => {
+    u.onend = () => done(mine === turn);
+    u.onerror = e => done(clips && mine === turn && !['interrupted', 'canceled'].includes(e.error) ? recorded() : false);
+    synth.speak(u);
+  });
 }
 // Từ gây nhiễu cho trò nghe: khác âm với mọi từ trong câu
 function extraTiles(w, s, n, words) {
