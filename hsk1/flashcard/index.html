@@ -44,6 +44,7 @@
       <div class="week" id="week" role="img"></div>
       <p id="heroStreak"></p>
     </div>
+    <div id="goalHome"></div>
     <div>
       <div class="bar" aria-hidden="true"><i id="barKnown"></i><i id="barLearning"></i></div>
       <p class="stats muted" id="stats"></p>
@@ -214,9 +215,21 @@
   <div id="setupBody">
     <label>Từ cần học <select id="topic"></select></label>
     <div role="group" aria-labelledby="modeLabel"><h3 id="modeLabel">Cách học</h3><div id="modes"></div><p class="muted" id="modeNote" role="status"></p></div>
-    <div role="group" aria-labelledby="limitLabel"><h3 id="limitLabel">Số từ mới mỗi lượt</h3><div class="segments" id="limits"></div><p class="muted">Từ đến ngày ôn được cộng thêm vào.</p></div>
+    <div role="group" aria-labelledby="limitLabel" id="limitSet"><h3 id="limitLabel">Số từ mới mỗi lượt</h3><div class="segments" id="limits"></div><p class="muted">Từ đến ngày ôn được cộng thêm vào.</p></div>
   </div>
   <div class="setup-foot"><p id="setupResult" role="status"></p><button class="btn primary" id="setupDone">Xong</button></div>
+</dialog>
+<dialog id="goalBox" class="sheet" aria-labelledby="goalTitle">
+  <form id="goalForm">
+    <h2 id="goalTitle" tabindex="-1" autofocus>Mục tiêu</h2>
+    <div role="group" aria-labelledby="goalLevelLabel"><h3 id="goalLevelLabel">Muốn đạt cấp</h3><div class="seg" id="goalLevels"></div></div>
+    <label>Vào ngày <input id="goalEnd" type="date" required></label>
+    <div class="seg four" id="goalQuick" role="group" aria-label="Chọn nhanh ngày"></div>
+    <div id="goalPlan" role="status"></div>
+    <p class="muted small-note">Đạt cấp là thuộc 80% số từ của cấp đó. Nếu nghỉ vài ngày, app tự chia lại cho các ngày sau.</p>
+    <div class="two"><button type="button" class="btn" id="goalClose">Đóng</button><button class="btn primary" id="goalSave">Lưu mục tiêu</button></div>
+    <button type="button" class="link" id="goalDrop">Bỏ mục tiêu</button>
+  </form>
 </dialog>
 <dialog id="detail" class="sheet" aria-labelledby="detailWord">
   <div id="detailBody"></div>
@@ -323,6 +336,7 @@
 <script src="detail.js"></script>
 <script src="setup.js"></script>
 <script src="dashboard.js"></script>
+<script src="goal.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

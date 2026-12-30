@@ -59,7 +59,7 @@ function absorb(remote) {
   if (store.joined && reset < mine) return;       // vừa xóa tiến độ ở máy này, bản trên mạng đã cũ
   if (store.joined && reset > mine) Object.assign(store, EMPTY()); // đã xóa tiến độ ở máy khác
   store.reset = reset;
-  mergeData({ ...remote, hist: remote.updatedAt?.hist });
+  mergeData({ ...remote, hist: remote.updatedAt?.hist, goal: remote.updatedAt?.goal });
   if (typeof remote.name === 'string' && remote.name) store.name = remote.name;
 }
 async function runSync(rename) {
@@ -71,10 +71,10 @@ async function runSync(rename) {
     if (snap.exists()) absorb(snap.data());
     sent = changes;
     if (snap.exists() && store.joined && !store.dirty && !rename) return; // chỉ tải về, không có gì để ghi
-    const { cards, stars, miss, log, best, hist } = store;
+    const { cards, stars, miss, log, best, hist, goal } = store;
     tx.set(ref, {
       name: rename || store.name || 'Người học', cards, stars, miss, log, best,
-      updatedAt: { saved: Date.now(), reset: store.reset || 0, hist } // hist nằm ở đây vì Rules không cho thêm trường mới ở ngoài
+      updatedAt: { saved: Date.now(), reset: store.reset || 0, hist, goal } // hist và goal nằm ở đây vì Rules không cho thêm trường mới ở ngoài
     });
   });
   if (store.uid !== uid || leaving) return;
@@ -263,6 +263,7 @@ function initAccount() {
     if (e.key !== KEY || !e.newValue) return;
     const { topic, mode, limit } = store;
     store = { ...EMPTY(), ...JSON.parse(e.newValue), topic, mode, limit };
+    checkTopic();
     if (['home', 'list', 'games', 'stats-view'].includes(view)) show(view);
     if (store.uid) loadFirebase().catch(() => {});
     renderAccount();

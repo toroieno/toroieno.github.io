@@ -17,12 +17,12 @@ const LIMITS = ['5', '10', '20', '30'];
 
 // Tên ngắn của phạm vi từ, xem inScope trong app.js
 const SCOPES = { '*1': 'HSK 1', '*2': 'HSK 2', '*3': 'HSK 3', '*all': 'Tất cả từ', '*star': 'Từ đánh dấu sao', '*hard': 'Từ hay sai', '*9': 'Từ của chuẩn cũ' };
-const scopeName = s => SCOPES[s] || (s.startsWith('r:') ? `Bộ ${s.slice(2)} ${radicalOf(s.slice(2)).name}` : `HSK ${s[0]}: ${s.slice(2)}`);
+const scopeName = s => s === '*goal' ? `Mục tiêu HSK ${goal()?.level || 1}` : SCOPES[s] || (s.startsWith('r:') ? `Bộ ${s.slice(2)} ${radicalOf(s.slice(2)).name}` : `HSK ${s[0]}: ${s.slice(2)}`);
 const modeOf = () => MODES[store.mode] ? store.mode : 'zh';
 
 // Dòng tóm tắt trong khung xanh
 function renderSummary() {
-  $('setupLine').innerHTML = [scopeName(store.topic).replace('&', '&amp;'), MODES[modeOf()].name, `${store.limit} từ mới`].map(t => `<span>${t}</span>`).join('');
+  $('setupLine').innerHTML = [scopeName(store.topic).replace('&', '&amp;'), MODES[modeOf()].name, store.topic === '*goal' ? `${freshWords([]).length} từ mới` : `${store.limit} từ mới`].map(t => `<span>${t}</span>`).join('');
 }
 function renderSetup() {
   $('topic').innerHTML = topicOptions(true);
@@ -35,6 +35,7 @@ function renderSetup() {
 // Đánh dấu lựa chọn hiện tại, không vẽ lại nút để không mất vị trí đang chọn
 function markSetup() {
   $('setup').querySelectorAll('[data-key]').forEach(b => b.setAttribute('aria-pressed', String(store[b.dataset.key]) === b.dataset.value));
+  $('limitSet').hidden = store.topic === '*goal'; // mục tiêu tự chia số từ mới
   $('modeNote').textContent = MODES[modeOf()].note;
   $('setupResult').textContent = $('headline').textContent;
 }

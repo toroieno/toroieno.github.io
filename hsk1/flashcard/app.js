@@ -6,10 +6,10 @@ const HARD = 2;                   // sai từ số lượt này trở lên là "
 const WEEKS = 18;                 // số tuần trên lịch nhiệt
 
 // ---------- Lưu trữ ----------
-// cards: {từ: {level, due, t}}, stars: {từ: lúc đánh dấu, số âm là lúc bỏ dấu}, miss: {từ: {n: số lượt sai, t}}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
+// cards: {từ: {level, due, t, s}} (s: ngày học lần đầu, từ cũ có thể không có), stars: {từ: lúc đánh dấu, số âm là lúc bỏ dấu}, miss: {từ: {n: số lượt sai, t}}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
 // test: kết quả kiểm tra trình độ gần nhất {day, share: {cấp: tỉ lệ biết}}, chỉ lưu trên máy
 // hist: {ngày: số từ đã thuộc cuối ngày đó}, ngày không học thì không ghi vì số từ không đổi
-const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, hist: {}, test: null });
+const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, hist: {}, test: null, goal: null }); // goal: xem goal.js
 const missOf = v => typeof v === 'number' ? { n: v, t: 0 } : v; // bản cũ chỉ lưu con số
 let store = { ...EMPTY(), topic: '*1', mode: 'zh', limit: '10' };
 try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
@@ -19,9 +19,12 @@ let changes = 0; // đếm thay đổi về tiến độ, để biết khi nào 
 function save(progress = true) {
   if (progress) { changes++; store.dirty = true; }
   if (Object.keys(store.cards).length) store.hist[today()] = WORDS.filter(w => store.cards[w.hanzi]?.level >= KNOWN).length;
+  checkTopic();
   try { localStorage.setItem(KEY, JSON.stringify(store)); }
   catch { note('Trình duyệt không cho lưu, tiến độ sẽ mất khi đóng trang.'); }
 }
+// Mục tiêu đã bị bỏ, ở máy này hoặc máy khác, thì quay về học HSK 1
+function checkTopic() { if (store.topic === '*goal' && !goal()) store.topic = '*1'; }
 // Ngày lịch theo giờ địa phương, dạng số nguyên
 function today(d = new Date()) {
   return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
@@ -144,7 +147,7 @@ function show(name, fromBack) {
 const isStar = w => store.stars[w.hanzi] > 0;
 const isHard = w => (store.miss[w.hanzi]?.n || 0) >= HARD;
 // Phạm vi từ: '*1' cả HSK 1 (tương tự '*2', '*3'), '*9' từ chuẩn cũ, '*all', '*star', '*hard', '1:Tên chủ đề' hoặc 'r:口' (bộ thủ)
-const inScope = scope => ({ '*all': () => true, '*star': isStar, '*hard': isHard })[scope] ||
+const inScope = scope => ({ '*goal': w => w.level <= (goal()?.level || 1), '*all': () => true, '*star': isStar, '*hard': isHard })[scope] ||
   (scope.startsWith('r:') ? w => hasRadical(w, radicalOf(scope.slice(2))) : scope[0] === '*' ? w => w.level === +scope[1] : w => `${w.level}:${w.topic}` === scope);
 const inTopic = () => WORDS.filter(inScope(store.topic));
 const card = w => store.cards[w.hanzi];
@@ -152,7 +155,7 @@ const isDue = w => card(w) && card(w).due <= today();
 
 function topicOptions(mine) {
   const opt = (value, label) => `<option value="${value.replace('&', '&amp;')}">${label.replace('&', '&amp;')} (${WORDS.filter(inScope(value)).length})</option>`;
-  return opt('*all', 'Tất cả từ') +
+  return (mine && goal() ? opt('*goal', `Theo mục tiêu HSK ${goal().level}`) : '') + opt('*all', 'Tất cả từ') +
     (mine ? `<optgroup label="Của bạn">${opt('*star', 'Từ đánh dấu sao')}${opt('*hard', 'Từ hay sai')}</optgroup>` : '') +
     Object.entries(LEVELS).map(([n, topics]) => n === '9' ? `<optgroup label="Ngoài chuẩn mới">${opt('*9', 'Từ của chuẩn cũ')}</optgroup>` : `<optgroup label="HSK ${n}">${opt(`*${n}`, `Toàn bộ HSK ${n}`)}${
       Object.keys(topics).map(t => opt(`${n}:${t}`, t)).join('')}</optgroup>`).join('') +
@@ -170,7 +173,7 @@ function renderHome() {
   const seen = words.filter(card);
   const known = seen.filter(w => card(w).level >= KNOWN).length;
   const due = words.filter(isDue).length;
-  const fresh = Math.min(words.length - seen.length, +store.limit);
+  const fresh = freshWords(words).length, byGoal = store.topic === '*goal';
   const pct = n => (words.length ? n / words.length * 100 : 0) + '%';
   $('barKnown').style.width = pct(known);
   $('barLearning').style.width = pct(seen.length - known);
@@ -179,13 +182,14 @@ function renderHome() {
     ? (store.topic === '*star' ? 'Chưa có từ nào được đánh dấu sao' : `Chưa có từ nào sai từ ${HARD} lượt trở lên`)
     : due + fresh
       ? 'Hôm nay: ' + [due && `${due} từ cần ôn`, fresh && `${fresh} từ mới`].filter(Boolean).join(', ')
-      : 'Hôm nay không còn từ nào cần ôn';
+      : byGoal ? 'Bạn đã xong phần hôm nay của mục tiêu' : 'Hôm nay không còn từ nào cần ôn';
   $('start').textContent = `Học ${due + fresh} từ`;
   $('start').hidden = !(due + fresh);
   // Mô tả của các cách học khác
   $('freeNote').textContent = `${scopeName(store.topic)}, ${words.length} từ`;
   $('radicalNote').textContent = `${RADICALS.length} bộ, nhớ mặt chữ theo nhóm`;
   renderPushNote();
+  $('goalHome').innerHTML = goalRow();
   $('free').parentElement.hidden = !words.length;
   $('heroPlay').hidden = due + fresh > 0;
   $('heroSub').textContent = Object.keys(store.cards).length ? '' : 'Lật thẻ rồi tự chấm đã nhớ hay chưa. App sẽ nhắc bạn ôn đúng lúc.';
@@ -194,6 +198,8 @@ function renderHome() {
   if (passed) $('heroPlay').hidden = true;
   if (passed) $('heroNext').textContent = `Bắt đầu HSK ${higher}`;
   if (passed) $('heroSub').textContent = `Bạn đã học qua hết từ HSK ${higher - 1}. Có thể bắt đầu HSK ${higher}.`;
+  const more = byGoal && !(due + fresh) ? goalMore().length : 0;
+  if (more) { $('heroNext').hidden = false; $('heroNext').textContent = `Học thêm ${more} từ mới`; }
   // Chữ minh họa: từ sắp gặp trong lượt này
   const next = words.find(isDue) || words.find(w => !card(w)) || words[0] || WORDS[0];
   $('heroWord').innerHTML = cellsOf(next);
@@ -270,13 +276,13 @@ function toggleStar(button) {
 let session = null, q; // q: trạng thái của thẻ đang hiện
 let lastSession = null; // lượt vừa xong, để hoàn tác thẻ cuối
 let lastMissed = []; // từ sai của lượt vừa xong
-// list: chỉ ôn tự do các từ này
-function start(free, list) {
+// list: chỉ ôn tự do các từ này. extra: học thêm các từ mới này
+function start(free, list, extra) {
   const words = list || inTopic();
-  const queue = free ? shuffle(words) : [
+  const queue = extra || (free ? shuffle(words) : [
     ...shuffle(words.filter(isDue)),
-    ...words.filter(w => !card(w)).slice(0, +store.limit)
-  ];
+    ...freshWords(words)
+  ]);
   if (!queue.length) return;
   session = { queue, free, total: queue.length, missed: new Set(), past: [] };
   lastSession = null;
@@ -492,7 +498,8 @@ function grade(ok) {
   store.log[today()] = (store.log[today()] || 0) + 1;
   if (!session.free) {
     const level = ok ? Math.min((card(w)?.level ?? 0) + 1, DAYS.length - 1) : 0;
-    store.cards[h] = { level, due: today() + DAYS[level], t: Date.now() };
+    const s = card(w) ? card(w).s : today();
+    store.cards[h] = { level, due: today() + DAYS[level], t: Date.now(), ...(s && { s }) }; // Firestore không nhận undefined
   }
   // Mỗi lượt chỉ tính sai một lần; nhớ ngay từ đầu thì giảm một lần sai
   if (!session.missed.has(h)) {
@@ -507,12 +514,12 @@ function grade(ok) {
   if (session.queue.length) { renderCard(); return scrollTo(0, 0); }
   const { total, missed } = session;
   $('result').textContent = `Bạn đã học ${total} từ, nhớ ngay ${total - missed.size} từ.` +
-    (missed.size ? ` Các từ cần chú ý: ${[...missed].join('、')}` : '');
+    (missed.size ? ` Các từ cần chú ý: ${[...missed].join('、')}.` : '') + (store.topic === '*goal' && !inTopic().some(isDue) && !freshWords(inTopic()).length ? ' Bạn đã xong phần hôm nay của mục tiêu.' : '');
   lastMissed = [...missed].map(h => byHanzi.get(h));
   const good = !missed.size;
   $('doneWord').innerHTML = cellsOf({ hanzi: good ? '棒' : '好' });
   $('doneTitle').textContent = good ? 'Tuyệt vời, nhớ hết!' : 'Xong lượt này!';
-  const left = inTopic().some(w => isDue(w) || !card(w));
+  const left = inTopic().some(isDue) || freshWords(inTopic()).length;
   $('doneMissed').hidden = good;
   $('doneMissed').textContent = `Ôn lại ${missed.size} từ sai`;
   $('doneMore').hidden = !good || !left;
@@ -592,8 +599,8 @@ function renderStats() {
 }
 
 function exportData() {
-  const { cards, stars, miss, log, best, hist } = store;
-  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log, best, hist })], { type: 'application/json' });
+  const { cards, stars, miss, log, best, hist, goal } = store;
+  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log, best, hist, goal })], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   const d = new Date(), two = n => String(n).padStart(2, '0');
@@ -610,7 +617,7 @@ function mergeData(data) {
     if (!byHanzi.has(h) || !Number.isInteger(c?.level) || !(c.level in DAYS) || !Number.isInteger(c.due)) continue;
     const mine = store.cards[h], t = Number(c.t) || 0, mt = mine?.t || 0;
     if (mine && (mt > t || mt === t && mine.level >= c.level)) continue;
-    store.cards[h] = { level: c.level, due: c.due, t };
+    store.cards[h] = { level: c.level, due: c.due, t, ...(Number.isInteger(c.s) && { s: c.s }) };
     changed++;
   }
   for (const [h, v] of Object.entries(data.stars || {}))
@@ -625,6 +632,7 @@ function mergeData(data) {
   for (const [d, n] of Object.entries(data.log || {})) if (/^\d+$/.test(d) && count(n)) store.log[d] = Math.max(n, store.log[d] || 0);
   for (const [d, n] of Object.entries(data.hist || {})) if (/^\d+$/.test(d) && Number.isInteger(n) && n >= 0 && n <= WORDS.length) store.hist[d] = Math.max(n, store.hist[d] || 0);
   for (const [id, n] of Object.entries(data.best || {})) if (Object.hasOwn(GAMES, id) && Number.isFinite(n) && n > 0 && isBetter(id, n)) store.best[id] = n;
+  mergeGoal(data.goal);
   return changed;
 }
 
@@ -642,6 +650,7 @@ async function importData(file) {
 // Bản cũ chỉ có HSK 1 nên lưu tên chủ đề không kèm cấp
 if (store.topic in TOPICS_1) store.topic = `1:${store.topic}`;
 if (!SCOPES[store.topic] && !WORDS.some(inScope(store.topic || '*'))) store.topic = '*1';
+checkTopic();
 $('listTopic').innerHTML = topicOptions(false);
 $('listTopic').onchange = $('listState').onchange = () => renderList();
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
@@ -649,7 +658,7 @@ $('start').onclick = () => start(false);
 $('free').onclick = () => start(true);
 $('undo').onclick = undo;
 $('doneUndo').onclick = undoLast;
-$('heroNext').onclick = () => { store.topic = `*${nextLevel()}`; save(false); start(false); };
+$('heroNext').onclick = () => { if (store.topic === '*goal') return start(false, null, goalMore()); store.topic = `*${nextLevel()}`; save(false); start(false); };
 $('doneMissed').onclick = () => start(true, lastMissed);
 $('doneMore').onclick = () => start(false);
 $('donePlay').onclick = $('heroPlay').onclick = () => show('games');
@@ -737,5 +746,6 @@ initRadicals();
 initDetail();
 initSetup();
 initDashboard();
+initGoal();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

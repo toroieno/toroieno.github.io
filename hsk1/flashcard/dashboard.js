@@ -9,8 +9,8 @@ const ofLevel = n => WORDS.filter(w => w.level === n);
 const isKnown = w => card(w)?.level >= KNOWN;
 const amp = s => s.replace(/&/g, '&amp;');
 let dashLevel = 0; // cấp đang xem ở phần chủ đề, 0 là tự chọn
-const SPANS = { 30: '30 ngày', 90: '90 ngày', 0: 'Tất cả' };
-let dashSpan = 30; // khoảng thời gian của biểu đồ, 0 là tất cả
+const SPANS = { 30: '30 ngày', 90: '90 ngày', 0: 'Tất cả', goal: 'Mục tiêu' };
+let dashSpan = null; // khoảng thời gian của biểu đồ, 0 là tất cả, 'goal' là đến hạn mục tiêu, null là tự chọn
 
 // ---------- Tính toán ----------
 // Số từ của từng cấp: tổng, đã thuộc, đang học
@@ -53,14 +53,14 @@ function advice(a) {
   const days = [...Array(14)].filter((_, i) => store.log[now - i]).length;
   if (days) out.push(days >= 10 ? `Bạn học đều: ${days} trong 14 ngày gần đây.` : `Bạn học ${days} trong 14 ngày gần đây. Học ít nhưng đều sẽ nhớ lâu hơn.`);
   const level = a.next || 3, left = counts(ofLevel(level));
-  if (left.total > left.seen) out.push(`Với ${store.limit} từ mới mỗi ngày, bạn sẽ gặp hết từ HSK ${level} sau khoảng ${Math.ceil((left.total - left.seen) / store.limit)} ngày.`);
+  if (!goal() && left.total > left.seen) out.push(`Với ${store.limit} từ mới mỗi ngày, bạn sẽ gặp hết từ HSK ${level} sau khoảng ${Math.ceil((left.total - left.seen) / store.limit)} ngày.`);
   return out;
 }
 
 // ---------- Hiển thị ----------
 function renderDashboard() {
   const a = ability(), all = counts(WORDS), t = store.test, due = WORDS.filter(isDue).length, hard = WORDS.filter(isHard).length;
-  const empty = !all.seen && !t, need = a.next && Math.ceil(ofLevel(a.next).length * PASS_SHARE) - counts(ofLevel(a.next)).known;
+  const tips = advice(a), empty = !all.seen && !t, need = a.next && Math.ceil(ofLevel(a.next).length * PASS_SHARE) - counts(ofLevel(a.next)).known;
   const tile = (n, label, state) => `<button class="tile-stat" data-list="${state}"><b>${n}</b><span>${label}</span></button>`;
   const testLine = t ? `Kiểm tra gần nhất, ${dateText(t.day, { day: 'numeric', month: 'numeric' })}: ${HSK.filter(n => n in t.share).map(n => `HSK ${n} khoảng ${Math.round(t.share[n] * 100)}%`).join(', ')}.` : '';
   $('dash').innerHTML = `
@@ -74,7 +74,7 @@ function renderDashboard() {
       ${testLine ? `<p class="small">${testLine}</p>` : ''}
     </div>
     <div class="tiles">${tile(all.known, 'Đã thuộc', 'known')}${tile(all.learning, 'Đang học', 'learning')}${tile(due, 'Cần ôn hôm nay', 'due')}${tile(hard, 'Hay sai', 'hard')}</div>
-
+    <div id="goalDash">${goalRow()}</div>
     <h3>Lượng từ theo cấp</h3>
     <div class="by-level">${HSK.map(n => {
     const c = counts(ofLevel(n)), pct = x => `${x / c.total * 100}%`;
@@ -84,7 +84,7 @@ function renderDashboard() {
     <p class="dash-keys muted"><span><i class="k"></i>Đã thuộc</span><span><i class="l"></i>Đang học</span><span><i class="m"></i>Mốc đạt cấp (80%)</span></p>
 
     ${all.seen ? `<h3>Số từ đã thuộc theo thời gian</h3><div id="growth"></div>
-    <h3>Nhận xét</h3><ul class="advice">${advice(a).map(x => `<li>${x}</li>`).join('')}</ul>
+    ${tips.length ? `<h3>Nhận xét</h3><ul class="advice">${tips.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
     <h3>Số từ cần ôn 7 ngày tới</h3>${forecast()}` : ''}
 
     <h3>Theo chủ đề</h3>
@@ -95,7 +95,8 @@ function renderDashboard() {
       <p class="muted">Một từ là "đã thuộc" khi bạn nhớ đúng ${KNOWN} lần liên tiếp, mỗi lần cách nhau lâu hơn. Biết từ 80% số từ của một cấp và các cấp dưới thì app coi là đạt cấp đó. Mốc 80% do app tự đặt.</p>
       <p class="muted">Đánh giá này chỉ tính vốn từ. Kỳ thi HSK còn có nghe, đọc, viết và ngữ pháp, nên đây không phải kết quả thi.</p>
       <p class="muted">Kết quả kiểm tra chỉ lưu trên máy này, và được dùng để xếp trình độ trong ${TEST_FRESH} ngày.</p>
-      <p class="muted">Biểu đồ theo thời gian ghi số từ đã thuộc vào cuối mỗi ngày bạn học. Nếu đã đăng nhập, số liệu này được đồng bộ cùng tiến độ.</p></details>`;
+      <p class="muted">Biểu đồ theo thời gian ghi số từ đã thuộc vào cuối mỗi ngày bạn học. Nếu đã đăng nhập, số liệu này được đồng bộ cùng tiến độ.</p>
+      <p class="muted">Đường mục tiêu đi ngang trong ${RIPE} ngày đầu, vì một từ mới cần ít nhất ${RIPE} ngày mới tính là đã thuộc. Số từ mới mỗi ngày được tính lại theo số từ và số ngày còn lại.</p></details>`;
   renderDashTopics(dashLevel || a.next || 3);
   if (all.seen) renderGrowth();
 }
@@ -121,40 +122,49 @@ function growth() {
 }
 const shortDate = d => dateText(d, { day: 'numeric', month: 'numeric' });
 function renderGrowth() {
-  const now = today(), all = growth(), start = dashSpan ? now - dashSpan + 1 : all[0].day;
+  const now = today(), all = growth(), g = goal(), span = dashSpan === null || dashSpan === 'goal' && !g ? g ? 'goal' : 30 : dashSpan;
+  const start = span === 'goal' ? g.start : span ? now - span + 1 : all[0].day, until = span === 'goal' ? Math.max(g.end, now) : now;
   const from = Math.min(Math.max(start, all[0].day), now - 6); // luôn hiện ít nhất 7 ngày
+  // Các điểm gãy của đường mục tiêu trong khoảng đang xem
+  const g0 = g && Math.max(g.start, from), g1 = g && Math.min(g.end, until);
+  const aim = g && g1 > g0 ? [...new Set([g0, Math.min(Math.max(g.start + RIPE, g0), g1), g1])].map(d => ({ day: d, n: goalAt(g, d) })) : [];
   const data = all.filter(p => p.day >= from), last = data.at(-1), gain = last.n - data[0].n, guessed = data.some(p => p.guess);
   const W = Math.max(260, $('growth').clientWidth), H = 190, left = 38, right = 14, top = 26, bottom = 26;
   // Trục dọc bắt đầu từ 0, hai khoảng chia tròn số
-  const step = [1, 2, 5, 10, 20, 25, 50, 100, 150, 200, 250, 300, 400, 500, 600].find(s => s * 2 >= last.n && data.every(p => p.n <= s * 2)) || 600, max = step * 2;
-  const x = d => left + (d - from) / (now - from) * (W - left - right), y = n => H - bottom - n / max * (H - top - bottom);
+  const step = [1, 2, 5, 10, 20, 25, 50, 100, 150, 200, 250, 300, 400, 500, 600].find(s => data.concat(aim).every(p => p.n <= s * 2)) || 600, max = step * 2;
+  const x = d => left + (d - from) / (until - from) * (W - left - right), y = n => H - bottom - n / max * (H - top - bottom);
   const path = list => list.map((p, i) => `${i ? 'L' : 'M'}${x(p.day).toFixed(1)} ${y(p.n).toFixed(1)}`).join('');
   const real = data.filter(p => !p.guess), guess = data.filter(p => p.guess).concat(real[0]);
   const line = data.length > 1 ? `Từ ${shortDate(data[0].day)} đến nay: ${gain > 0 ? `thêm ${gain} từ` : gain < 0 ? `giảm ${-gain} từ, vì có từ bị quên` : 'chưa thay đổi'}.` : 'Bắt đầu ghi từ hôm nay. Mỗi ngày học, biểu đồ có thêm một điểm.';
-  const mid = Math.round((from + now) / 2);
-  $('growth').innerHTML = `<div class="seg" role="group" aria-label="Khoảng thời gian">${[30, 90, 0].map(s => `<button data-span="${s}" aria-pressed="${s === dashSpan}">${SPANS[s]}</button>`).join('')}</div>
-    <p id="growthInfo" class="muted">${line}</p>
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ số từ đã thuộc. ${line} Hiện có ${last.n} từ. Số liệu ở bảng bên dưới.">
+  const mid = Math.round((from + now) / 2), nx = x(now), ahead = until > now;
+  const text = span === 'goal' ? `Hiện có ${last.n} từ. Theo đường mục tiêu, hôm nay là ${Math.round(goalAt(g, now))} từ.` : line;
+  $('growth').innerHTML = `<div class="seg${g ? ' four' : ''}" role="group" aria-label="Khoảng thời gian">${[30, 90, 0, ...(g ? ['goal'] : [])].map(s => `<button data-span="${s}" aria-pressed="${s === span}">${SPANS[s]}</button>`).join('')}</div>
+    <p id="growthInfo" class="muted">${text}</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ số từ đã thuộc. ${line}${aim.length ? ` Mục tiêu ${g.to} từ vào ${goalDate(g.end)}.` : ''} Hiện có ${last.n} từ. Số liệu ở bảng bên dưới.">
       ${[0, step, max].map(n => `<path class="rule" d="M${left} ${y(n)}H${W - right}"/><text x="${left - 8}" y="${y(n) + 4}" text-anchor="end">${n}</text>`).join('')}
-      <text x="${left}" y="${H - 6}">${shortDate(from)}</text><text x="${x(mid)}" y="${H - 6}" text-anchor="middle">${shortDate(mid)}</text><text x="${W - right}" y="${H - 6}" text-anchor="end">Nay</text>
+      ${ahead ? `${nx - left > 60 ? `<text x="${left}" y="${H - 6}">${shortDate(from)}</text>` : ''}${W - right - nx > 60 ? `<text x="${nx}" y="${H - 6}" text-anchor="middle">Nay</text>` : ''}<text x="${W - right}" y="${H - 6}" text-anchor="end">${shortDate(until)}</text>`
+    : `<text x="${left}" y="${H - 6}">${shortDate(from)}</text><text x="${x(mid)}" y="${H - 6}" text-anchor="middle">${shortDate(mid)}</text><text x="${W - right}" y="${H - 6}" text-anchor="end">Nay</text>`}
       ${data.length > 1 ? `<path class="area" d="${path(data)}V${y(0)}H${x(data[0].day).toFixed(1)}Z"/>` : ''}
       ${guessed ? `<path class="line guess" d="${path(guess)}"/>` : ''}${real.length > 1 ? `<path class="line" d="${path(real)}"/>` : ''}
-      <circle class="dot" cx="${x(now)}" cy="${y(last.n)}" r="5"/><text class="now" x="${W - right}" y="${y(last.n) - 11}" text-anchor="end">${last.n}</text>
+      ${aim.length ? `<path class="aim" d="${path(aim)}"/>` : ''}${ahead && W - right - nx > 90 ? `<circle class="flag" cx="${x(g.end)}" cy="${y(g.to)}" r="5"/><text class="now" x="${W - right}" y="${y(g.to) - 11}" text-anchor="end">${g.to}</text>` : ''}
+      <circle class="dot" cx="${nx}" cy="${y(last.n)}" r="5"/><text class="now" x="${ahead ? nx : W - right}" y="${y(last.n) - 11}" text-anchor="${ahead ? 'middle' : 'end'}">${last.n}</text>
       <g id="growthMark" hidden><path class="cross" d="M0 ${top - 8}V${H - bottom}"/><circle class="dot" r="5"/></g>
     </svg>
+    ${aim.length ? '<p class="dash-keys muted"><span><i class="ln"></i>Đã thuộc</span><span><i class="ln aim"></i>Đường mục tiêu</span></p>' : ''}
     ${guessed ? '<p class="muted small-note">Đoạn nét đứt là ước tính từ lần ôn gần nhất của các từ, có thể thấp hơn thực tế.</p>' : ''}
     <details><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Số từ đã thuộc</th></tr></thead><tbody>${data.filter((p, i) => !i || p.n !== data[i - 1].n || p === last).reverse().map(p => `<tr><td>${dateText(p.day)}</td><td>${p.n}${p.guess ? ' (ước tính)' : ''}</td></tr>`).join('')}</tbody></table></details>`;
   // Rê chuột hoặc chạm để xem từng ngày
   const svg = $('growth').querySelector('svg'), mark = $('growthMark');
   svg.onpointermove = svg.onpointerdown = e => {
-    const box = svg.getBoundingClientRect(), day = Math.round(from + ((e.clientX - box.left) * W / box.width - left) / (W - left - right) * (now - from));
-    const p = data[Math.min(data.length - 1, Math.max(0, day - data[0].day))];
+    const box = svg.getBoundingClientRect(), day = Math.round(from + ((e.clientX - box.left) * W / box.width - left) / (W - left - right) * (until - from));
+    const future = day > now, d = Math.min(day, until), want = g && d >= g.start && d <= g.end ? Math.round(goalAt(g, d)) : null;
+    const p = future ? { day: d, n: want ?? last.n } : data[Math.min(data.length - 1, Math.max(0, day - data[0].day))];
     mark.removeAttribute('hidden');
     mark.setAttribute('transform', `translate(${x(p.day)} 0)`);
     mark.querySelector('circle').setAttribute('cy', y(p.n));
-    $('growthInfo').textContent = `${dateText(p.day)}: ${p.n} từ${p.guess ? ' (ước tính)' : ''}`;
+    $('growthInfo').textContent = `${dateText(p.day)}: ${future ? 'mục tiêu ' : ''}${p.n} từ${p.guess ? ' (ước tính)' : ''}${!future && want !== null ? `, mục tiêu ${want} từ` : ''}`;
   };
-  svg.onpointerleave = e => { if (e.pointerType === 'mouse') { mark.setAttribute('hidden', ''); $('growthInfo').textContent = line; } };
+  svg.onpointerleave = e => { if (e.pointerType === 'mouse') { mark.setAttribute('hidden', ''); $('growthInfo').textContent = text; } };
 }
 function renderDashTopics(level) {
   $('dash').querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.level === level));
@@ -220,7 +230,7 @@ function initDashboard() {
     const d = b.dataset;
     if ('test' in d) startTest();
     else if ('dash' in d) show('stats-view');
-    else if (d.span) { dashSpan = +d.span; renderGrowth(); $('growth').querySelector(`[data-span="${d.span}"]`).focus(); }
+    else if (d.span) { dashSpan = d.span === 'goal' ? 'goal' : +d.span; renderGrowth(); $('growth').querySelector(`[data-span="${d.span}"]`).focus(); }
     else if (d.level) renderDashTopics(dashLevel = +d.level);
     else if (d.topic) { store.topic = d.topic; save(false); show('home'); }
     else if (d.list) { $('listTopic').value = '*all'; $('listState').value = d.list; $('search').value = ''; show('list'); }

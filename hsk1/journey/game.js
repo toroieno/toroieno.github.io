@@ -421,5 +421,5 @@ function cacheSounds(words) {
 
 $('poster').innerHTML = `<div class="title zh" lang="zh-CN">西游记</div><div class="who hero">${HERO}</div><div class="who foe" id="posterFoe"></div>`;
 saved.zone = ZONES[saved.zone] && unlocked(saved.zone) ? saved.zone : 0;
-saved.level ||= +/^\*?([123])/.exec(readCards()?.topic || '')?.[1] || 1;
+saved.level ||= +/^\*?([123])/.exec(readCards()?.topic || '')?.[1] || readCards()?.goal?.level || 1;
 home();
