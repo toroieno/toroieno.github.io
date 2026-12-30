@@ -141,6 +141,7 @@ function show(name, fromBack) {
   document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
   if (name !== 'study') { stopSound(); session?.writer?.cancelQuiz(); session = null; }
   if (name !== 'game') stopGame();
+  syncEffect();
   if (name !== 'exam') leaveExam();
   if (name === 'home') renderHome();
   if (name === 'games') renderGames();
@@ -770,6 +771,7 @@ initPush();
 initRadicals();
 initDetail();
 initSetup();
+initEffects();
 initDashboard();
 initGoal();
 initRead();

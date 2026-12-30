@@ -723,6 +723,11 @@ h1 { white-space: nowrap; }
 .exam-review .pic { font-size: 1.7rem; }
 .exam-review .mark .zh { color: var(--ink); font-weight: 400; }
 
+/* Hiệu ứng nền, xem effects.js */
+#sky-fx { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+#effects { margin-top: 8px; }
+#effectNote { margin-top: 8px; font-size: .9375rem; }
+
 /* ---------- Khối trong tab Tiến độ ---------- */
 #stats-view .panel { margin-top: 32px; }
 #stats-view .panel > h3:first-child { margin-top: 0; }
