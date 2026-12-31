@@ -219,6 +219,7 @@ function renderHome() {
   // Chữ minh họa: từ sắp gặp trong lượt này
   const next = words.find(isDue) || words.find(w => !card(w)) || words[0] || WORDS[0];
   $('heroWord').innerHTML = cellsOf(next);
+  renderYear();
   renderWeek();
 }
 
@@ -247,12 +248,14 @@ function renderWeek() {
     const shield = saved.has(monday + i);
     if (on) days++;
     if (shield) kept++;
-    html += `<span class="${on ? 'on' : shield ? 'kept' : ''} ${monday + i === now ? 'now' : ''}"><i>${on ? '✓' : shield ? SHIELD : ''}</i>${label}</span>`;
+    html += `<span class="${on ? 'on' : shield ? 'kept' : ''} ${monday + i === now ? 'now' : ''}"><i>${on ? fire(1, true) : shield ? SHIELD : ''}</i>${label}</span>`;
   });
   $('week').innerHTML = html;
   $('week').setAttribute('aria-label', tr`Tuần này đã học ${days} ngày${kept ? tr`, khiên giữ chuỗi ${kept} ngày` : ''}`);
+  $('heroFire').innerHTML = fire(streak, !!store.log[now]);
+  $('heroDays').textContent = streak ? tr`Chuỗi ${streak} ngày` : tr('Chưa có chuỗi ngày học');
   $('heroStreak').textContent = !streak ? tr('Học hôm nay để bắt đầu chuỗi ngày.')
-    : store.log[now] ? tr`Chuỗi ${streak} ngày. Hôm nay bạn đã học ${store.log[now]} lượt.` : tr`Chuỗi ${streak} ngày. ${saved.has(now - 1) ? `${tr('Khiên đã giữ chuỗi cho ngày hôm qua.')} ` : ''}${shields ? tr('Hãy học hôm nay nhé.') : tr('Học hôm nay để giữ chuỗi.')}`;
+    : store.log[now] ? tr`Hôm nay bạn đã học ${store.log[now]} lượt.` : `${saved.has(now - 1) ? `${tr('Khiên đã giữ chuỗi cho ngày hôm qua.')} ` : ''}${shields ? tr('Hãy học hôm nay nhé.') : tr('Học hôm nay để giữ chuỗi.')}`;
   if (shields) $('heroStreak').textContent += ` ${tr`Bạn có ${shields} khiên.`}`;
 }
 
@@ -539,6 +542,8 @@ function grade(ok) {
   const good = !missed.size;
   $('doneWord').innerHTML = cellsOf({ hanzi: good ? '棒' : '好' });
   $('doneTitle').textContent = good ? tr('Tuyệt vời, nhớ hết!') : tr('Xong lượt này!');
+  const days = streakInfo().n;
+  $('doneStreak').innerHTML = `${fire(days, true)}<b>${tr`Chuỗi ${days} ngày`}</b>`;
   const left = inTopic().some(isDue) || freshWords(inTopic()).length;
   $('doneMissed').hidden = good;
   $('doneMissed').textContent = tr`Ôn lại ${missed.size} từ sai`;
@@ -590,6 +595,7 @@ function renderStats() {
   renderDashboard();
   const now = today(), log = store.log;
   const { n: streak, shields, saved } = streakInfo();
+  $('statFire').innerHTML = fire(streak, !!log[now]);
   $('streak').textContent = streak ? tr`Chuỗi ${streak} ngày học liên tiếp` : tr('Chưa có chuỗi ngày học');
   $('streakNote').textContent = log[now] ? tr`Hôm nay bạn đã học ${log[now]} lượt.`
     : streak ? tr('Học 1 thẻ hoặc chơi 1 ván hôm nay để giữ chuỗi.') : tr('Học 1 thẻ hoặc chơi 1 ván hôm nay để bắt đầu.');
@@ -772,6 +778,7 @@ initRadicals();
 initDetail();
 initSetup();
 initEffects();
+initTheme();
 initDashboard();
 initGoal();
 initRead();

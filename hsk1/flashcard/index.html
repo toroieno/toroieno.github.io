@@ -11,6 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f6b4f'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white'>字</text></svg>">
 <link rel="stylesheet" href="style.css">
 <script src="i18n.js" data-en="en/ui.js en/words.js en/chars.js en/grammar.js en/stories.js en/exams.js"></script>
+<script src="theme.js"></script>
 </head>
 <body>
 <header>
@@ -30,6 +31,7 @@
 </header>
 <main>
   <section id="home">
+    <div id="year" hidden></div>
     <div class="hero">
       <div class="hero-main">
         <div>
@@ -44,7 +46,7 @@
       <button class="btn" id="heroNext" hidden>Bắt đầu HSK 2</button>
       <button class="btn" id="heroPlay" hidden>Chơi một ván</button>
       <div class="week" id="week" role="img"></div>
-      <p id="heroStreak"></p>
+      <div class="streak-row"><span id="heroFire"></span><p><b id="heroDays"></b><span id="heroStreak"></span></p></div>
     </div>
     <div id="goalHome"></div>
     <div class="word-count">
@@ -88,6 +90,7 @@
   <section id="done" hidden>
     <div id="doneWord"></div>
     <h2 id="doneTitle"></h2>
+    <div class="streak-row" id="doneStreak"></div>
     <p id="result" class="muted"></p>
     <div class="actions">
       <button class="btn primary" id="doneMissed"></button>
@@ -217,8 +220,7 @@
   <section id="stats-view" hidden>
     <div id="dash"></div>
     <div class="panel">
-    <h3 id="streak"></h3>
-    <p class="muted" id="streakNote"></p>
+    <div class="streak-row"><span id="statFire"></span><div><h3 id="streak"></h3><p class="muted" id="streakNote"></p></div></div>
     <p id="shieldNote"></p>
     <div class="heat" id="heat" role="img"></div>
     <div class="under muted">
@@ -281,6 +283,7 @@
     <label>Từ cần học <select id="topic"></select></label>
     <div role="group" aria-labelledby="modeLabel"><h3 id="modeLabel">Cách học</h3><div id="modes"></div><p class="muted" id="modeNote" role="status"></p></div>
     <div role="group" aria-labelledby="limitLabel" id="limitSet"><h3 id="limitLabel">Số từ mới mỗi lượt</h3><div class="segments" id="limits"></div><p class="muted">Từ đến ngày ôn được cộng thêm vào.</p></div>
+    <div role="group" aria-labelledby="themeLabel"><h3 id="themeLabel">Màu giao diện</h3><div class="segments two-up" id="themes"></div></div>
     <div role="group" aria-labelledby="effectLabel"><h3 id="effectLabel">Hiệu ứng nền</h3><div class="mode-grid three-up" id="effects"></div><p class="muted" id="effectNote"></p></div>
     <div role="group" aria-labelledby="langLabel"><h3 id="langLabel">Ngôn ngữ (Language)</h3><div class="segments lang-pick"></div><p class="muted">Đổi chữ trong app, nghĩa của từ và bản dịch câu. Tiến độ học không thay đổi.</p></div>
   </div>
