@@ -307,6 +307,8 @@ const ICONS = {
 };
 const icon = name => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
 const cellsOf = w => `<div class="cells zh" lang="zh-CN" data-hanzi="${w.hanzi}">${[...w.hanzi].map(c => `<span>${c}</span>`).join('')}</div>`;
+// Nhãn cấp của từ. Cấp 9 là từ của chuẩn cũ, không còn trong HSK 3.0. Từ thêm riêng cho truyện, tình huống thì không có cấp
+const levelTag = w => w.level ? `<span class="level l${w.level}">${w.level === 9 ? tr('Chuẩn cũ') : `HSK ${w.level}`}</span>` : '';
 const starButton = w => `<button class="icon star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}" aria-label="${tr`Đánh dấu sao ${w.pinyin}`}">${isStar(w) ? '★' : '☆'}</button>`;
 function toggleStar(button) {
   const h = button.dataset.star;
@@ -366,8 +368,9 @@ function renderCard() {
   // Tạo thẻ mới mỗi lần để đáp án không lộ ra trong lúc lật ngược về
   $('cardBox').innerHTML = `
     <div class="card ${q.flip ? '' : 'exercise'}"><div class="inner">
-      <div class="face front">${front}</div>
+      <div class="face front">${levelTag(w)}${front}</div>
       <div class="face back" inert>
+        ${levelTag(w)}
         ${starButton(w)}
         ${cellsOf(w)}
         <p class="pinyin">${w.pinyin}</p>
@@ -613,7 +616,7 @@ function renderList() {
     const c = card(w);
     const label = [c && (c.level >= KNOWN ? tr('Đã thuộc') : tr('Đang học')), isHard(w) && tr('Hay sai')].filter(Boolean).join(', ');
     return `<li><button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${w.hanzi}<span class="sr" lang="${LANG}"> ${tr('xem chi tiết')}</span></button>
-      <div data-detail="${w.hanzi}"><div>${w.pinyin}${EN ? '' : ` <span class="hv">${hanVietOf(w)}</span>`}</div><div class="muted">${w.meaning}</div><div class="state">${label}</div></div>
+      <div data-detail="${w.hanzi}"><div>${w.pinyin} ${levelTag(w)}${EN ? '' : ` <span class="hv">${hanVietOf(w)}</span>`}</div><div class="muted">${w.meaning}</div><div class="state">${label}</div></div>
       ${starButton(w)}
       <button class="icon" data-word="${w.hanzi}" aria-label="${tr`Nghe ${w.pinyin}`}">${SPEAKER}</button></li>`;
   }).join('');

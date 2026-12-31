@@ -121,7 +121,7 @@ function pickWord(b) {
   markLine(+b.dataset.at);
   tale.at = +b.dataset.at;
   tale.word = w;
-  $('wordInfo').innerHTML = `<b class="zh" lang="zh-CN">${w.hanzi}</b><span><b>${w.pinyin}</b><span>${w.meaning}</span></span>`;
+  $('wordInfo').innerHTML = `<b class="zh" lang="zh-CN">${w.hanzi}</b><span><b>${w.pinyin} ${levelTag(w)}</b><span>${w.meaning}</span></span>`;
   $('wordDetail').disabled = !!w.extra;
   $('wordVi').hidden = true;
   $('wordBar').hidden = false;

@@ -1160,3 +1160,18 @@ h1 { white-space: nowrap; }
   #strokesPad { width: clamp(120px, 100dvh - 290px, 270px); }
   #strokesSteps { max-height: min(460px, 100dvh - 130px); align-self: start; }
 }
+
+/* Nhãn cấp HSK của từ. Màu chỉ để nhận ra nhanh, chữ trong nhãn luôn ghi rõ cấp */
+.level { display: inline-block; padding: 1px 8px; border-radius: 99px; font: 600 .8125rem/1.45 system-ui, sans-serif; white-space: nowrap; vertical-align: .1em; }
+.level.l1 { background: #d8efe2; color: #17513b; }
+.level.l2 { background: #dbe7fa; color: #1d4682; }
+.level.l3 { background: #efdff6; color: #652b7c; }
+.level.l9 { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  .level.l1 { background: #1d4533; color: #aee6ca; }
+  .level.l2 { background: #21395f; color: #bbd4f8; }
+  .level.l3 { background: #482a56; color: #e6c4f2; }
+}
+.face > .level { position: absolute; top: 14px; left: 14px; }
+.exercise .front { padding-top: 44px; }
+.back:has(.cells span:nth-child(3)) { padding-top: 60px; } /* từ dài: chừa chỗ cho nhãn và nút sao */

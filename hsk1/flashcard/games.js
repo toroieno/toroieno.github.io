@@ -90,7 +90,7 @@ function finish(value) {
     <p class="muted">${record ? (first ? tr('Kỷ lục đầu tiên của bạn!') : tr('Kỷ lục mới!')) : first ? tr('Thử lại nhé!') : tr`Kỷ lục: ${scoreText(id, store.best[id])}`}</p>
     <div class="actions"><button class="btn primary" data-again>${tr('Chơi lại')}</button><button class="btn" data-leave>${tr('Trò khác')}</button></div>
     ${wrong.size ? `<h3>${tr('Từ cần xem lại')}</h3><ul class="review">${[...wrong].map(w => `<li><span class="zh" lang="zh-CN" data-hanzi="${w.hanzi}">${w.hanzi}</span>
-      <div>${w.pinyin}<div class="muted">${w.meaning}</div></div>${starButton(w)}</li>`).join('')}</ul>` : ''}</div>`;
+      <div>${w.pinyin} ${levelTag(w)}<div class="muted">${w.meaning}</div></div>${starButton(w)}</li>`).join('')}</ul>` : ''}</div>`;
   scrollTo(0, 0);
 }
 

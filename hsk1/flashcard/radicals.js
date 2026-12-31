@@ -75,7 +75,7 @@ function openRadical(char) {
   $('radicalStart').textContent = ready ? tr`Học ${ready} từ` : tr`Ôn tự do ${radicalWords.length} từ`;
   $('radicalWords').innerHTML = radicalWords.map(w => `<li>
     <button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${[...w.hanzi].map(c => r.chars.has(c) ? `<mark>${c}</mark>` : c).join('')}<span class="sr" lang="${LANG}"> ${tr('xem chi tiết')}</span></button>
-    <div>${w.pinyin}<div class="muted">${w.meaning}</div></div>
+    <div>${w.pinyin} ${levelTag(w)}<div class="muted">${w.meaning}</div></div>
     <button class="icon" data-word="${w.hanzi}" aria-label="${tr`Nghe ${w.pinyin}`}">${SPEAKER}</button></li>`).join('');
   if (!$('radical').open) $('radical').showModal();
   $('radicalWords').scrollTop = 0;

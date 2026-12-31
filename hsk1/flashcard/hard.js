@@ -46,7 +46,7 @@ function renderHard() {
   $('hardRows').innerHTML = words.map(w => {
     const near = mixUps(w);
     return `<li><button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${w.hanzi}<span class="sr" lang="${LANG}"> ${tr('xem chi tiết')}</span></button>
-      <div>${w.pinyin}<div class="muted">${w.meaning}</div>
+      <div>${w.pinyin} ${levelTag(w)}<div class="muted">${w.meaning}</div>
         ${near.length ? `<div>${tr('Dễ nhầm với')} ${near.map(x => zhSpan(x.hanzi)).join(', ')}</div>` : ''}
         <div class="muted small-note">${tr`Cần đúng thêm ${store.miss[w.hanzi].n - HARD + 1} lượt`}</div></div>
       <button class="icon" data-word="${w.hanzi}" aria-label="${tr`Nghe ${w.pinyin}`}">${SPEAKER}</button></li>`;

@@ -217,7 +217,7 @@ function finishTest(share) {
     <ul class="test-result">${HSK.map(n => n in share ? `<li><b>HSK ${n}</b><span class="meter"><i class="k" style="width:${share[n] * 100}%"></i></span><span>${tr`khoảng ${Math.round(share[n] * ofLevel(n).length / 10) * 10}/${ofLevel(n).length} từ`}</span></li>` : `<li><b>HSK ${n}</b><span class="muted">${tr('chưa kiểm tra, vì cấp dưới chưa vững')}</span></li>`).join('')}</ul>
     <p class="muted">${tr`Đây là ước tính từ ${TEST_SIZE} câu mỗi cấp, có thể lệch 20 đến 25%. Chỉ tính vốn từ, không phải kết quả thi HSK.`}</p>
     <div class="actions"><button class="btn primary" data-topic="*${study}">${tr`Học từ HSK ${study}`}</button><button class="btn" data-dash>${tr('Xem tổng quan')}</button></div>
-    ${wrong.length ? `<h3>${tr('Từ chưa biết')}</h3><ul class="review">${wrong.map(w => `<li><span class="zh" lang="zh-CN" data-hanzi="${w.hanzi}">${w.hanzi}</span><div>${w.pinyin}<div class="muted">${w.meaning}</div></div>${starButton(w)}</li>`).join('')}</ul>` : ''}</div>`;
+    ${wrong.length ? `<h3>${tr('Từ chưa biết')}</h3><ul class="review">${wrong.map(w => `<li><span class="zh" lang="zh-CN" data-hanzi="${w.hanzi}">${w.hanzi}</span><div>${w.pinyin} ${levelTag(w)}<div class="muted">${w.meaning}</div></div>${starButton(w)}</li>`).join('')}</ul>` : ''}</div>`;
   scrollTo(0, 0);
 }
 

@@ -70,7 +70,7 @@ function charBlock(w, c) {
       <p class="chips"><button data-write="${c}" aria-label="${tr`Xem nét và tập viết chữ ${c}`}">${icon('pen')}${tr('Tập viết')}</button>${radicals.map(r =>
         `<button data-radical="${r.char}">${icon('layers')}<span>${tr('Bộ')} <span class="zh" lang="zh-CN">${r.char}</span> ${r.name}</span></button>`).join('')}</p>
       ${words.length ? `<div><h4>${tr('Từ khác có chữ này')}</h4><ul class="same">${words.map(x =>
-        `<li><button data-detail="${x.hanzi}"><span class="zh" lang="zh-CN">${x.hanzi}</span><span>${x.pinyin}<span class="muted">${x.senses[0] || x.meaning}</span></span></button></li>`).join('')}</ul></div>` : ''}
+        `<li><button data-detail="${x.hanzi}"><span class="zh" lang="zh-CN">${x.hanzi}</span><span>${x.pinyin} ${levelTag(x)}<span class="muted">${x.senses[0] || x.meaning}</span></span></button></li>`).join('')}</ul></div>` : ''}
     </div>
   </details>`;
 }
@@ -89,13 +89,13 @@ function detailBack() {
 function renderDetail() {
   stopSound();
   const w = byHanzi.get(trail.at(-1)), c = card(w), use = USAGE.get(w.hanzi);
-  const state = [w.level === 9 ? tr('Từ của chuẩn cũ') : `HSK ${w.level}`, tr(w.topic), c ? (c.level >= KNOWN ? tr('Đã thuộc') : tr`Đang học, ôn lại ${c.due <= today() ? tr('hôm nay') : dateText(c.due, { day: 'numeric', month: 'numeric' })}`) : tr('Chưa học'), isHard(w) && tr('Hay sai')].filter(Boolean).join(' · ');
+  const state = [tr(w.topic), c ? (c.level >= KNOWN ? tr('Đã thuộc') : tr`Đang học, ôn lại ${c.due <= today() ? tr('hôm nay') : dateText(c.due, { day: 'numeric', month: 'numeric' })}`) : tr('Chưa học'), isHard(w) && tr('Hay sai')].filter(Boolean).join(' · ');
   $('detailBody').innerHTML = `
     <div class="detail-top">${cellsOf(w)}</div>
     <div class="detail-main"><h2 id="detailWord" tabindex="-1">${w.pinyin}</h2>
     <p class="meaning">${w.meaning}</p>
     ${EN ? '' : `<p>Hán Việt: <b>${hanVietOf(w)}</b></p>`}
-    <p class="muted">${state.replace('&', '&amp;')}</p>
+    <p class="muted">${levelTag(w)} ${state.replace('&', '&amp;')}</p>
     <div class="tools trio"><button class="say" data-word="${w.hanzi}">${icon('sound')}${tr('Nghe từ')}</button><button class="say" data-write="${w.hanzi}">${icon('pen')}${tr('Cách viết')}</button><button class="say star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}"><b aria-hidden="true">${isStar(w) ? '★' : '☆'}</b>${tr('Đánh dấu')}</button></div></div>
     ${use ? `<h3>${tr('Cách dùng')}</h3><p>${use.use}</p><p class="pattern">${use.pattern}</p>${example(use.ex, use.exPinyin, use.exMeaning, 'use')}${use.tip ? `<p><b>${tr('Lưu ý:')}</b> ${use.tip}</p>` : ''}` : ''}
     <h3>${tr('Ví dụ')}</h3>${example(w.ex, w.exPinyin, w.exMeaning, 'ex')}
