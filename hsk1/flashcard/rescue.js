@@ -3,7 +3,6 @@
 // Sửa xong gõ rescueErrors() trong Console, kết quả rỗng là đúng. File này chỉ khai báo, app.js gọi initRescue().
 const TALK_WORDS = `小明|Xiǎomíng|Tiểu Minh
 小红|Xiǎohóng|Tiểu Hồng
-没|méi|không, chưa
 师傅|shīfu|bác tài
 付款|fùkuǎn|trả tiền
 英语|Yīngyǔ|tiếng Anh
@@ -23,7 +22,6 @@ const TALK_WORDS = `小明|Xiǎomíng|Tiểu Minh
 牛肉|niúròu|thịt bò
 辣|là|cay
 辣椒|làjiāo|ớt
-杯|bēi|cốc, ly
 买单|mǎidān|tính tiền
 订|dìng|đặt trước
 早点儿|zǎodiǎnr|sớm một chút

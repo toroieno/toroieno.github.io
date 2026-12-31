@@ -19,7 +19,7 @@ const HANVIET = {
   假期: 'giá kỳ', 放假: 'phóng giá', 请假: 'thỉnh giá', 休假: 'hưu giá', 相机: 'tướng cơ', 照相: 'chiếu tướng', 几乎: 'cơ hồ', 应该: 'ưng cai',
   为了: 'vị liễu', 干: 'cán', 更: 'cánh', 方便面: 'phương tiện miến',
   越南: 'Việt Nam', 泰国: 'Thái Quốc', 日本: 'Nhật Bản', 韩国: 'Hàn Quốc', 美国: 'Mỹ Quốc', 英国: 'Anh Quốc', 法国: 'Pháp Quốc', 德国: 'Đức Quốc',
-  俄罗斯: 'Nga La Tư', 新加坡: 'Tân Gia Ba', 马来西亚: 'Mã Lai Tây Á', 澳大利亚: 'Úc Đại Lợi Á', 中国: 'Trung Quốc', 北京: 'Bắc Kinh', 汉语: 'Hán ngữ', 汉字: 'Hán tự', 中文: 'Trung văn'
+  俄罗斯: 'Nga La Tư', 新加坡: 'Tân Gia Ba', 马来西亚: 'Mã Lai Tây Á', 澳大利亚: 'Úc Đại Lợi Á', 中国: 'Trung Quốc', 北京: 'Bắc Kinh', 西安: 'Tây An', 汉语: 'Hán ngữ', 汉字: 'Hán tự', 中文: 'Trung văn'
 };
 const hanVietOf = w => HANVIET[w.hanzi] || [...w.hanzi].map(c => CHAR.get(c)?.hv.replace(/ \(.*/, '') || c).join(' ');
 

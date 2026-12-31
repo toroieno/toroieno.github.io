@@ -668,4 +668,6 @@ const CHARS_EN = `
 亚|Asia; second|业 with one more line on top: Asia.|
 澳|Australia; Macau|A country in the middle of the sea (氵): Australia.|
 利|benefit, profit|Cut the grain (禾) with a knife (刂): a benefit.|
+售|to sell|A mouth (口) that keeps calling like a bird (隹): selling.|
+货|goods|Things you can turn into money (贝): goods.|
 `;

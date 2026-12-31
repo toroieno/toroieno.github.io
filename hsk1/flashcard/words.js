@@ -87,7 +87,7 @@ const TOPICS_1 = {
 一些|yìxiē|một vài, một ít|我买了一些水果。|Wǒ mǎi le yìxiē shuǐguǒ.|Tôi đã mua một ít hoa quả.
 一点儿|yìdiǎnr|một chút|我会说一点儿汉语。|Wǒ huì shuō yìdiǎnr Hànyǔ.|Tôi biết nói một chút tiếng Trung.
 一下|yíxià|một chút, một lát|请等一下。|Qǐng děng yíxià.|Xin đợi một chút.
-多|duō|nhiều|人很多。|Rén hěn duō.|Người rất đông.
+多|duō|nhiều; bao nhiêu (như 多大: bao nhiêu tuổi)|人很多。|Rén hěn duō.|Người rất đông.
 少|shǎo|ít|今天人很少。|Jīntiān rén hěn shǎo.|Hôm nay ít người.
 `,
   'Thời gian': `
@@ -122,7 +122,7 @@ const TOPICS_1 = {
 晚|wǎn|muộn; buổi tối|太晚了，我们回家吧。|Tài wǎn le, wǒmen huí jiā ba.|Muộn quá rồi, chúng ta về nhà thôi.
 `,
   'Địa điểm & hướng': `
-家|jiā|nhà, gia đình|我想回家。|Wǒ xiǎng huí jiā.|Tôi muốn về nhà.
+家|jiā|nhà, gia đình; (lượng từ cho cửa hàng, công ty)|我想回家。|Wǒ xiǎng huí jiā.|Tôi muốn về nhà.
 学校|xuéxiào|trường học|学校很大。|Xuéxiào hěn dà.|Trường học rất lớn.
 小学|xiǎoxué|trường tiểu học|我家旁边有一个小学。|Wǒ jiā pángbiān yǒu yí ge xiǎoxué.|Bên cạnh nhà tôi có một trường tiểu học.
 中学|zhōngxué|trường trung học|他在中学工作。|Tā zài zhōngxué gōngzuò.|Anh ấy làm việc ở trường trung học.
@@ -138,8 +138,8 @@ const TOPICS_1 = {
 房间|fángjiān|phòng|你的房间很大。|Nǐ de fángjiān hěn dà.|Phòng của bạn rất to.
 国|guó|đất nước, quốc gia|中国是一个大国。|Zhōngguó shì yí ge dà guó.|Trung Quốc là một nước lớn.
 中国|Zhōngguó|Trung Quốc|我想去中国。|Wǒ xiǎng qù Zhōngguó.|Tôi muốn đi Trung Quốc.
-上|shàng|trên, bên trên; lên|书在桌子上。|Shū zài zhuōzi shang.|Sách ở trên bàn.
-下|xià|dưới, bên dưới; xuống|猫在椅子下面。|Māo zài yǐzi xiàmiàn.|Con mèo ở dưới ghế.
+上|shàng|trên, bên trên; lên; đi học, đi làm (như 上学, 上班)|书在桌子上。|Shū zài zhuōzi shang.|Sách ở trên bàn.
+下|xià|dưới, bên dưới; xuống; rơi (mưa, tuyết)|猫在椅子下面。|Māo zài yǐzi xiàmiàn.|Con mèo ở dưới ghế.
 里|lǐ|trong, bên trong|杯子里有水。|Bēizi li yǒu shuǐ.|Trong cốc có nước.
 外|wài|ngoài, bên ngoài|他在门外等你。|Tā zài mén wài děng nǐ.|Anh ấy đợi bạn ngoài cửa.
 外边|wàibian|bên ngoài|外边很冷。|Wàibian hěn lěng.|Bên ngoài rất lạnh.
@@ -172,7 +172,7 @@ const TOPICS_1 = {
 书|shū|sách|他在看书。|Tā zài kàn shū.|Anh ấy đang đọc sách.
 桌子|zhuōzi|cái bàn|桌子上有电脑。|Zhuōzi shang yǒu diànnǎo.|Trên bàn có máy tính.
 椅子|yǐzi|cái ghế|我买了两把椅子。|Wǒ mǎi le liǎng bǎ yǐzi.|Tôi đã mua hai cái ghế.
-杯子|bēizi|cái cốc|这是我的杯子。|Zhè shì wǒ de bēizi.|Đây là cốc của tôi.
+杯子|bēizi|cái cốc, ly|这是我的杯子。|Zhè shì wǒ de bēizi.|Đây là cốc của tôi.
 衣服|yīfu|quần áo|这件衣服很漂亮。|Zhè jiàn yīfu hěn piàoliang.|Bộ quần áo này rất đẹp.
 钱|qián|tiền|我没有钱。|Wǒ méiyǒu qián.|Tôi không có tiền.
 手机|shǒujī|điện thoại di động|我的手机是新的。|Wǒ de shǒujī shì xīn de.|Điện thoại của tôi là đồ mới.
@@ -248,7 +248,7 @@ const TOPICS_1 = {
 卖|mài|bán|这个商店卖水果。|Zhège shāngdiàn mài shuǐguǒ.|Cửa hàng này bán hoa quả.
 给|gěi|cho, đưa cho|妈妈给我一百块钱。|Māma gěi wǒ yì bǎi kuài qián.|Mẹ cho tôi 100 tệ.
 找|zhǎo|tìm|你在找什么？|Nǐ zài zhǎo shénme?|Bạn đang tìm gì?
-开|kāi|mở; lái (xe)|请开门。|Qǐng kāi mén.|Hãy mở cửa.
+开|kāi|mở; lái (xe); khởi hành (tàu, xe)|请开门。|Qǐng kāi mén.|Hãy mở cửa.
 开车|kāichē|lái xe|他不会开车。|Tā bú huì kāichē.|Anh ấy không biết lái xe.
 坐|zuò|ngồi; đi (phương tiện)|请坐这儿。|Qǐng zuò zhèr.|Mời ngồi đây.
 住|zhù|ở, sống|你住在哪儿？|Nǐ zhù zài nǎr?|Bạn sống ở đâu?
@@ -300,7 +300,7 @@ const TOPICS_1 = {
 这些|zhèxiē|những cái này|这些苹果很大。|Zhèxiē píngguǒ hěn dà.|Những quả táo này rất to.
 这儿|zhèr|chỗ này, ở đây (khẩu ngữ)|我住在这儿。|Wǒ zhù zài zhèr.|Tôi sống ở đây.
 这里|zhèlǐ|chỗ này, ở đây|这里很漂亮。|Zhèlǐ hěn piàoliang.|Chỗ này rất đẹp.
-那|nà|kia, đó|那是谁的书？|Nà shì shéi de shū?|Kia là sách của ai?
+那|nà|kia, đó; vậy thì|那是谁的书？|Nà shì shéi de shū?|Kia là sách của ai?
 那个|nàge|cái kia, cái đó|那个人是谁？|Nàge rén shì shéi?|Người kia là ai?
 那些|nàxiē|những cái kia|那些书都是我的。|Nàxiē shū dōu shì wǒ de.|Những quyển sách kia đều là của tôi.
 那儿|nàr|chỗ kia, ở đó (khẩu ngữ)|你的书在那儿。|Nǐ de shū zài nàr.|Sách của bạn ở đằng kia.
@@ -318,7 +318,7 @@ const TOPICS_1 = {
 还|hái|vẫn, còn (đọc huán là "trả lại")|他还在睡觉。|Tā hái zài shuìjiào.|Anh ấy vẫn đang ngủ.
 再|zài|lại, nữa|请再说一次。|Qǐng zài shuō yí cì.|Hãy nói lại một lần nữa.
 正在|zhèngzài|đang (nhấn mạnh)|我正在写字。|Wǒ zhèngzài xiě zì.|Tôi đang viết chữ.
-和|hé|và|我和你|wǒ hé nǐ|tôi và bạn
+和|hé|và; với, cùng|我和你|wǒ hé nǐ|tôi và bạn
 的|de|của (trợ từ sở hữu)|这是我的书。|Zhè shì wǒ de shū.|Đây là sách của tôi.
 了|le|rồi (trợ từ hoàn thành, thay đổi)|他去学校了。|Tā qù xuéxiào le.|Anh ấy đi học rồi.
 吗|ma|không? (trợ từ nghi vấn)|你是老师吗？|Nǐ shì lǎoshī ma?|Bạn là giáo viên phải không?

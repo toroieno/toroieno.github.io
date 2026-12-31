@@ -390,6 +390,7 @@ const UI_EN = {
   'Chuẩn cũ': 'Old syllabus',
   'Mở rộng': 'Extra',
   'Tên nước': 'Countries',
+  'Từ trong bài học': 'Lesson words',
   'Từ của chuẩn cũ': 'Old syllabus words',
   'Toàn bộ HSK {0}': 'All of HSK {0}',
   'Theo bộ thủ': 'By radical',

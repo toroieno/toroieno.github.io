@@ -80,7 +80,7 @@ const WORDS_EN = `
 一些|some, a few|I bought some fruit.
 一点儿|a little, a bit|I can speak a little Chinese.
 一下|a moment, briefly|Please wait a moment.
-多|many, much, a lot|There are a lot of people.
+多|many, much, a lot; how (as in 多大: how old)|There are a lot of people.
 少|few, little|There are very few people today.
 今天|today|It is very hot today.
 明天|tomorrow|See you tomorrow!
@@ -111,7 +111,7 @@ const WORDS_EN = `
 时候|when, point in time|When are you coming?
 早|early; good morning|You came very early.
 晚|late; evening|It's too late. Let's go home.
-家|home, family|I want to go home.
+家|home, family; (measure word for shops and companies)|I want to go home.
 学校|school|The school is very big.
 小学|primary school|There is a primary school next to my home.
 中学|secondary school|He works at a secondary school.
@@ -127,8 +127,8 @@ const WORDS_EN = `
 房间|room|Your room is very big.
 国|country|China is a big country.
 中国|China|I want to go to China.
-上|on, above; to go up|The book is on the table.
-下|under, below; to go down|The cat is under the chair.
+上|on, above; to go up; to go to (school, work)|The book is on the table.
+下|under, below; to go down; to fall (rain, snow)|The cat is under the chair.
 里|in, inside|There is water in the cup.
 外|outside|He is waiting for you outside the door.
 外边|outside|It is very cold outside.
@@ -229,7 +229,7 @@ const WORDS_EN = `
 卖|to sell|This shop sells fruit.
 给|to give|Mom gives me 100 yuan.
 找|to look for|What are you looking for?
-开|to open; to drive|Please open the door.
+开|to open; to drive; to depart (trains, buses)|Please open the door.
 开车|to drive|He can't drive.
 坐|to sit; to take (transport)|Please sit here.
 住|to live (in a place)|Where do you live?
@@ -277,7 +277,7 @@ const WORDS_EN = `
 这些|these|These apples are very big.
 这儿|here|I live here.
 这里|here|It is very pretty here.
-那|that|Whose book is that?
+那|that; in that case|Whose book is that?
 那个|that one|Who is that person?
 那些|those|Those books are all mine.
 那儿|there|Your book is there.
@@ -295,7 +295,7 @@ const WORDS_EN = `
 还|still, yet|He is still sleeping.
 再|again, once more|Please say it one more time.
 正在|currently (doing), in the middle of|I am writing characters right now.
-和|and|you and I
+和|and; with|you and I
 的|(possessive particle)|This is my book.
 了|(particle for completion or change)|He has gone to school.
 吗|(yes/no question particle)|Are you a teacher?
@@ -1015,4 +1015,11 @@ const WORDS_EN = `
 新加坡|Singapore|I am going to Singapore by plane.
 马来西亚|Malaysia|We want to travel to Malaysia.
 澳大利亚|Australia|There are many sheep in Australia.
+没|not, did not, have not (before a verb)|I didn't see your phone.
+前边|in front, ahead|The supermarket is in front of the school.
+后边|behind, at the back|The cat is behind the chair.
+售货员|shop assistant, salesperson|She is a shop assistant at the store.
+医|medicine (the field of study)|My younger brother studies medicine at university.
+杯|cup, glass (measure word)|Please give me a cup of tea.
+西安|Xi'an (a city in China)|We are going to Xi'an by train.
 `;

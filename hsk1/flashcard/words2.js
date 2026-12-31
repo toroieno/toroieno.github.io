@@ -242,7 +242,7 @@ const TOPICS_OLD = {
 `
 };
 
-// Từ mở rộng: hay dùng nhưng không có trong HSK 1, 2, 3, như tên nước. Hiện nhãn "Mở rộng", không tính vào trình độ và mục tiêu HSK.
+// Từ mở rộng: hay dùng nhưng không có trong HSK 1, 2, 3, như tên nước và từ trong 15 bài ở ../exam/tiengtrungnhatanh. Hiện nhãn "Mở rộng", không tính vào trình độ và mục tiêu HSK.
 const TOPICS_EXTRA = {
   'Tên nước': `
 越南|Yuènán|Việt Nam|我家在越南。|Wǒ jiā zài Yuènán.|Nhà tôi ở Việt Nam.
@@ -257,5 +257,14 @@ const TOPICS_EXTRA = {
 新加坡|Xīnjiāpō|Singapore|我坐飞机去新加坡。|Wǒ zuò fēijī qù Xīnjiāpō.|Tôi đi máy bay sang Singapore.
 马来西亚|Mǎláixīyà|Malaysia|我们想去马来西亚旅游。|Wǒmen xiǎng qù Mǎláixīyà lǚyóu.|Chúng tôi muốn đi du lịch Malaysia.
 澳大利亚|Àodàlìyà|Úc|澳大利亚有很多羊。|Àodàlìyà yǒu hěn duō yáng.|Ở Úc có rất nhiều cừu.
+`,
+  'Từ trong bài học': `
+没|méi|không, chưa (đứng trước động từ)|我没看见你的手机。|Wǒ méi kànjiàn nǐ de shǒujī.|Tôi không nhìn thấy điện thoại của bạn.
+前边|qiánbian|phía trước|超市在学校前边。|Chāoshì zài xuéxiào qiánbian.|Siêu thị ở phía trước trường học.
+后边|hòubian|phía sau|猫在椅子后边。|Māo zài yǐzi hòubian.|Con mèo ở phía sau cái ghế.
+售货员|shòuhuòyuán|nhân viên bán hàng|她是商店的售货员。|Tā shì shāngdiàn de shòuhuòyuán.|Cô ấy là nhân viên bán hàng của cửa hàng.
+医|yī|y, ngành y|我弟弟在大学学医。|Wǒ dìdi zài dàxué xué yī.|Em trai tôi học ngành y ở đại học.
+杯|bēi|cốc, ly (lượng từ)|请给我一杯茶。|Qǐng gěi wǒ yì bēi chá.|Cho tôi xin một cốc trà.
+西安|Xī'ān|Tây An (thành phố ở Trung Quốc)|我们坐火车去西安。|Wǒmen zuò huǒchē qù Xī'ān.|Chúng tôi đi tàu hỏa đến Tây An.
 `
 };

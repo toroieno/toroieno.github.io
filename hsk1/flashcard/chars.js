@@ -671,4 +671,6 @@ const CHARS = `
 亚|á|châu Á, á khôi|一+业|Chữ 业 đội thêm một nét ngang: châu Á.
 澳|úc (áo)|nước Úc, Áo Môn (Ma Cao)|氵+奥*|Đất nước nằm giữa biển (氵): nước Úc.
 利|lợi|lợi ích, thắng lợi|禾+刂|Cầm dao (刂) gặt lúa (禾): có lợi.
+售|thụ|tiêu thụ|隹+口|Cái miệng (口) rao liên tục như chim (隹) hót: bán hàng.
+货|hóa|hàng hóa, hóa đơn|化*+贝|Thứ đổi được ra tiền (贝): hàng hóa.
 `;
