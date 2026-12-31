@@ -869,7 +869,29 @@ h1 { white-space: nowrap; }
 .week .fire path { stroke: none; }
 .week span:not(.now) .fire * { animation: none; }
 #doneStreak { justify-content: center; text-align: left; }
-#stats-view .streak-row p { margin-top: 0; }
+#stats-view .streak-row :is(h3, p) { margin-top: 0; }
+
+/* ---------- Mốc chuỗi ngày, xem milestone.js ---------- */
+.badges { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.badges button { display: grid; justify-items: center; width: 100%; min-height: 44px; padding: 4px 0; border: 0; border-radius: 12px; background: none; line-height: 1.35; }
+.badges button:disabled { cursor: default; color: var(--muted); }
+.badges small { color: var(--muted); font-size: .8125rem; }
+.medal { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 6px; border: 3px solid #e0a030; border-radius: 50%; background: #fff3d6; }
+.badges :disabled .medal { border: 2px dashed var(--line); background: none; }
+.medal .fire { width: 28px; height: 35px; }
+.medal .fire * { animation: none; }
+#badgeNext .meter { margin-top: 8px; }
+#milestone { overflow: hidden; }
+#milestone > :not(#mileFire) { position: relative; }
+#mileFire { position: relative; display: grid; place-items: center; width: 130px; height: 140px; }
+/* Tia sáng quay chậm sau ngọn lửa */
+#mileFire::before { content: ""; position: absolute; inset: -110px; border-radius: 50%; background: repeating-conic-gradient(rgb(248 180 60 / .3) 0 12deg, transparent 12deg 24deg); -webkit-mask: radial-gradient(#000 15%, transparent 62%); mask: radial-gradient(#000 15%, transparent 62%); animation: rays 40s linear infinite; }
+#mileFire .fire { position: relative; width: 96px; height: 120px; animation: ignite .6s cubic-bezier(.2, 1.4, .4, 1); transform-origin: 50% 100%; }
+.mile-quote .zh { font-size: 2rem; line-height: 1.35; }
+#milestone .two { width: 100%; }
+@keyframes rays { to { transform: rotate(1turn); } }
+@keyframes ignite { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { #mileFire::before, #mileFire .fire { animation: none; } }
 
 /* ---------- Giao diện năm Đinh Mùi 2027: đỏ son, vàng lửa ---------- */
 [data-theme=goat] {

@@ -47,6 +47,7 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 - **Ôn từ hay sai:** cách chọn từ dễ nhầm và số từ mỗi lượt nằm trong `hard.js`. Từ vào danh sách khi số lượt sai đạt `HARD` trong `app.js`.
 - **Thi thử HSK 1:** đề nằm trong `exams.js`, bản tiếng Anh trong `en/exams.js`. Sau khi sửa, gõ `examErrors()` trong Console, kết quả rỗng là đúng. Thời gian và điểm đạt nằm ở đầu `exam.js`.
 - **Màu giao diện:** `theme.js` có giao diện mặc định và giao diện năm con Dê 2027 (đổi trong Cài đặt, ai chưa chọn thì dùng giao diện cuối cùng trong `THEMES`), ngày Tết và ngọn lửa của chuỗi ngày học. Bảng màu nằm ở cuối `style.css`. Trong CSS, `--green` là màu chính (có thể là đỏ), `--ok` là màu của đáp án đúng.
+- **Mốc chuỗi ngày:** các mốc 7, 30, 100, 365 ngày và câu chúc nằm ở đầu `milestone.js`.
 - **Tiến độ:** lưu trong trình duyệt. Nếu đăng nhập thì đồng bộ qua Firebase, quy tắc truy cập nằm trong `firestore.rules`.
 - **Dùng khi mất mạng:** do `sw.js` xử lý. Thêm file mới vào app thì thêm tên file vào danh sách `CORE`. Hai trò `restaurant` và `journey` có `sw.js` riêng, dùng chung phần lưu file `sw-cache.js`.
 - **Mã dùng chung:** `lang.js` (từ vựng, pinyin, âm thanh, tách câu) dùng cho flashcard và `journey`. `link.js` giúp hai trò đọc và ghi dữ liệu học của flashcard.

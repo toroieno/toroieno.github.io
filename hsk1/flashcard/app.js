@@ -152,6 +152,7 @@ function show(name, fromBack) {
   if (name === 'exams') renderExams();
   if (name === 'rank') renderRank();
   if (name === 'stats-view') renderStats();
+  cheerMilestone();
   if (name !== 'study' && name !== 'game' && name !== 'exam') syncIfNeeded();
   scrollTo(0, 0);
 }
@@ -229,14 +230,17 @@ function renderHome() {
 const SHIELD_EVERY = 7, SHIELD_MAX = 2;
 function streakInfo() {
   const now = today(), days = Object.keys(store.log).map(Number).filter(d => d <= now && store.log[d]);
-  let n = 0, shields = 0, saved = new Set();
+  let n = 0, shields = 0, saved = new Set(), reached = {}; // reached: ngày đầu tiên đạt mỗi mốc, xem milestone.js
   for (let d = Math.max(Math.min(now, ...days), now - 3650); d <= now; d++) {
-    if (store.log[d]) { if (++n % SHIELD_EVERY === 0) shields = Math.min(SHIELD_MAX, shields + 1); }
+    if (store.log[d]) {
+      if (++n % SHIELD_EVERY === 0) shields = Math.min(SHIELD_MAX, shields + 1);
+      if (MILESTONES.some(m => m.n === n)) reached[n] ??= d;
+    }
     else if (d === now) break;
     else if (n && shields) { shields--; saved.add(d); }
     else n = 0;
   }
-  return { n, shields, saved };
+  return { n, shields, saved, reached };
 }
 const SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/></svg>';
 function renderWeek() {
@@ -593,6 +597,7 @@ function renderList() {
 function renderStats() {
   renderAccount();
   renderDashboard();
+  renderMilestones();
   const now = today(), log = store.log;
   const { n: streak, shields, saved } = streakInfo();
   $('statFire').innerHTML = fire(streak, !!log[now]);
@@ -779,6 +784,7 @@ initDetail();
 initSetup();
 initEffects();
 initTheme();
+initMilestones();
 initDashboard();
 initGoal();
 initRead();

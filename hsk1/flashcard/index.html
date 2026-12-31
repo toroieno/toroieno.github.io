@@ -231,6 +231,12 @@
     </div>
 
     <div class="panel">
+    <h3>Mốc chuỗi ngày</h3>
+    <ul class="badges" id="badges"></ul>
+    <p id="badgeNext"></p>
+    </div>
+
+    <div class="panel">
     <h3 id="accHead" tabindex="-1">Tài khoản</h3>
     <div id="accGuest">
       <p class="muted">Bạn đang học không cần tài khoản, tiến độ chỉ lưu trong trình duyệt này. Đăng ký để lưu lâu dài và học tiếp trên máy khác.</p>
@@ -356,6 +362,13 @@
     </div>
   </form>
 </dialog>
+<dialog id="milestone" aria-labelledby="mileTitle">
+  <div id="mileFire"></div>
+  <div><h2 id="mileTitle"></h2><p class="muted" id="mileDay"></p></div>
+  <div class="mile-quote"><p class="zh" lang="zh-CN" id="mileZh"></p><p id="milePinyin"></p><p class="muted" id="mileVi"></p></div>
+  <p class="muted" id="mileNext"></p>
+  <div class="two"><button class="btn" id="mileSay"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6"/></svg>Nghe</button><button class="btn primary" id="mileClose" autofocus>Đóng</button></div>
+</dialog>
 <dialog id="radical" class="sheet" aria-labelledby="radicalName">
   <div class="radical-top"><span class="emblem zh" lang="zh-CN" id="radicalChar"></span><h2 id="radicalName" tabindex="-1" autofocus></h2></div>
   <p class="muted" id="radicalMeaning"></p>
@@ -407,6 +420,7 @@
 <script src="detail.js"></script>
 <script src="setup.js"></script>
 <script src="effects.js"></script>
+<script src="milestone.js"></script>
 <script src="dashboard.js"></script>
 <script src="goal.js"></script>
 <script src="stories.js"></script>
