@@ -48,6 +48,9 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 - **Thi thử HSK 1:** đề nằm trong `exams.js`, bản tiếng Anh trong `en/exams.js`. Sau khi sửa, gõ `examErrors()` trong Console, kết quả rỗng là đúng. Thời gian và điểm đạt nằm ở đầu `exam.js`.
 - **Màu giao diện:** `theme.js` có giao diện mặc định và giao diện năm con Dê 2027 (đổi trong Cài đặt, ai chưa chọn thì dùng giao diện cuối cùng trong `THEMES`), ngày Tết và ngọn lửa của chuỗi ngày học. Bảng màu nằm ở cuối `style.css`. Trong CSS, `--green` là màu chính (có thể là đỏ), `--ok` là màu của đáp án đúng.
 - **Tập đặt câu:** 30 khung câu HSK 1 nằm trong `frames.js`, gồm cả bản tiếng Anh. Sau khi sửa, gõ `frameErrors()` trong Console, kết quả rỗng là đúng. Cách chấm và mốc "dùng được" nằm trong `compose.js`.
+- **Câu của tôi:** các mục và câu mẫu nằm trong `mine.js`. Thông tin người học nhập chỉ lưu trên máy họ. Kiểm tra bằng `mineErrors()`.
+- **Câu cứu nguy:** sửa trong `rescue.js`, kiểm tra bằng `rescueErrors()`.
+- **Nói theo và nghe lại:** `talk.js`. Bản ghi âm không lưu và không gửi đi.
 - **Mốc chuỗi ngày:** các mốc 7, 30, 100, 365 ngày và câu chúc nằm ở đầu `milestone.js`.
 - **Tiến độ:** lưu trong trình duyệt. Nếu đăng nhập thì đồng bộ qua Firebase, quy tắc truy cập nằm trong `firestore.rules`.
 - **Dùng khi mất mạng:** do `sw.js` xử lý. Thêm file mới vào app thì thêm tên file vào danh sách `CORE`. Hai trò `restaurant` và `journey` có `sw.js` riêng, dùng chung phần lưu file `sw-cache.js`.

@@ -135,10 +135,16 @@ function openFrame(id) {
     <div class="swap-slots"><p class="muted">${tr('Bấm để thay từ trong câu:')}</p>
     ${Object.entries(slots).map(([k, rows]) => `<div role="group" aria-label="${local(FRAME_SLOTS[k])}"><b>${local(FRAME_SLOTS[k])}</b><div class="chips">${rows.map((r, i) => `<button data-slot="${k}" data-i="${i}"><span class="zh" lang="zh-CN">${r.zh.replace(/ /g, '')}</span></button>`).join('')}</div></div>`).join('')}</div>
     <p class="mix"><b>${tr('Hay nhầm:')}</b> ${local(f.miss)}</p>
-    <button class="btn primary" data-practice>${tr`Luyện ${asksOf(f).length + 3} câu`}</button>`;
+    <button class="btn primary" data-practice>${tr`Luyện ${asksOf(f).length + 3} câu`}</button>
+    <button class="btn" data-talk>${MIC}${tr('Nói theo và nghe lại')}</button>`;
   drawSwap();
   scrollTo(0, 0);
   $('composeTitle').focus({ preventScroll: true });
+}
+// Câu đang ghép và các câu tình huống của khung, để nói theo
+function frameTalk(f, pick) {
+  const item = x => { const list = zhTokens(x.answers[0]); return { ...talkItem(list, x.meaning), text: textOf(list) + markOf(x.answers[0]) }; };
+  return [fillFrame(f, pick), ...asksOf(f)].map(item);
 }
 function drawSwap() {
   const { answers, meaning } = fillFrame(work.frame, work.pick);
@@ -318,6 +324,7 @@ function initCompose() {
     if (d.slot) { work.pick[d.slot] = +d.i; drawSwap(); }
     else if ('hear' in d) sayZh(a ? a.hit : fillFrame(work.frame, work.pick).answers[0]);
     else if ('practice' in d) practise(work.frame);
+    else if ('talk' in d) { const f = work.frame; startTalk(frameTalk(f, work.pick), () => openFrame(f.id), local(f.name)); }
     else if (d.frame) openFrame(d.frame);
     else if ('list' in d) show('frames');
     else if ('review' in d) reviewSays();

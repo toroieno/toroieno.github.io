@@ -10,7 +10,7 @@ const EFFECTS = {
   petal: { name: tr('Hoa đào'), icon: 'M12 10c-3-3-2-6 0-7 2 1 3 4 0 7zM12 10c4-1 6 1 7 3-2 1-5 1-7-3zM12 10c2 4 1 7-1 8-1.500-2-1.500-5 1-8zM12 10c-4-1-6 1-7 3 2 1 5 1 7-3z', per: 32000, max: 44 },
   glow: { name: tr('Đom đóm'), icon: 'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.500 1.500M16.900 16.900l1.500 1.500M5.600 18.400l1.500-1.500M16.900 7.100l1.500-1.500', per: 36000, max: 36 }
 };
-const QUIET = ['game', 'exam', 'story', 'compose']; // các màn cần tập trung hoặc đọc chữ thì tắt hiệu ứng
+const QUIET = ['game', 'exam', 'story', 'compose', 'talk']; // các màn cần tập trung hoặc đọc chữ thì tắt hiệu ứng
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)'), darkMode = matchMedia('(prefers-color-scheme: dark)');
 let effect = 'none', sky = null; // sky: hiệu ứng đang chạy {kind, ctx, w, h, bits, frame, last}
 try { effect = localStorage.getItem(EFFECT_KEY) || 'none'; } catch {}

@@ -116,7 +116,7 @@ function tryStrokes() {
 
 // ---------- Điều hướng ----------
 let view;
-const TABS = ['home', 'games', 'list', 'radicals', 'stories', 'hard', 'exams', 'frames', 'rank', 'stats-view'];
+const TABS = ['home', 'games', 'list', 'radicals', 'stories', 'hard', 'exams', 'frames', 'mine', 'rescue', 'rank', 'stats-view'];
 // Mỗi màn hình là một mục trong lịch sử, để nút Back của điện thoại quay về màn trước thay vì thoát app.
 // Lượt học và ván chơi không giữ lại khi rời đi: màn kế tiếp thay thế chúng trong lịch sử.
 function remember(name) {
@@ -135,15 +135,16 @@ function goBack() {
 function show(name, fromBack) {
   if (!fromBack) remember(name);
   view = name;
-  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'radicals', 'stories', 'story', 'hard', 'exams', 'exam', 'frames', 'compose', 'rank', 'stats-view']) $(id).hidden = id !== name;
-  const tab = { study: 'home', done: 'home', game: 'games', radicals: 'list', stories: 'home', story: 'home', hard: 'home', exams: 'home', exam: 'home', frames: 'home', compose: 'home' }[name] || name;
-  document.body.classList.toggle('playing', ['game', 'study', 'story', 'exam', 'compose'].includes(name));
+  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'radicals', 'stories', 'story', 'hard', 'exams', 'exam', 'frames', 'compose', 'mine', 'rescue', 'talk', 'rank', 'stats-view']) $(id).hidden = id !== name;
+  const tab = { study: 'home', done: 'home', game: 'games', radicals: 'list', stories: 'home', story: 'home', hard: 'home', exams: 'home', exam: 'home', frames: 'home', compose: 'home', mine: 'home', rescue: 'home', talk: 'home' }[name] || name;
+  document.body.classList.toggle('playing', ['game', 'study', 'story', 'exam', 'compose', 'talk'].includes(name));
   document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
   if (name !== 'study') { stopSound(); session?.writer?.cancelQuiz(); session = null; }
   if (name !== 'game') stopGame();
   syncEffect();
   if (name !== 'exam') leaveExam();
   if (name !== 'compose') leaveCompose();
+  if (name !== 'talk') leaveTalk();
   if (name === 'home') renderHome();
   if (name === 'games') renderGames();
   if (name === 'list') renderList();
@@ -152,10 +153,12 @@ function show(name, fromBack) {
   if (name === 'hard') renderHard();
   if (name === 'exams') renderExams();
   if (name === 'frames') renderFrames();
+  if (name === 'mine') renderMine();
+  if (name === 'rescue') renderRescue();
   if (name === 'rank') renderRank();
   if (name === 'stats-view') renderStats();
   cheerMilestone();
-  if (name !== 'study' && name !== 'game' && name !== 'exam' && name !== 'compose') syncIfNeeded();
+  if (name !== 'study' && name !== 'game' && name !== 'exam' && name !== 'compose' && name !== 'talk') syncIfNeeded();
   scrollTo(0, 0);
 }
 
@@ -207,6 +210,7 @@ function renderHome() {
   $('storyNote').textContent = readNote();
   $('examNote').textContent = examNote();
   $('composeNote').textContent = composeNote();
+  $('mineNote').textContent = mineNote();
   $('radicalNote').textContent = tr`${RADICALS.length} bộ, nhớ mặt chữ theo nhóm`;
   renderPushNote();
   $('goalHome').innerHTML = goalRow();
@@ -737,6 +741,7 @@ $('reset').onclick = () => {
   if (!confirm((store.uid ? `${tr('Tiến độ trong tài khoản cũng sẽ bị xóa.')} ` : '') + tr('Xóa toàn bộ tiến độ, dấu sao, lịch học và kỷ lục trò chơi? Không thể khôi phục, hãy xuất file trước nếu cần.'))) return;
   Object.assign(store, EMPTY());
   localStorage.removeItem(DAILY_KEY);
+  localStorage.removeItem(MINE_KEY);
   dropSit();
   if (store.uid) store.reset = Date.now(); // để máy khác cũng xóa, không trộn lại bản cũ
   save();
@@ -795,5 +800,8 @@ initRead();
 initHard();
 initExam();
 initCompose();
+initTalk();
+initMine();
+initRescue();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

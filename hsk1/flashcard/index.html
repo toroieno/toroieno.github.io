@@ -59,6 +59,10 @@
       <ul class="ways">
         <li><button id="openFrames"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></svg></span>
           <span class="way-text"><b>Tập đặt câu</b><span class="muted" id="composeNote"></span></span></button></li>
+        <li><button id="openMine"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+          <span class="way-text"><b>Câu của tôi</b><span class="muted" id="mineNote"></span></span></button></li>
+        <li><button id="openRescue"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 17v.01"/></svg></span>
+          <span class="way-text"><b>Câu cứu nguy</b><span class="muted">Khi không hiểu hoặc cần giúp gấp</span></span></button></li>
         <li><button id="free"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12a4 4 0 0 1 4 4M13 5l3 3-3 3M20 16H8a4 4 0 0 1-4-4M11 19l-3-3 3-3"/></svg></span>
           <span class="way-text"><b>Ôn tự do</b><span class="muted" id="freeNote"></span></span></button></li>
         <li><button id="openHard"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></svg></span>
@@ -205,6 +209,29 @@
       <span class="muted" id="composeCount"></span>
     </div>
     <div id="composeBox"></div>
+  </section>
+
+  <section id="mine" hidden>
+    <button class="go-back" data-back><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Quay lại</button>
+    <h2>Câu của tôi</h2>
+    <div id="mineBox"></div>
+  </section>
+
+  <section id="rescue" hidden>
+    <button class="go-back" data-back><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Quay lại</button>
+    <h2>Câu cứu nguy</h2>
+    <p class="muted">Bấm vào câu để hiện chữ thật to cho người khác xem.</p>
+    <button class="btn" id="rescueTalk">Nói theo và nghe lại</button>
+    <div id="rescueList"></div>
+  </section>
+
+  <section id="talk" hidden>
+    <div class="top">
+      <button class="link" id="talkQuit">Dừng</button>
+      <progress id="talkBar" max="1" value="0" aria-label="Tiến độ lượt học"></progress>
+      <span class="muted" id="talkCount"></span>
+    </div>
+    <div id="talkBox"></div>
   </section>
 
   <section id="exam" hidden>
@@ -388,6 +415,12 @@
   <p class="muted" id="mileNext"></p>
   <div class="two"><button class="btn" id="mileSay"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6"/></svg>Nghe</button><button class="btn primary" id="mileClose" autofocus>Đóng</button></div>
 </dialog>
+<dialog id="big" aria-labelledby="bigZh">
+  <p class="zh" lang="zh-CN" id="bigZh"></p>
+  <div><p id="bigPinyin"></p><p class="muted" id="bigVi"></p></div>
+  <div class="two"><button class="btn" id="bigSay">Nghe</button><button class="btn" id="bigSlow">Nghe chậm</button></div>
+  <button class="btn primary" id="bigClose" autofocus>Đóng</button>
+</dialog>
 <dialog id="radical" class="sheet" aria-labelledby="radicalName">
   <div class="radical-top"><span class="emblem zh" lang="zh-CN" id="radicalChar"></span><h2 id="radicalName" tabindex="-1" autofocus></h2></div>
   <p class="muted" id="radicalMeaning"></p>
@@ -449,6 +482,9 @@
 <script src="exam.js"></script>
 <script src="frames.js"></script>
 <script src="compose.js"></script>
+<script src="talk.js"></script>
+<script src="rescue.js"></script>
+<script src="mine.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

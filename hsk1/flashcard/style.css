@@ -927,7 +927,56 @@ h1 { white-space: nowrap; }
 .missed { list-style: none; padding: 0; }
 .missed li { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .missed .compose-zh { font-size: 1.4rem; }
-@media (min-width: 1000px) { .ways-box .ways li:first-child { grid-column: 1 / -1; } }
+
+/* ---------- Nói theo và nghe lại, Câu của tôi, Câu cứu nguy ---------- */
+#talkBox { display: grid; gap: 14px; }
+#talkBox > * { min-width: 0; }
+#talkText:focus, #talkEnd:focus { outline: none; }
+.talk-text { display: grid; gap: 6px; align-content: center; min-height: 140px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); text-align: center; overflow-wrap: anywhere; }
+.talk-text > .zh { font-size: 2rem; line-height: 1.4; }
+.talk-text.long { gap: 12px; text-align: left; }
+.talk-text.long span { display: block; }
+.talk-text.long .zh { font-size: 1.4rem; line-height: 1.4; }
+#talkRec { display: grid; gap: 12px; }
+#talkRec > .no:empty { display: none; }
+.rec { display: grid; justify-items: center; gap: 6px; padding: 8px; border: 0; border-radius: 16px; background: none; font-weight: 600; }
+.rec-dot { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--green); color: var(--on-green); }
+.rec-dot .ico { width: 34px; height: 34px; }
+.rec.wait { opacity: .6; }
+.rec[data-on] .rec-dot { background: var(--red); animation: pulse 1.2s ease-in-out infinite; }
+.rec[data-on] .rec-dot::after { content: ""; width: 26px; height: 26px; border-radius: 5px; background: var(--card); }
+#recTime { min-height: 1.5em; font-variant-numeric: tabular-nums; font-weight: 400; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .rec[data-on] .rec-dot { animation: none; } }
+
+#mine > * + *, #rescue > * + * { margin-top: 12px; }
+#mineBox, #mineForm { display: grid; gap: 18px; }
+#mineBox > *, #mineForm > * { min-width: 0; }
+#mineForm label { font-weight: 600; }
+#mineForm input { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-weight: 400; }
+#mineForm .chips { margin-top: 8px; }
+#mineForm .chips [aria-pressed=true] { border-color: var(--green); background: var(--green); color: var(--on-green); }
+.mine-go .btn { flex: 1 1 auto; }
+.mine { list-style: none; padding: 0; }
+.mine li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.mine .zh { font-size: 1.5rem; line-height: 1.4; }
+.see-zh :is(.py, .muted), .see-vi :is(.zh, .py) { display: none; }
+.see-vi .muted { color: var(--ink); font-size: 1.1rem; }
+#rescueTalk { width: 100%; }
+#rescueList h3 { margin: 26px 0 6px; }
+.phrases { list-style: none; padding: 0; }
+.phrases li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); }
+.phrases button:first-child { display: grid; min-height: 64px; padding: 10px 0; border: 0; background: none; text-align: left; }
+.phrases .zh { font-size: 1.5rem; line-height: 1.35; }
+.phrases .zh + span { color: var(--muted); }
+#big { width: min(640px, calc(100vw - 24px)); }
+#big[open] { gap: 18px; justify-items: stretch; }
+#bigZh { font-size: clamp(2.6rem, 13vw, 5rem); line-height: 1.25; text-wrap: balance; }
+#bigPinyin { font-size: 1.15rem; }
+@media (min-width: 1000px) {
+  #mine, #rescue { max-width: 760px; margin: 0 auto; }
+  #rescue #rescueTalk { width: auto; }
+}
 
 /* ---------- Giao diện năm Đinh Mùi 2027: đỏ son, vàng lửa ---------- */
 [data-theme=goat] {
