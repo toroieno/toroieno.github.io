@@ -6,7 +6,7 @@ importScripts('audio/index.js', 'sw-cache.js'); // AUDIO, và các hàm lưu fil
 
 const CORE = [
   './', 'style.css', 'i18n.js', 'theme.js', 'en/ui.js', 'en/words.js', 'en/chars.js', 'en/grammar.js', 'en/stories.js', 'en/exams.js', 'words.js', 'words2.js', 'words3.js', 'audio/index.js', 'lang.js', 'games.js', 'account.js', 'community.js', 'pwa.js', 'push.js', 'radicals.js', 'chars.js', 'grammar.js', 'detail.js', 'setup.js', 'effects.js', 'milestone.js', 'dashboard.js', 'goal.js', 'stories.js', 'read.js', 'hard.js', 'exams.js', 'exam.js', 'frames.js', 'compose.js', 'talk.js', 'rescue.js', 'mine.js', 'scenes.js', 'scene.js', 'quick.js', 'lesson.js', 'practice.js', 'app.js',
-  'vendor/hanzi-writer.min.js', 'vendor/strokes.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'
+  'vendor/hanzi-writer.min.js', 'vendor/strokes.js', 'vendor/stroke-names.js', 'steps.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'
 ];
 
 self.addEventListener('install', e => {

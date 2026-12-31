@@ -395,15 +395,20 @@
   </div>
 </dialog>
 <dialog id="strokes" aria-labelledby="strokesTitle">
-  <p id="strokesTitle"></p>
-  <div class="chars zh" lang="zh-CN" id="strokesChars"></div>
-  <div class="pad" id="strokesPad"></div>
-  <p class="muted" id="strokesMsg" role="status"></p>
-  <div class="tools trio">
-    <button class="btn" id="strokesPlay"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Xem nét</button>
-    <button class="btn" id="strokesTry"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>Tập viết</button>
-    <button class="btn" id="strokesClose"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Đóng</button>
+  <div class="strokes-top">
+    <h2 id="strokesTitle" tabindex="-1" autofocus></h2>
+    <button class="icon" id="strokesClose" aria-label="Đóng"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
+  <div class="strokes-draw">
+    <div class="chars zh" lang="zh-CN" id="strokesChars"></div>
+    <div class="pad" id="strokesPad"></div>
+    <div class="stroke-now" id="strokesMsg" role="status"></div>
+    <div class="tools">
+      <button class="btn" id="strokesPlay"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Xem nét</button>
+      <button class="btn" id="strokesTry"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>Tập viết</button>
+    </div>
+  </div>
+  <ol id="strokesSteps" hidden></ol>
 </dialog>
 <dialog id="account" class="sheet" aria-labelledby="accTitle">
   <form id="accForm">
@@ -527,6 +532,7 @@
 <script src="quick.js"></script>
 <script src="lesson.js"></script>
 <script src="practice.js"></script>
+<script src="steps.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

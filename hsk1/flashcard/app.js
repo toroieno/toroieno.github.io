@@ -58,21 +58,26 @@ const loadScript = src => new Promise((ok, fail) => {
 });
 let writerReady;
 function loadWriter() {
-  writerReady ??= Promise.all([loadScript('vendor/hanzi-writer.min.js'), loadScript('vendor/strokes.js')])
+  writerReady ??= Promise.all([loadScript('vendor/hanzi-writer.min.js'), loadScript('vendor/strokes.js'),
+    loadScript('vendor/stroke-names.js').catch(() => {})]) // thiếu tên nét thì vẫn xem được nét
     .catch(e => { writerReady = null; throw e; });
   return writerReady;
 }
 const color = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-function makeWriter(el, char, onError) {
+// Từ bạn tự thêm có thể chưa có trong strokes.js, khi đó tải từ mạng
+const strokeData = async c => {
+  if (STROKES[c]) return STROKES[c];
+  const r = await fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(c)}.json`);
+  if (!r.ok) throw new Error(r.status);
+  return STROKES[c] = await r.json();
+};
+function makeWriter(el, char, onError, size = 240) {
   el.innerHTML = '';
   return HanziWriter.create(el, char, {
-    width: 240, height: 240, padding: 12, showCharacter: false, showOutline: false,
+    width: size, height: size, padding: size / 20, showCharacter: false, showOutline: false,
     strokeColor: color('--ink'), outlineColor: color('--line'), drawingColor: color('--ink'),
     highlightColor: color('--grid'), drawingWidth: 14, strokeAnimationSpeed: 1.2, delayBetweenStrokes: 250,
-    // Từ bạn tự thêm có thể chưa có trong strokes.js, khi đó tải từ mạng
-    charDataLoader: (c, done, fail) => STROKES[c] ? done(STROKES[c])
-      : fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(c)}.json`)
-          .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(done, fail),
+    charDataLoader: (c, done, fail) => STROKES[c] ? done(STROKES[c]) : strokeData(c).then(done, fail),
     onLoadCharDataError: onError
   });
 }
@@ -86,32 +91,59 @@ async function openStrokes(hanzi, title) {
   $('strokesChars').hidden = [...hanzi].length < 2;
   $('strokesPad').innerHTML = '';
   $('strokesMsg').textContent = '';
+  $('strokesSteps').hidden = true;
   $('strokes').showModal();
   dlg = { chars: [...hanzi] };
   try { await loadWriter(); } catch { return $('strokesMsg').textContent = NO_STROKES; }
   if ($('strokes').open) pickChar(0);
 }
-function pickChar(i) {
+async function pickChar(i) {
+  stopSteps();
   dlg.writer?.cancelQuiz();
+  const mine = dlg, char = dlg.chars[i];
+  Object.assign(dlg, { at: i, writer: null, steps: null });
+  $('strokesSteps').hidden = true;
+  $('strokesPad').innerHTML = '';
+  $('strokesMsg').textContent = '';
   $('strokesChars').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-  dlg.writer = makeWriter($('strokesPad'), dlg.chars[i], () => $('strokesMsg').textContent = NO_STROKES);
-  playStrokes();
+  let data;
+  try { data = await strokeData(char); } catch {}
+  if (dlg !== mine || dlg.at !== i) return; // đã đóng hộp hoặc đổi chữ trong lúc tải
+  if (!data) return $('strokesMsg').textContent = NO_STROKES;
+  renderSteps(char, data);
+  runSteps();
 }
 function playStrokes() {
-  if (!dlg.writer) return;
-  dlg.writer.cancelQuiz();
-  dlg.writer.showOutline();
-  dlg.writer.animateCharacter();
-  $('strokesMsg').textContent = tr('Xem thứ tự nét');
+  if (!dlg.steps) return;
+  dlg.writer?.cancelQuiz();
+  dlg.writer = null;
+  runSteps();
 }
 function tryStrokes() {
-  if (!dlg.writer) return;
+  if (!dlg.steps) return;
+  stopSteps();
+  dlg.writer?.cancelQuiz();
+  dlg.writer = makeWriter($('strokesPad'), dlg.steps.char, () => $('strokesMsg').textContent = NO_STROKES, $('strokesPad').clientWidth);
   dlg.writer.showOutline();
-  $('strokesMsg').textContent = tr('Viết theo nét mờ');
+  const note = tr('Viết theo nét mờ');
+  markStep(0, note);
   dlg.writer.quiz({
     showHintAfterMisses: 2,
-    onComplete: r => $('strokesMsg').textContent = r.totalMistakes ? tr`Viết xong, sai ${r.totalMistakes} lần` : tr('Viết đúng hết!')
+    onCorrectStroke: r => { if (r.strokesRemaining) markStep(r.strokeNum + 1, note); },
+    onComplete: r => {
+      markStep(-1);
+      strokeTip(r.totalMistakes ? tr`Viết xong, sai ${r.totalMistakes} lần` : tr('Viết đúng hết!'), tr('Bấm vào một nét để xem tên'));
+    }
   });
+}
+// Chọn nét: bấm vào dòng trong bảng, hoặc bấm thẳng vào nét trong khung chữ
+function pickStep(e) {
+  const b = e.target.closest('button') || e.target.closest('[data-step]'); // hình nhỏ trong dòng cũng có data-step, nên ưu tiên cả dòng
+  if (!b || !dlg.steps) return;
+  stopSteps();
+  dlg.writer?.cancelQuiz();
+  dlg.writer = null;
+  drawStep(+b.dataset.step);
 }
 
 // ---------- Điều hướng ----------
@@ -716,11 +748,12 @@ $('study').onclick = e => {
 };
 $('controls').onsubmit = e => { e.preventDefault(); answerPinyin(); };
 
-$('strokesChars').onclick = e => { const b = e.target.closest('button'); if (b && dlg.writer) pickChar(+b.dataset.i); };
+$('strokesChars').onclick = e => { const b = e.target.closest('button'); if (b && dlg.chars && typeof STROKES !== 'undefined') pickChar(+b.dataset.i); };
 $('strokesPlay').onclick = playStrokes;
 $('strokesTry').onclick = tryStrokes;
+$('strokesSteps').onclick = $('strokesPad').onclick = pickStep;
 $('strokesClose').onclick = () => $('strokes').close();
-$('strokes').onclose = () => { dlg.writer?.cancelQuiz(); dlg = {}; };
+$('strokes').onclose = () => { stopSteps(); dlg.writer?.cancelQuiz(); dlg = {}; };
 
 $('export').onclick = exportData;
 $('import').onclick = () => $('file').click();

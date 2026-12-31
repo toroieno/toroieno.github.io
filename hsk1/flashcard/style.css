@@ -1109,3 +1109,54 @@ h1 { white-space: nowrap; }
   #home > #year:not([hidden]) ~ #goalHome:empty + .word-count { grid-row: 2 / 4; }
   #home > #year { grid-column: 1; }
 }
+
+/* Hộp Cách viết: khung chữ và tên nét đứng yên, bảng tên nét cuộn riêng bên dưới (màn rộng thì ở bên phải) */
+#strokes { width: min(400px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 14px 16px; overflow: hidden auto; }
+#strokes[open] { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.strokes-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+.strokes-top h2 { font-size: 1.05rem; line-height: 1.3; outline: none; }
+.strokes-top .icon { flex: none; }
+.strokes-draw { display: grid; justify-items: center; gap: 10px; }
+#strokes .chars button { width: 44px; height: 44px; font-size: 1.5rem; }
+#strokesPad { width: clamp(150px, 34dvh, 250px); aspect-ratio: 1; }
+#strokesPad svg, #strokesSteps svg { display: block; width: 100%; height: 100%; }
+#strokesPad path[data-step] { cursor: pointer; stroke: transparent; stroke-width: 50; }
+.stroke-now { min-height: 3.4rem; display: grid; align-content: center; line-height: 1.3; }
+.stroke-now b { font-size: 1.35rem; color: var(--red); }
+.stroke-now .zh { font-weight: 400; color: var(--ink); }
+.stroke-now small { font-size: .9375rem; color: var(--muted); }
+.strokes-draw .tools { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+.strokes-draw .btn { min-width: 0; padding-inline: 8px; }
+#strokesSteps { position: relative; flex: 1 1 auto; min-height: 118px; overflow-y: auto; overscroll-behavior: contain; list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; }
+#strokesSteps li + li { border-top: 1px solid var(--line); }
+#strokesSteps button { width: 100%; min-height: 58px; display: grid; grid-template-columns: 1.5rem 46px 1fr auto; align-items: center; gap: 12px; padding: 5px 14px 5px 10px; border: 0; border-left: 4px solid transparent; background: none; color: inherit; text-align: left; line-height: 1.3; }
+#strokesSteps button:focus-visible { outline-offset: -3px; }
+#strokesSteps button > b { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+#strokesSteps .zh { font-size: 1.15rem; color: var(--muted); }
+#strokesSteps [aria-current] { border-left-color: var(--red); background: var(--red-bg); font-weight: 700; }
+#strokesSteps [aria-current] :is(b, .zh) { color: var(--ink); }
+#strokes path.past { fill: var(--ink); }
+#strokes path.now { fill: var(--red); }
+#strokes path.next { fill: var(--line); }
+#strokesSteps path.past { fill: color-mix(in srgb, var(--ink) 45%, var(--card)); }
+#strokesSteps [aria-current] path.next { fill: color-mix(in srgb, var(--red) 25%, var(--red-bg)); }
+#strokes .drawing path.now { fill: var(--line); }
+.brush { pointer-events: none; fill: none; stroke: var(--red); stroke-width: 200; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; animation: brush .6s ease-in-out both; }
+@keyframes brush { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .brush { animation: none; } }
+@media (max-width: 719px) and (max-height: 640px) {
+  #strokes { padding: 8px 12px; }
+  #strokes[open], .strokes-draw { gap: 7px; }
+  #strokesPad { width: clamp(130px, 30dvh, 190px); }
+  #strokes .chars button { height: 40px; }
+  .stroke-now { min-height: 1.8rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 8px; }
+  .stroke-now b { font-size: 1.15rem; }
+  .strokes-draw .btn { min-height: 44px; font-size: .875rem; padding: 4px 6px; line-height: 1.2; }
+}
+@media (min-width: 720px) {
+  #strokes[open] { width: 680px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 14px 20px; padding: 20px; justify-items: stretch; }
+  .strokes-top { grid-column: 1 / -1; }
+  .strokes-draw { align-content: start; }
+  #strokesPad { width: clamp(120px, 100dvh - 290px, 270px); }
+  #strokesSteps { max-height: min(460px, 100dvh - 130px); align-self: start; }
+}

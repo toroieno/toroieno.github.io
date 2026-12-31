@@ -87,7 +87,7 @@ Khi token hết hạn, tạo token mới và thay secret trong Cloudflare. Worke
 ## Giấy phép dữ liệu
 
 - Giọng đọc: [Audio-CMN](https://github.com/hugolpz/audio-cmn), CC BY-SA 4.0. Chi tiết trong [LICENSE.txt](hsk1/flashcard/audio/LICENSE.txt).
-- Nét chữ: [Hanzi Writer](https://hanziwriter.org) (MIT) và Make Me a Hanzi ([Arphic Public License](hsk1/flashcard/vendor/strokes.LICENSE.txt)).
+- Nét chữ: [Hanzi Writer](https://hanziwriter.org) (MIT) và Make Me a Hanzi ([Arphic Public License](hsk1/flashcard/vendor/strokes.LICENSE.txt)). Tên nét: [cnchar-order](https://github.com/theajack/cnchar) ([MIT](hsk1/flashcard/vendor/cnchar.LICENSE.txt)), đã sửa đổi.
 - Cấu tạo chữ: tham khảo [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL 3.0), đã rút gọn và sửa đổi. Hán Việt: đối chiếu với [hanviet-pinyin-wordlist](https://github.com/ph0ngp/hanviet-pinyin-wordlist) (MIT).
 - Bài luyện HSK 1: nội dung, tranh và âm thanh gốc thuộc về Trung tâm Hán ngữ Nhật Anh.
 
