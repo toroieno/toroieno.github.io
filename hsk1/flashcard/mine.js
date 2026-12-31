@@ -132,7 +132,6 @@ function saveMine() {
   scrollTo(0, 0);
 }
 function initMine() {
-  $('openMine').onclick = () => { mineEdit = false; show('mine'); };
   $('mineBox').onsubmit = e => { e.preventDefault(); saveMine(); };
   $('mineBox').onclick = e => {
     const b = e.target.closest('button'), d = b?.dataset;

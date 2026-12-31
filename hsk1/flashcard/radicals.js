@@ -81,7 +81,7 @@ function openRadical(char) {
   $('radicalWords').scrollTop = 0;
 }
 function initRadicals() {
-  $('openRadicals').onclick = $('listRadicals').onclick = () => show('radicals');
+  $('listRadicals').onclick = () => show('radicals');
   $('radicalList').onclick = e => { const b = e.target.closest('[data-radical]'); if (b) openRadical(b.dataset.radical); };
   $('radicalWords').onclick = e => {
     const b = e.target.closest('button');

@@ -423,10 +423,6 @@ h1 { white-space: nowrap; }
 @media (max-width: 389px) { .head-tools { gap: 4px; } .head-tools #accTop:not(.in) { padding: 0 10px; font-size: .875rem; } header { gap: 6px; } h1 { font-size: 1rem; } }
 @media (max-width: 359px) { header { padding-inline: 12px; } h1 { font-size: .9rem; } }
 
-/* Dòng tóm tắt cài đặt trong khung xanh */
-.setup-line { display: flex; flex-wrap: wrap; min-height: 44px; align-items: center; margin: -8px 0; padding: 4px 0; border: 0; background: none; color: #fff; font-weight: 600; text-align: left; }
-.setup-line span:not(:last-child)::after { content: "·"; margin: 0 8px; color: var(--hero-soft); }
-
 /* Bảng cài đặt: trượt từ dưới lên trên điện thoại, hộp giữa màn hình trên máy tính */
 #setup { width: min(520px, 100vw); max-width: none; padding: 16px 16px 0; }
 #setup[open] { gap: 8px; }
@@ -457,7 +453,7 @@ h1 { white-space: nowrap; }
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #setup[open] { animation: none; } }
 
-/* Các cách học khác ở trang chính */
+/* Hàng có icon, tên và mô tả */
 .ways { list-style: none; padding: 0; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .ways li + li { border-top: 1px solid var(--line); }
 .ways button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; min-height: 72px; padding: 12px 16px 12px 12px; border: 0; background: none; text-align: left; }
@@ -769,12 +765,6 @@ h1 { white-space: nowrap; }
   .hero h2 { font-size: 1.9rem; }
   .hero .cells span { --s: 92px; }
   .hero .btn { justify-self: start; min-width: 280px; }
-  #home .ways-box .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; overflow: visible; border: 0; border-radius: 0; background: none; }
-  .ways-box .ways li { display: grid; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; box-shadow: var(--shadow); }
-  .ways-box .ways li + li { border-top: 1px solid var(--line); }
-  .ways-box .ways button { min-height: 92px; padding: 16px 20px 16px 16px; }
-  #home > p { max-width: 80ch; font-size: .9375rem; }
-  #home > p + p { margin-top: -12px; }
 
   /* Trò chơi */
   #games > label { display: block; max-width: 420px; }
@@ -829,7 +819,7 @@ h1 { white-space: nowrap; }
 }
 @media (min-width: 1000px) and (hover: hover) {
   .btn, .tile, .tile-stat, #gameList :is(button, a), .ways li, #rows li, .stories button, #radicalList button, .head-tools button { transition: border-color .15s, background-color .15s; }
-  :is(#gameList, .stories, #radicalList) :is(button, a):hover, .ways-box .ways li:hover, #rows li:hover, .tile-stat:hover, .btn:not(.primary, .again, :disabled):hover, .head-tools button:hover { border-color: var(--green); }
+  :is(#gameList, .stories, #radicalList) :is(button, a):hover, #rows li:hover, .tile-stat:hover, .btn:not(.primary, .again, :disabled):hover, .head-tools button:hover { border-color: var(--green); }
   .primary:not(:disabled):hover, .head-tools #accTop:hover { background: color-mix(in srgb, var(--green) 88%, #000); }
   .hero .btn:hover, .rating .btn:hover { background: var(--hero-soft); }
   nav button:hover { color: var(--ink); background: var(--bg); }
@@ -979,7 +969,6 @@ h1 { white-space: nowrap; }
 }
 
 /* ---------- Tình huống thật, Phản xạ 8 giây ---------- */
-.ways-box .ways + h3 { margin-top: 26px; }
 :is(#scenes, #quick) > * + * { margin-top: 12px; }
 #sceneList { margin-top: 18px; }
 #sceneList .emblem { grid-row: 1 / 4; }
@@ -1014,9 +1003,42 @@ h1 { white-space: nowrap; }
 #replyBox .phrases li { padding: 10px 0; }
 #replyBox .actions .btn, #sceneTurn .actions .btn { flex: 1 1 auto; }
 @media (min-width: 1000px) {
-  /* 5 mục: mục đầu rộng gấp đôi để lấp đủ hai hàng */
-  .ways-box .speak li:first-child { grid-column: span 2; }
   #scenes, #quick { max-width: 760px; margin: 0 auto; }
+}
+
+/* ---------- Bài hôm nay, tab Luyện tập ---------- */
+#steps { display: grid; gap: 6px; margin: 0 -8px; padding: 0; list-style: none; }
+#steps button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; min-height: 58px; padding: 8px; border: 0; border-radius: 12px; background: none; color: var(--on-hero); text-align: left; }
+#steps .now button { background: rgb(255 255 255 / .13); }
+#steps i { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--hero-line); border-radius: 50%; font-style: normal; font-weight: 700; }
+#steps .now i { border-color: #fff; }
+#steps .done i { background: #fff; border-color: #fff; color: #17513b; }
+#steps .done .ico { width: 20px; height: 20px; stroke-width: 3; }
+#steps b { display: block; line-height: 1.35; }
+#steps b + span { display: block; color: var(--hero-soft); font-size: .9375rem; line-height: 1.4; }
+#heroStreakBox { display: grid; gap: 14px; padding-top: 16px; border-top: 1px solid var(--hero-line); }
+#heroSub:empty { display: none; }
+/* Điện thoại: bỏ chữ minh họa để nút chính nằm trọn trong màn hình đầu */
+@media (max-width: 599px) { #home:not(.first) #heroWord { display: none; } }
+/* Người mới: chỉ một lời giới thiệu và một nút */
+.first .hero { padding-block: 28px; gap: 22px; }
+/* Đang làm bài hôm nay thì nút sang bước tiếp theo là nút chính, các nút khác lùi lại */
+:is(#composeBox, #sceneTurn, #replyBox, #storyDone):has([data-path]) .primary:not([data-path]), #donePath:not([hidden]) ~ .primary { background: var(--card); border-color: var(--line); color: var(--ink); }
+[data-path] { width: 100%; }
+#practiceTop { margin-top: 14px; }
+#practiceGroups > div { margin-top: 24px; }
+#rank > .go-back { justify-self: start; }
+#listRadicals { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; }
+#goalDash .ways + .ways { margin-top: 12px; }
+#setupBody .ways { margin-top: 20px; }
+@media (min-width: 1000px) {
+  #practice { max-width: 1000px; margin: 0 auto; }
+  #practiceGroups { columns: 2; column-gap: 24px; margin-top: 24px; }
+  #practiceGroups > div { margin: 0; padding-bottom: 24px; break-inside: avoid; }
+  #practice .ways, #homeCount { box-shadow: var(--shadow); }
+  #home.first { grid-template-columns: minmax(0, 640px); justify-content: center; }
+  #home.first > .hero { margin-top: 5vh; }
+  #listRadicals { margin-top: 12px; }
 }
 
 /* ---------- Giao diện năm Đinh Mùi 2027: đỏ son, vàng lửa ---------- */
@@ -1036,6 +1058,7 @@ h1 { white-space: nowrap; }
 }
 /* Viền vàng nằm trong khung đỏ như bao lì xì */
 [data-theme=goat] :is(.hero, .rating) { outline: 1px solid var(--gold); outline-offset: -7px; }
+[data-theme=goat] #steps .done i { color: #a32a1e; }
 [data-theme=goat] .week .on i { background: #fff3d6; border-color: var(--gold); }
 [data-theme=goat] .way-ico { background: var(--hero); color: var(--gold); }
 [data-theme=goat] .hero .btn:hover, [data-theme=goat] .rating .btn:hover { background: #ffd978; }

@@ -263,10 +263,12 @@ function acceptMine() {
 function nextAsk() {
   if (++work.i < work.items.length) return renderAsk();
   stopSound();
+  pathDone(work.frame ? { kind: 'frame', id: work.frame.id } : { kind: 'says' });
   syncIfNeeded();
   const { frame, right, total, fresh, wrong } = work, missed = [...new Set(wrong)], next = nextFrame(), due = saysDue().length;
   composeTop(`${total}/${total}`, 1);
   $('composeBox').innerHTML = `<div class="exam-score"><p class="muted">${frame ? local(frame.name) : tr('Ôn câu')}</p><h2 tabindex="-1" id="composeTitle">${right}<small>/${total}</small></h2><p>${tr('câu đúng ngay lần đầu')}</p></div>
+    ${pathButton()}
     ${fresh.length ? `<div class="tip"><p><b>${tr`${fresh.length} từ mới dùng được:`}</b></p><div class="chips">${fresh.map(w => `<button data-detail="${w.hanzi}"><span class="zh" lang="zh-CN">${w.hanzi}</span> ${w.pinyin}</button>`).join('')}</div></div>` : ''}
     ${missed.length ? `<h3>${tr('Câu cần xem lại')}</h3><ul class="missed">${missed.map(x => `<li>${zhLine(x.answers[0])}<p class="muted">${x.meaning}</p></li>`).join('')}</ul>` : ''}
     <div class="actions">${due && !frame ? `<button class="btn primary" data-review>${tr`Ôn ${Math.min(due, SAY_MAX)} câu`}</button>` : next ? `<button class="btn primary" data-frame="${next.id}">${tr`Khung tiếp theo: ${local(next.name)}`}</button>` : ''}
@@ -313,10 +315,9 @@ function mergeCompose(data) {
     store.used[h] = { n: Math.max(r.n, store.used[h]?.n || 0), t: Math.max(time(r), store.used[h]?.t || 0) };
 }
 function initCompose() {
-  $('openFrames').onclick = () => show('frames');
   $('framesReview').onclick = reviewSays;
   $('frameList').onclick = e => { const id = e.target.closest('[data-frame]')?.dataset.frame; if (id) openFrame(id); };
-  $('composeQuit').onclick = () => show('frames');
+  $('composeQuit').onclick = () => leaveTo('frames');
   $('composeBox').onsubmit = e => { e.preventDefault(); checkSentence($('composeInput').value); };
   $('composeBox').onclick = e => {
     const b = e.target.closest('button'), d = b?.dataset, a = work?.ask;

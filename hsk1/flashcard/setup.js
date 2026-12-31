@@ -20,10 +20,6 @@ const SCOPES = { '*1': 'HSK 1', '*2': 'HSK 2', '*3': 'HSK 3', '*all': tr('Tất 
 const scopeName = s => s === '*goal' ? tr`Mục tiêu HSK ${goal()?.level || 1}` : SCOPES[s] || (s.startsWith('r:') ? tr`Bộ ${s.slice(2)} ${radicalOf(s.slice(2)).name}` : `HSK ${s[0]}: ${tr(s.slice(2))}`);
 const modeOf = () => MODES[store.mode] ? store.mode : 'zh';
 
-// Dòng tóm tắt trong khung xanh
-function renderSummary() {
-  $('setupLine').innerHTML = [scopeName(store.topic).replace('&', '&amp;'), MODES[modeOf()].name, store.topic === '*goal' ? tr`${freshWords([]).length} từ mới` : tr`${store.limit} từ mới`].map(t => `<span>${t}</span>`).join('');
-}
 function renderSetup() {
   $('topic').innerHTML = topicOptions(true);
   $('topic').value = store.topic;
@@ -37,18 +33,18 @@ function markSetup() {
   $('setup').querySelectorAll('[data-key]').forEach(b => b.setAttribute('aria-pressed', String(store[b.dataset.key]) === b.dataset.value));
   $('limitSet').hidden = store.topic === '*goal'; // mục tiêu tự chia số từ mới
   $('modeNote').textContent = MODES[modeOf()].note;
-  $('setupResult').textContent = $('headline').textContent;
+  $('setupResult').textContent = `${tr('Hôm nay:')} ${learnText()}`;
 }
 function setOption(key, value) {
   store[key] = value;
   save(false);
   renderHome();
   if (view === 'games') renderGames();
+  if (view === 'practice') renderPractice();
   markSetup();
 }
 function initSetup() {
-  $('openSetup').onclick = $('setupLine').onclick = () => {
-    renderHome(); // để dòng kết quả đúng cả khi mở từ tab khác
+  $('openSetup').onclick = () => {
     renderSetup();
     $('setup').showModal();
     $('setupBody').scrollTop = 0;

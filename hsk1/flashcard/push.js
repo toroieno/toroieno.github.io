@@ -115,7 +115,7 @@ function openPush() {
   $('push').showModal();
 }
 
-// Trạng thái hiện ngay trên trang chính
+// Trạng thái hiện trong bảng Cài đặt
 function renderPushNote() {
   $('pushNote').textContent = push.on ? tr`Đang bật, mỗi ${push.gap < 60 ? tr`${push.gap} phút` : tr`${push.gap / 60} giờ`}` : tr('Xem từ mà không cần mở app');
   $('pushNote').classList.toggle('on', !!push.on);
@@ -124,7 +124,8 @@ function initPush() {
   const hours = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => `<option value="${a + i}">${a + i}:00</option>`).join('');
   $('pushFrom').innerHTML = hours(0, 23);
   $('pushTo').innerHTML = hours(1, 24);
-  $('openPush').onclick = openPush;
+  $('openPush').onclick = () => { $('setup').close(); openPush(); };
+  renderPushNote();
   $('pushClose').onclick = () => $('push').close();
   $('push').addEventListener('close', renderPushNote);
   $('pushOn').onclick = turnOn;

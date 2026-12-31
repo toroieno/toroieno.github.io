@@ -301,7 +301,6 @@ function renderReview(which) {
 }
 
 function initExam() {
-  $('openExams').onclick = () => show('exams');
   $('examList').onclick = e => { const b = e.target.closest('[data-exam]'); if (b) openExam(b.dataset.exam); };
   $('examQuit').onclick = () => show('exams');
   $('exam').addEventListener('click', async e => {

@@ -18,9 +18,8 @@
   <h1>Flashcard HSK</h1>
   <nav aria-label="Menu chính">
     <button data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v14H4zM8 6V3h12v14h-5"/></svg><span>Học</span></button>
-    <button data-view="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.8 6.4l-.6 2a2.6 2.6 0 0 1-4.4.9L15 15H9l-1.8 2.300a2.600 2.600 0 0 1-4.400-.9l-.6-2A5 5 0 0 1 7 8zM8 10.500v3M6.500 12h3M16 12h.01"/></svg><span>Trò chơi</span></button>
+    <button data-view="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg><span>Luyện tập</span></button>
     <button data-view="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></svg><span>Từ vựng</span></button>
-    <button data-view="rank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h5v7M9 20V6h6v14M15 20v-10h5v10M3 20h18"/></svg><span>Xếp hạng</span></button>
     <button data-view="stats-view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9M15 7h5v5"/></svg><span>Tiến độ</span></button>
   </nav>
   <div class="head-tools">
@@ -41,51 +40,25 @@
         </div>
         <div id="heroWord" class="zh" lang="zh-CN" aria-hidden="true"></div>
       </div>
-      <button class="setup-line" id="setupLine" aria-haspopup="dialog" title="Đổi cài đặt"></button>
+      <ol id="steps"></ol>
       <button class="btn" id="start"></button>
-      <button class="btn" id="heroNext" hidden>Bắt đầu HSK 2</button>
-      <button class="btn" id="heroPlay" hidden>Chơi một ván</button>
-      <div class="week" id="week" role="img"></div>
-      <div class="streak-row"><span id="heroFire"></span><p><b id="heroDays"></b><span id="heroStreak"></span></p></div>
+      <div id="heroStreakBox">
+        <div class="week" id="week" role="img"></div>
+        <div class="streak-row"><span id="heroFire"></span><p><b id="heroDays"></b><span id="heroStreak"></span></p></div>
+      </div>
     </div>
     <div id="goalHome"></div>
-    <div class="word-count">
+    <div class="word-count" id="homeCount">
       <h3 class="wide-only">Tiến độ</h3>
       <div class="bar" aria-hidden="true"><i id="barKnown"></i><i id="barLearning"></i></div>
       <p class="stats muted" id="stats"></p>
     </div>
-    <div class="ways-box">
-      <h3>Tập nói</h3>
-      <ul class="ways speak">
-        <li><button id="openScenes"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v8H8l-3 3v-3H3zM18 9h3v8h-2v3l-3-3h-5"/></svg></span>
-          <span class="way-text"><b>Tình huống thật</b><span class="muted" id="sceneNote"></span></span></button></li>
-        <li><button id="openFrames"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></svg></span>
-          <span class="way-text"><b>Tập đặt câu</b><span class="muted" id="composeNote"></span></span></button></li>
-        <li><button id="openQuick"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a7 7 0 1 0 0 14a7 7 0 1 0 0-14M12 10v4l2.500 1.500M9 3h6"/></svg></span>
-          <span class="way-text"><b>Phản xạ 8 giây</b><span class="muted" id="quickNote"></span></span></button></li>
-        <li><button id="openMine"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-          <span class="way-text"><b>Câu của tôi</b><span class="muted" id="mineNote"></span></span></button></li>
-        <li><button id="openRescue"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 17v.01"/></svg></span>
-          <span class="way-text"><b>Câu cứu nguy</b><span class="muted">Khi không hiểu hoặc cần giúp gấp</span></span></button></li>
-      </ul>
-      <h3>Cách học khác</h3>
-      <ul class="ways">
-        <li><button id="free"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12a4 4 0 0 1 4 4M13 5l3 3-3 3M20 16H8a4 4 0 0 1-4-4M11 19l-3-3 3-3"/></svg></span>
-          <span class="way-text"><b>Ôn tự do</b><span class="muted" id="freeNote"></span></span></button></li>
-        <li><button id="openHard"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></svg></span>
-          <span class="way-text"><b>Ôn từ hay sai</b><span class="muted" id="hardHome"></span></span></button></li>
-        <li><button id="openStories"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg></span>
-          <span class="way-text"><b>Đọc đoạn ngắn</b><span class="muted" id="storyNote"></span></span></button></li>
-        <li><button id="openExams"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12l2 2 4-4M9 18h6"/></svg></span>
-          <span class="way-text"><b>Thi thử HSK 1</b><span class="muted" id="examNote"></span></span></button></li>
-        <li><button id="openRadicals"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span>
-          <span class="way-text"><b>Học theo bộ thủ</b><span class="muted" id="radicalNote"></span></span></button></li>
-        <li><button id="openPush"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg></span>
-          <span class="way-text"><b>Từ mới trên màn hình khóa</b><span class="muted" id="pushNote"></span></span></button></li>
-      </ul>
-    </div>
-    <p class="muted">Từ đã nhớ sẽ quay lại sau 1, 2, 4, 7 rồi 15 ngày. Ôn tự do không làm thay đổi lịch này.</p>
-    <p class="muted">Bộ từ theo đề cương HSK 3.0 (2025): HSK 1 có 300 từ, học thêm HSK 2 là khoảng 500 từ, thêm HSK 3 là khoảng 1000 từ. Từ bạn đã học vẫn được giữ tiến độ.</p>
+  </section>
+
+  <section id="practice" hidden>
+    <h2>Luyện tập</h2>
+    <ul class="ways" id="practiceTop"></ul>
+    <div id="practiceGroups"></div>
   </section>
 
   <section id="study" hidden>
@@ -106,6 +79,7 @@
     <div class="streak-row" id="doneStreak"></div>
     <p id="result" class="muted"></p>
     <div class="actions">
+      <button class="btn primary" id="donePath" data-path></button>
       <button class="btn primary" id="doneMissed"></button>
       <button class="btn primary" id="doneMore"></button>
       <button class="btn" id="donePlay">Chơi trò chơi</button>
@@ -119,6 +93,8 @@
   </section>
 
   <section id="games" hidden>
+    <button class="go-back" data-back><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Quay lại</button>
+    <h2>Trò chơi</h2>
     <label>Từ dùng để chơi <select id="gameTopic"></select></label>
     <p class="muted" id="gameNote"></p>
     <ul id="gameList"></ul>
@@ -149,7 +125,7 @@
         </select>
       </label>
     </div>
-    <button class="link" id="listRadicals">Xem từ theo bộ thủ</button>
+    <button class="btn" id="listRadicals"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Học theo bộ thủ</button>
     <p class="muted" id="found" style="margin-top:12px" role="status"></p>
     <ul id="rows"></ul>
   </section>
@@ -284,6 +260,7 @@
   </section>
 
   <section id="rank" hidden>
+    <button class="go-back" data-back><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Quay lại</button>
     <h2>Bảng xếp hạng</h2>
     <label>Xếp theo <select id="rankBoard"></select></label>
     <ol id="rankRows"></ol>
@@ -361,6 +338,10 @@
     </div>
     </div>
     <button class="link" id="reset">Xóa toàn bộ tiến độ học</button>
+    <details><summary>Lịch ôn và bộ từ</summary>
+      <p class="muted">Từ đã nhớ sẽ quay lại sau 1, 2, 4, 7 rồi 15 ngày. Ôn tự do không làm thay đổi lịch này.</p>
+      <p class="muted">Bộ từ theo đề cương HSK 3.0 (2025): HSK 1 có 300 từ, học thêm HSK 2 là khoảng 500 từ, thêm HSK 3 là khoảng 1000 từ. Từ bạn đã học vẫn được giữ tiến độ.</p>
+    </details>
     <details><summary>Nguồn dữ liệu và giấy phép</summary>
       <p class="muted">Giọng đọc từ: <a href="https://github.com/hugolpz/audio-cmn">Audio-CMN</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. Đã chọn một phần và đổi tên file.</p>
       <p class="muted">Nét chữ: <a href="https://hanziwriter.org">Hanzi Writer</a> (MIT) và Make Me a Hanzi (<a href="vendor/strokes.LICENSE.txt">Arphic Public License</a>).</p>
@@ -374,7 +355,9 @@
   <div id="setupBody">
     <label>Từ cần học <select id="topic"></select></label>
     <div role="group" aria-labelledby="modeLabel"><h3 id="modeLabel">Cách học</h3><div id="modes"></div><p class="muted" id="modeNote" role="status"></p></div>
-    <div role="group" aria-labelledby="limitLabel" id="limitSet"><h3 id="limitLabel">Số từ mới mỗi lượt</h3><div class="segments" id="limits"></div><p class="muted">Từ đến ngày ôn được cộng thêm vào.</p></div>
+    <div role="group" aria-labelledby="limitLabel" id="limitSet"><h3 id="limitLabel">Số từ mới mỗi ngày</h3><div class="segments" id="limits"></div><p class="muted">Từ đến ngày ôn được cộng thêm vào.</p></div>
+    <div class="ways"><button id="openPush"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg></span>
+          <span class="way-text"><b>Từ mới trên màn hình khóa</b><span class="muted" id="pushNote"></span></span></button></div>
     <div role="group" aria-labelledby="themeLabel"><h3 id="themeLabel">Màu giao diện</h3><div class="segments two-up" id="themes"></div></div>
     <div role="group" aria-labelledby="effectLabel"><h3 id="effectLabel">Hiệu ứng nền</h3><div class="mode-grid three-up" id="effects"></div><p class="muted" id="effectNote"></p></div>
     <div role="group" aria-labelledby="langLabel"><h3 id="langLabel">Ngôn ngữ (Language)</h3><div class="segments lang-pick"></div><p class="muted">Đổi chữ trong app, nghĩa của từ và bản dịch câu. Tiến độ học không thay đổi.</p></div>
@@ -528,6 +511,8 @@
 <script src="scenes.js"></script>
 <script src="scene.js"></script>
 <script src="quick.js"></script>
+<script src="lesson.js"></script>
+<script src="practice.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

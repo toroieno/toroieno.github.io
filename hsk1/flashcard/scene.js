@@ -119,8 +119,10 @@ function endScene() {
   play.over = true;
   store.scenes[s.id] = { n: (store.scenes[s.id]?.n || 0) + 1, t: Date.now() };
   save();
+  pathDone({ kind: 'scene', id: s.id });
   syncIfNeeded();
   $('sceneTurn').innerHTML = `<div class="tip"><h3 tabindex="-1" id="sceneEnd">${tr('Bạn đã xong hội thoại này')}</h3><p>${tr`Chọn hợp ngay lần đầu ${right}/${total} lượt.`} ${tr('Làm lại và chọn câu khác, người đối diện sẽ đáp khác.')}</p></div>
+    ${pathButton()}
     <button class="btn primary" data-talk>${MIC}${tr('Nói theo các câu của bạn')}</button>
     <div class="actions"><button class="btn" data-again>${tr('Thử cách khác')}</button>${next ? `<button class="btn" data-next="${next.id}">${tr`Tiếp: ${local(next.name)}`}</button>` : ''}</div>`;
   $('sceneTurn').scrollIntoView({ block: 'end' });
@@ -133,7 +135,6 @@ function mergeScenes(data) {
     store.scenes[id] = { n: Math.max(r.n, store.scenes[id]?.n || 0), t: Math.max(Number(r.t) || 0, store.scenes[id]?.t || 0) };
 }
 function initScenes() {
-  $('openScenes').onclick = () => show('scenes');
   $('sceneMode').onclick = e => {
     const v = e.target.closest('button')?.dataset.think;
     if (!v) return;
@@ -141,7 +142,7 @@ function initScenes() {
     renderScenes();
   };
   $('sceneList').onclick = e => { const id = e.target.closest('button')?.dataset.scene; if (id) openScene(id); };
-  $('sceneQuit').onclick = () => show('scenes');
+  $('sceneQuit').onclick = () => leaveTo('scenes');
   $('sceneBox').onclick = e => {
     const b = e.target.closest('button'), d = b?.dataset;
     if (!d || !play) return;
@@ -151,6 +152,6 @@ function initScenes() {
     else if (d.reply) reply(+d.reply);
     else if ('again' in d) openScene(play.s.id);
     else if (d.next) openScene(d.next);
-    else if ('talk' in d) startTalk(play.log.filter(x => x.mine).map(x => x.item), 'scenes', local(play.s.name));
+    else if ('talk' in d) startTalk(play.log.filter(x => x.mine).map(x => x.item), onPath ? 'home' : 'scenes', local(play.s.name));
   };
 }

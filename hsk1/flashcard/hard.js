@@ -68,7 +68,6 @@ function mixUpRows(w) {
   return near.length ? `<div class="mix"><p class="muted">${tr('Dễ nhầm với')}</p>${near.map(x => `<p>${zhSpan(x.hanzi)}<span>${x.pinyin}<span class="muted">${x.meaning}</span></span></p>`).join('')}</div>` : '';
 }
 function initHard() {
-  $('openHard').onclick = () => show('hard');
   $('hardStart').onclick = () => startHard();
   $('hardRows').onclick = e => {
     const d = e.target.closest('button')?.dataset;

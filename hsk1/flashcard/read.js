@@ -172,16 +172,16 @@ function finishStory() {
   store.read[s.id] = { n: Math.max(right, store.read[s.id]?.n || 0), t: Date.now() };
   store.log[today()] = (store.log[today()] || 0) + 1; // tính vào chuỗi ngày học như một ván chơi
   save();
+  pathDone({ kind: 'story', id: s.id });
   const next = STORIES[STORIES.indexOf(s) + 1];
   $('storyDone').innerHTML = `<h2>${tr('Đọc xong!')}</h2><p>${tr`Bạn trả lời đúng ${right}/${p.asks.length} câu.`}</p>
-    <div class="actions">${fresh.length ? `<button class="btn primary" data-learn>${tr`Học ${fresh.length} từ mới của bài`}</button>` : ''}
+    <div class="actions">${pathButton()}${fresh.length ? `<button class="btn primary" data-learn>${tr`Học ${fresh.length} từ mới của bài`}</button>` : ''}
     ${next ? `<button class="btn${fresh.length ? '' : ' primary'}" data-story="${next.id}">${tr`Bài tiếp: ${titleOf(next)}`}</button>` : ''}
     <button class="btn" data-list>${tr('Danh sách bài')}</button></div>`;
   $('storyDone').hidden = false;
 }
 
 function initRead() {
-  $('openStories').onclick = () => show('stories');
   $('storyList').onclick = e => { const b = e.target.closest('[data-story]'); if (b) openStory(b.dataset.story); };
   $('storyBack').onclick = () => show('stories');
   $('story').addEventListener('click', e => {

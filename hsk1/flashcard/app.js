@@ -9,7 +9,7 @@ const WEEKS = 18;                 // số tuần trên lịch nhiệt
 // cards: {từ: {level, due, t, s}} (s: ngày học lần đầu, từ cũ có thể không có), stars: {từ: lúc đánh dấu, số âm là lúc bỏ dấu}, miss: {từ: {n: số lượt sai, t}}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
 // test: kết quả kiểm tra trình độ gần nhất {day, share: {cấp: tỉ lệ biết}}, chỉ lưu trên máy
 // hist: {ngày: số từ đã thuộc cuối ngày đó}, ngày không học thì không ghi vì số từ không đổi
-const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, hist: {}, read: {}, exams: {}, says: {}, used: {}, scenes: {}, quick: {}, test: null, goal: null }); // says, used: xem compose.js, scenes: xem scene.js, quick: xem quick.js, goal: xem goal.js, read: xem read.js, exams: xem exam.js
+const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, hist: {}, read: {}, exams: {}, says: {}, used: {}, scenes: {}, quick: {}, test: null, goal: null, path: null }); // path: xem lesson.js, says, used: xem compose.js, scenes: xem scene.js, quick: xem quick.js, goal: xem goal.js, read: xem read.js, exams: xem exam.js
 const missOf = v => typeof v === 'number' ? { n: v, t: 0 } : v; // bản cũ chỉ lưu con số
 let store = { ...EMPTY(), topic: '*1', mode: 'zh', limit: '10' };
 try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
@@ -116,7 +116,12 @@ function tryStrokes() {
 
 // ---------- Điều hướng ----------
 let view;
-const TABS = ['home', 'games', 'list', 'radicals', 'stories', 'hard', 'exams', 'frames', 'mine', 'rescue', 'scenes', 'quick', 'rank', 'stats-view'];
+const TABS = ['home', 'practice', 'games', 'list', 'radicals', 'stories', 'hard', 'exams', 'frames', 'mine', 'rescue', 'scenes', 'quick', 'rank', 'stats-view'];
+// Màn con thuộc tab nào, cũng là nơi nút Quay lại về khi không biết màn trước
+const TAB_OF = {
+  study: 'home', done: 'home', radicals: 'list', rank: 'stats-view',
+  ...Object.fromEntries(['games', 'game', 'stories', 'story', 'hard', 'exams', 'exam', 'frames', 'compose', 'mine', 'rescue', 'talk', 'scenes', 'scene', 'quick', 'reply'].map(id => [id, 'practice']))
+};
 // Mỗi màn hình là một mục trong lịch sử, để nút Back của điện thoại quay về màn trước thay vì thoát app.
 // Lượt học và ván chơi không giữ lại khi rời đi: màn kế tiếp thay thế chúng trong lịch sử.
 function remember(name) {
@@ -130,13 +135,13 @@ function remember(name) {
 function goBack() {
   const from = history.state?.from;
   if (TABS.includes(from) && from !== view) history.back();
-  else show(view === 'radicals' ? 'list' : 'home');
+  else show(TAB_OF[view] || 'home');
 }
 function show(name, fromBack) {
   if (!fromBack) remember(name);
   view = name;
-  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'radicals', 'stories', 'story', 'hard', 'exams', 'exam', 'frames', 'compose', 'mine', 'rescue', 'talk', 'scenes', 'scene', 'quick', 'reply', 'rank', 'stats-view']) $(id).hidden = id !== name;
-  const tab = { study: 'home', done: 'home', game: 'games', radicals: 'list', stories: 'home', story: 'home', hard: 'home', exams: 'home', exam: 'home', frames: 'home', compose: 'home', mine: 'home', rescue: 'home', talk: 'home', scenes: 'home', scene: 'home', quick: 'home', reply: 'home' }[name] || name;
+  for (const id of ['home', 'practice', 'study', 'done', 'games', 'game', 'list', 'radicals', 'stories', 'story', 'hard', 'exams', 'exam', 'frames', 'compose', 'mine', 'rescue', 'talk', 'scenes', 'scene', 'quick', 'reply', 'rank', 'stats-view']) $(id).hidden = id !== name;
+  const tab = onPath && !TABS.includes(name) ? 'home' : TAB_OF[name] || name;
   document.body.classList.toggle('playing', ['game', 'study', 'story', 'exam', 'compose', 'talk', 'scene', 'reply'].includes(name));
   document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
   if (name !== 'study') { stopSound(); session?.writer?.cancelQuiz(); session = null; }
@@ -147,7 +152,9 @@ function show(name, fromBack) {
   if (name !== 'talk') leaveTalk();
   if (name !== 'scene') leaveScene();
   if (name !== 'reply') leaveQuick();
+  if (TABS.includes(name)) onPath = false;
   if (name === 'home') renderHome();
+  if (name === 'practice') renderPractice();
   if (name === 'games') renderGames();
   if (name === 'list') renderList();
   if (name === 'radicals') renderRadicals();
@@ -190,46 +197,15 @@ function renderTopics() {
 // Cấp tiếp theo khi đang chọn cả một cấp HSK, hết cấp thì trả về 0
 const nextLevel = () => { const n = /^\*[1-8]$/.test(store.topic) ? +store.topic[1] + 1 : 0; return LEVELS[n] && n < 9 ? n : 0; };
 function renderHome() {
-  renderSummary();
   const words = inTopic();
   const seen = words.filter(card);
   const known = seen.filter(w => card(w).level >= KNOWN).length;
-  const due = words.filter(isDue).length;
-  const fresh = freshWords(words).length, byGoal = store.topic === '*goal';
   const pct = n => (words.length ? n / words.length * 100 : 0) + '%';
   $('barKnown').style.width = pct(known);
   $('barLearning').style.width = pct(seen.length - known);
   $('stats').innerHTML = `<span>${tr`${known} đã thuộc`}</span><span>${tr`${seen.length - known} đang học`}</span><span>${tr`${words.length - seen.length} chưa học`}</span>`;
-  $('headline').textContent = !words.length
-    ? (store.topic === '*star' ? tr('Chưa có từ nào được đánh dấu sao') : tr`Chưa có từ nào sai từ ${HARD} lượt trở lên`)
-    : due + fresh
-      ? `${tr('Hôm nay:')} ` + [due && tr`${due} từ cần ôn`, fresh && tr`${fresh} từ mới`].filter(Boolean).join(', ')
-      : byGoal ? tr('Bạn đã xong phần hôm nay của mục tiêu') : tr('Hôm nay không còn từ nào cần ôn');
-  $('start').textContent = tr`Học ${due + fresh} từ`;
-  $('start').hidden = !(due + fresh);
-  // Mô tả của các cách học khác
-  $('freeNote').textContent = tr`${scopeName(store.topic)}, ${words.length} từ`;
-  const hard = WORDS.filter(isHard).length;
-  $('hardHome').textContent = hard ? tr`${hard} từ, tập phân biệt với các từ dễ nhầm` : tr('Chưa có từ nào');
-  $('storyNote').textContent = readNote();
-  $('examNote').textContent = examNote();
-  $('composeNote').textContent = composeNote();
-  $('mineNote').textContent = mineNote();
-  $('sceneNote').textContent = sceneNote();
-  $('quickNote').textContent = quickNote();
-  $('radicalNote').textContent = tr`${RADICALS.length} bộ, nhớ mặt chữ theo nhóm`;
-  renderPushNote();
-  $('goalHome').innerHTML = goalRow();
-  $('free').parentElement.hidden = !words.length;
-  $('heroPlay').hidden = due + fresh > 0;
-  $('heroSub').textContent = Object.keys(store.cards).length ? '' : tr('Lật thẻ rồi tự chấm đã nhớ hay chưa. App sẽ nhắc bạn ôn đúng lúc.');
-  const higher = nextLevel(), passed = higher && seen.length === words.length && !due;
-  $('heroNext').hidden = !passed;
-  if (passed) $('heroPlay').hidden = true;
-  if (passed) $('heroNext').textContent = tr`Bắt đầu HSK ${higher}`;
-  if (passed) $('heroSub').textContent = tr`Bạn đã học qua hết từ HSK ${higher - 1}. Có thể bắt đầu HSK ${higher}.`;
-  const more = byGoal && !(due + fresh) ? goalMore().length : 0;
-  if (more) { $('heroNext').hidden = false; $('heroNext').textContent = tr`Học thêm ${more} từ mới`; }
+  renderLesson();
+  $('goalHome').innerHTML = isNew() ? '' : goalRow();
   // Chữ minh họa: từ sắp gặp trong lượt này
   const next = words.find(isDue) || words.find(w => !card(w)) || words[0] || WORDS[0];
   $('heroWord').innerHTML = cellsOf(next);
@@ -555,6 +531,7 @@ function grade(ok) {
     (missed.size ? ` ${tr`Các từ cần chú ý: ${[...missed].join('、')}.`}` : '') + (!drill && store.topic === '*goal' && !inTopic().some(isDue) && !freshWords(inTopic()).length ? ` ${tr('Bạn đã xong phần hôm nay của mục tiêu.')}` : '');
   const out = drill ? drill.filter(w => !isHard(w)).length : 0;
   if (out) $('result').textContent += ` ${tr`${out} từ không còn là từ hay sai.`}`;
+  if (drill) pathDone({ kind: 'hard' });
   lastMissed = [...missed].map(h => byHanzi.get(h));
   const good = !missed.size;
   $('doneWord').innerHTML = cellsOf({ hanzi: good ? '棒' : '好' });
@@ -566,6 +543,10 @@ function grade(ok) {
   $('doneMissed').textContent = tr`Ôn lại ${missed.size} từ sai`;
   $('doneMore').hidden = !good || !(drill ? stillHard : left);
   $('doneMore').textContent = drill ? tr`Xem ${stillHard} từ hay sai còn lại` : tr('Học tiếp');
+  $('donePath').hidden = !onPath;
+  $('donePath').textContent = onPath ? pathLabel() : '';
+  $('donePlay').hidden = $('toHome').hidden = onPath;
+  if (onPath) $('doneMore').hidden = true;
   $('doneGuest').hidden = !!store.uid;
   lastSession = session;
   show('done');
@@ -684,6 +665,7 @@ function mergeData(data) {
   mergeScenes(data);
   mergeQuick(data);
   mergeGoal(data.goal);
+  mergePath(data.path);
   return changed;
 }
 
@@ -706,16 +688,14 @@ $('listTopic').innerHTML = topicOptions(false);
 $('listTopic').onchange = $('listState').onchange = () => renderList();
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = goBack);
-$('start').onclick = () => start(false);
-$('free').onclick = () => start(true);
 $('undo').onclick = undo;
 $('doneUndo').onclick = undoLast;
-$('heroNext').onclick = () => { if (store.topic === '*goal') return start(false, null, goalMore()); store.topic = `*${nextLevel()}`; save(false); start(false); };
 $('doneMissed').onclick = () => lastSession?.drill ? startHard(lastMissed) : start(true, lastMissed);
 $('doneMore').onclick = () => lastSession?.drill ? show('hard') : start(false);
-$('donePlay').onclick = $('heroPlay').onclick = () => show('games');
+$('donePlay').onclick = () => show('games');
 $('doneSignup').onclick = () => openForm('signup');
-$('quit').onclick = $('toHome').onclick = () => show('home');
+$('quit').onclick = () => show(onPath || !session.free ? 'home' : session.drill ? 'hard' : 'practice');
+$('toHome').onclick = () => show('home');
 $('search').oninput = renderList;
 $('rows').onclick = e => {
   const b = e.target.closest('button, [data-detail]');
@@ -813,5 +793,7 @@ initMine();
 initRescue();
 initScenes();
 initQuick();
+initLesson();
+initPractice();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

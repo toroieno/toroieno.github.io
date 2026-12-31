@@ -48,7 +48,7 @@ const GOAT = `<svg class="goat" viewBox="0 0 132 112" aria-hidden="true">
 function renderYear() {
   const now = new Date().setHours(0, 0, 0, 0), left = Math.round((TET - now) / 864e5);
   const box = $('year');
-  box.hidden = theme !== 'goat' || now >= +NEXT_TET;
+  box.hidden = isNew() || theme !== 'goat' || now >= +NEXT_TET;
   if (box.hidden) return;
   const title = left > 0 ? tr`Còn ${left} ngày đến Tết Đinh Mùi` : left > -15 ? tr('Chúc mừng năm mới Đinh Mùi!') : tr('Năm Đinh Mùi, năm con Dê');
   box.innerHTML = `<div><b>${title}</b><button class="wish" data-wish><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6"/></svg><span><span class="zh" lang="zh-CN">${WISH.zh}</span> <span class="muted">${WISH.pinyin}</span><span class="sr">, ${tr('nghe câu chúc năm con Dê vui vẻ')}</span></span></button></div>${GOAT}`;

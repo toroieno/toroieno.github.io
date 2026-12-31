@@ -76,8 +76,10 @@ function markQuick(ok) {
   if (++fast.i < fast.items.length) return askQuick();
   const { items, ok: good, bad } = fast;
   fast.state = 'end';
+  pathDone({ kind: 'quick' });
   $('replyBar').value = items.length;
   $('replyBox').innerHTML = `<div class="exam-score"><h2 tabindex="-1" id="quickEnd">${good.length}<small>/${items.length}</small></h2><p>${tr('câu trả lời được')}</p></div>
+    ${pathButton()}
     ${bad.length ? `<h3>${tr('Câu cần tập thêm')}</h3><ul class="missed">${bad.map(x => `<li><p class="zh compose-zh" lang="zh-CN">${x.text}</p><p>${x.pinyin}</p><p class="muted">${x.meaning}</p></li>`).join('')}</ul><button class="btn primary" data-redo>${tr`Tập lại ${bad.length} câu này`}</button>` : ''}
     <div class="actions"><button class="btn ${bad.length ? '' : 'primary'}" data-more>${tr('Lượt mới')}</button><button class="btn" data-exit>${tr('Quay lại')}</button></div>`;
   syncIfNeeded();
@@ -90,7 +92,6 @@ function mergeQuick(data) {
     store.quick[id] = { ok: r.ok, t: Number(r.t) || 0 };
 }
 function initQuick() {
-  $('openQuick').onclick = () => show('quick');
   $('quickSecs').onclick = e => {
     const s = e.target.closest('button')?.dataset.secs;
     if (!s) return;
@@ -98,7 +99,7 @@ function initQuick() {
     renderQuick();
   };
   $('quickStart').onclick = () => startQuick(pickQuick());
-  $('replyQuit').onclick = () => show('quick');
+  $('replyQuit').onclick = () => leaveTo('quick');
   $('replyBox').onclick = e => {
     const b = e.target.closest('button'), d = b?.dataset;
     if (!d || !fast) return;
@@ -108,6 +109,6 @@ function initQuick() {
     else if (d.mark) markQuick(d.mark === '1');
     else if ('redo' in d) startQuick(fast.bad);
     else if ('more' in d) startQuick(pickQuick());
-    else if ('exit' in d) show('quick');
+    else if ('exit' in d) leaveTo('quick');
   };
 }

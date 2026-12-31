@@ -74,7 +74,7 @@ function renderDashboard() {
       ${testLine ? `<p class="small">${testLine}</p>` : ''}
     </div>
     <div class="tiles">${tile(all.known, tr('Đã thuộc'), 'known')}${tile(all.learning, tr('Đang học'), 'learning')}${tile(due, tr('Cần ôn hôm nay'), 'due')}${tile(hard, tr('Hay sai'), 'hard')}</div>
-    <div id="goalDash">${goalRow()}</div>
+    <div id="goalDash">${goalRow()}<div class="ways"><button data-rank><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h5v7M9 20V6h6v14M15 20v-10h5v10M3 20h18"/></svg></span><span class="way-text"><b>${tr('Bảng xếp hạng')}</b><span class="muted">${tr('So với người học khác trong tuần')}</span></span></button></div></div>
     <div class="panel"><h3>${tr('Lượng từ theo cấp')}</h3>
     <div class="by-level">${HSK.map(n => {
     const c = counts(ofLevel(n)), pct = x => `${x / c.total * 100}%`;
@@ -231,6 +231,7 @@ function initDashboard() {
     const d = b.dataset;
     if ('test' in d) startTest();
     else if ('dash' in d) show('stats-view');
+    else if ('rank' in d) show('rank');
     else if (d.span) { dashSpan = d.span === 'goal' ? 'goal' : +d.span; renderGrowth(); $('growth').querySelector(`[data-span="${d.span}"]`).focus(); }
     else if (d.level) renderDashTopics(dashLevel = +d.level);
     else if (d.topic) { store.topic = d.topic; save(false); show('home'); }

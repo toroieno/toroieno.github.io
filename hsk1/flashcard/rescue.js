@@ -66,7 +66,6 @@ function renderRescue() {
 function initRescue() {
   const at = key => { const [k, i] = key.split('-'); return rescueItems[k][i]; };
   let shown = null;
-  $('openRescue').onclick = () => show('rescue');
   $('rescueTalk').onclick = () => startTalk(rescueItems.flat(), 'rescue', tr('Câu cứu nguy'));
   $('rescueList').onclick = e => {
     const d = e.target.closest('button')?.dataset;
