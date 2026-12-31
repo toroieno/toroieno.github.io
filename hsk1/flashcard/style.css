@@ -344,6 +344,13 @@ img.emblem { border: 0; border-radius: 13px; background: none; } /* trò chơi �
 #rank > label { display: block; }
 #rankRows { list-style: none; padding: 0; }
 #rankRows li { display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 10px; align-items: center; min-height: 52px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+#rankRows .place { display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.cup { width: 34px; height: 34px; fill: var(--cup); stroke: var(--cup-line); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.cup .ears { fill: none; stroke-width: 2.4; }
+.cup text { fill: #2b1d08; stroke: none; font: 700 12px system-ui, sans-serif; }
+.cup-1 { --cup: #f8c53a; --cup-line: #b57a08; }
+.cup-2 { --cup: #d3dae0; --cup-line: #7f8b95; }
+.cup-3 { --cup: #dd9a63; --cup-line: #97572a; }
 #rankRows .who { overflow-wrap: anywhere; }
 #rankRows .score { font-variant-numeric: tabular-nums; font-weight: 600; }
 #rankRows .me { background: var(--card); border: 2px solid var(--green); border-radius: 10px; }

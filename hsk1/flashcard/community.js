@@ -77,6 +77,8 @@ function renderJoin() {
   $('rankOut').hidden = !user || joinedRank !== false;
   $('rankIn').hidden = !user || joinedRank !== true;
 }
+// Cúp vàng, bạc, đồng cho hạng 1, 2, 3, số hạng nằm trên thân cúp. Màu ở .cup-1 đến .cup-3 trong style.css
+const cup = place => `<svg class="cup cup-${place}" viewBox="0 0 32 32" aria-hidden="true"><path class="ears" d="M8 6H3.500c0 6 2 9 6 9.500M24 6h4.500c0 6-2 9-6 9.500"/><path d="M7.500 3h17v9c0 5-3.500 8.500-8.500 8.500S7.500 17 7.500 12zM14 20h4v4.500h-4zM9.500 24.500h13V29h-13z"/><text x="16" y="15.500" text-anchor="middle">${place}</text></svg><span class="sr">${place}</span>`;
 let rankCall = 0;
 async function renderRank() {
   const id = $('rankBoard').value, board = rankBoards[id], call = ++rankCall;
@@ -102,7 +104,7 @@ async function renderRank() {
       const li = document.createElement('li'), me = doc.id === user?.uid;
       li.innerHTML = '<b class="place"></b><span class="who"></span><span class="score"></span>';
       li.classList.toggle('me', me);
-      li.children[0].textContent = place;
+      li.children[0].innerHTML = place <= 3 ? cup(place) : place;
       li.children[1].textContent = d.name + (me ? ` ${tr('(bạn)')}` : '');
       li.children[2].textContent = board ? board.text(n) : scoreText(id, n);
       $('rankRows').append(li);
