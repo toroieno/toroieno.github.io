@@ -57,6 +57,8 @@
     <div class="ways-box">
       <h3>Cách học khác</h3>
       <ul class="ways">
+        <li><button id="openFrames"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></svg></span>
+          <span class="way-text"><b>Tập đặt câu</b><span class="muted" id="composeNote"></span></span></button></li>
         <li><button id="free"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12a4 4 0 0 1 4 4M13 5l3 3-3 3M20 16H8a4 4 0 0 1-4-4M11 19l-3-3 3-3"/></svg></span>
           <span class="way-text"><b>Ôn tự do</b><span class="muted" id="freeNote"></span></span></button></li>
         <li><button id="openHard"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></svg></span>
@@ -186,6 +188,23 @@
     <h2>Thi thử HSK 1</h2>
     <p class="muted">40 câu nghe và đọc theo dạng đề HSK 1 mới, làm trong 35 phút. Chỉ dùng từ HSK 1.</p>
     <ul class="stories" id="examList"></ul>
+  </section>
+
+  <section id="frames" hidden>
+    <button class="go-back" data-back><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Quay lại</button>
+    <h2>Tập đặt câu</h2>
+    <p class="muted" id="framesNote"></p>
+    <button class="btn primary" id="framesReview" hidden></button>
+    <div id="frameList"></div>
+  </section>
+
+  <section id="compose" hidden>
+    <div class="top">
+      <button class="link" id="composeQuit">Dừng</button>
+      <progress id="composeBar" max="1" value="0" aria-label="Tiến độ lượt học"></progress>
+      <span class="muted" id="composeCount"></span>
+    </div>
+    <div id="composeBox"></div>
   </section>
 
   <section id="exam" hidden>
@@ -428,6 +447,8 @@
 <script src="hard.js"></script>
 <script src="exams.js"></script>
 <script src="exam.js"></script>
+<script src="frames.js"></script>
+<script src="compose.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

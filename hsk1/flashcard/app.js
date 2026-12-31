@@ -9,7 +9,7 @@ const WEEKS = 18;                 // số tuần trên lịch nhiệt
 // cards: {từ: {level, due, t, s}} (s: ngày học lần đầu, từ cũ có thể không có), stars: {từ: lúc đánh dấu, số âm là lúc bỏ dấu}, miss: {từ: {n: số lượt sai, t}}, log: {ngày: số lượt}, best: {trò chơi: kỷ lục}
 // test: kết quả kiểm tra trình độ gần nhất {day, share: {cấp: tỉ lệ biết}}, chỉ lưu trên máy
 // hist: {ngày: số từ đã thuộc cuối ngày đó}, ngày không học thì không ghi vì số từ không đổi
-const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, hist: {}, read: {}, exams: {}, test: null, goal: null }); // goal: xem goal.js, read: xem read.js, exams: xem exam.js
+const EMPTY = () => ({ cards: {}, stars: {}, miss: {}, log: {}, best: {}, hist: {}, read: {}, exams: {}, says: {}, used: {}, test: null, goal: null }); // says, used: xem compose.js, goal: xem goal.js, read: xem read.js, exams: xem exam.js
 const missOf = v => typeof v === 'number' ? { n: v, t: 0 } : v; // bản cũ chỉ lưu con số
 let store = { ...EMPTY(), topic: '*1', mode: 'zh', limit: '10' };
 try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
@@ -116,7 +116,7 @@ function tryStrokes() {
 
 // ---------- Điều hướng ----------
 let view;
-const TABS = ['home', 'games', 'list', 'radicals', 'stories', 'hard', 'exams', 'rank', 'stats-view'];
+const TABS = ['home', 'games', 'list', 'radicals', 'stories', 'hard', 'exams', 'frames', 'rank', 'stats-view'];
 // Mỗi màn hình là một mục trong lịch sử, để nút Back của điện thoại quay về màn trước thay vì thoát app.
 // Lượt học và ván chơi không giữ lại khi rời đi: màn kế tiếp thay thế chúng trong lịch sử.
 function remember(name) {
@@ -135,14 +135,15 @@ function goBack() {
 function show(name, fromBack) {
   if (!fromBack) remember(name);
   view = name;
-  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'radicals', 'stories', 'story', 'hard', 'exams', 'exam', 'rank', 'stats-view']) $(id).hidden = id !== name;
-  const tab = { study: 'home', done: 'home', game: 'games', radicals: 'list', stories: 'home', story: 'home', hard: 'home', exams: 'home', exam: 'home' }[name] || name;
-  document.body.classList.toggle('playing', ['game', 'study', 'story', 'exam'].includes(name));
+  for (const id of ['home', 'study', 'done', 'games', 'game', 'list', 'radicals', 'stories', 'story', 'hard', 'exams', 'exam', 'frames', 'compose', 'rank', 'stats-view']) $(id).hidden = id !== name;
+  const tab = { study: 'home', done: 'home', game: 'games', radicals: 'list', stories: 'home', story: 'home', hard: 'home', exams: 'home', exam: 'home', frames: 'home', compose: 'home' }[name] || name;
+  document.body.classList.toggle('playing', ['game', 'study', 'story', 'exam', 'compose'].includes(name));
   document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === tab));
   if (name !== 'study') { stopSound(); session?.writer?.cancelQuiz(); session = null; }
   if (name !== 'game') stopGame();
   syncEffect();
   if (name !== 'exam') leaveExam();
+  if (name !== 'compose') leaveCompose();
   if (name === 'home') renderHome();
   if (name === 'games') renderGames();
   if (name === 'list') renderList();
@@ -150,10 +151,11 @@ function show(name, fromBack) {
   if (name === 'stories') renderStories();
   if (name === 'hard') renderHard();
   if (name === 'exams') renderExams();
+  if (name === 'frames') renderFrames();
   if (name === 'rank') renderRank();
   if (name === 'stats-view') renderStats();
   cheerMilestone();
-  if (name !== 'study' && name !== 'game' && name !== 'exam') syncIfNeeded();
+  if (name !== 'study' && name !== 'game' && name !== 'exam' && name !== 'compose') syncIfNeeded();
   scrollTo(0, 0);
 }
 
@@ -204,6 +206,7 @@ function renderHome() {
   $('hardHome').textContent = hard ? tr`${hard} từ, tập phân biệt với các từ dễ nhầm` : tr('Chưa có từ nào');
   $('storyNote').textContent = readNote();
   $('examNote').textContent = examNote();
+  $('composeNote').textContent = composeNote();
   $('radicalNote').textContent = tr`${RADICALS.length} bộ, nhớ mặt chữ theo nhóm`;
   renderPushNote();
   $('goalHome').innerHTML = goalRow();
@@ -630,8 +633,8 @@ function renderStats() {
 }
 
 function exportData() {
-  const { cards, stars, miss, log, best, hist, goal, read, exams } = store;
-  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log, best, hist, goal, read, exams })], { type: 'application/json' });
+  const { cards, stars, miss, log, best, hist, goal, read, exams, says, used } = store;
+  const blob = new Blob([JSON.stringify({ app: KEY, version: 1, cards, stars, miss, log, best, hist, goal, read, exams, says, used })], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   const d = new Date(), two = n => String(n).padStart(2, '0');
@@ -667,6 +670,7 @@ function mergeData(data) {
     store.read[id] = { n: Math.max(r.n, store.read[id]?.n || 0), t: Math.max(Number(r.t) || 0, store.read[id]?.t || 0) };
   for (const [id, r] of Object.entries(data.exams || {})) if (EXAMS.some(x => x.id === id) && Number.isInteger(r?.n) && r.n >= 0 && r.n <= EXAM_FULL)
     store.exams[id] = { n: Math.max(r.n, store.exams[id]?.n || 0), t: Math.max(Number(r.t) || 0, store.exams[id]?.t || 0) };
+  mergeCompose(data);
   mergeGoal(data.goal);
   return changed;
 }
@@ -790,5 +794,6 @@ initGoal();
 initRead();
 initHard();
 initExam();
+initCompose();
 show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 initAccount();

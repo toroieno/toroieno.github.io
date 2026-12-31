@@ -99,6 +99,7 @@ function renderDetail() {
     <div class="tools trio"><button class="say" data-word="${w.hanzi}">${icon('sound')}${tr('Nghe từ')}</button><button class="say" data-write="${w.hanzi}">${icon('pen')}${tr('Cách viết')}</button><button class="say star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}"><b aria-hidden="true">${isStar(w) ? '★' : '☆'}</b>${tr('Đánh dấu')}</button></div></div>
     ${use ? `<h3>${tr('Cách dùng')}</h3><p>${use.use}</p><p class="pattern">${use.pattern}</p>${example(use.ex, use.exPinyin, use.exMeaning, 'use')}${use.tip ? `<p><b>${tr('Lưu ý:')}</b> ${use.tip}</p>` : ''}` : ''}
     <h3>${tr('Ví dụ')}</h3>${example(w.ex, w.exPinyin, w.exMeaning, 'ex')}
+    ${detailFrames(w)}
     <h3>${[...w.hanzi].length > 1 ? tr('Từng chữ trong từ') : tr('Về chữ này')}</h3>
     <p class="muted">${tr('Bấm vào chữ để xem cấu tạo, mẹo nhớ và từ liên quan.')}</p>
     ${[...new Set(w.hanzi)].map(x => charBlock(w, x)).join('')}
@@ -117,6 +118,7 @@ function initDetail() {
     else if (d.star) { toggleStar(b); if (view === 'list') renderList(); }
     else if (d.write) openStrokes(d.write, d.write === w.hanzi ? '' : `${d.write}: ${CHAR.get(d.write).gloss || CHAR.get(d.write).hv}`);
     else if (d.detail) openDetail(d.detail);
+    else if (d.frame) { $('detail').close(); openFrame(d.frame); }
     else if (d.report) openFeedback(d.report);
     else if (d.radical) { $('detail').close(); openRadical(d.radical); }
   };

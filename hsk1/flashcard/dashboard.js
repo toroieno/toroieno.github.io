@@ -82,6 +82,7 @@ function renderDashboard() {
       <div class="meter"><i class="k" style="width:${pct(c.known)}"></i><i class="l" style="width:${pct(c.learning)}"></i><em style="left:${PASS_SHARE * 100}%"></em></div></div>`;
   }).join('')}</div>
     <p class="dash-keys muted"><span><i class="k"></i>${tr('Đã thuộc')}</span><span><i class="l"></i>${tr('Đang học')}</span><span><i class="m"></i>${tr('Mốc đạt cấp (80%)')}</span></p></div>
+    ${usablePanel()}
 
     ${all.seen ? `<div class="panel tall"><h3>${tr('Số từ đã thuộc theo thời gian')}</h3><div id="growth"></div></div>
     ${tips.length ? `<div class="panel"><h3>${tr('Nhận xét')}</h3><ul class="advice">${tips.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}

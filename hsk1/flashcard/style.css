@@ -893,6 +893,42 @@ h1 { white-space: nowrap; }
 @keyframes ignite { from { transform: scale(0); } }
 @media (prefers-reduced-motion: reduce) { #mileFire::before, #mileFire .fire { animation: none; } }
 
+/* ---------- Tập đặt câu ---------- */
+#frames > * + * { margin-top: 12px; }
+#framesReview { width: 100%; }
+#frameList h3 { margin: 24px 0 10px; }
+#frameList .emblem { grid-row: 1 / 4; }
+#frameList b { font-size: 1.1rem; }
+.form { font-size: .9375rem; line-height: 1.9; }
+.form i { padding: 2px 7px; border: 1px dashed var(--grid); border-radius: 7px; font-style: normal; white-space: nowrap; }
+.form .zh { color: var(--green); font-size: 1.2rem; }
+.form.big { margin-top: 6px; font-size: 1.0625rem; line-height: 2.2; }
+.form.big .zh { font-size: 1.6rem; vertical-align: -2px; }
+#composeBox { display: grid; gap: 16px; }
+#composeBox > * { min-width: 0; }
+#composeBox h2:focus, #askMeaning:focus { outline: none; }
+.swap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; }
+.swap > * { margin: 0 !important; }
+.compose-zh { font-size: 1.75rem; line-height: 1.35; }
+.swap-slots { display: grid; gap: 14px; }
+.swap-slots .chips { margin-top: 6px; }
+.swap-slots [aria-pressed=true] { border-color: var(--green); background: var(--green); color: var(--on-green); }
+.ask-text { display: grid; gap: 10px; }
+.ask-text .meaning { text-align: left; }
+#composeWork { display: grid; gap: 12px; }
+#composeWork .line { margin: 0; }
+.bank-note { text-align: center; }
+#composeForm { display: grid; gap: 10px; }
+#composeForm label { font-weight: 600; }
+#composeInput { display: block; width: 100%; min-height: 56px; margin-top: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 1.3rem; font-weight: 400; }
+#composeAfter:not(:empty) { display: grid; gap: 12px; }
+#composeBox .actions .btn { flex: 1 1 auto; }
+#composeBox .mix { padding: 2px 0 2px 14px; border-left: 3px solid var(--grid); border-radius: 0; background: none; }
+.missed { list-style: none; padding: 0; }
+.missed li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.missed .compose-zh { font-size: 1.4rem; }
+@media (min-width: 1000px) { .ways-box .ways li:first-child { grid-column: 1 / -1; } }
+
 /* ---------- Giao diện năm Đinh Mùi 2027: đỏ son, vàng lửa ---------- */
 [data-theme=goat] {
   --bg: #f9f0ec; --card: #fffcfa; --ink: #2b1714; --muted: #705650;
