@@ -241,3 +241,21 @@ const TOPICS_OLD = {
 红|hóng|đỏ|这个苹果很红。|Zhège píngguǒ hěn hóng.|Quả táo này rất đỏ.
 `
 };
+
+// Từ mở rộng: hay dùng nhưng không có trong HSK 1, 2, 3, như tên nước. Hiện nhãn "Mở rộng", không tính vào trình độ và mục tiêu HSK.
+const TOPICS_EXTRA = {
+  'Tên nước': `
+越南|Yuènán|Việt Nam|我家在越南。|Wǒ jiā zài Yuènán.|Nhà tôi ở Việt Nam.
+泰国|Tàiguó|Thái Lan|她是泰国人。|Tā shì Tàiguó rén.|Cô ấy là người Thái Lan.
+日本|Rìběn|Nhật Bản|他在日本工作。|Tā zài Rìběn gōngzuò.|Anh ấy làm việc ở Nhật Bản.
+韩国|Hánguó|Hàn Quốc|她喜欢看韩国电影。|Tā xǐhuan kàn Hánguó diànyǐng.|Cô ấy thích xem phim Hàn Quốc.
+美国|Měiguó|Mỹ, Hoa Kỳ|我哥哥住在美国。|Wǒ gēge zhù zài Měiguó.|Anh trai tôi sống ở Mỹ.
+英国|Yīngguó|nước Anh|我的老师是英国人。|Wǒ de lǎoshī shì Yīngguó rén.|Giáo viên của tôi là người Anh.
+法国|Fǎguó|Pháp|我有一个法国朋友。|Wǒ yǒu yí ge Fǎguó péngyou.|Tôi có một người bạn Pháp.
+德国|Déguó|Đức|我爸爸去过德国。|Wǒ bàba qùguo Déguó.|Bố tôi đã từng đến Đức.
+俄罗斯|Éluósī|Nga|俄罗斯的冬天很冷。|Éluósī de dōngtiān hěn lěng.|Mùa đông ở Nga rất lạnh.
+新加坡|Xīnjiāpō|Singapore|我坐飞机去新加坡。|Wǒ zuò fēijī qù Xīnjiāpō.|Tôi đi máy bay sang Singapore.
+马来西亚|Mǎláixīyà|Malaysia|我们想去马来西亚旅游。|Wǒmen xiǎng qù Mǎláixīyà lǚyóu.|Chúng tôi muốn đi du lịch Malaysia.
+澳大利亚|Àodàlìyà|Úc|澳大利亚有很多羊。|Àodàlìyà yǒu hěn duō yáng.|Ở Úc có rất nhiều cừu.
+`
+};

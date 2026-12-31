@@ -11,11 +11,6 @@ const TALK_WORDS = `小明|Xiǎomíng|Tiểu Minh
 迷路|mílù|lạc đường
 救命|jiùmìng|cứu tôi với
 不见|bújiàn|mất, không thấy
-越南|Yuènán|Việt Nam
-美国|Měiguó|Mỹ
-英国|Yīngguó|Anh
-日本|Rìběn|Nhật Bản
-韩国|Hánguó|Hàn Quốc
 河内|Hénèi|Hà Nội
 胡志明市|Húzhìmíng Shì|TP. Hồ Chí Minh
 岘港|Xiàngǎng|Đà Nẵng

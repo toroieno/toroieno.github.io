@@ -659,4 +659,16 @@ const CHARS = `
 越|việt|siêu việt, Việt Nam|走+戉*|Chạy (走) vượt qua. Cũng là chữ Việt trong 越南.
 终|chung|chung kết, thủy chung|纟+冬*|Sợi chỉ (纟) đến cuối, năm đến mùa đông (冬): kết thúc.
 总|tổng|tổng thống, tổng cộng|丷+口+心|Gom mọi lời (口) vào lòng (心): tất cả, luôn luôn.
+泰|thái|Thái Lan, núi Thái Sơn||Ba nét ngang, người (人) đứng trên nước (水): yên ổn, thái bình.
+韩|hàn|Hàn Quốc||Mặt trời (日) ở bên trái: Hàn Quốc, xứ sở buổi sáng yên bình.
+美|mỹ (mĩ)|thẩm mỹ, mỹ nhân|羊+大|Con cừu (羊) to (大): đẹp.
+英|anh|anh hùng, anh tài|艹+央*|Bông hoa (艹) ở chính giữa (央): người nổi bật, anh hùng.
+德|đức|đạo đức, nhân đức|彳+十+罒+一+心|Bước đi (彳) theo tấm lòng (心) ngay thẳng: đức hạnh.
+俄|nga|nước Nga|亻+我*|Người (亻) đứng cạnh tôi (我) là người Nga.
+罗|la|la bàn, la liệt|罒+夕|Tấm lưới (罒) giăng lúc trời tối (夕).
+斯|tư|Ba Tư|其+斤|Cái rìu (斤) chặt cái này (其). Nay hay dùng để ghi âm tên nước ngoài.
+坡|pha||土+皮*|Lớp da (皮) của đất (土) nhô lên: con dốc.
+亚|á|châu Á, á khôi|一+业|Chữ 业 đội thêm một nét ngang: châu Á.
+澳|úc (áo)|nước Úc, Áo Môn (Ma Cao)|氵+奥*|Đất nước nằm giữa biển (氵): nước Úc.
+利|lợi|lợi ích, thắng lợi|禾+刂|Cầm dao (刂) gặt lúa (禾): có lợi.
 `;

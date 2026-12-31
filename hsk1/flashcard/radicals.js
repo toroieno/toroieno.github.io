@@ -53,7 +53,7 @@ const RADICALS = `
   return { char, name, meaning, chars: new Set(chars) };
 });
 const radicalOf = char => RADICALS.find(r => r.char === char);
-const hasRadical = (w, r) => !!r && w.level !== 9 && [...w.hanzi].some(c => r.chars.has(c));
+const hasRadical = (w, r) => !!r && w.level <= 3 && [...w.hanzi].some(c => r.chars.has(c));
 
 function renderRadicals() {
   $('radicalList').innerHTML = RADICALS.map(r => {

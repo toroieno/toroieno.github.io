@@ -30,7 +30,7 @@ function likeness(a, b) {
 }
 // Các từ dễ nhầm nhất đứng trước. Chỉ lấy từ đã học hoặc không cao hơn cấp của từ này
 function lookalikes(w, least = 1) {
-  const top = w.level === 9 ? 3 : w.level;
+  const top = Math.min(w.level, 3);
   return WORDS.filter(x => x !== w && (card(x) || x.level <= top)).map(x => [x, likeness(w, x)])
     .filter(([x, n]) => n >= least && !sameSense(x, w)).sort((a, b) => b[1] - a[1]).map(([x]) => x);
 }

@@ -1003,4 +1003,16 @@ const WORDS_EN = `
 最好|had better, it would be best to|You had better come a little early.
 员|member, staff (suffix)|My older brother is a waiter.
 子|(noun suffix)|The table and the chairs are all new.
+越南|Vietnam|My home is in Vietnam.
+泰国|Thailand|She is from Thailand.
+日本|Japan|He works in Japan.
+韩国|South Korea|She likes watching Korean movies.
+美国|the United States, America|My older brother lives in the United States.
+英国|the United Kingdom, Britain|My teacher is British.
+法国|France|I have a French friend.
+德国|Germany|My dad has been to Germany.
+俄罗斯|Russia|Winter in Russia is very cold.
+新加坡|Singapore|I am going to Singapore by plane.
+马来西亚|Malaysia|We want to travel to Malaysia.
+澳大利亚|Australia|There are many sheep in Australia.
 `;

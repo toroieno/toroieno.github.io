@@ -388,6 +388,8 @@ const UI_EN = {
   'Xem {0} từ hay sai còn lại': 'See the {0} difficult word{0||s} left',
   'Ngoài chuẩn mới': 'Not in the new syllabus',
   'Chuẩn cũ': 'Old syllabus',
+  'Mở rộng': 'Extra',
+  'Tên nước': 'Countries',
   'Từ của chuẩn cũ': 'Old syllabus words',
   'Toàn bộ HSK {0}': 'All of HSK {0}',
   'Theo bộ thủ': 'By radical',

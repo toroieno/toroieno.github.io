@@ -656,4 +656,16 @@ const CHARS_EN = `
 越|to go beyond, exceed|Run (走) past the others: go beyond. It is also in 越南 (Vietnam).|
 终|end, finally|The end of the thread (纟), and winter (冬), the end of the year: the end.|
 总|always, total|Gather every word (口) in your heart (心): the total, always.|
+泰|peace; Thailand|Three lines and a person (人) standing above water (水): safe and peaceful.|
+韩|Korea|The sun (日) is on the left: Korea, the land of the calm morning.|
+美|beautiful|A big (大) sheep (羊): beautiful.|
+英|hero; Britain|A flower (艹) right in the center (央): someone who stands out, a hero.|
+德|virtue; Germany|Walk (彳) with an honest heart (心): virtue.|
+俄|Russia|The person (亻) next to me (我) is Russian.|
+罗|net|A net (罒) set out in the evening (夕).|
+斯|this (used for sounds)|An axe (斤) cuts this (其). Today it mostly spells the sounds of foreign names.|
+坡|slope|The skin (皮) of the earth (土) rises: a slope.|
+亚|Asia; second|业 with one more line on top: Asia.|
+澳|Australia; Macau|A country in the middle of the sea (氵): Australia.|
+利|benefit, profit|Cut the grain (禾) with a knife (刂): a benefit.|
 `;

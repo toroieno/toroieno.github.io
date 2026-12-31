@@ -98,7 +98,7 @@ function finish(value) {
 // Lấy n từ không trùng nghĩa: từ đã học trong phạm vi đang chọn, từ mới trong phạm vi, rồi mới đến từ ngoài
 function pickWords(n, fits = () => true) {
   const inside = inTopic().filter(fits), levels = new Set(inside.map(w => w.level));
-  if (!levels.size) levels.add(1);
+  if (![...levels].some(n => n <= 3)) levels.add(1); // từ mở rộng và từ chuẩn cũ ít, thiếu thì lấy thêm HSK 1
   const all = WORDS.filter(w => fits(w) && levels.has(w.level)); // không trộn từ cấp cao hơn cho người chỉ học HSK 1
   const picked = [];
   for (const w of [...shuffle(inside.filter(card)), ...inside.filter(w => !card(w)), ...shuffle(all.filter(card)), ...all]) {
@@ -651,7 +651,7 @@ function dailyState(create) {
   try { s = JSON.parse(localStorage.getItem(DAILY_KEY)); } catch {}
   if (s?.day === today() && byHanzi.has(s.word) && Array.isArray(s.guesses)) return { ...s, guesses: s.guesses.filter(h => byHanzi.has(h)).slice(0, TRIES) };
   if (!create) return null;
-  const inside = inTopic().map(w => w.level).filter(n => n !== 9), level = Math.min(...(inside.length ? inside : [1]));
+  const inside = inTopic().map(w => w.level).filter(n => n <= 3), level = Math.min(...(inside.length ? inside : [1]));
   return { day: today(), word: dailyAnswer(level, today()).hanzi, guesses: [] };
 }
 const dailyOver = s => s.guesses.includes(s.word) || s.guesses.length >= TRIES;
