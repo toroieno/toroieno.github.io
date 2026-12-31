@@ -24,7 +24,21 @@ const TALK_WORDS = `小明|Xiǎomíng|Tiểu Minh
 顺化|Shùnhuà|Huế
 上海|Shànghǎi|Thượng Hải
 北京|Běijīng|Bắc Kinh
-工程师|gōngchéngshī|kỹ sư`;
+工程师|gōngchéngshī|kỹ sư
+牛肉|niúròu|thịt bò
+辣|là|cay
+辣椒|làjiāo|ớt
+杯|bēi|cốc, ly
+买单|mǎidān|tính tiền
+订|dìng|đặt trước
+早点儿|zǎodiǎnr|sớm một chút
+肚子|dùzi|bụng
+过敏|guòmǐn|dị ứng
+靠窗|kàochuāng|cạnh cửa sổ
+过道|guòdào|lối đi
+登机牌|dēngjīpái|thẻ lên máy bay
+登机口|dēngjīkǒu|cửa lên máy bay
+一路平安|yílù píng'ān|lên đường bình an`;
 const RESCUE = [
   { name: ['Khi không hiểu', 'When you do not understand'], lines: `我 听 不 懂。|Tôi nghe không hiểu.|I do not understand.
 请 再 说 一 遍。|Xin nói lại một lần nữa.|Please say it again.

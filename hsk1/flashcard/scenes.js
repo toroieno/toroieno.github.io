@@ -158,6 +158,144 @@ const SCENES = [
 知道， 她 有 我 的 电话。 谢谢！|Có ạ, bạn ấy có số của cháu. Cháu cảm ơn!|Yes, she has my number. Thanks!|e
 我 不 知道 她 的 电话。|Cháu không biết số của bạn ấy.|I do not know her number.|x|Câu này đổi ngược người. Cô ấy hỏi Tiểu Hồng có biết số của bạn không.|This swaps the people. She asked if Xiaohong knows your number.` },
       e: { say: '不客气， 再见！|Không có gì, chào cháu!|You are welcome, goodbye!' }
+    } },
+  { id: 'eat', char: '菜', zh: '在 饭馆 吃 饭', name: ['Ăn ở nhà hàng', 'At a restaurant'], who: ['Nhân viên phục vụ', 'Waiter'],
+    set: ['Buổi trưa, bạn vào một quán ăn. Nhân viên ra đón bạn.', 'It is lunchtime and you walk into a restaurant. The waiter greets you.'],
+    steps: {
+      a: { say: '你好， 欢迎！ 请问 几 位？|Chào bạn, mời vào! Xin hỏi mấy người?|Hello, welcome! How many people?', ask: ['Nói số người.', 'Say how many people.'], replies: `两 位， 谢谢。|Hai người, cảm ơn.|Two, thank you.|b
+就 我 一 个 人。|Chỉ một mình tôi thôi.|Just me.|c
+两 点， 谢谢。|Hai giờ, cảm ơn.|Two o'clock, thank you.|x|两点 là hai giờ. Đếm khách thì nói 两位.|两点 means two o'clock. To count guests, say 两位.` },
+      b: { say: '好， 两 位 请 坐 这边。 这 是 菜单， 你们 想 吃 什么？|Vâng, mời hai vị ngồi bên này. Đây là thực đơn, hai vị muốn ăn gì?|This way, please. Here is the menu. What would you both like?', ask: ['Gọi món, hoặc hỏi món nào ngon.', 'Order something, or ask which dish is good.'], replies: `我 要 一 碗 牛肉 面。|Cho tôi một bát mì bò.|I would like a bowl of beef noodles.|d
+什么 菜 好吃？|Món nào ngon?|Which dish is good?|r
+我 吃 了 午饭。|Tôi ăn trưa rồi.|I have had lunch.|x|Câu này nói bạn đã ăn rồi. Gọi món thì dùng 我要.|This says you have already eaten. To order, use 我要.` },
+      c: { say: '好， 请 坐 这边。 这 是 菜单， 你 想 吃 什么？|Vâng, mời ngồi bên này. Đây là thực đơn, bạn muốn ăn gì?|This way, please. Here is the menu. What would you like?', ask: ['Gọi món, hoặc hỏi món nào ngon.', 'Order something, or ask which dish is good.'], replies: `我 要 一 碗 牛肉 面。|Cho tôi một bát mì bò.|I would like a bowl of beef noodles.|d
+什么 菜 好吃？|Món nào ngon?|Which dish is good?|r
+我 吃 了 午饭。|Tôi ăn trưa rồi.|I have had lunch.|x|Câu này nói bạn đã ăn rồi. Gọi món thì dùng 我要.|This says you have already eaten. To order, use 我要.` },
+      r: { say: '这个 鱼 非常 好吃， 客人 都 喜欢。|Món cá này rất ngon, khách ai cũng thích.|This fish is very good. All our guests like it.', ask: ['Gọi món cá, hoặc nói bạn không ăn cá và gọi món khác.', 'Order the fish, or say you do not eat fish and order something else.'], replies: `好， 我 要 这个 鱼 和 一 碗 米饭。|Được, cho tôi món cá này và một bát cơm.|OK, I will have the fish and a bowl of rice.|g
+我 不 吃 鱼， 来 一 碗 牛肉 面 吧。|Tôi không ăn cá, cho tôi một bát mì bò.|I do not eat fish. A bowl of beef noodles, please.|d
+这个 鱼 很 漂亮。|Con cá này đẹp quá.|This fish is beautiful.|x|Câu này chỉ khen con cá đẹp. Gọi món thì dùng 我要 hoặc 来一碗.|This only says the fish is beautiful. To order, use 我要 or 来一碗.` },
+      d: { say: '牛肉 面 有点儿 辣， 可以 吗？|Mì bò hơi cay, được không?|The beef noodles are a bit spicy. Is that OK?', ask: ['Nói được, hoặc nói bạn không ăn được cay.', 'Say it is fine, or say you cannot eat spicy food.'], replies: `可以， 我 喜欢 吃 辣 的。|Được, tôi thích ăn cay.|Fine, I like spicy food.|g
+我 不 能 吃 辣 的， 请 不要 放 辣椒。|Tôi không ăn được cay, xin đừng cho ớt.|I cannot eat spicy food. No chilli, please.|i
+可以， 我 有点儿 累。|Được, tôi hơi mệt.|Fine, I am a bit tired.|x|累 (lèi) là mệt. Cay là 辣 (là).|累 (lèi) means tired. Spicy is 辣 (là).` },
+      g: { say: '好 的。 你 想 喝 什么？|Vâng. Bạn muốn uống gì?|OK. What would you like to drink?', ask: ['Gọi đồ uống, hoặc nói không cần.', 'Order a drink, or say you do not need one.'], replies: `来 一 杯 茶 吧。|Cho tôi một cốc trà.|A cup of tea, please.|j
+不用 了， 谢谢。|Không cần đâu, cảm ơn.|No, thank you.|k
+我 很 饿。|Tôi đói lắm.|I am very hungry.|x|饿 là đói. Họ đang hỏi bạn uống gì.|饿 means hungry. They asked what you want to drink.` },
+      i: { say: '没 问题， 不 放 辣椒。 你 想 喝 什么？|Không vấn đề gì, không cho ớt. Bạn muốn uống gì?|No problem, no chilli. What would you like to drink?', ask: ['Gọi đồ uống, hoặc nói không cần.', 'Order a drink, or say you do not need one.'], replies: `来 一 杯 茶 吧。|Cho tôi một cốc trà.|A cup of tea, please.|j
+不用 了， 谢谢。|Không cần đâu, cảm ơn.|No, thank you.|k
+我 很 饿。|Tôi đói lắm.|I am very hungry.|x|饿 là đói. Họ đang hỏi bạn uống gì.|饿 means hungry. They asked what you want to drink.` },
+      j: { say: '好， 你 的 茶 和 菜 都 来 了。 好吃 吗？|Đây, trà và món ăn của bạn đến rồi. Có ngon không?|Here are your tea and your food. Is it good?', ask: ['Khen món ăn, rồi xin tính tiền.', 'Say the food is good, then ask to pay.'], replies: `很 好吃！ 我 要 买单。|Ngon lắm! Cho tôi tính tiền.|Delicious! The bill, please.|l
+好吃。 请问， 一共 多少 钱？|Ngon. Xin hỏi, tất cả bao nhiêu tiền?|It is good. How much is it altogether?|l
+很 好看！ 我 要 买单。|Đẹp lắm! Cho tôi tính tiền.|It looks good! The bill, please.|x|好看 là đẹp. Khen món ăn ngon thì nói 好吃.|好看 means good-looking. For tasty food, say 好吃.` },
+      k: { say: '好 的。 你 的 菜 来 了。 好吃 吗？|Vâng. Món ăn của bạn đến rồi. Có ngon không?|OK. Here is your food. Is it good?', ask: ['Khen món ăn, rồi xin tính tiền.', 'Say the food is good, then ask to pay.'], replies: `很 好吃！ 我 要 买单。|Ngon lắm! Cho tôi tính tiền.|Delicious! The bill, please.|m
+好吃。 请问， 一共 多少 钱？|Ngon. Xin hỏi, tất cả bao nhiêu tiền?|It is good. How much is it altogether?|m
+很 好看！ 我 要 买单。|Đẹp lắm! Cho tôi tính tiền.|It looks good! The bill, please.|x|好看 là đẹp. Khen món ăn ngon thì nói 好吃.|好看 means good-looking. For tasty food, say 好吃.` },
+      l: { say: '一共 四 十 五 块。 你 怎么 付款？|Tất cả bốn mươi lăm tệ. Bạn trả bằng gì?|That is forty-five yuan. How will you pay?', ask: ['Chọn cách trả tiền.', 'Choose how to pay.'], replies: `我 用 手机 付款。|Tôi trả bằng điện thoại.|I will pay by phone.|e
+可以 用 信用卡 吗？|Dùng thẻ tín dụng được không?|Can I use a credit card?|f
+我 想 买 手机。|Tôi muốn mua điện thoại.|I want to buy a phone.|x|买手机 là mua điện thoại. Trả bằng điện thoại là 用手机付款.|买手机 means buy a phone. To pay by phone is 用手机付款.` },
+      m: { say: '一共 四 十 块。 你 怎么 付款？|Tất cả bốn mươi tệ. Bạn trả bằng gì?|That is forty yuan. How will you pay?', ask: ['Chọn cách trả tiền.', 'Choose how to pay.'], replies: `我 用 手机 付款。|Tôi trả bằng điện thoại.|I will pay by phone.|e
+可以 用 信用卡 吗？|Dùng thẻ tín dụng được không?|Can I use a credit card?|f
+我 想 买 手机。|Tôi muốn mua điện thoại.|I want to buy a phone.|x|买手机 là mua điện thoại. Trả bằng điện thoại là 用手机付款.|买手机 means buy a phone. To pay by phone is 用手机付款.` },
+      e: { say: '好 了， 谢谢！ 欢迎 下 次 再 来！|Xong rồi, cảm ơn! Lần sau lại đến nhé!|All done, thank you! Come again!' },
+      f: { say: '可以， 没 问题。 谢谢， 欢迎 下 次 再 来！|Được, không vấn đề gì. Cảm ơn, lần sau lại đến nhé!|Sure, no problem. Thank you, come again!' }
+    } },
+  { id: 'hotel', char: '房', zh: '住 酒店', name: ['Nhận phòng khách sạn', 'Checking in at a hotel'], who: ['Lễ tân', 'Receptionist'],
+    set: ['Buổi tối, bạn đến khách sạn. Bạn tên là 小明 và đã đặt một phòng trên mạng, ở hai ngày.', 'You arrive at a hotel in the evening. Your name is 小明 and you booked a room online for two days.'],
+    steps: {
+      a: { say: '您 好， 欢迎！ 您 订 房间 了 吗？|Xin chào quý khách! Anh chị đã đặt phòng chưa?|Hello, welcome! Have you booked a room?', ask: ['Nói bạn đã đặt phòng.', 'Say you have booked.'], replies: `订 了， 我 叫 小明。|Đặt rồi, tôi tên là Tiểu Minh.|Yes, my name is Xiaoming.|b
+我 在 网上 订 了 一 个 房间。|Tôi đã đặt một phòng trên mạng.|I booked a room online.|n
+我 想 买 一 个 房间。|Tôi muốn mua một phòng.|I want to buy a room.|x|买 là mua hẳn. Đặt phòng là 订房间.|买 means buy. To book a room is 订房间.` },
+      n: { say: '好 的。 请问， 您 叫 什么 名字？|Vâng. Xin hỏi, anh chị tên là gì?|OK. May I have your name?', ask: ['Nói tên của bạn.', 'Say your name.'], replies: `我 叫 小明。|Tôi tên là Tiểu Minh.|My name is Xiaoming.|b
+我 的 名字 是 小明。|Tên tôi là Tiểu Minh.|My name is Xiaoming.|b
+我 姓 小明。|Tôi họ Tiểu Minh.|My surname is Xiaoming.|x|姓 chỉ đi với họ. Nói tên thì dùng 叫.|姓 is only for surnames. To say your name, use 叫.` },
+      b: { say: '找 到 了。 一 个 房间， 住 两 天， 对 吗？|Tìm thấy rồi. Một phòng, ở hai ngày, đúng không ạ?|Found it. One room for two days, is that right?', ask: ['Nói đúng, hoặc xin ở ba ngày.', 'Say it is right, or ask to stay three days.'], replies: `对， 住 两 天。|Đúng, ở hai ngày.|Yes, two days.|c
+对不起， 我 想 住 三 天， 可以 吗？|Xin lỗi, tôi muốn ở ba ngày, được không?|Sorry, I would like to stay three days. Is that OK?|t
+对， 我 住 在 河内。|Đúng, tôi sống ở Hà Nội.|Yes, I live in Hanoi.|x|Câu này nói nhà bạn ở đâu. Họ hỏi bạn ở khách sạn mấy ngày.|This says where your home is. They asked how many days you will stay.` },
+      c: { say: '好 的。 请 给 我 看 一下 您 的 护照。|Vâng. Cho tôi xem hộ chiếu ạ.|OK. May I see your passport, please?', ask: ['Đưa hộ chiếu, hoặc xin đợi một chút.', 'Hand over your passport, or ask them to wait.'], replies: `给 您， 这 是 我 的 护照。|Gửi chị, đây là hộ chiếu của tôi.|Here you are, this is my passport.|d
+请 等 一下， 护照 在 箱子 里。|Xin đợi một chút, hộ chiếu ở trong va li.|Just a moment, it is in my suitcase.|w
+谢谢， 我 不 看。|Cảm ơn, tôi không xem.|Thanks, I will not look.|x|Họ xin xem hộ chiếu của bạn, không phải mời bạn xem. Hãy nói 给您.|They want to see your passport. They are not offering you something to look at. Say 给您.` },
+      t: { say: '没 问题， 住 三 天。 请 给 我 看 一下 您 的 护照。|Không vấn đề gì, ở ba ngày. Cho tôi xem hộ chiếu ạ.|No problem, three days. May I see your passport, please?', ask: ['Đưa hộ chiếu, hoặc xin đợi một chút.', 'Hand over your passport, or ask them to wait.'], replies: `给 您， 这 是 我 的 护照。|Gửi chị, đây là hộ chiếu của tôi.|Here you are, this is my passport.|d
+请 等 一下， 护照 在 箱子 里。|Xin đợi một chút, hộ chiếu ở trong va li.|Just a moment, it is in my suitcase.|w
+谢谢， 我 不 看。|Cảm ơn, tôi không xem.|Thanks, I will not look.|x|Họ xin xem hộ chiếu của bạn, không phải mời bạn xem. Hãy nói 给您.|They want to see your passport. They are not offering you something to look at. Say 给您.` },
+      d: { say: '谢谢。 您 的 房间 是 八 零 三， 在 八 楼。|Cảm ơn. Phòng của anh chị là 803, ở tầng tám.|Thank you. Your room is 803, on the eighth floor.', ask: ['Hỏi giờ ăn sáng, hoặc hỏi thang máy ở đâu.', 'Ask about breakfast time, or where the lift is.'], replies: `请问， 早饭 几 点 开始？|Xin hỏi, bữa sáng mấy giờ bắt đầu?|Excuse me, what time does breakfast start?|f
+请问， 电梯 在 哪儿？|Xin hỏi, thang máy ở đâu?|Excuse me, where is the lift?|g
+请问， 现在 是 早上 吗？|Xin hỏi, bây giờ là buổi sáng à?|Excuse me, is it morning now?|x|Câu này hỏi bây giờ có phải buổi sáng không. Bữa sáng là 早饭.|This asks if it is morning now. Breakfast is 早饭.` },
+      w: { say: '没关系， 不 急。 好， 您 的 房间 是 八 零 三， 在 八 楼。|Không sao, không vội ạ. Xong rồi, phòng của anh chị là 803, ở tầng tám.|No problem, no hurry. All set, your room is 803, on the eighth floor.', ask: ['Hỏi giờ ăn sáng, hoặc hỏi thang máy ở đâu.', 'Ask about breakfast time, or where the lift is.'], replies: `请问， 早饭 几 点 开始？|Xin hỏi, bữa sáng mấy giờ bắt đầu?|Excuse me, what time does breakfast start?|f
+请问， 电梯 在 哪儿？|Xin hỏi, thang máy ở đâu?|Excuse me, where is the lift?|g
+请问， 现在 是 早上 吗？|Xin hỏi, bây giờ là buổi sáng à?|Excuse me, is it morning now?|x|Câu này hỏi bây giờ có phải buổi sáng không. Bữa sáng là 早饭.|This asks if it is morning now. Breakfast is 早饭.` },
+      f: { say: '早上 七 点 开始， 在 二 楼 吃。|Bảy giờ sáng bắt đầu, ăn ở tầng hai.|It starts at seven in the morning, on the second floor.', ask: ['Cảm ơn, hoặc nhờ xách giúp hành lý.', 'Say thank you, or ask for help with your bags.'], replies: `好 的， 谢谢 您！|Vâng, cảm ơn chị!|OK, thank you!|e
+我 的 行李 很 多， 可以 帮 我 拿 一下 吗？|Hành lý của tôi nhiều quá, xách giúp tôi được không?|I have a lot of luggage. Could you help me carry it?|h
+不客气！|Không có gì!|You are welcome!|x|不客气 là lời đáp của người được cảm ơn. Bạn là người nói 谢谢.|不客气 is said by the person being thanked. You should say 谢谢.` },
+      g: { say: '往 前 走， 电梯 在 左边。|Đi thẳng, thang máy ở bên trái.|Go straight. The lift is on the left.', ask: ['Cảm ơn, hoặc nhờ xách giúp hành lý.', 'Say thank you, or ask for help with your bags.'], replies: `好 的， 谢谢 您！|Vâng, cảm ơn chị!|OK, thank you!|e
+我 的 行李 很 多， 可以 帮 我 拿 一下 吗？|Hành lý của tôi nhiều quá, xách giúp tôi được không?|I have a lot of luggage. Could you help me carry it?|h
+不客气！|Không có gì!|You are welcome!|x|不客气 là lời đáp của người được cảm ơn. Bạn là người nói 谢谢.|不客气 is said by the person being thanked. You should say 谢谢.` },
+      e: { say: '不客气， 您 早点儿 休息！|Không có gì, chúc anh chị nghỉ ngơi sớm!|You are welcome. Have a good rest!' },
+      h: { say: '当然 可以， 我 帮 您 拿。 请 跟 我 来。|Tất nhiên là được, để tôi xách giúp. Mời đi theo tôi.|Of course, I will help you. Please follow me.' }
+    } },
+  { id: 'sick', char: '病', zh: '去 医院 看病', name: ['Đi khám bệnh', 'Seeing a doctor'], who: ['Bác sĩ', 'Doctor'],
+    set: ['Bạn thấy không khỏe nên đến bệnh viện khám.', 'You do not feel well, so you go to the hospital.'],
+    steps: {
+      a: { say: '你好， 请 坐。 你 哪儿 不 舒服？|Chào bạn, mời ngồi. Bạn khó chịu ở đâu?|Hello, please sit down. What is the matter?', ask: ['Nói bạn bị đau đầu và sốt, hoặc đau bụng.', 'Say you have a headache and a fever, or a stomach ache.'], replies: `我 头 疼， 还 发烧。|Tôi đau đầu, còn bị sốt nữa.|I have a headache and a fever.|b
+医生， 我 肚子 疼。|Bác sĩ ơi, tôi đau bụng.|Doctor, my stomach hurts.|s
+我 今天 很 舒服。|Hôm nay tôi rất dễ chịu.|I feel very well today.|x|舒服 là dễ chịu. Bị đau chỗ nào thì nói chỗ đó rồi thêm 疼.|舒服 means feeling well. To say something hurts, name it and add 疼.` },
+      b: { say: '你 发烧 几 天 了？|Bạn sốt mấy ngày rồi?|How many days have you had the fever?', ask: ['Nói bạn sốt từ bao giờ.', 'Say since when.'], replies: `已经 两 天 了。|Đã hai ngày rồi.|Two days already.|c
+昨天 晚上 开始 的。|Bắt đầu từ tối qua.|It started last night.|c
+两 点 了。|Hai giờ rồi.|It is two o'clock.|x|两点 là hai giờ. Hai ngày là 两天.|两点 means two o'clock. Two days is 两天.` },
+      s: { say: '你 今天 吃 了 什么？|Hôm nay bạn đã ăn gì?|What have you eaten today?', ask: ['Nói hôm nay bạn đã ăn gì.', 'Say what you have eaten today.'], replies: `我 吃 了 很 多 冰激凌。|Tôi ăn rất nhiều kem.|I ate a lot of ice cream.|d
+我 今天 没 吃 东西。|Hôm nay tôi chưa ăn gì.|I have not eaten anything today.|g
+我 想 吃 饺子。|Tôi muốn ăn sủi cảo.|I want to eat dumplings.|x|想吃 là muốn ăn. Bác sĩ hỏi bạn đã ăn gì, hãy dùng 吃了.|想吃 means want to eat. The doctor asked what you ate, so use 吃了.` },
+      c: { say: '你 感冒 了。 你 对 什么 药 过敏 吗？|Bạn bị cảm rồi. Bạn có dị ứng thuốc nào không?|You have a cold. Are you allergic to any medicine?', ask: ['Trả lời có dị ứng thuốc không.', 'Say whether you are allergic to any medicine.'], replies: `没有， 我 不 过敏。|Không ạ, tôi không dị ứng.|No, I have no allergies.|p
+我 不 知道， 我 没 吃 过 中国 的 药。|Tôi không biết, tôi chưa uống thuốc Trung Quốc bao giờ.|I do not know. I have never taken Chinese medicine.|q
+我 不 喜欢 吃 药。|Tôi không thích uống thuốc.|I do not like taking medicine.|x|Bác sĩ hỏi dị ứng, không hỏi sở thích. Không dị ứng là 不过敏.|The doctor asked about allergies, not what you like. No allergy is 不过敏.` },
+      d: { say: '这 两 天 别 吃 冰激凌 了。 你 对 什么 药 过敏 吗？|Mấy hôm nay đừng ăn kem nữa. Bạn có dị ứng thuốc nào không?|No more ice cream for a couple of days. Are you allergic to any medicine?', ask: ['Trả lời có dị ứng thuốc không.', 'Say whether you are allergic to any medicine.'], replies: `没有， 我 不 过敏。|Không ạ, tôi không dị ứng.|No, I have no allergies.|p
+我 不 知道， 我 没 吃 过 中国 的 药。|Tôi không biết, tôi chưa uống thuốc Trung Quốc bao giờ.|I do not know. I have never taken Chinese medicine.|q
+我 不 喜欢 吃 药。|Tôi không thích uống thuốc.|I do not like taking medicine.|x|Bác sĩ hỏi dị ứng, không hỏi sở thích. Không dị ứng là 不过敏.|The doctor asked about allergies, not what you like. No allergy is 不过敏.` },
+      g: { say: '不 吃 东西 不 行。 你 对 什么 药 过敏 吗？|Không ăn gì là không được. Bạn có dị ứng thuốc nào không?|You need to eat something. Are you allergic to any medicine?', ask: ['Trả lời có dị ứng thuốc không.', 'Say whether you are allergic to any medicine.'], replies: `没有， 我 不 过敏。|Không ạ, tôi không dị ứng.|No, I have no allergies.|p
+我 不 知道， 我 没 吃 过 中国 的 药。|Tôi không biết, tôi chưa uống thuốc Trung Quốc bao giờ.|I do not know. I have never taken Chinese medicine.|q
+我 不 喜欢 吃 药。|Tôi không thích uống thuốc.|I do not like taking medicine.|x|Bác sĩ hỏi dị ứng, không hỏi sở thích. Không dị ứng là 不过敏.|The doctor asked about allergies, not what you like. No allergy is 不过敏.` },
+      p: { say: '好， 我 给 你 开 一些 药。|Được, tôi kê cho bạn ít thuốc.|Good, I will prescribe some medicine.', ask: ['Hỏi cách uống thuốc, hoặc mấy ngày thì khỏi.', 'Ask how to take it, or how soon you will be well.'], replies: `这个 药 怎么 吃？|Thuốc này uống thế nào?|How do I take this medicine?|r
+我 几 天 能 好？|Mấy ngày thì tôi khỏi?|How many days until I am well?|u
+这个 药 好吃 吗？|Thuốc này ngon không?|Does this medicine taste good?|x|好吃 là ngon. Hỏi cách uống thuốc thì nói 怎么吃.|好吃 means tasty. To ask how to take it, say 怎么吃.` },
+      q: { say: '没关系， 我 先 给 你 检查 一下。 好， 没 问题， 吃 这个 药 吧。|Không sao, để tôi kiểm tra trước đã. Được rồi, không vấn đề gì, bạn uống thuốc này nhé.|That is fine, let me check first. OK, no problem. Take this medicine.', ask: ['Hỏi cách uống thuốc, hoặc mấy ngày thì khỏi.', 'Ask how to take it, or how soon you will be well.'], replies: `这个 药 怎么 吃？|Thuốc này uống thế nào?|How do I take this medicine?|r
+我 几 天 能 好？|Mấy ngày thì tôi khỏi?|How many days until I am well?|u
+这个 药 好吃 吗？|Thuốc này ngon không?|Does this medicine taste good?|x|好吃 là ngon. Hỏi cách uống thuốc thì nói 怎么吃.|好吃 means tasty. To ask how to take it, say 怎么吃.` },
+      r: { say: '一 天 三 次， 吃 完 饭 以后 吃。|Một ngày ba lần, uống sau khi ăn cơm.|Three times a day, after meals.', ask: ['Cảm ơn, hoặc nhờ bác sĩ viết ra.', 'Say thank you, or ask the doctor to write it down.'], replies: `我 知道 了， 谢谢 医生！|Tôi biết rồi, cảm ơn bác sĩ!|I understand, thank you, doctor!|e
+对不起， 您 可以 写 一下 吗？|Xin lỗi, bác sĩ viết ra giúp tôi được không?|Sorry, could you write it down?|f
+好 的， 一 天 三 个 小时。|Vâng, một ngày ba tiếng.|OK, three hours a day.|x|小时 là tiếng đồng hồ. Số lần uống dùng 次: 一天三次.|小时 means hour. For how many times, use 次: 一天三次.` },
+      u: { say: '两 三 天 就 好 了。 这个 药 一 天 吃 三 次。|Hai ba ngày là khỏi. Thuốc này một ngày uống ba lần.|You will be well in two or three days. Take this three times a day.', ask: ['Cảm ơn, hoặc nhờ bác sĩ viết ra.', 'Say thank you, or ask the doctor to write it down.'], replies: `我 知道 了， 谢谢 医生！|Tôi biết rồi, cảm ơn bác sĩ!|I understand, thank you, doctor!|e
+对不起， 您 可以 写 一下 吗？|Xin lỗi, bác sĩ viết ra giúp tôi được không?|Sorry, could you write it down?|f
+好 的， 一 天 三 个 小时。|Vâng, một ngày ba tiếng.|OK, three hours a day.|x|小时 là tiếng đồng hồ. Số lần uống dùng 次: 一天三次.|小时 means hour. For how many times, use 次: 一天三次.` },
+      e: { say: '不客气。 多 喝 水， 多 休息！|Không có gì. Uống nhiều nước, nghỉ ngơi nhiều nhé!|You are welcome. Drink plenty of water and rest!' },
+      f: { say: '可以， 我 写 在 这儿 了。 多 喝 水， 多 休息！|Được, tôi viết ở đây rồi. Uống nhiều nước, nghỉ ngơi nhiều nhé!|Sure, I have written it here. Drink plenty of water and rest!' }
+    } },
+  { id: 'fly', char: '飞', zh: '在 机场', name: ['Ở sân bay', 'At the airport'], who: ['Nhân viên sân bay', 'Airport staff'],
+    set: ['Bạn bay đi Bắc Kinh và đang làm thủ tục ở quầy.', 'You are flying to Beijing and are at the check-in desk.'],
+    steps: {
+      a: { say: '您 好， 请问 您 去 哪儿？|Xin chào, xin hỏi quý khách đi đâu?|Hello, where are you flying to?', ask: ['Nói bạn đi Bắc Kinh.', 'Say you are going to Beijing.'], replies: `我 去 北京。|Tôi đi Bắc Kinh.|I am going to Beijing.|b
+您 好， 我 要 坐 飞机 去 北京。|Chào chị, tôi bay đi Bắc Kinh.|Hello, I am flying to Beijing.|b
+我 是 从 北京 来 的。|Tôi đến từ Bắc Kinh.|I came from Beijing.|x|从北京来 là từ Bắc Kinh đến. Nơi muốn đến thì dùng 去.|从北京来 means coming from Beijing. For where you are going, use 去.` },
+      b: { say: '请 给 我 您 的 护照。 您 有 行李 吗？|Cho tôi xin hộ chiếu. Quý khách có hành lý không?|Your passport, please. Do you have any luggage?', ask: ['Nói bạn có một va li, hoặc chỉ có một cái túi.', 'Say you have a suitcase, or just a bag.'], replies: `给 您。 我 有 一 个 箱子。|Gửi chị. Tôi có một cái va li.|Here you are. I have one suitcase.|c
+给 您。 没有， 我 就 有 一 个 小 包。|Gửi chị. Không, tôi chỉ có một cái túi nhỏ.|Here you are. No, I just have a small bag.|d
+给 您。 我 有 一 个 礼物。|Gửi chị. Tôi có một món quà.|Here you are. I have a present.|x|礼物 (lǐwù) là quà. Hành lý là 行李 (xíngli).|礼物 (lǐwù) means present. Luggage is 行李 (xíngli).` },
+      c: { say: '请 把 箱子 放 在 这儿。 里面 有 电脑 吗？|Xin đặt va li ở đây. Bên trong có máy tính không?|Please put the suitcase here. Is there a computer inside?', ask: ['Nói không có, hoặc có và bạn sẽ lấy ra.', 'Say no, or say yes and that you will take it out.'], replies: `没有， 里面 都 是 衣服。|Không, bên trong toàn là quần áo.|No, it is all clothes.|d
+有， 我 现在 拿 出来。|Có, tôi lấy ra ngay.|Yes, I will take it out now.|g
+没有， 里面 很 大。|Không, bên trong rộng lắm.|No, it is very big inside.|x|很大 nói về độ rộng. Họ hỏi bên trong có gì, hãy dùng 有 hoặc 都是.|很大 is about size. They asked what is inside, so use 有 or 都是.` },
+      d: { say: '好 的。 您 想 坐 靠窗 的 还是 过道 的？|Vâng. Quý khách muốn ngồi cạnh cửa sổ hay cạnh lối đi?|OK. Would you like a window seat or an aisle seat?', ask: ['Chọn chỗ ngồi.', 'Choose a seat.'], replies: `我 想 坐 靠窗 的。|Tôi muốn ngồi cạnh cửa sổ.|I would like a window seat.|h
+过道 的， 谢谢。|Chỗ cạnh lối đi, cảm ơn.|The aisle, please.|h
+我 想 坐 出租车。|Tôi muốn đi taxi.|I want to take a taxi.|x|坐出租车 là đi taxi. Họ hỏi bạn muốn ngồi chỗ nào trên máy bay.|坐出租车 means take a taxi. They asked which seat you want.` },
+      g: { say: '谢谢！ 您 想 坐 靠窗 的 还是 过道 的？|Cảm ơn! Quý khách muốn ngồi cạnh cửa sổ hay cạnh lối đi?|Thank you! Would you like a window seat or an aisle seat?', ask: ['Chọn chỗ ngồi.', 'Choose a seat.'], replies: `我 想 坐 靠窗 的。|Tôi muốn ngồi cạnh cửa sổ.|I would like a window seat.|h
+过道 的， 谢谢。|Chỗ cạnh lối đi, cảm ơn.|The aisle, please.|h
+我 想 坐 出租车。|Tôi muốn đi taxi.|I want to take a taxi.|x|坐出租车 là đi taxi. Họ hỏi bạn muốn ngồi chỗ nào trên máy bay.|坐出租车 means take a taxi. They asked which seat you want.` },
+      h: { say: '好， 这 是 您 的 登机牌。 九 点 在 十 二 号 登机口 上 飞机。|Vâng, đây là thẻ lên máy bay. Chín giờ lên máy bay ở cửa số mười hai.|Here is your boarding pass. Boarding is at nine, at gate twelve.', ask: ['Hỏi cửa ở đâu, hoặc nhờ nói lại số cửa.', 'Ask where the gate is, or ask for the gate number again.'], replies: `请问， 登机口 在 哪儿？|Xin hỏi, cửa lên máy bay ở đâu?|Excuse me, where is the gate?|i
+对不起， 是 几 号 登机口？|Xin lỗi, là cửa số mấy ạ?|Sorry, which gate is it?|j
+请问， 今天 几 号？|Xin hỏi, hôm nay ngày mấy?|Excuse me, what is the date today?|x|今天几号 hỏi ngày. Hỏi số cửa thì nói 几号登机口.|今天几号 asks for the date. For the gate number, say 几号登机口.` },
+      i: { say: '往 前 走， 就 在 右边。|Đi thẳng, ở ngay bên phải.|Go straight. It is on the right.', ask: ['Cảm ơn, hoặc hỏi máy bay có trễ không.', 'Say thank you, or ask if the flight will be late.'], replies: `好 的， 谢谢 您！|Vâng, cảm ơn chị!|OK, thank you!|e
+请问， 飞机 会 晚点 吗？|Xin hỏi, máy bay có bị trễ không?|Excuse me, will the flight be delayed?|k
+对不起， 我 来 晚 了。|Xin lỗi, tôi đến muộn.|Sorry, I am late.|x|Câu này xin lỗi vì bạn đến muộn. Máy bay bị trễ là 晚点.|This says sorry for being late yourself. A delayed flight is 晚点.` },
+      j: { say: '十 二 号。 往 前 走， 就 在 右边。|Số mười hai. Đi thẳng, ở ngay bên phải.|Number twelve. Go straight. It is on the right.', ask: ['Cảm ơn, hoặc hỏi máy bay có trễ không.', 'Say thank you, or ask if the flight will be late.'], replies: `好 的， 谢谢 您！|Vâng, cảm ơn chị!|OK, thank you!|e
+请问， 飞机 会 晚点 吗？|Xin hỏi, máy bay có bị trễ không?|Excuse me, will the flight be delayed?|k
+对不起， 我 来 晚 了。|Xin lỗi, tôi đến muộn.|Sorry, I am late.|x|Câu này xin lỗi vì bạn đến muộn. Máy bay bị trễ là 晚点.|This says sorry for being late yourself. A delayed flight is 晚点.` },
+      e: { say: '不客气， 一路平安！|Không có gì, chúc quý khách lên đường bình an!|You are welcome. Have a safe trip!' },
+      k: { say: '不 会， 飞机 十 点 起飞。 一路平安！|Không đâu, mười giờ máy bay cất cánh. Chúc quý khách lên đường bình an!|No, it takes off at ten. Have a safe trip!' }
     } }
 ];
 const QUICK = `name|你 叫 什么 名字？|Bạn tên là gì?|What is your name?|我 叫 小明。 ; Tôi tên là Tiểu Minh. ; My name is Xiaoming.
