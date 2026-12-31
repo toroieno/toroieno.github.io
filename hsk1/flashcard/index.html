@@ -55,14 +55,21 @@
       <p class="stats muted" id="stats"></p>
     </div>
     <div class="ways-box">
-      <h3>Cách học khác</h3>
-      <ul class="ways">
+      <h3>Tập nói</h3>
+      <ul class="ways speak">
+        <li><button id="openScenes"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v8H8l-3 3v-3H3zM18 9h3v8h-2v3l-3-3h-5"/></svg></span>
+          <span class="way-text"><b>Tình huống thật</b><span class="muted" id="sceneNote"></span></span></button></li>
         <li><button id="openFrames"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></svg></span>
           <span class="way-text"><b>Tập đặt câu</b><span class="muted" id="composeNote"></span></span></button></li>
+        <li><button id="openQuick"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a7 7 0 1 0 0 14a7 7 0 1 0 0-14M12 10v4l2.500 1.500M9 3h6"/></svg></span>
+          <span class="way-text"><b>Phản xạ 8 giây</b><span class="muted" id="quickNote"></span></span></button></li>
         <li><button id="openMine"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
           <span class="way-text"><b>Câu của tôi</b><span class="muted" id="mineNote"></span></span></button></li>
         <li><button id="openRescue"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 17v.01"/></svg></span>
           <span class="way-text"><b>Câu cứu nguy</b><span class="muted">Khi không hiểu hoặc cần giúp gấp</span></span></button></li>
+      </ul>
+      <h3>Cách học khác</h3>
+      <ul class="ways">
         <li><button id="free"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12a4 4 0 0 1 4 4M13 5l3 3-3 3M20 16H8a4 4 0 0 1-4-4M11 19l-3-3 3-3"/></svg></span>
           <span class="way-text"><b>Ôn tự do</b><span class="muted" id="freeNote"></span></span></button></li>
         <li><button id="openHard"><span class="way-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></svg></span>
@@ -232,6 +239,39 @@
       <span class="muted" id="talkCount"></span>
     </div>
     <div id="talkBox"></div>
+  </section>
+
+  <section id="scenes" hidden>
+    <button class="go-back" data-back><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Quay lại</button>
+    <h2>Tình huống thật</h2>
+    <p class="muted">Người đối diện đáp lại theo câu bạn chọn. Mỗi lượt có nhiều câu trả lời đúng.</p>
+    <div class="seg pair" id="sceneMode" role="group" aria-label="Cách trả lời"><button data-think="0">Chọn câu</button><button data-think="1">Tự nói trước</button></div>
+    <p class="muted" id="sceneModeNote" role="status"></p>
+    <ul class="stories" id="sceneList"></ul>
+  </section>
+
+  <section id="scene" hidden>
+    <div class="top scene-top"><button class="link" id="sceneQuit">Dừng</button></div>
+    <div id="sceneBox"></div>
+  </section>
+
+  <section id="quick" hidden>
+    <button class="go-back" data-back><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Quay lại</button>
+    <h2>Phản xạ 8 giây</h2>
+    <p>Bạn nghe một câu hỏi, rồi nói câu trả lời thành tiếng trước khi hết giờ. Đừng dịch trong đầu, câu ngắn cũng được.</p>
+    <p class="muted">Mỗi lượt có 8 câu. App không nghe giọng bạn, bạn xem câu mẫu rồi tự chấm.</p>
+    <p id="quickSecsName"><b>Thời gian trả lời</b></p>
+    <div class="seg pair" id="quickSecs" role="group" aria-labelledby="quickSecsName"></div>
+    <button class="btn primary" id="quickStart">Bắt đầu</button>
+  </section>
+
+  <section id="reply" hidden>
+    <div class="top">
+      <button class="link" id="replyQuit">Dừng</button>
+      <progress id="replyBar" max="1" value="0" aria-label="Tiến độ lượt học"></progress>
+      <span class="muted" id="replyCount"></span>
+    </div>
+    <div id="replyBox"></div>
   </section>
 
   <section id="exam" hidden>
@@ -485,6 +525,9 @@
 <script src="talk.js"></script>
 <script src="rescue.js"></script>
 <script src="mine.js"></script>
+<script src="scenes.js"></script>
+<script src="scene.js"></script>
+<script src="quick.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

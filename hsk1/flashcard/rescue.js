@@ -1,7 +1,12 @@
 // Câu cứu nguy: các câu cần khi không hiểu, cần giúp hoặc gặp việc gấp. Bấm vào câu để hiện chữ to cho người khác xem và nghe đọc.
-// Mỗi dòng: chữ Hán (các từ cách nhau bằng dấu cách) | tiếng Việt | tiếng Anh. Từ không có trong words*.js thì khai ở TALK_WORDS.
+// Mỗi dòng: chữ Hán (các từ cách nhau bằng dấu cách) | tiếng Việt | tiếng Anh. Từ không có trong words*.js thì khai ở TALK_WORDS, dùng chung với mine.js và scenes.js.
 // Sửa xong gõ rescueErrors() trong Console, kết quả rỗng là đúng. File này chỉ khai báo, app.js gọi initRescue().
-const TALK_WORDS = `英语|Yīngyǔ|tiếng Anh
+const TALK_WORDS = `小明|Xiǎomíng|Tiểu Minh
+小红|Xiǎohóng|Tiểu Hồng
+没|méi|không, chưa
+师傅|shīfu|bác tài
+付款|fùkuǎn|trả tiền
+英语|Yīngyǔ|tiếng Anh
 警察|jǐngchá|cảnh sát
 迷路|mílù|lạc đường
 救命|jiùmìng|cứu tôi với
@@ -48,7 +53,7 @@ const RESCUE = [
 const talkTokens = text => tokens({ id: 'talk', extra: TALK_WORDS }, text);
 // Một câu để nghe và nói theo: {text, pinyin, meaning, clips}. clips: bản thu dự phòng khi máy không có giọng tiếng Trung
 function talkItem(list, meaning) {
-  return { text: textOf(list), pinyin: sentence(list.map(t => t.pinyin + ({ '，': ',', '、': ',' }[t.after] || '')).join(' ')), meaning, clips: clipsFor(list) };
+  return { text: textOf(list), pinyin: sentence(list.map(t => t.pinyin + ({ '，': ',', '、': ',', '。': '.', '！': '!', '？': '?' }[t.after] || '')).join(' ').replace(/[.!?]$/, '').replace(/([.!?] )(.)/g, (_, end, c) => end + c.toUpperCase())), meaning, clips: clipsFor(list) };
 }
 const rescueItems = RESCUE.map(g => g.lines.split('\n').map(line => { const [zh, vi, en] = line.split('|'); return talkItem(talkTokens(zh), EN ? en : vi); }));
 const rescueErrors = () => RESCUE.flatMap(g => g.lines.split('\n').flatMap(line => line.split('|').length === 3 ? talkTokens(line.split('|')[0]).filter(t => !t.word).map(t => t.hanzi) : [line]));

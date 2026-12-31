@@ -978,6 +978,47 @@ h1 { white-space: nowrap; }
   #rescue #rescueTalk { width: auto; }
 }
 
+/* ---------- Tình huống thật, Phản xạ 8 giây ---------- */
+.ways-box .ways + h3 { margin-top: 26px; }
+:is(#scenes, #quick) > * + * { margin-top: 12px; }
+#sceneList { margin-top: 18px; }
+#sceneList .emblem { grid-row: 1 / 4; }
+#sceneList b { font-size: 1.1rem; }
+#sceneBox, #replyBox { display: grid; gap: 18px; }
+:is(#sceneBox, #replyBox) > * { min-width: 0; }
+:is(#sceneTitle, #sceneEnd, #quickAsk, #quickHead, #quickEnd):focus { outline: none; }
+.chat { display: grid; gap: 14px; padding: 0; list-style: none; }
+.chat li { max-width: 88%; justify-self: start; }
+.chat .me { justify-self: end; }
+.chat .me > .muted { display: block; text-align: right; }
+.bubble { margin-top: 4px; padding: 12px 14px 6px; border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; background: var(--card); }
+.me .bubble { border-color: var(--green); border-radius: 16px 4px 16px 16px; }
+.bubble .zh { font-size: 1.5rem; line-height: 1.4; }
+.bubble > div { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+.bubble .icon { margin-left: -8px; border-color: transparent; background: none; }
+#sceneTurn { display: grid; gap: 12px; scroll-margin-bottom: 16px; }
+.your-turn { padding-top: 14px; border-top: 1px solid var(--line); }
+.replies { display: grid; gap: 10px; }
+.replies button { display: grid; min-height: 64px; padding: 10px 14px; border: 1px solid var(--grid); border-radius: 14px; background: var(--card); text-align: left; }
+.replies button:active { border-color: var(--green); }
+.replies .zh { font-size: 1.4rem; line-height: 1.4; }
+.replies .wrong { border-color: var(--red); opacity: .6; }
+#replyWhy .mix { padding: 2px 0 2px 14px; border-left: 3px solid var(--red); border-radius: 0; background: none; }
+#replyWhy .zh, .your-turn .zh, #sceneBox > div > .muted .zh { font-size: 1.15em; }
+#quickStart { width: 100%; }
+.count { position: relative; display: grid; place-items: center; justify-self: center; width: 116px; height: 116px; border: 6px solid var(--line); border-radius: 50%; font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.count:not(.on) { opacity: .45; }
+.count.on { border-color: var(--green); animation: hurry var(--secs) linear forwards; }
+@keyframes hurry { 60% { border-color: var(--green); } 100% { border-color: var(--red); } }
+#replyBox .phrases .zh + p { color: var(--ink); }
+#replyBox .phrases li { padding: 10px 0; }
+#replyBox .actions .btn, #sceneTurn .actions .btn { flex: 1 1 auto; }
+@media (min-width: 1000px) {
+  /* 5 mục: mục đầu rộng gấp đôi để lấp đủ hai hàng */
+  .ways-box .speak li:first-child { grid-column: span 2; }
+  #scenes, #quick { max-width: 760px; margin: 0 auto; }
+}
+
 /* ---------- Giao diện năm Đinh Mùi 2027: đỏ son, vàng lửa ---------- */
 [data-theme=goat] {
   --bg: #f9f0ec; --card: #fffcfa; --ink: #2b1714; --muted: #705650;

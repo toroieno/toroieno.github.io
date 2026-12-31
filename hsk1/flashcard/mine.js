@@ -81,14 +81,14 @@ function mineItems(me) {
   const out = [line(MINE_START)];
   if (me.name) { // tên có thể là chữ Latin hoặc chữ Hán, đặt sau khi tách từ vì tên có khoảng trắng
     const list = talkTokens('我 叫 @。'), clips = clipsFor(list.slice(0, 2));
-    out.push({ text: `我叫${me.name}。`, pinyin: `Wǒ jiào ${me.name}`, meaning: EN ? `My name is ${me.name}.` : `Tôi tên là ${me.name}.`, clips });
+    out.push({ id: 'name', text: `我叫${me.name}。`, pinyin: `Wǒ jiào ${me.name}`, meaning: EN ? `My name is ${me.name}.` : `Tôi tên là ${me.name}.`, clips });
   }
-  if (me.age) out.push(item(`我 今年 ${numberZh(me.age)} 岁。`, `Năm nay tôi ${me.age} tuổi.`, `I am ${me.age} years old this year.`));
+  if (me.age) out.push({ id: 'age', ...item(`我 今年 ${numberZh(me.age)} 岁。`, `Năm nay tôi ${me.age} tuổi.`, `I am ${me.age} years old this year.`) });
   for (const f of MINE) {
     const rows = me[f.id].map(i => mineRows(f)[i]);
     if (!rows.length) continue;
     const pick = [joinWith(rows.map(r => r[0]), '、 ', ' 和 '), joinWith(rows.map(r => r[1]), ', ', ' và '), joinWith(rows.map(r => r[2]), ', ', ' and ')];
-    out.push(item(...f.say.map((s, k) => s.replace('{}', pick[k]))));
+    out.push({ id: f.id, ...item(...f.say.map((s, k) => s.replace('{}', pick[k]))) }); // id: để Phản xạ 8 giây lấy câu trả lời của người học
   }
   return [...out, ...MINE_END.split('\n').map(line)];
 }

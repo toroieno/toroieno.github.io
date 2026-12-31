@@ -51,6 +51,8 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 - **Câu của tôi:** các mục và câu mẫu nằm trong `mine.js`. Thông tin người học nhập chỉ lưu trên máy họ. Kiểm tra bằng `mineErrors()`.
 - **Câu cứu nguy:** sửa trong `rescue.js`, kiểm tra bằng `rescueErrors()`.
 - **Nói theo và nghe lại:** `talk.js`. Bản ghi âm không lưu và không gửi đi.
+- **Tình huống thật:** các hội thoại nằm trong `SCENES` của `scenes.js`, phần chạy ở `scene.js`. Kiểm tra bằng `sceneErrors()`.
+- **Phản xạ 8 giây:** câu hỏi nằm trong `QUICK` của `scenes.js`, phần chạy ở `quick.js`. Kiểm tra cũng bằng `sceneErrors()`.
 - **Mốc chuỗi ngày:** các mốc 7, 30, 100, 365 ngày và câu chúc nằm ở đầu `milestone.js`.
 - **Tiến độ:** lưu trong trình duyệt. Nếu đăng nhập thì đồng bộ qua Firebase, quy tắc truy cập nằm trong `firestore.rules`.
 - **Dùng khi mất mạng:** do `sw.js` xử lý. Thêm file mới vào app thì thêm tên file vào danh sách `CORE`. Hai trò `restaurant` và `journey` có `sw.js` riêng, dùng chung phần lưu file `sw-cache.js`.
