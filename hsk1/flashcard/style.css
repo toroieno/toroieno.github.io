@@ -276,6 +276,13 @@ button { touch-action: manipulation; }
   background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-weight: 400;
 }
 .sheet textarea { resize: vertical; }
+.pass > div { position: relative; }
+.pass input { padding-right: 52px; }
+.pass input::-ms-reveal { display: none; } /* Edge có sẵn nút mắt riêng */
+#passEye { position: absolute; inset: 0 0 0 auto; display: grid; place-items: center; width: 48px; border: 0; border-radius: 10px; background: none; color: var(--muted); }
+#passEye .ico { width: 22px; height: 22px; }
+#passEye[aria-pressed=true] { color: var(--green); }
+#passEye[aria-pressed=true] .slash { display: none; }
 #fbError:empty, #accError:empty { display: none; }
 #accLinks { display: flex; flex-wrap: wrap; gap: 0 16px; }
 

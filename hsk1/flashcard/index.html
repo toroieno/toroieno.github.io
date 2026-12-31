@@ -400,7 +400,10 @@
     <p class="muted" id="accText"></p>
     <label>Tên hiển thị <input id="f_name" autocomplete="nickname" maxlength="40" required></label>
     <label>Email <input id="f_email" type="email" autocomplete="username" required></label>
-    <label>Mật khẩu <input id="f_password" type="password" required></label>
+    <div class="pass">
+      <label for="f_password">Mật khẩu</label>
+      <div><input id="f_password" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" id="passEye" aria-pressed="false" aria-label="Hiện mật khẩu" title="Hiện mật khẩu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"/><path class="slash" d="M4 4l16 16"/></svg></button></div>
+    </div>
     <p class="muted" id="passHint">Ít nhất 8 ký tự.</p>
     <p class="no" id="accError" role="alert"></p>
     <div class="two">

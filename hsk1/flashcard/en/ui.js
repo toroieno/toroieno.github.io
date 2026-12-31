@@ -300,6 +300,8 @@ const UI_EN = {
   'Tên hiển thị': 'Display name',
   'Email': 'Email',
   'Mật khẩu': 'Password',
+  'Hiện mật khẩu': 'Show password',
+  'Ẩn mật khẩu': 'Hide password',
   'Ít nhất 8 ký tự.': 'At least 8 characters.',
   'Loại góp ý': 'Type of feedback',
   'Đề xuất cải thiện': 'Suggest an improvement',

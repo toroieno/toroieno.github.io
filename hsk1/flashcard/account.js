@@ -174,6 +174,12 @@ function renderAccount() {
 }
 
 let form; // tên form đang mở
+// Hiện hoặc ẩn mật khẩu đang gõ. Mắt có gạch chéo nghĩa là đang ẩn
+function showPassword(on) {
+  $('f_password').type = on ? 'text' : 'password';
+  $('passEye').setAttribute('aria-pressed', on);
+  $('passEye').title = tr(on ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+}
 function openForm(name) {
   form = name;
   const f = FORMS[name];
@@ -183,9 +189,10 @@ function openForm(name) {
   $('accSubmit').className = `btn ${name === 'remove' ? 'again' : 'primary'}`;
   for (const k of ['name', 'email', 'password']) {
     const input = $(`f_${k}`), on = f.fields.includes(k);
-    input.closest('label').hidden = !on;
+    input.closest('.pass, label').hidden = !on;
     input.disabled = !on; // ô bị tắt thì trình duyệt không bắt nhập
   }
+  showPassword(false);
   $('f_password').value = '';
   $('f_password').autocomplete = name === 'signup' ? 'new-password' : 'current-password';
   $('f_password').minLength = name === 'signup' ? 8 : 0;
@@ -267,6 +274,13 @@ function initAccount() {
   $('accRemove').onclick = () => openForm('remove');
   $('accNow').onclick = () => sync();
   $('accOut').onclick = logOut;
+  $('passEye').onclick = () => {
+    const input = $('f_password'), { selectionStart: a, selectionEnd: b } = input;
+    showPassword(input.type === 'password');
+    input.focus();
+    input.setSelectionRange(a, b); // đổi kiểu ô thì con trỏ nhảy về đầu
+  };
+  $('account').addEventListener('close', () => showPassword(false));
   $('accCancel').onclick = () => $('account').close();
   $('accLinks').onclick = e => { const b = e.target.closest('[data-form]'); if (b) openForm(b.dataset.form); };
   $('accForm').onsubmit = e => { e.preventDefault(); submitForm(); };
