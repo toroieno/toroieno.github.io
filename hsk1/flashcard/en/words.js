@@ -1391,4 +1391,683 @@ const WORDS_EN = `
 玛瑙护心镜|agate heart guard|He has the agate heart guard, be careful!
 幽影袖箭|dark shadow sleeve arrow|I want to buy the dark shadow sleeve arrow.
 天衡剑|sword of heavenly balance|Have you bought the sword of heavenly balance?
+大厅|lobby, main hall|I am waiting for you in the lobby.
+背包|bag, backpack|Have a look at what is in your bag.
+商城|shop, mall|There is a new skin in the shop.
+备战|battle preparation|Prepare before you enter the match.
+铭文页|arcana page|Which arcana page does this hero use?
+公会|guild|There are many people in our guild.
+队长|captain, team leader|Who is the captain?
+活动|event, activity|There is a new event today.
+任务|mission, task|I have finished today's missions.
+好友|friend (on a friends list)|Can I add you as a friend?
+聊天|to chat|They are chatting in the team.
+频道|channel|Which channel are you talking in?
+公告|announcement|Everyone, take a look at the announcement.
+客服|customer service|If there is a problem, contact customer service.
+排行榜|leaderboard|He is first on the leaderboard.
+成就|achievement|I have many achievements.
+个人主页|personal page, profile|I looked at your profile.
+头像|avatar|Your avatar looks really good.
+头像框|avatar frame|This avatar frame is very pretty.
+昵称|nickname|What is your nickname?
+改名卡|name change card|I want to buy a name change card.
+体验卡|trial card|This is a three-day trial card.
+双倍卡|double reward card|Use a double reward card before you play.
+点券|tokens (paid currency)|How many tokens does this skin cost?
+充值|to top up|I did not top up this month.
+购买|to purchase|You need gold to purchase a hero.
+赠送|to give as a gift|I want to gift you a skin.
+兑换|to exchange|Fragments can be exchanged for heroes.
+碎片|fragment|I still need two more fragments.
+礼包|gift pack|Open the gift pack and see.
+宝箱|treasure chest|I got three treasure chests.
+抽奖|lucky draw|You can do a free lucky draw today.
+奖励|reward|There is a reward if you win.
+领取|to claim, collect|Don't forget to claim your reward.
+签到|to check in daily|I check in every day.
+福利|benefits, perks|New players get many perks.
+战令|battle pass|Have you bought the battle pass?
+贵族|noble, VIP|He is VIP level 8.
+限定|limited (edition)|This is a limited skin.
+熟练度|proficiency|My proficiency with Li Bai is very high.
+战力|combat power|What is your combat power?
+信誉分|credit score|Going AFK lowers your credit score.
+亲密度|intimacy level|Our intimacy level is very high.
+师徒|master and apprentice|They are master and apprentice.
+恋人|lover, couple|They are a couple in the game.
+闺蜜|best friend (female)|I play with my best friend.
+粉丝|fan, follower|He has many followers.
+对战|battle, to fight a match|Let's start the battle!
+巅峰赛|Peak Tournament|The pros all play the Peak Tournament.
+娱乐模式|arcade mode|Let's play the arcade mode.
+人机|match against bots|Beginners can play against bots first.
+训练营|training camp|I am practicing in the training camp.
+邀请|to invite|He invited me to team up.
+单排|solo queue|I am playing solo queue today.
+双排|duo queue|Let's play duo queue.
+观战|to spectate|I am spectating, you play.
+回放|replay|Let's watch the replay.
+直播|to livestream|He livestreams at eight in the evening.
+赛事|competition, tournament|There is a big tournament tomorrow.
+出装|item build|How do you build this hero?
+推荐|to recommend|I use the recommended build.
+更新|to update|The game is about to update.
+版本|version|Marksmen are strong in this version.
+设置|settings, to set up|Please open the settings.
+基础|basic, foundation|Look at the basic settings first.
+操作|controls, to operate|His controls are very fast.
+画面|graphics, picture|The graphics of the game are beautiful.
+画质|picture quality|If the picture quality is too high, the phone gets hot.
+帧率|frame rate|With a high frame rate, the picture is good.
+分辨率|resolution|I lowered the resolution.
+特效|special effects|The special effects of this skin are great.
+亮度|brightness|The brightness is too high.
+音量|volume|Please turn down the volume a little.
+音效|sound effect|I like this sound effect.
+语音|voice, voice chat|Let's turn on voice chat.
+麦克风|microphone|Your microphone is not on.
+震动|vibration, to vibrate|I don't like my phone vibrating.
+灵敏度|sensitivity|A slightly higher sensitivity is better.
+镜头|camera view, lens|I want to raise the camera view.
+小地图|minimap|Look at the minimap while you fight.
+按键|button, key|This button is too small.
+摇杆|joystick|The joystick is on the left.
+布局|layout|I changed the layout of the buttons.
+自定义|to customize, custom|The buttons can be customized.
+施法|to cast a spell|He casts spells very fast.
+轮盘|aiming wheel|I use the wheel to cast skills.
+普攻|basic attack|The marksman should use many basic attacks.
+补刀|to last-hit|Beginners need to practice last-hitting.
+锁定|to lock on|Lock on to that marksman!
+目标|target, goal|Our target is the crystal.
+血条|health bar|His health bar is red.
+自动|automatic|The game will update automatically.
+手动|manual|I like buying equipment manually.
+开启|to turn on|Please turn on the microphone.
+关闭|to turn off, close|I turned off vibration.
+显示|to display|Your health is displayed here.
+隐藏|to hide|You can hide your match record.
+默认|default|I use the default settings.
+保存|to save|Save after you make changes.
+恢复|to restore, recover|I want to restore the default settings.
+确定|to confirm, OK|Tap OK.
+取消|to cancel|He cancelled the matchmaking.
+返回|to go back|Tap here to go back to the lobby.
+网络|network, internet|The internet at my home is bad.
+延迟|lag, latency|The latency is very high today.
+省电模式|power saving mode|The phone is out of power, turn on power saving mode.
+下载|to download|I am downloading a new skin.
+资源|resources|Downloading the resources takes ten minutes.
+缓存|cache|If the phone is slow, clear the cache.
+清理|to clean up|I cleaned up my phone.
+账号|account|This is my account.
+密码|password|Don't tell others your password.
+登录|to log in|I log in with my phone number.
+退出|to exit, log out|He exited the game.
+隐私|privacy|Have a look at the privacy settings.
+屏蔽|to block, mute|I blocked that person.
+黑名单|blacklist|He is on my blacklist.
+消息|message, news|Have you seen my message?
+实名认证|real-name verification|New accounts need real-name verification.
+勇士之魂|warrior's soul (skill)|Lian Po has the skill "Warrior's soul".
+爆裂冲撞|explosive charge (skill)|"Explosive charge" is one of Lian Po's skills.
+熔岩重击|lava smash (skill)|Watch out for Lian Po's "Lava smash"!
+天崩地裂|earth-shattering (skill)|Lian Po used "Earth-shattering".
+治愈微笑|healing smile (skill)|I like Xiao Qiao's "Healing smile".
+绽放之舞|blooming dance (skill)|Xiao Qiao has the skill "Blooming dance".
+甜蜜恋风|sweet love breeze (skill)|"Sweet love breeze" is one of Xiao Qiao's skills.
+星华缭乱|dazzling starlight (skill)|Watch out for Xiao Qiao's "Dazzling starlight"!
+龙鸣|dragon's cry (skill)|Zhao Yun used "Dragon's cry".
+惊雷之龙|thunder dragon (skill)|I like Zhao Yun's "Thunder dragon".
+破云之龙|cloud-breaking dragon (skill)|Zhao Yun has the skill "Cloud-breaking dragon".
+天翔之龙|soaring dragon (skill)|"Soaring dragon" is one of Zhao Yun's skills.
+兼爱非攻|universal love and no war (skill)|Watch out for Mozi's "Universal love and no war"!
+和平漫步|peaceful stroll (skill)|Mozi used "Peaceful stroll".
+机关重炮|mechanical heavy cannon (skill)|I like Mozi's "Mechanical heavy cannon".
+墨守成规|sticking to the old rules (skill)|Mozi has the skill "Sticking to the old rules".
+失心|losing one's mind (skill)|"Losing one's mind" is one of Daji's skills.
+灵魂冲击|soul impact (skill)|Watch out for Daji's "Soul impact"!
+偶像魅力|idol's charm (skill)|Daji used "Idol's charm".
+女王崇拜|queen worship (skill)|I like Daji's "Queen worship".
+王者审判|king's judgment (skill)|Ying Zheng has the skill "King's judgment".
+王者惩戒|king's punishment (skill)|"King's punishment" is one of Ying Zheng's skills.
+王者守御|king's guard (skill)|Watch out for Ying Zheng's "King's guard"!
+至尊王权|supreme royal power (skill)|Ying Zheng used "Supreme royal power".
+活力迸发|burst of energy (skill)|I like Sun Shangxiang's "Burst of energy".
+翻滚突袭|rolling raid (skill)|Sun Shangxiang has the skill "Rolling raid".
+红莲爆弹|red lotus bomb (skill)|"Red lotus bomb" is one of Sun Shangxiang's skills.
+究极弩炮|ultimate ballista (skill)|Watch out for Sun Shangxiang's "Ultimate ballista"!
+火力压制|fire suppression (skill)|Luban No. 7 used "Fire suppression".
+河豚手雷|pufferfish grenade (skill)|I like Luban No. 7's "Pufferfish grenade".
+无敌鲨嘴炮|invincible shark cannon (skill)|Luban No. 7 has the skill "Invincible shark cannon".
+空中支援|air support (skill)|"Air support" is one of Luban No. 7's skills.
+自然意志|will of nature (skill)|Watch out for Zhuang Zhou's "Will of nature"!
+化蝶|turning into a butterfly (skill)|Zhuang Zhou used "Turning into a butterfly".
+蝴蝶效应|butterfly effect (skill)|I like Zhuang Zhou's "Butterfly effect".
+天人合一|heaven and man as one (skill)|Zhuang Zhou has the skill "Heaven and man as one".
+磁力屏障|magnetic barrier (skill)|"Magnetic barrier" is one of Liu Shan's skills.
+小霸王护盾|little overlord shield (skill)|Watch out for Liu Shan's "Little overlord shield"!
+机关魔爪|mechanical claw (skill)|Liu Shan used "Mechanical claw".
+暴走熊猫|rampaging panda (skill)|I like Liu Shan's "Rampaging panda".
+哀歌|elegy (skill)|Gao Jianli has the skill "Elegy".
+狂歌|wild song (skill)|"Wild song" is one of Gao Jianli's skills.
+离歌|farewell song (skill)|Watch out for Gao Jianli's "Farewell song"!
+魔音贯耳|piercing demon sound (skill)|Gao Jianli used "Piercing demon sound".
+死吻|kiss of death (skill)|I like A Ke's "Kiss of death".
+弧光|arc light (skill)|A Ke has the skill "Arc light".
+瞬华|fleeting beauty (skill)|"Fleeting beauty" is one of A Ke's skills.
+幻舞|phantom dance (skill)|Watch out for A Ke's "Phantom dance"!
+石之炼金|stone alchemy (skill)|Zhong Wuyan used "Stone alchemy".
+狂飙突进|storming forward (skill)|I like Zhong Wuyan's "Storming forward".
+震慑打击|intimidating strike (skill)|Zhong Wuyan has the skill "Intimidating strike".
+飓风之锤|hurricane hammer (skill)|"Hurricane hammer" is one of Zhong Wuyan's skills.
+时间沙漏|hourglass of time (skill)|Watch out for Sun Bin's "Hourglass of time"!
+时空爆弹|space-time bomb (skill)|Sun Bin used "Space-time bomb".
+时之波动|time wave (skill)|I like Sun Bin's "Time wave".
+时光流逝|passage of time (skill)|Sun Bin has the skill "Passage of time".
+恶德医疗|wicked medicine (skill)|"Wicked medicine" is one of Bian Que's skills.
+致命灵药|deadly elixir (skill)|Watch out for Bian Que's "Deadly elixir"!
+善恶诊断|diagnosis of good and evil (skill)|Bian Que used "Diagnosis of good and evil".
+生命主宰|master of life (skill)|I like Bian Que's "Master of life".
+大圣神威|Great Sage's might (skill)|Sun Wukong has the skill "Great Sage's might".
+护身咒法|protective spell (skill)|"Protective spell" is one of Sun Wukong's skills.
+斗战冲锋|battle charge (skill)|Watch out for Sun Wukong's "Battle charge"!
+如意金箍|golden cudgel (skill)|Sun Wukong used "Golden cudgel".
+心魔凶焰|fierce flame of the inner demon (skill)|I like Xinmo Liu'er's "Fierce flame of the inner demon".
+前尘断灭|cutting off the past (skill)|Xinmo Liu'er has the skill "Cutting off the past".
+冲霄撼岳|sky-charging mountain shaker (skill)|"Sky-charging mountain shaker" is one of Xinmo Liu'er's skills.
+十方俱焚|all directions burn (skill)|Watch out for Xinmo Liu'er's "All directions burn"!
+反击之镰|counterattack scythe (skill)|Bai Qi used "Counterattack scythe".
+血之回响|echo of blood (skill)|I like Bai Qi's "Echo of blood".
+死神之镰|death's scythe (skill)|Bai Qi has the skill "Death's scythe".
+傲慢嘲讽|arrogant taunt (skill)|"Arrogant taunt" is one of Bai Qi's skills.
+永生之血|immortal blood (skill)|Watch out for Mi Yue's "Immortal blood"!
+痛苦冲击|painful impact (skill)|Mi Yue used "Painful impact".
+幻翼仆从|phantom-winged servant (skill)|I like Mi Yue's "Phantom-winged servant".
+暗影之月|shadow moon (skill)|Mi Yue has the skill "Shadow moon".
+饕餮血统|bloodline of Taotie (skill)|"Bloodline of Taotie" is one of Lü Bu's skills.
+方天画斩|Fangtian slash (skill)|Watch out for Lü Bu's "Fangtian slash"!
+贪狼之握|greedy wolf's grip (skill)|Lü Bu used "Greedy wolf's grip".
+魔神降世|demon god's descent (skill)|I like Lü Bu's "Demon god's descent".
+引燃|to ignite (skill)|Zhou Yu has the skill "To ignite".
+东风浩荡|mighty east wind (skill)|"Mighty east wind" is one of Zhou Yu's skills.
+流火之矢|arrow of streaming fire (skill)|Watch out for Zhou Yu's "Arrow of streaming fire"!
+烽火赤壁|fires of the Red Cliffs (skill)|Zhou Yu used "Fires of the Red Cliffs".
+噬目|eye-eating (skill)|I like Xiahou Dun's "Eye-eating".
+豪气斩|heroic slash (skill)|Xiahou Dun has the skill "Heroic slash".
+龙卷闪|tornado flash (skill)|"Tornado flash" is one of Xiahou Dun's skills.
+不羁之刃|unruly blade (skill)|Watch out for Xiahou Dun's "Unruly blade"!
+凝泪成冰|tears turning to ice (skill)|Zhen Ji used "Tears turning to ice".
+泪如泉涌|tears gushing like a spring (skill)|I like Zhen Ji's "Tears gushing like a spring".
+叹息水流|sighing stream (skill)|Zhen Ji has the skill "Sighing stream".
+洛神降临|descent of the Luo River goddess (skill)|"Descent of the Luo River goddess" is one of Zhen Ji's skills.
+争霸|struggle for supremacy (skill)|Watch out for Cao Cao's "Struggle for supremacy"!
+霸道之刃|tyrant's blade (skill)|Cao Cao used "Tyrant's blade".
+纵横天下|roaming the world freely (skill)|I like Cao Cao's "Roaming the world freely".
+浴血枭雄|blood-bathed warlord (skill)|Cao Cao has the skill "Blood-bathed warlord".
+激怒|to enrage (skill)|"To enrage" is one of Dian Wei's skills.
+红眼|red eyes (skill)|Watch out for Dian Wei's "Red eyes"!
+嗜血|bloodthirsty (skill)|Dian Wei used "Bloodthirsty".
+二天一流|Niten Ichi-ryu (two-sword style)|I like Miyamoto Musashi's "Niten Ichi-ryu".
+空明斩|clear sky slash (skill)|Miyamoto Musashi has the skill "Clear sky slash".
+神速|godlike speed (skill)|"Godlike speed" is one of Miyamoto Musashi's skills.
+一决生死|fight to the death (skill)|Watch out for Miyamoto Musashi's "Fight to the death"!
+侠客行|Ode to the Swordsmen (poem)|Li Bai used "Ode to the Swordsmen".
+将进酒|Bring in the Wine (poem)|I like Li Bai's "Bring in the Wine".
+神来之笔|a stroke of genius (skill)|Li Bai has the skill "A stroke of genius".
+青莲剑歌|song of the blue lotus sword (skill)|"Song of the blue lotus sword" is one of Li Bai's skills.
+连锁反应|chain reaction (skill)|Watch out for Marco Polo's "Chain reaction"!
+华丽左轮|gorgeous revolver (skill)|Marco Polo used "Gorgeous revolver".
+漫游之枪|wandering gun (skill)|I like Marco Polo's "Wandering gun".
+狂热弹幕|frenzied barrage (skill)|Marco Polo has the skill "Frenzied barrage".
+迅捷|swift (skill)|"Swift" is one of Di Renjie's skills.
+六令追凶|six tokens chasing the culprit (skill)|Watch out for Di Renjie's "Six tokens chasing the culprit"!
+逃脱|to escape (skill)|Di Renjie used "To escape".
+王朝密令|secret order of the dynasty (skill)|I like Di Renjie's "Secret order of the dynasty".
+真言心经|mantra: Heart Sutra (skill)|Damo has the skill "Mantra: Heart Sutra".
+真言无相|mantra: formless (skill)|"Mantra: formless" is one of Damo's skills.
+真言明王|mantra: Wisdom King (skill)|Watch out for Damo's "Mantra: Wisdom King"!
+真言普渡|mantra: deliver all beings (skill)|Damo used "Mantra: deliver all beings".
+陷阵之志|will to break the enemy line (skill)|I like Xiang Yu's "Will to break the enemy line".
+无畏冲锋|fearless charge (skill)|Xiang Yu has the skill "Fearless charge".
+破釜沉舟|burn one's boats (skill)|"Burn one's boats" is one of Xiang Yu's skills.
+霸王斩|overlord's slash (skill)|Watch out for Xiang Yu's "Overlord's slash"!
+天命之女|daughter of destiny (skill)|Wu Zetian used "Daughter of destiny".
+女帝辉光|empress's radiance (skill)|I like Wu Zetian's "Empress's radiance".
+女帝威严|empress's majesty (skill)|Wu Zetian has the skill "Empress's majesty".
+生杀予夺|power over life and death (skill)|"Power over life and death" is one of Wu Zetian's skills.
+师道尊严|dignity of the teacher (skill)|Watch out for Laofuzi's "Dignity of the teacher"!
+圣人训诫|sage's admonition (skill)|Laofuzi used "Sage's admonition".
+举一反三|infer many things from one (skill)|I like Laofuzi's "Infer many things from one".
+圣人之威|sage's might (skill)|Laofuzi has the skill "Sage's might".
+一骑当千|one rider against a thousand (skill)|"One rider against a thousand" is one of Guan Yu's skills.
+单刀赴会|going alone into the enemy camp (skill)|Watch out for Guan Yu's "Going alone into the enemy camp"!
+青龙偃月|Green Dragon Crescent (skill)|Guan Yu used "Green Dragon Crescent".
+刀锋铁骑|blade cavalry (skill)|I like Guan Yu's "Blade cavalry".
+语花印|flower mark of words (skill)|Diaochan has the skill "Flower mark of words".
+落红雨|rain of falling petals (skill)|"Rain of falling petals" is one of Diaochan's skills.
+缘心结|knot of fated hearts (skill)|Watch out for Diaochan's "Knot of fated hearts"!
+绽风华|blooming elegance (skill)|Diaochan used "Blooming elegance".
+咒术火焰|spell flame (skill)|I like Angela's "Spell flame".
+火球术|fireball (skill)|Angela has the skill "Fireball".
+混沌火种|chaos fire seed (skill)|"Chaos fire seed" is one of Angela's skills.
+炽热光辉|blazing radiance (skill)|Watch out for Angela's "Blazing radiance"!
+舍生忘死|risking one's life (skill)|Cheng Yaojin used "Risking one's life".
+爆裂双斧|explosive twin axes (skill)|I like Cheng Yaojin's "Explosive twin axes".
+激热回旋|heated whirl (skill)|Cheng Yaojin has the skill "Heated whirl".
+正义潜能|potential of justice (skill)|"Potential of justice" is one of Cheng Yaojin's skills.
+月光之舞|moonlight dance (skill)|Watch out for Luna's "Moonlight dance"!
+弦月斩|crescent slash (skill)|Luna used "Crescent slash".
+炙热剑芒|scorching sword light (skill)|I like Luna's "Scorching sword light".
+新月突击|new moon assault (skill)|Luna has the skill "New moon assault".
+封神|granting godhood (skill)|"Granting godhood" is one of Jiang Ziya's skills.
+神力封印|seal of divine power (skill)|Watch out for Jiang Ziya's "Seal of divine power"!
+打神之罚|god-striking punishment (skill)|Jiang Ziya used "God-striking punishment".
+天人法则|law of heaven and man (skill)|I like Jiang Ziya's "Law of heaven and man".
+君主野望|monarch's ambition (skill)|Liu Bang has the skill "Monarch's ambition".
+霸业之盾|shield of hegemony (skill)|"Shield of hegemony" is one of Liu Bang's skills.
+双重恐吓|double threat (skill)|Watch out for Liu Bang's "Double threat"!
+统御战场|commanding the battlefield (skill)|Liu Bang used "Commanding the battlefield".
+杀意之枪|spear of killing intent (skill)|I like Han Xin's "Spear of killing intent".
+无情冲锋|merciless charge (skill)|Han Xin has the skill "Merciless charge".
+背水一战|fight with one's back to the river (skill)|"Fight with one's back to the river" is one of Han Xin's skills.
+国士无双|peerless hero of the nation (skill)|Watch out for Han Xin's "Peerless hero of the nation"!
+冰封之心|frozen heart (skill)|Wang Zhaojun used "Frozen heart".
+凋零冰晶|withering ice crystal (skill)|I like Wang Zhaojun's "Withering ice crystal".
+禁锢寒霜|imprisoning frost (skill)|Wang Zhaojun has the skill "Imprisoning frost".
+凛冬已至|winter has come (skill)|"Winter has come" is one of Wang Zhaojun's skills.
+秘技极意|secret art: ultimate intent (skill)|Watch out for Lanling Wang's "Secret art: ultimate intent"!
+秘技分身|secret art: clone (skill)|Lanling Wang used "Secret art: clone".
+秘技影蚀|secret art: shadow eclipse (skill)|I like Lanling Wang's "Secret art: shadow eclipse".
+秘技暗袭|secret art: ambush (skill)|Lanling Wang has the skill "Secret art: ambush".
+秘技隐匿|secret art: concealment (skill)|"Secret art: concealment" is one of Lanling Wang's skills.
+长城巡守者|Great Wall patroller (skill)|Watch out for Hua Mulan's "Great Wall patroller"!
+空裂斩|air-splitting slash (skill)|Hua Mulan used "Air-splitting slash".
+旋舞之华|splendor of the whirling dance (skill)|I like Hua Mulan's "Splendor of the whirling dance".
+绽放刀锋|blooming blade (skill)|Hua Mulan has the skill "Blooming blade".
+言灵咒令|word spirit: spell (skill)|"Word spirit: spell" is one of Zhang Liang's skills.
+言灵壁垒|word spirit: barrier (skill)|Watch out for Zhang Liang's "Word spirit: barrier"!
+言灵命数|word spirit: destiny (skill)|Zhang Liang used "Word spirit: destiny".
+言灵操纵|word spirit: control (skill)|I like Zhang Liang's "Word spirit: control".
+忍蜂|ninja bee (skill)|Mai Shiranui has the skill "Ninja bee".
+飞翔龙炎阵|flying dragon flame (skill)|"Flying dragon flame" is one of Mai Shiranui's skills.
+花蝶扇|flower butterfly fan (skill)|Watch out for Mai Shiranui's "Flower butterfly fan"!
+必杀忍蜂|deadly ninja bee (skill)|Mai Shiranui used "Deadly ninja bee".
+流刀舞术|flowing blade dance (skill)|I like Nakoruru's "Flowing blade dance".
+飞鹰攻击|flying eagle attack (skill)|Nakoruru has the skill "Flying eagle attack".
+风之刃|wind blade (skill)|"Wind blade" is one of Nakoruru's skills.
+飞鹰急袭|flying eagle raid (skill)|Watch out for Nakoruru's "Flying eagle raid"!
+秘剑胧刀|secret sword: hazy blade (skill)|Ukyo Tachibana used "Secret sword: hazy blade".
+燕返|swallow return (skill)|I like Ukyo Tachibana's "Swallow return".
+居合|iai (quick draw)|Ukyo Tachibana has the skill "Iai".
+细雪|fine snow (skill)|"Fine snow" is one of Ukyo Tachibana's skills.
+圣光守护|holy light protection (skill)|Watch out for Arthur's "Holy light protection"!
+誓约之盾|shield of the oath (skill)|Arthur used "Shield of the oath".
+回旋打击|whirling strike (skill)|I like Arthur's "Whirling strike".
+圣剑裁决|holy sword's verdict (skill)|Arthur has the skill "Holy sword's verdict".
+强力援护|powerful protection (skill)|"Powerful protection" is one of Niumo's skills.
+咆哮之斧|roaring axe (skill)|Watch out for Niumo's "Roaring axe"!
+横行霸道|running wild (skill)|Niumo used "Running wild".
+山崩地裂|landslide and earthquake (skill)|I like Niumo's "Landslide and earthquake".
+惩戒射击|punishing shot (skill)|Houyi has the skill "Punishing shot".
+多重箭矢|multiple arrows (skill)|"Multiple arrows" is one of Houyi's skills.
+落日余晖|sunset afterglow (skill)|Watch out for Houyi's "Sunset afterglow"!
+灼日之矢|burning sun arrow (skill)|Houyi used "Burning sun arrow".
+强化霰弹|enhanced shotgun shell (skill)|I like Liu Bei's "Enhanced shotgun shell".
+双重射击|double shot (skill)|Liu Bei has the skill "Double shot".
+身先士卒|leading the troops in person (skill)|"Leading the troops in person" is one of Liu Bei's skills.
+以德服人|win people with virtue (skill)|Watch out for Liu Bei's "Win people with virtue"!
+黑暗潜能|dark potential (skill)|Zhang Fei used "Dark potential".
+画地为牢|drawing a circle as a prison (skill)|I like Zhang Fei's "Drawing a circle as a prison".
+守护机关|guarding mechanism (skill)|Zhang Fei has the skill "Guarding mechanism".
+狂兽血性|wild beast's blood (skill)|"Wild beast's blood" is one of Zhang Fei's skills.
+密探谛听|secret agent listening (skill)|Watch out for Li Yuanfang's "Secret agent listening"!
+谍影重重|shadows of spies (skill)|Li Yuanfang used "Shadows of spies".
+刃遁|blade escape (skill)|I like Li Yuanfang's "Blade escape".
+无间刃风|endless blade wind (skill)|Li Yuanfang has the skill "Endless blade wind".
+树神护佑|blessing of the tree spirit (skill)|"Blessing of the tree spirit" is one of Yu Ji's skills.
+楚歌起|the songs of Chu rise (skill)|Watch out for Yu Ji's "The songs of Chu rise"!
+大风来|the great wind comes (skill)|Yu Ji used "The great wind comes".
+阵前舞|dance before the battle (skill)|I like Yu Ji's "Dance before the battle".
+制裁仪式|ritual of sanction (skill)|Zhong Kui has the skill "Ritual of sanction".
+虚空清道者|void cleaner (skill)|"Void cleaner" is one of Zhong Kui's skills.
+湮灭之锁|chain of annihilation (skill)|Watch out for Zhong Kui's "Chain of annihilation"!
+轮回吞噬|devouring reincarnation (skill)|Zhong Kui used "Devouring reincarnation".
+神智侵蚀|erosion of the mind (skill)|I like Yang Jian's "Erosion of the mind".
+逆转乾坤|turning the tide (skill)|Yang Jian has the skill "Turning the tide".
+虚妄破灭|shattering illusions (skill)|"Shattering illusions" is one of Yang Jian's skills.
+根源之目|eye of origin (skill)|Watch out for Yang Jian's "Eye of origin"!
+真神觉醒|awakening of the true god (skill)|Athena used "Awakening of the true god".
+神圣进军|holy march (skill)|I like Athena's "Holy march".
+贯穿之枪|piercing spear (skill)|Athena has the skill "Piercing spear".
+敬畏圣盾|awe-inspiring holy shield (skill)|"Awe-inspiring holy shield" is one of Athena's skills.
+长歌行|Long Song Ballad (poem)|Watch out for Cai Wenji's "Long Song Ballad"!
+思无邪|thoughts without evil (skill)|Cai Wenji used "Thoughts without evil".
+胡笳乐|music of the hujia (skill)|I like Cai Wenji's "Music of the hujia".
+忘忧曲|song of forgetting sorrow (skill)|Cai Wenji has the skill "Song of forgetting sorrow".
+黄金闪闪|glittering gold (skill)|"Glittering gold" is one of Taiyi Zhenren's skills.
+意外事故|accident (skill)|Watch out for Taiyi Zhenren's "Accident"!
+第三只手|third hand (skill)|Taiyi Zhenren used "Third hand".
+大变活人|making a person appear (magic trick)|I like Taiyi Zhenren's "Making a person appear".
+炙炼火种|tempered fire seed (skill)|Nezha has the skill "Tempered fire seed".
+火焰三尖枪|three-pointed flame spear (skill)|"Three-pointed flame spear" is one of Nezha's skills.
+混天绫束|binding Huntian ribbon (skill)|Watch out for Nezha's "Binding Huntian ribbon"!
+乾坤天降|heaven and earth descend (skill)|Nezha used "Heaven and earth descend".
+策谋之刻|moment of strategy (skill)|I like Zhuge Liang's "Moment of strategy".
+东风破袭|east wind raid (skill)|Zhuge Liang has the skill "East wind raid".
+时空穿梭|space-time travel (skill)|"Space-time travel" is one of Zhuge Liang's skills.
+元气弹|energy ball (skill)|Watch out for Zhuge Liang's "Energy ball"!
+炮手燃魂|gunner's burning soul (skill)|Huang Zhong used "Gunner's burning soul".
+追击潜能|pursuit potential (skill)|I like Huang Zhong's "Pursuit potential".
+警戒地雷|warning mine (skill)|Huang Zhong has the skill "Warning mine".
+重装炮台|heavy gun turret (skill)|"Heavy gun turret" is one of Huang Zhong's skills.
+川流不息|endless flow (skill)|Watch out for Da Qiao's "Endless flow"!
+鲤跃之潮|tide of the leaping carp (skill)|Da Qiao used "Tide of the leaping carp".
+宿命之海|sea of destiny (skill)|I like Da Qiao's "Sea of destiny".
+绝断之桥|severed bridge (skill)|Da Qiao has the skill "Severed bridge".
+漩涡之门|whirlpool gate (skill)|"Whirlpool gate" is one of Da Qiao's skills.
+暗冕之噬|bite of the dark crown (skill)|Watch out for Donghuang Taiyi's "Bite of the dark crown"!
+日蚀祭典|solar eclipse ceremony (skill)|Donghuang Taiyi used "Solar eclipse ceremony".
+曜龙烛兆|omen of the shining dragon (skill)|I like Donghuang Taiyi's "Omen of the shining dragon".
+堕神契约|fallen god's pact (skill)|Donghuang Taiyi has the skill "Fallen god's pact".
+比翼同心|side by side with one heart (skill)|"Side by side with one heart" is one of Ganjiang Moye's skills.
+护主邪冢|evil tomb guarding its master (skill)|Watch out for Ganjiang Moye's "Evil tomb guarding its master"!
+雌雄双剑近|male and female swords: near (skill)|Ganjiang Moye used "Male and female swords: near".
+雌雄双剑远|male and female swords: far (skill)|I like Ganjiang Moye's "Male and female swords: far".
+剑来|sword, come (skill)|Ganjiang Moye has the skill "Sword, come".
+纵横兵法|art of strategy (skill)|"Art of strategy" is one of Guiguzi's skills.
+先知神隐|prophet: hiding (skill)|Watch out for Guiguzi's "Prophet: hiding"!
+万物有灵|all things have spirit (skill)|Guiguzi used "All things have spirit".
+先知雾隐|prophet: mist (skill)|I like Guiguzi's "Prophet: mist".
+修罗之魂|asura's soul (skill)|Kai has the skill "Asura's soul".
+回旋之刃|whirling blade (skill)|"Whirling blade" is one of Kai's skills.
+极刃风暴|extreme blade storm (skill)|Watch out for Kai's "Extreme blade storm"!
+不灭魔躯|immortal demon body (skill)|Kai used "Immortal demon body".
+瞄准|to aim (skill)|I like Baili Shouyue's "To aim".
+静谧之眼|eye of silence (skill)|Baili Shouyue has the skill "Eye of silence".
+狂风之息|breath of the gale (skill)|"Breath of the gale" is one of Baili Shouyue's skills.
+狂热序章|frenzied prologue (skill)|Watch out for Baili Xuance's "Frenzied prologue"!
+神乎钩镰|miraculous hook scythe (skill)|Baili Xuance used "Miraculous hook scythe".
+梦魇钩锁|nightmare hook chain (skill)|I like Baili Xuance's "Nightmare hook chain".
+瞬镰闪|flash scythe (skill)|Baili Xuance has the skill "Flash scythe".
+不屈铁壁|unyielding iron wall (skill)|"Unyielding iron wall" is one of Su Lie's skills.
+烽烟踏破|trampling through war smoke (skill)|Watch out for Su Lie's "Trampling through war smoke"!
+所向披靡|sweeping all before one (skill)|Su Lie used "Sweeping all before one".
+豪烈万军|heroic against ten thousand (skill)|I like Su Lie's "Heroic against ten thousand".
+食梦|dream eating (skill)|Mengqi has the skill "Dream eating".
+梦境萦绕|lingering dream (skill)|"Lingering dream" is one of Mengqi's skills.
+梦力泡泡|dream bubble (skill)|Watch out for Mengqi's "Dream bubble"!
+梦境环游|dream journey (skill)|Mengqi used "Dream journey".
+辉煌指引|glorious guidance (skill)|I like Nüwa's "Glorious guidance".
+指令放射|command: radiate (skill)|Nüwa has the skill "Command: radiate".
+指令创造|command: create (skill)|"Command: create" is one of Nüwa's skills.
+指令迁跃|command: transfer (skill)|Watch out for Nüwa's "Command: transfer"!
+指令毁灭|command: destroy (skill)|Nüwa used "Command: destroy".
+临卦无忧|Lin hexagram: no worries (skill)|I like Ming Shiyin's "Lin hexagram: no worries".
+师卦飞翼|Shi hexagram: flying wings (skill)|Ming Shiyin has the skill "Shi hexagram: flying wings".
+泰卦长生|Tai hexagram: long life (skill)|"Tai hexagram: long life" is one of Ming Shiyin's skills.
+晚云落|evening clouds fall (skill)|Watch out for Gongsun Li's "Evening clouds fall"!
+岑中归月|moon returning to the hills (skill)|Gongsun Li used "Moon returning to the hills".
+霜叶舞|dance of frosted leaves (skill)|I like Gongsun Li's "Dance of frosted leaves".
+孤鹜断霞|lone duck in broken sunset clouds (skill)|Gongsun Li has the skill "Lone duck in broken sunset clouds".
+惊鸿调|tune of the startled swan (skill)|"Tune of the startled swan" is one of Yang Yuhuan's skills.
+霓裳曲|song of the rainbow skirt (skill)|Watch out for Yang Yuhuan's "Song of the rainbow skirt"!
+胡旋乐|whirling Hu music (skill)|Yang Yuhuan used "Whirling Hu music".
+长恨歌|Song of Everlasting Sorrow (poem)|I like Yang Yuhuan's "Song of Everlasting Sorrow".
+寸劲|one-inch power (skill)|Pei Qinhu has the skill "One-inch power".
+冲拳式|charging punch stance (skill)|"Charging punch stance" is one of Pei Qinhu's skills.
+气守式|qi guard stance (skill)|Watch out for Pei Qinhu's "Qi guard stance"!
+虎啸风生|tiger's roar raising the wind (skill)|Pei Qinhu used "Tiger's roar raising the wind".
+气合|union of qi (skill)|I like Yi Xing's "Union of qi".
+飞攻|flying attack (skill)|Yi Xing has the skill "Flying attack".
+镇神|suppressing the spirit (skill)|"Suppressing the spirit" is one of Yi Xing's skills.
+万变之局|ever-changing board (skill)|Watch out for Yi Xing's "Ever-changing board"!
+无畏战车|fearless chariot (skill)|Kuangtie used "Fearless chariot".
+碎裂之刃|shattering blade (skill)|I like Kuangtie's "Shattering blade".
+强袭风暴|assault storm (skill)|Kuangtie has the skill "Assault storm".
+力场压制|force field suppression (skill)|"Force field suppression" is one of Kuangtie's skills.
+机械仆从|mechanical servant (skill)|Watch out for Milady's "Mechanical servant"!
+空中力量|air power (skill)|Milady used "Air power".
+强制入侵|forced invasion (skill)|I like Milady's "Forced invasion".
+浩劫磁场|catastrophic magnetic field (skill)|Milady has the skill "Catastrophic magnetic field".
+秘术操控|secret skill: control (skill)|"Secret skill: control" is one of Yuan Ge's skills.
+秘术影|secret skill: shadow (skill)|Watch out for Yuan Ge's "Secret skill: shadow"!
+秘术纸雏鸾|secret skill: paper phoenix chick (skill)|Yuan Ge used "Secret skill: paper phoenix chick".
+秘术十字闪|secret skill: cross flash (skill)|I like Yuan Ge's "Secret skill: cross flash".
+秘术散|secret skill: scatter (skill)|Yuan Ge has the skill "Secret skill: scatter".
+怒潮|raging tide (skill)|"Raging tide" is one of Sun Ce's skills.
+劈风斩浪|cleaving wind and waves (skill)|Watch out for Sun Ce's "Cleaving wind and waves"!
+惊涛骇浪|terrifying waves (skill)|Sun Ce used "Terrifying waves".
+长帆破浪|long sail breaking the waves (skill)|I like Sun Ce's "Long sail breaking the waves".
+静默之语|words of silence (skill)|Sima Yi has the skill "Words of silence".
+幽影之咬|bite of the dark shadow (skill)|"Bite of the dark shadow" is one of Sima Yi's skills.
+荒芜之域|barren domain (skill)|Watch out for Sima Yi's "Barren domain"!
+死神降临|death's arrival (skill)|Sima Yi used "Death's arrival".
+天地化盾|heaven and earth become a shield (skill)|I like Dunshan's "Heaven and earth become a shield".
+一夫当关|one man guards the pass (skill)|Dunshan has the skill "One man guards the pass".
+万夫莫开|ten thousand cannot get through (skill)|"Ten thousand cannot get through" is one of Dunshan's skills.
+不动如山|immovable as a mountain (skill)|Watch out for Dunshan's "Immovable as a mountain"!
+困守成规|stuck in old rules (skill)|Dunshan used "Stuck in old rules".
+破魔之箭|demon-breaking arrow (skill)|I like Jialuo's "Demon-breaking arrow".
+渡灵之箭|soul-ferrying arrow (skill)|Jialuo has the skill "Soul-ferrying arrow".
+静默之箭|silent arrow (skill)|"Silent arrow" is one of Jialuo's skills.
+纯净之域|domain of purity (skill)|Watch out for Jialuo's "Domain of purity"!
+暴躁节奏|irritable rhythm (skill)|Shen Mengxi used "Irritable rhythm".
+猫咪炸弹|kitty bomb (skill)|I like Shen Mengxi's "Kitty bomb".
+正常操作|normal operation (skill)|Shen Mengxi has the skill "Normal operation".
+综合爆款|all-in-one bestseller (skill)|"All-in-one bestseller" is one of Shen Mengxi's skills.
+灰暗利刃|gloomy blade (skill)|Watch out for Li Xin's "Gloomy blade"!
+急速突进|rapid dash (skill)|Li Xin used "Rapid dash".
+强力斩击|powerful slash (skill)|I like Li Xin's "Powerful slash".
+力量觉醒光|awakened power: light (skill)|Li Xin has the skill "Awakened power: light".
+力量觉醒暗|awakened power: dark (skill)|"Awakened power: dark" is one of Li Xin's skills.
+笔阵|brush formation (skill)|Watch out for Shangguan Wan'er's "Brush formation"!
+篆法疾势|seal script: swift stroke (skill)|Shangguan Wan'er used "Seal script: swift stroke".
+飞白藏锋|flying white: hidden tip (skill)|I like Shangguan Wan'er's "Flying white: hidden tip".
+章草横鳞|draft cursive: crossing scales (skill)|Shangguan Wan'er has the skill "Draft cursive: crossing scales".
+月盈|waxing moon (skill)|"Waxing moon" is one of Chang'e's skills.
+月辰|moon and stars (skill)|Watch out for Chang'e's "Moon and stars"!
+月璇|jade moon (skill)|Chang'e used "Jade moon".
+月芒|moon ray (skill)|I like Chang'e's "Moon ray".
+毫发无伤|completely unharmed (skill)|Zhu Bajie has the skill "Completely unharmed".
+肉弹蹦床|meatball trampoline (skill)|"Meatball trampoline" is one of Zhu Bajie's skills.
+倒打一耙|turning the blame on others (skill)|Watch out for Zhu Bajie's "Turning the blame on others"!
+圈养时刻|time to be penned (skill)|Zhu Bajie used "Time to be penned".
+盘古斧|Pangu's axe (skill)|I like Pangu's "Pangu's axe".
+狂怒突袭|furious raid (skill)|Pangu has the skill "Furious raid".
+压制之握|suppressing grip (skill)|"Suppressing grip" is one of Pangu's skills.
+开天辟地|creation of the world (skill)|Watch out for Pangu's "Creation of the world"!
+山鬼白鹿|mountain spirit: white deer (skill)|Yao used "Mountain spirit: white deer".
+若有人兮|as if someone is there (skill)|I like Yao's "As if someone is there".
+风飒木萧|the wind rustles the trees (skill)|Yao has the skill "The wind rustles the trees".
+独立兮山之上|standing alone on the mountain (skill)|"Standing alone on the mountain" is one of Yao's skills.
+云间游|wandering among clouds (skill)|Watch out for Yunzhongjun's "Wandering among clouds"!
+天隙鸣|cry from a rift in the sky (skill)|Yunzhongjun used "Cry from a rift in the sky".
+若英华彩|flower-like splendor (skill)|I like Yunzhongjun's "Flower-like splendor".
+风雷引|call of wind and thunder (skill)|Yunzhongjun has the skill "Call of wind and thunder".
+星辰之赐|gift of the stars (skill)|"Gift of the stars" is one of Yao's skills.
+裂空斩|sky-splitting slash (skill)|Watch out for Yao's "Sky-splitting slash"!
+逐星|star chasing (skill)|Yao used "Star chasing".
+归尘|return to dust (skill)|I like Yao's "Return to dust".
+魔影突袭|demon shadow raid (skill)|Ma Chao has the skill "Demon shadow raid".
+萧索之刃|desolate blade (skill)|"Desolate blade" is one of Ma Chao's skills.
+日落孤枪|lone spear at sunset (skill)|Watch out for Ma Chao's "Lone spear at sunset"!
+万刃归鞘|ten thousand blades sheathed (skill)|Ma Chao used "Ten thousand blades sheathed".
+少女的把戏|girl's trick (skill)|I like Xishi's "Girl's trick".
+纱缚之印|seal of binding gauze (skill)|Xishi has the skill "Seal of binding gauze".
+幻纱之灵|spirit of the phantom gauze (skill)|"Spirit of the phantom gauze" is one of Xishi's skills.
+心无旁骛|with undivided attention (skill)|Watch out for Xishi's "With undivided attention"!
+稷下科技|Jixia technology (skill)|Luban Dashi used "Jixia technology".
+助推跳跃|boosted jump (skill)|I like Luban Dashi's "Boosted jump".
+助手驰援|assistant to the rescue (skill)|Luban Dashi has the skill "Assistant to the rescue".
+强力收纳|powerful storage (skill)|"Powerful storage" is one of Luban Dashi's skills.
+炽热浑天|blazing sky (skill)|Watch out for Meng Ya's "Blazing sky"!
+狂轰火线|bombarding the line of fire (skill)|Meng Ya used "Bombarding the line of fire".
+爆裂重炮|explosive heavy cannon (skill)|I like Meng Ya's "Explosive heavy cannon".
+飞弹援袭|missile support (skill)|Meng Ya has the skill "Missile support".
+铸镜|casting a mirror (skill)|"Casting a mirror" is one of Jing's skills.
+开锋|sharpening the edge (skill)|Watch out for Jing's "Sharpening the edge"!
+裂空|splitting the sky (skill)|Jing used "Splitting the sky".
+见影|seeing the shadow (skill)|I like Jing's "Seeing the shadow".
+玄雍防线|Xuanyong defense line (skill)|Meng Tian has the skill "Xuanyong defense line".
+方阵突刺|phalanx thrust (skill)|"Phalanx thrust" is one of Meng Tian's skills.
+以守为攻|defense as offense (skill)|Watch out for Meng Tian's "Defense as offense"!
+玄雍众将|generals of Xuanyong (skill)|Meng Tian used "Generals of Xuanyong".
+山林奇缘|magical encounter in the woods (skill)|I like Aguduo's "Magical encounter in the woods".
+野蛮生长|wild growth (skill)|Aguduo has the skill "Wild growth".
+翻滚吧球球|roll on, little ball (skill)|"Roll on, little ball" is one of Aguduo's skills.
+峡谷总动员|the whole gorge mobilized (skill)|Watch out for Aguduo's "The whole gorge mobilized"!
+七星光芒剑|seven-star radiant sword (skill)|Charlotte used "Seven-star radiant sword".
+迅光三角剑|swift triangle sword (skill)|I like Charlotte's "Swift triangle sword".
+前进喷泉|advancing fountain (skill)|Charlotte has the skill "Advancing fountain".
+破空光剑|air-breaking light sword (skill)|"Air-breaking light sword" is one of Charlotte's skills.
+狩猎|to hunt (skill)|Watch out for Lan's "To hunt"!
+破浪|breaking the waves (skill)|Lan used "Breaking the waves".
+断空|severing the sky (skill)|I like Lan's "Severing the sky".
+处决|execution (skill)|Lan has the skill "Execution".
+天雷引|calling heaven's thunder (skill)|"Calling heaven's thunder" is one of Sikong Zhen's skills.
+奔雷疾|rushing thunder (skill)|Watch out for Sikong Zhen's "Rushing thunder"!
+狂雷击|wild thunder strike (skill)|Sikong Zhen used "Wild thunder strike".
+雷霆万钧|as powerful as a thunderbolt (skill)|I like Sikong Zhen's "As powerful as a thunderbolt".
+精灵舞步|elf's dance steps (skill)|Erin has the skill "Elf's dance steps".
+叶舞致意|leaf dance: greeting (skill)|"Leaf dance: greeting" is one of Erin's skills.
+旋舞轻语|whirling dance: whisper (skill)|Watch out for Erin's "Whirling dance: whisper"!
+月桂之舞盛放|laurel dance: full bloom (skill)|Erin used "Laurel dance: full bloom".
+枪意掠火|spear intent: sweeping fire (skill)|I like Yun Ying's "Spear intent: sweeping fire".
+断月|severing the moon (skill)|Yun Ying has the skill "Severing the moon".
+追云|chasing clouds (skill)|"Chasing clouds" is one of Yun Ying's skills.
+锦襕宝衣|precious brocade robe (skill)|Watch out for Jinchan's "Precious brocade robe"!
+紧箍之咒|tightening-headband spell (skill)|Jinchan used "Tightening-headband spell".
+九环之杖|nine-ringed staff (skill)|I like Jinchan's "Nine-ringed staff".
+轮回之印|seal of reincarnation (skill)|Jinchan has the skill "Seal of reincarnation".
+玉息星眸|jade breath, starry eyes (skill)|"Jade breath, starry eyes" is one of Fei's skills.
+逐玉锋回|chasing jade, returning blade (skill)|Watch out for Fei's "Chasing jade, returning blade"!
+踏玉飞檐|treading jade over the eaves (skill)|Fei used "Treading jade over the eaves".
+凝玉之印|seal of condensed jade (skill)|I like Fei's "Seal of condensed jade".
+萤火庇护|firefly shelter (skill)|Sang Qi has the skill "Firefly shelter".
+桑木为引|guided by mulberry wood (skill)|"Guided by mulberry wood" is one of Sang Qi's skills.
+乘风启程|setting off on the wind (skill)|Watch out for Sang Qi's "Setting off on the wind"!
+萤火微光|faint light of fireflies (skill)|Sang Qi used "Faint light of fireflies".
+漂移疾射|drifting rapid shot (skill)|I like Geya's "Drifting rapid shot".
+弹射起步|launch start (skill)|Geya has the skill "Launch start".
+逆转射击|reversal shot (skill)|"Reversal shot" is one of Geya's skills.
+黑砂爆弹|black sand bomb (skill)|Watch out for Geya's "Black sand bomb"!
+别月|farewell to the moon (skill)|Haiyue used "Farewell to the moon".
+流光|flowing light (skill)|I like Haiyue's "Flowing light".
+幻海映月|moon reflected in a phantom sea (skill)|Haiyue has the skill "Moon reflected in a phantom sea".
+气随心动|qi follows the heart (skill)|"Qi follows the heart" is one of Zhao Huaizhen's skills.
+拨云见明|parting clouds to see the light (skill)|Watch out for Zhao Huaizhen's "Parting clouds to see the light"!
+气定神凝|calm and focused (skill)|Zhao Huaizhen used "Calm and focused".
+阴阳逆转|yin and yang reversed (skill)|I like Zhao Huaizhen's "Yin and yang reversed".
+不羁小火鹰|unruly little fire hawk (skill)|Laixi'ao has the skill "Unruly little fire hawk".
+限定版强化弹|limited edition enhanced shell (skill)|"Limited edition enhanced shell" is one of Laixi'ao's skills.
+传奇英雄登场|a legendary hero enters (skill)|Watch out for Laixi'ao's "A legendary hero enters"!
+日落海烟花秀|Sunset Sea fireworks show (skill)|Laixi'ao used "Sunset Sea fireworks show".
+稍微摸鱼一下|slacking off a little (skill)|I like Ji Xiaoman's "Slacking off a little".
+随变一式|casual move one (skill)|Ji Xiaoman has the skill "Casual move one".
+随变二式|casual move two (skill)|"Casual move two" is one of Ji Xiaoman's skills.
+稍微认真一点|getting a little more serious (skill)|Watch out for Ji Xiaoman's "Getting a little more serious"!
+剑啸|sword's howl (skill)|Allain used "Sword's howl".
+流星斩|meteor slash (skill)|I like Allain's "Meteor slash".
+逐月闪|moon-chasing dash (skill)|Allain has the skill "Moon-chasing dash".
+落日斩|sunset slash (skill)|"Sunset slash" is one of Allain's skills.
+人鱼之赐|mermaid's gift (skill)|Watch out for Dolia's "Mermaid's gift"!
+欢歌|joyful song (skill)|Dolia used "Joyful song".
+逐浪|chasing waves (skill)|I like Dolia's "Chasing waves".
+天籁|heavenly sound (skill)|Dolia has the skill "Heavenly sound".
+命运洞察|insight into fate (skill)|"Insight into fate" is one of Hainuo's skills.
+命刃追芒|fate blade: chasing light (skill)|Watch out for Hainuo's "Fate blade: chasing light"!
+命刃旋击|fate blade: spinning strike (skill)|Hainuo used "Fate blade: spinning strike".
+命途行游|journey along the road of fate (skill)|I like Hainuo's "Journey along the road of fate".
+命运回溯|rewinding fate (skill)|Hainuo has the skill "Rewinding fate".
+隐介藏形|hiding scales and form (skill)|"Hiding scales and form" is one of Ao Yin's skills.
+薄日掌火|nearing the sun, holding fire (skill)|Watch out for Ao Yin's "Nearing the sun, holding fire"!
+擎天司雨|holding up the sky, commanding rain (skill)|Ao Yin used "Holding up the sky, commanding rain".
+踏罡驾风|treading stars, riding the wind (skill)|I like Ao Yin's "Treading stars, riding the wind".
+穷乎玄间|reaching the end of the mysterious realm (skill)|Ao Yin has the skill "Reaching the end of the mysterious realm".
+鸣戈|ringing dagger-axe (skill)|"Ringing dagger-axe" is one of Dasiming's skills.
+往生途|road to rebirth (skill)|Watch out for Dasiming's "Road to rebirth"!
+寂无器|weapon of silence (skill)|Dasiming used "Weapon of silence".
+魂归忘忧|soul returning to a place without sorrow (skill)|I like Dasiming's "Soul returning to a place without sorrow".
+万物为流|all things become flow (skill)|Yuanliu Zhizi has the skill "All things become flow".
+汇流为一|streams merging into one (skill)|"Streams merging into one" is one of Yuanliu Zhizi's skills.
+引流为阵|guiding the flow into a formation (skill)|Watch out for Yuanliu Zhizi's "Guiding the flow into a formation"!
+万妙之法|method of many wonders (skill)|Yuanliu Zhizi used "Method of many wonders".
+以身为引|using oneself as bait (skill)|I like Yuanliu Zhizi's "Using oneself as bait".
+倾注一击|all-out strike (skill)|Yuanliu Zhizi has the skill "All-out strike".
+破釜之箭|arrow of no return (skill)|"Arrow of no return" is one of Yuanliu Zhizi's skills.
+万箭齐发|ten thousand arrows at once (skill)|Watch out for Yuanliu Zhizi's "Ten thousand arrows at once"!
+琴音相守|guarding each other with music (skill)|Yuanliu Zhizi used "Guarding each other with music".
+余音绕梁|lingering melody (skill)|I like Yuanliu Zhizi's "Lingering melody".
+爪舞流痕|claw dance leaving traces (skill)|Yuanliu Zhizi has the skill "Claw dance leaving traces".
+断生双狩|deadly double hunt (skill)|"Deadly double hunt" is one of Yuanliu Zhizi's skills.
+吟行|chanting while walking (skill)|Watch out for Shaosiyuan's "Chanting while walking"!
+两同心|two hearts as one (skill)|Shaosiyuan used "Two hearts as one".
+怨离别|lamenting separation (skill)|I like Shaosiyuan's "Lamenting separation".
+因缘际会|brought together by fate (skill)|Shaosiyuan has the skill "Brought together by fate".
+羽刃回旋|whirling feather blade (skill)|"Whirling feather blade" is one of Ying's skills.
+狂热舞步|frenzied dance steps (skill)|Watch out for Ying's "Frenzied dance steps"!
+翎羽风暴|feather storm (skill)|Ying used "Feather storm".
+最后的狂舞|the last wild dance (skill)|I like Ying's "The last wild dance".
+追猎|to hunt down (skill)|Cang has the skill "To hunt down".
+鹰眼|eagle eye (skill)|"Eagle eye" is one of Cang's skills.
+百兽陷阱|trap for all beasts (skill)|Watch out for Cang's "Trap for all beasts"!
+可汗狂猎|the Khan's wild hunt (skill)|Cang used "The Khan's wild hunt".
+盗亦有道|honor among thieves (skill)|I like Kongkong'er's "Honor among thieves".
+瞒天|deceiving heaven (skill)|Kongkong'er has the skill "Deceiving heaven".
+过海|crossing the sea (skill)|"Crossing the sea" is one of Kongkong'er's skills.
+三洞藏仙|three caves hiding an immortal (skill)|Watch out for Kongkong'er's "Three caves hiding an immortal"!
+坐断东南|holding the southeast (skill)|Sun Quan used "Holding the southeast".
+麾召千锋|summoning a thousand blades (skill)|I like Sun Quan's "Summoning a thousand blades".
+疾弦骤羽|rapid bowstring, sudden arrows (skill)|Sun Quan has the skill "Rapid bowstring, sudden arrows".
+麾旌破阵|waving the banner to break the line (skill)|"Waving the banner to break the line" is one of Sun Quan's skills.
+五兵传人|heir of the five weapons (skill)|Watch out for Chicha's "Heir of the five weapons"!
+殳倾千山|pole weapon toppling a thousand mountains (skill)|Chicha used "Pole weapon toppling a thousand mountains".
+矛碎六合|spear shattering the world (skill)|I like Chicha's "Spear shattering the world".
+兵主再临|return of the lord of weapons (skill)|Chicha has the skill "Return of the lord of weapons".
+九鼎齐鸣|nine cauldrons ringing together (skill)|"Nine cauldrons ringing together" is one of Da Yu's skills.
+随山定势|following the mountains (skill)|Watch out for Da Yu's "Following the mountains"!
+辟命狩天|called to hunt the heavens (skill)|Da Yu used "Called to hunt the heavens".
+乾坤以同|heaven and earth united (skill)|I like Da Yu's "Heaven and earth united".
+蛇焰使者|messenger of the snake flame (skill)|Luyana has the skill "Messenger of the snake flame".
+致命獠牙|deadly fangs (skill)|"Deadly fangs" is one of Luyana's skills.
+蛇吻突袭|snake kiss raid (skill)|Watch out for Luyana's "Snake kiss raid"!
+焚火灼目|eye-burning fire (skill)|Luyana used "Eye-burning fire".
+雾我无相|mist and self without form (skill)|I like Wang Wei's "Mist and self without form".
+空山入障|empty mountain enters the veil (skill)|Wang Wei has the skill "Empty mountain enters the veil".
+江流渺渺|vast flowing river (skill)|"Vast flowing river" is one of Wang Wei's skills.
+天地一念|heaven and earth in one thought (skill)|Watch out for Wang Wei's "Heaven and earth in one thought"!
+刺杀|to assassinate (skill)|Daofeng Baobei used "To assassinate".
+半月斩|half-moon slash (skill)|I like Daofeng Baobei's "Half-moon slash".
+掷刀术|knife throwing (skill)|Daofeng Baobei has the skill "Knife throwing".
+暗杀术|assassination technique (skill)|"Assassination technique" is one of Daofeng Baobei's skills.
+血吻|blood kiss (skill)|Watch out for Feilei's "Blood kiss"!
+刺骨|piercing to the bone (skill)|Feilei used "Piercing to the bone".
+缠魂|entangling the soul (skill)|I like Feilei's "Entangling the soul".
+夺命|taking a life (skill)|Feilei has the skill "Taking a life".
+龙祝|dragon's blessing (skill)|"Dragon's blessing" is one of Xingkui's skills.
+龙刃斩|dragon blade slash (skill)|Watch out for Xingkui's "Dragon blade slash"!
+龙魄爪|dragon spirit claw (skill)|Xingkui used "Dragon spirit claw".
+龙吟落|dragon's cry descending (skill)|I like Xingkui's "Dragon's cry descending".
+幽蓝|deep blue (skill)|Kafenni has the skill "Deep blue".
+磁动脉冲炮|magnetic pulse cannon (skill)|"Magnetic pulse cannon" is one of Kafenni's skills.
+磁动增速|magnetic acceleration (skill)|Watch out for Kafenni's "Magnetic acceleration"!
+磁动弹幕|magnetic barrage (skill)|Kafenni used "Magnetic barrage".
+恶魔法令|demon's decree (skill)|I like Suowen's "Demon's decree".
+魔能子弹|magic energy bullet (skill)|Suowen has the skill "Magic energy bullet".
+魔枪入魂|demon gun entering the soul (skill)|"Demon gun entering the soul" is one of Suowen's skills.
+终焉之击|final strike (skill)|Watch out for Suowen's "Final strike"!
+灵狐|spirit fox (skill)|Lilian used "Spirit fox".
+闪耀之光|shining light (skill)|I like Lilian's "Shining light".
+炫目之光|dazzling light (skill)|Lilian has the skill "Dazzling light".
+变幻莫测|unpredictable (skill)|"Unpredictable" is one of Lilian's skills.
+胖嘟嘟|chubby (skill)|Watch out for Pipi's "Chubby"!
+恶狠狠|ferocious (skill)|Pipi used "Ferocious".
+气吞吞|puffed up with air (skill)|I like Pipi's "Puffed up with air".
+圆滚滚|round and plump (skill)|Pipi has the skill "Round and plump".
+四方成象|four directions form images (skill)|"Four directions form images" is one of Fuhe's skills.
+周流|flowing all around (skill)|Watch out for Fuhe's "Flowing all around"!
+变通|to be flexible (skill)|Fuhe used "To be flexible".
+八卦洞真|eight trigrams revealing the truth (skill)|I like Fuhe's "Eight trigrams revealing the truth".
 `;

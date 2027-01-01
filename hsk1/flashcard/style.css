@@ -504,6 +504,15 @@ h1 { white-space: nowrap; }
 .detail-top .cells.zh:has(> :nth-child(2)) > span { --s: min(25vw, 116px); }
 .detail-top .cells.zh:has(> :nth-child(3)) > span { --s: min(23vw, 108px); }
 .detail-top .cells.zh:has(> :nth-child(4)) > span { --s: min(17.5vw, 96px); }
+/* Từ 5 chữ trở lên (như tên chiêu trong game): ô nhỏ dần để vừa một hàng */
+.cells.zh:has(> :nth-child(5)) > span { --s: min(14vw, 80px); }
+.cells.zh:has(> :nth-child(6)) > span { --s: min(12vw, 68px); }
+.cells.zh:has(> :nth-child(7)) > span { --s: min(9.5vw, 52px); }
+.detail-top .cells.zh:has(> :nth-child(5)) > span { --s: min(14vw, 78px); }
+.detail-top .cells.zh:has(> :nth-child(6)) > span { --s: min(11.5vw, 64px); }
+.detail-top .cells.zh:has(> :nth-child(7)) > span { --s: min(9vw, 50px); }
+.hero .cells.zh:has(> :nth-child(5)) > span { --s: min(7.5vw, 46px); }
+.hero .cells.zh:has(> :nth-child(7)) > span { --s: min(5.5vw, 34px); }
 .detail-main { text-align: center; }
 .detail-main > * + * { margin-top: 6px; }
 .detail-main h2 { font-weight: 500; }

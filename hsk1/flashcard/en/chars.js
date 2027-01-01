@@ -1041,4 +1041,463 @@ const CHARS_EN = `
 索|rope; to search||
 鹤|crane (bird)||
 石|stone||
+厅|hall||
+背|back; to memorize||
+任|duty, to appoint||
+频|frequency||
+榜|list of names||
+框|frame||
+昵|intimate||
+称|to call; name||
+改|to change||
+验|to test||
+倍|times (multiple)||
+券|ticket, voucher||
+充|to fill||
+值|value||
+购|to buy||
+赠|to give as a gift||
+兑|to exchange||
+抽|to draw out||
+奖|prize||
+励|to encourage||
+领|to lead, receive; collar||
+取|to take||
+签|to sign; label||
+令|order||
+限|limit||
+熟|ripe, familiar||
+度|degree||
+誉|reputation||
+亲|close; relative||
+密|secret, dense||
+徒|apprentice||
+恋|to love||
+闺|lady's room||
+蜜|honey||
+粉|powder||
+丝|silk||
+巅|mountain top||
+峰|peak||
+娱|to amuse||
+模|model||
+式|style, type||
+训|to train||
+营|camp, to run||
+邀|to invite||
+观|to look at||
+播|to broadcast||
+荐|to recommend||
+版|edition||
+设|to set up||
+置|to place||
+基|base||
+础|foundation stone||
+质|quality||
+帧|frame (of video)||
+率|rate||
+辨|to tell apart||
+效|effect||
+麦|wheat||
+敏|quick, sensitive||
+按|to press||
+键|key||
+摇|to shake||
+杆|pole||
+局|situation, office||
+义|meaning, justice||
+轮|wheel||
+普|general||
+补|to mend, add||
+锁|lock||
+标|mark||
+闭|to close||
+显|to show||
+示|to show||
+默|silent||
+保|to protect||
+存|to store, exist||
+恢|vast; to restore||
+确|certain||
+消|to vanish||
+返|to return||
+络|net||
+延|to extend||
+省|to save; province||
+载|to carry||
+资|resources||
+源|source||
+缓|slow||
+账|account||
+登|to climb, log in||
+录|to record||
+私|private||
+屏|screen||
+蔽|to cover||
+证|proof||
+勇|brave||
+爆|to explode||
+裂|to split||
+撞|to bump into||
+熔|to melt||
+岩|rock||
+崩|to collapse||
+愈|to heal; more||
+微|tiny||
+绽|to burst open||
+华|splendid; China||
+缭|to wind around||
+乱|messy||
+惊|to startle||
+翔|to soar||
+兼|both, concurrently||
+漫|free, overflowing||
+炮|cannon||
+规|rule||
+偶|by chance; idol||
+魅|charm||
+崇|to worship||
+审|to examine||
+判|to judge||
+至|to, until; most||
+尊|to respect||
+迸|to burst out||
+翻|to turn over||
+滚|to roll||
+弹|bullet; to bounce||
+究|to study carefully||
+弩|crossbow||
+压|to press||
+豚|piglet||
+敌|enemy||
+鲨|shark||
+志|will||
+蝶|butterfly||
+蝴|butterfly (first part)||
+磁|magnetic||
+障|barrier||
+爪|claw||
+哀|sorrow||
+贯|to pass through||
+吻|kiss||
+弧|arc||
+瞬|blink, instant||
+幻|illusion||
+飙|whirlwind||
+慑|to frighten||
+飓|hurricane||
+漏|to leak||
+逝|to pass away||
+恶|evil||
+致|to cause||
+善|good, kind||
+诊|to diagnose||
+断|to cut off||
+威|might||
+箍|hoop||
+傲|proud||
+嘲|to mock||
+讽|to satirize||
+翼|wing||
+仆|servant||
+饕|greedy (first part)||
+餮|greedy (second part)||
+统|to unite, system||
+斩|to chop||
+引|to lead||
+燃|to burn||
+浩|vast||
+荡|to sway||
+矢|arrow||
+烽|beacon fire||
+赤|red||
+壁|wall||
+豪|grand, heroic||
+卷|to roll; volume||
+羁|to restrain||
+涌|to gush||
+叹|to sigh||
+临|to arrive, face||
+争|to compete||
+纵|vertical; to let loose||
+横|horizontal||
+浴|to bathe||
+枭|owl; fierce||
+嗜|to be fond of||
+侠|chivalrous hero||
+丽|beautiful||
+幕|curtain||
+凶|fierce, culprit||
+逃|to flee||
+脱|to take off, escape||
+朝|dynasty; morning||
+渡|to cross (water)||
+陷|to sink, trap||
+阵|battle array||
+畏|to fear||
+釜|cauldron||
+沉|to sink||
+舟|boat||
+帝|emperor||
+严|strict||
+予|to give||
+夺|to seize||
+诫|to warn||
+赴|to go to||
+偃|to lie down||
+印|seal, to print||
+落|to fall||
+焰|flame||
+混|to mix||
+沌|chaotic||
+舍|to give up; house||
+旋|to revolve||
+潜|to hide, dive||
+弦|bowstring||
+炙|to roast||
+芒|ray, tip||
+罚|to punish||
+恐|fear||
+吓|to scare||
+凋|to wither||
+锢|to confine||
+蚀|to erode, eclipse||
+匿|to hide||
+垒|rampart||
+蜂|bee||
+炎|flame, inflammation||
+扇|fan||
+鹰|eagle||
+胧|hazy||
+燕|swallow (bird)||
+细|thin, fine||
+誓|to vow||
+咆|to roar (first part)||
+哮|to roar (second part)||
+晖|sunshine||
+灼|to burn||
+霰|sleet; shot||
+卒|soldier||
+牢|prison, firm||
+兽|beast||
+性|nature||
+探|to explore||
+谛|truth; carefully||
+谍|spy||
+遁|to flee||
+佑|to bless||
+仪|ceremony||
+湮|to be buried||
+吞|to swallow||
+智|wisdom||
+转|to turn||
+乾|heaven (trigram)||
+坤|earth (trigram)||
+妄|absurd||
+醒|to wake up||
+敬|to respect||
+胡|Hu people; reckless||
+笳|reed pipe||
+忧|worry||
+曲|song; bent||
+尖|sharp, pointed||
+绫|damask silk||
+谋|plan, scheme||
+梭|shuttle||
+警|to warn, police||
+台|platform||
+川|river||
+鲤|carp||
+跃|to leap||
+潮|tide||
+宿|to stay overnight||
+绝|to cut off; absolutely||
+桥|bridge||
+漩|whirlpool||
+涡|whirlpool||
+祭|to offer a sacrifice||
+烛|candle||
+堕|to fall||
+契|contract||
+冢|tomb||
+雌|female||
+雾|fog||
+修|to repair, cultivate||
+躯|body||
+瞄|to aim||
+谧|quiet||
+序|order, preface||
+章|chapter, seal||
+钩|hook||
+屈|to bend||
+踏|to step on||
+靡|to be scattered||
+食|food, to eat||
+萦|to entwine||
+绕|to go around||
+泡|bubble||
+煌|brilliant||
+指|finger, to point||
+创|to create||
+造|to make||
+迁|to move||
+毁|to destroy||
+卦|trigram||
+岑|hill||
+归|to return||
+叶|leaf||
+孤|lonely||
+鹜|wild duck||
+霞|rosy clouds||
+鸿|swan goose||
+霓|rainbow||
+裳|skirt||
+恨|to hate||
+寸|inch||
+劲|strength||
+啸|to howl||
+镇|town; to suppress||
+械|machine, weapon||
+入|to enter||
+劫|disaster, to rob||
+控|to control||
+雏|chick, young bird||
+鸾|mythical bird||
+散|to scatter||
+劈|to split||
+浪|wave||
+涛|big wave||
+骇|to be shocked||
+帆|sail||
+荒|waste, wild||
+芜|overgrown||
+域|region||
+困|trapped; sleepy||
+躁|impatient||
+奏|to play music||
+咪|(cat's sound)||
+炸|to explode||
+综|to sum up||
+款|style; sum of money||
+灰|ash, gray||
+篆|seal script||
+势|power, tendency||
+鳞|fish scale||
+盈|full, surplus||
+辰|stars; time||
+璇|fine jade||
+毫|fine hair; not at all||
+蹦|to jump||
+倒|to fall; upside down||
+耙|rake||
+圈|circle, pen||
+辟|to open up||
+鹿|deer||
+若|if, as if||
+兮|(old exclamation)||
+飒|sound of wind||
+萧|desolate||
+独|alone||
+立|to stand||
+隙|crack||
+彩|color||
+赐|to grant||
+尘|dust||
+鞘|sheath||
+纱|gauze||
+缚|to bind||
+骛|to go after||
+稷|millet||
+科|science, branch||
+驰|to gallop||
+纳|to accept||
+浑|muddy, whole||
+轰|to bombard||
+线|line, thread||
+铸|to cast metal||
+雍|harmonious||
+众|crowd||
+林|forest||
+蛮|wild, rough||
+喷|to spray||
+霆|thunderbolt||
+钧|(old weight unit)||
+桂|laurel, cinnamon||
+盛|flourishing||
+掠|to sweep past, plunder||
+锦|brocade||
+襕|(old robe)||
+紧|tight, urgent||
+眸|eye||
+檐|eaves||
+萤|firefly||
+乘|to ride; to multiply||
+移|to move||
+砂|sand||
+映|to reflect||
+随|to follow||
+拨|to push aside||
+秀|elegant; show||
+稍|slightly||
+摸|to touch||
+籁|sound||
+洞|cave||
+察|to examine||
+途|road||
+溯|to go upstream||
+阱|trap||
+汗|sweat; khan||
+蛇|snake||
+使|to use; envoy||
+獠|fierce-looking||
+焚|to burn||
+吟|to chant||
+怨|to resent||
+际|border, between||
+盗|to steal||
+亦|also||
+瞒|to hide the truth||
+仙|immortal||
+汇|to converge||
+齐|even, together||
+魄|soul, vigor||
+象|elephant; image||
+通|to pass through||
+掷|to throw||
+薄|thin||
+掌|palm, to control||
+擎|to hold up||
+罡|(stars of the Dipper)||
+驾|to drive||
+穷|poor; end||
+江|river||
+渺|vast, tiny||
+念|to think of, read||
+殳|(old pole weapon)||
+倾|to lean, pour||
+狐|fox||
+炫|to dazzle||
+测|to measure||
+骨|bone||
+缠|to wrap around||
+霄|sky||
+撼|to shake||
+岳|high mountain||
+俱|all, together||
+琴|(stringed instrument)||
+梁|beam||
+鼎|bronze cauldron||
+嘟|(chubby; beep)||
+狠|ruthless||
+翎|feather||
+麾|banner, to command||
+召|to summon||
+骤|sudden||
+旌|banner||
+焉|(old particle); how||
+寂|silent||
+器|tool||
+妙|wonderful||
+脉|vein, pulse||
+增|to increase||
 `;
