@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vương Giả Vinh Diệu: tướng nào đang mạnh</title>
+<meta name="description" content="Tỷ lệ thắng, chọn và cấm của từng tướng Vương Giả Vinh Diệu ở máy chủ Trung Quốc, cập nhật hằng ngày.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Vương Giả Vinh Diệu: tướng nào đang mạnh">
+<meta property="og:description" content="Tỷ lệ thắng, chọn và cấm của từng tướng, cập nhật hằng ngày.">
+<meta property="og:url" content="https://toroieno.github.io/game/vgvd/">
+<meta name="theme-color" content="#e9efeb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101815" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../../#/game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Quay lại</a>
+  <h1>Vương Giả Vinh Diệu: tướng nào đang mạnh</h1>
+  <p class="muted">Máy chủ Trung Quốc, số liệu ngày <b id="date">…</b>. <span id="stale" hidden>Số liệu đã cũ, lần cập nhật gần đây có thể bị lỗi.</span></p>
+  <noscript>Trang này cần bật JavaScript.</noscript>
+
+  <div class="filters">
+    <label>Mức rank
+      <select id="seg"></select></label>
+    <label>Vị trí
+      <select id="lane"><option value="">Tất cả</option><option value="对抗路">Đối kháng (对抗路)</option><option value="打野">Đi rừng (打野)</option><option value="中路">Đường giữa (中路)</option><option value="发育路">Phát triển (发育路)</option><option value="游走">Trợ thủ (游走)</option></select></label>
+  </div>
+
+  <p class="muted" id="seg-note"></p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="card">
+    <h2>Tướng thắng nhiều nhất ở từng mức rank</h2>
+    <p class="muted">5 tướng có tỷ lệ thắng cao nhất, chỉ xét tướng được chọn từ 5%. Bấm tên mức để xem riêng mức đó.</p>
+    <div class="ranks" id="ranks"></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Tỷ lệ thắng và độ phổ biến</h2>
+      <p class="muted">Mỗi chấm là một tướng. Càng cao càng hay thắng, càng sang phải càng được chọn nhiều.</p>
+      <div class="chart" id="scatter"></div>
+    </section>
+    <section class="card">
+      <h2>Đang được ưa chuộng hơn hoặc kém đi</h2>
+      <p class="muted">Tỷ lệ chọn cộng tỷ lệ cấm, so với 7 ngày trước, tính bằng điểm %.</p>
+      <div class="chart" id="movers"></div>
+    </section>
+    <section class="card">
+      <h2>Tướng hợp với cao thủ</h2>
+      <p class="muted">Tỷ lệ thắng ở nhóm Top 1000 trừ tỷ lệ thắng ở mọi bậc rank, tính bằng điểm %. Chỉ gồm tướng được chọn từ 3% ở cả hai. Không đổi theo mức rank đang chọn.</p>
+      <div class="chart" id="gap"></div>
+    </section>
+    <section class="card">
+      <h2>Tướng mới ra mắt</h2>
+      <p class="muted">Theo danh sách trên trang chính thức pvp.qq.com.</p>
+      <ul class="fresh" id="fresh"></ul>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Bảng tướng</h2>
+    <p class="muted">Bấm tên cột để sắp xếp, bấm tên tướng để xem chi tiết.</p>
+    <div class="filters tools">
+      <label>Tìm tướng <input type="search" id="q" placeholder="Tên Việt hoặc Trung"></label>
+      <label>Nội dung bảng
+        <select id="view"><option value="">Mức rank đang chọn</option><option value="win">So sánh tỷ lệ thắng giữa các mức</option><option value="pick">So sánh tỷ lệ chọn giữa các mức</option><option value="ban">So sánh tỷ lệ cấm giữa các mức</option></select></label>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Bảng tướng">
+      <table>
+        <thead id="head"></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>Cách đọc số liệu</summary>
+    <ul>
+      <li>Nguồn chia 5 mức như trên, không có số liệu riêng cho từng bậc như Đồng, Vàng hay Kim Cương. Các mức có thể trùng người chơi, không phải 5 nhóm tách rời.</li>
+      <li>Ở Top 1000, tướng được chọn dưới 2,5% bị ẩn vì mẫu quá nhỏ. Theo nguồn, tỷ lệ thắng ở mức này có dùng thêm mẫu ở mức thấp hơn.</li>
+      <li>Tướng ít được chọn có thể dao động mạnh.</li>
+      <li>Giao tranh, sát thương, chịu đòn và vàng chỉ có ở Top 1000. Giao tranh là tỷ lệ tham gia giao tranh. Sát thương và chịu đòn là phần của tướng trong tổng của cả đội.</li>
+      <li>Tên tướng ghi theo âm Hán Việt, không phải tên trong bản tiếng Việt của game.</li>
+    </ul>
+  </details>
+  <footer class="muted">Số liệu: <a href="https://pvp.mcxssg.net/heroes" rel="noopener">天元之弈数据站</a>, trang thống kê bên thứ ba. Trang này không thuộc Tencent.</footer>
+</main>
+
+<dialog id="hero" aria-labelledby="h-name">
+  <form method="dialog"><button aria-label="Đóng">✕</button></form>
+  <h2 id="h-name"></h2>
+  <p class="muted" id="h-lane"></p>
+  <div id="h-body"></div>
+</dialog>
+
+<script src="names.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

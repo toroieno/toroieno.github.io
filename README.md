@@ -8,6 +8,7 @@ Tổng hợp các dự án cá nhân, chạy trên GitHub Pages: <https://toroie
 | `hsk1/restaurant` | Trò chơi luyện nghe: khách gọi món bằng tiếng Trung, bạn mang món và tính tiền, 6 ngày khó dần. Dùng chung bản thu âm với `hsk1/flashcard` | [Mở](https://toroieno.github.io/hsk1/restaurant/) |
 | `hsk1/journey` | Trò nhập vai: Ngộ Không đánh yêu quái bằng nghĩa, thanh điệu và câu, có 3 khu (Bạch Hổ Lĩnh, Hỏa Diệm Sơn, Động Bàn Tơ). Dùng từ vựng và bản thu của `hsk1/flashcard` | [Mở](https://toroieno.github.io/hsk1/journey/) |
 | `hsk1/exam/tiengtrungnhatanh` | Bài luyện HSK 1 (3.0), 15 bài. [Nguồn và ghi chú](hsk1/exam/tiengtrungnhatanh/README.md) | [Mở](https://toroieno.github.io/hsk1/exam/tiengtrungnhatanh/) |
+| `game/vgvd` | Tỷ lệ thắng, chọn, cấm của tướng Vương Giả Vinh Diệu, tự cập nhật hằng ngày | [Mở](https://toroieno.github.io/game/vgvd/) |
 | `wedding/bau-kieu` | Trang cưới Báu & Kiều | [Mở](https://toroieno.github.io/wedding/bau-kieu/) |
 
 Mọi trang đều là HTML, CSS và JavaScript thuần, không cần cài thư viện hay build.
@@ -33,6 +34,13 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 
    `name` phải trùng tên thư mục. Muốn hiện tên khác thì thêm `title: 'Tên hiển thị'`. Không có ảnh thì thay `icon` bằng `text: 'A'` để dùng một chữ làm biểu tượng.
 3. Commit và push. GitHub Pages tự cập nhật.
+
+## Vương Giả Vinh Diệu
+
+- **Số liệu:** `data.js` do `update.mjs` tạo ra, đừng sửa tay. Workflow `vgvd-data.yml` chạy lúc 9:17 và 12:47 mỗi ngày, có số liệu mới thì commit thẳng vào `main`. Muốn chạy ngay thì vào tab Actions, chọn workflow rồi bấm Run workflow.
+- **Mức rank:** 5 mức theo nguồn. Khóa nằm ở `MODES` trong `update.mjs`, tên và mô tả ở `SEGS` trong `app.js`.
+- **Tên tướng:** sửa trong `names.js`. Tướng chưa có trong đó thì trang hiện tên Trung.
+- **Nguồn:** 天元之弈数据站 (yêu cầu ghi rõ nguồn) và pvp.qq.com. Nguồn lỗi thì workflow báo lỗi và trang giữ số liệu cũ.
 
 ## Flashcard
 

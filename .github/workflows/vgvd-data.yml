@@ -1,0 +1,37 @@
+name: Cập nhật số liệu Vương Giả Vinh Diệu
+
+on:
+  schedule:
+    - cron: '17 2 * * *' # 9:17 giờ Việt Nam, sau khi nguồn đăng số liệu hôm qua
+    - cron: '47 5 * * *' # 12:47, dự phòng. Đã có số liệu thì không làm gì
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: vgvd-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node game/vgvd/update.mjs
+      - name: Commit và dựng lại trang
+        run: |
+          git add game/vgvd/data.js
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'vgvd: cập nhật số liệu'
+          git pull --rebase
+          git push
+          # Push bằng GITHUB_TOKEN có thể không tự dựng lại Pages nên gọi thẳng
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
