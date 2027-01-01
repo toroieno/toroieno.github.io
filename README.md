@@ -73,6 +73,18 @@ GitHub Actions chạy [flashcard-push.yml](.github/workflows/flashcard-push.yml)
 
 Không đưa hai khóa này vào mã nguồn.
 
+### Nhận góp ý qua mail
+
+Góp ý lưu trong Firestore (`feedback`). `push/feedback.mjs` chạy cùng workflow ở trên, gom các góp ý mới và gửi về Gmail của chủ app, chậm nhất khoảng 30 phút. Làm một lần:
+
+1. Bật xác minh 2 bước cho tài khoản Google, rồi tạo mật khẩu ứng dụng tại <https://myaccount.google.com/apppasswords>.
+2. Trong GitHub, mở Settings > Secrets and variables > Actions, thêm hai secret:
+   - `FEEDBACK_GMAIL`: địa chỉ Gmail, vừa để gửi vừa để nhận.
+   - `FEEDBACK_GMAIL_PASSWORD`: mật khẩu ứng dụng 16 ký tự, không phải mật khẩu Gmail.
+3. Gửi thử một góp ý trong app, rồi chạy workflow "Gửi từ vựng".
+
+Lần chạy đầu gửi cả các góp ý cũ. Mốc đã gửi nằm ở `system/feedback` trong Firestore, xóa tài liệu này thì app gửi lại từ đầu.
+
 ### Gửi đúng giờ
 
 Lịch hẹn của GitHub hay chậm hoặc bỏ lượt, nên dùng một Cloudflare Worker (gói miễn phí) gọi mỗi 30 phút. Lịch của GitHub chỉ để dự phòng.

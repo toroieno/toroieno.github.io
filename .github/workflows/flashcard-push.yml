@@ -34,3 +34,10 @@ jobs:
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Gửi góp ý về mail
+        if: ${{ !cancelled() }} # bước trên lỗi thì vẫn gửi
+        run: node feedback.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FEEDBACK_GMAIL: ${{ secrets.FEEDBACK_GMAIL }}
+          FEEDBACK_GMAIL_PASSWORD: ${{ secrets.FEEDBACK_GMAIL_PASSWORD }}
