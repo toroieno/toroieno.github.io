@@ -22,6 +22,9 @@
   <p class="muted">Máy chủ Trung Quốc, số liệu ngày <b id="date">…</b>. <span id="stale" hidden>Số liệu đã cũ, lần cập nhật gần đây có thể bị lỗi.</span></p>
   <noscript>Trang này cần bật JavaScript.</noscript>
 
+  <nav class="tabs" aria-label="Phần của trang"><a href="#stats" aria-current="page">Thống kê</a><a href="#me">Của tôi</a></nav>
+
+  <div class="panel" id="stats">
   <div class="filters">
     <label>Mức rank
       <select id="seg"></select></label>
@@ -88,6 +91,65 @@
       <li>Tên tướng ghi theo âm Hán Việt, không phải tên trong bản tiếng Việt của game.</li>
     </ul>
   </details>
+  </div>
+
+  <div class="panel" id="me" hidden>
+    <p class="muted">Hồ tướng và nhật ký chỉ lưu trong trình duyệt này, không gửi đi đâu. Xóa dữ liệu trình duyệt là mất, nên thỉnh thoảng hãy tải bản sao lưu.</p>
+
+    <section class="card">
+      <h2>Hồ tướng</h2>
+      <div class="filters tools">
+        <label>So với mức rank <select id="me-level"></select></label>
+        <form id="pool-form"><label>Thêm tướng <input id="pool-hero" list="heroes" placeholder="Gõ tên tướng" autocomplete="off"></label><button class="btn">Thêm</button></form>
+      </div>
+      <p class="muted" id="me-level-note"></p>
+      <ul class="pool" id="pool"></ul>
+      <p class="muted" id="pool-note"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="game-title">Ghi trận mới</h2>
+      <form id="game" novalidate>
+        <div class="filters tools">
+          <label>Tướng <input name="hero" list="heroes" placeholder="Gõ tên tướng" autocomplete="off"></label>
+          <label>Vị trí <select name="lane"><option value="">Không ghi</option><option value="对抗路">Đối kháng</option><option value="打野">Đi rừng</option><option value="中路">Đường giữa</option><option value="发育路">Phát triển</option><option value="游走">Trợ thủ</option></select></label>
+          <label>Ngày <input name="date" type="date"></label>
+        </div>
+        <fieldset class="pick"><legend>Kết quả</legend>
+          <label><input type="radio" name="result" value="win">Thắng</label><label><input type="radio" name="result" value="loss">Thua</label>
+        </fieldset>
+        <fieldset class="pick" id="why" hidden><legend>Vì sao thua? Chọn 1 hoặc 2 lý do chính</legend><div id="why-list"></div></fieldset>
+        <div class="filters">
+          <label>Hạ gục <input class="num" name="k" type="number" min="0" max="99" inputmode="numeric"></label>
+          <label>Chết <input class="num" name="d" type="number" min="0" max="99" inputmode="numeric"></label>
+          <label>Hỗ trợ <input class="num" name="a" type="number" min="0" max="99" inputmode="numeric"></label>
+          <label class="wide">Ghi chú <input name="note" maxlength="300" placeholder="Một điều rút ra từ trận này"></label>
+        </div>
+        <p class="error" id="game-error" role="alert" hidden></p>
+        <div class="actions"><button class="btn" id="game-save">Lưu trận</button><button type="button" class="btn ghost" id="game-cancel" hidden>Hủy sửa</button></div>
+      </form>
+    </section>
+
+    <section class="card" id="me-sum" hidden>
+      <h2>Bạn đang chơi thế nào</h2>
+      <div class="me-kpis" id="me-kpis"></div>
+      <ul class="advice" id="me-advice"></ul>
+      <div class="two" id="me-why"></div>
+    </section>
+
+    <section class="card">
+      <h2>Các trận đã ghi</h2>
+      <ul class="log" id="log"></ul>
+      <button type="button" class="btn ghost" id="log-more" hidden>Xem thêm</button>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="me-export">Tải bản sao lưu</button>
+        <label class="btn ghost file">Khôi phục từ tệp<input type="file" id="me-import" accept=".json,application/json"></label>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="me-toast" role="status" hidden><span id="me-say"></span><button type="button" id="me-undo" hidden>Hoàn tác</button><button type="button" id="me-close" aria-label="Đóng thông báo">✕</button></div>
+  <datalist id="heroes"></datalist>
   <footer class="muted">Số liệu: <a href="https://pvp.mcxssg.net/heroes" rel="noopener">天元之弈数据站</a>, trang thống kê bên thứ ba. Trang này không thuộc Tencent.</footer>
 </main>
 
@@ -96,10 +158,12 @@
   <h2 id="h-name"></h2>
   <p class="muted" id="h-lane"></p>
   <div id="h-body"></div>
+  <button type="button" class="btn" id="h-pool">Thêm vào hồ tướng</button>
 </dialog>
 
 <script src="names.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="me.js"></script>
 </body>
 </html>

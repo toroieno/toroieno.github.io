@@ -209,6 +209,7 @@ function openHero(id) {
   }).join('')}</tbody></table>`
     + (top?.early != null ? `<h3>Tỷ lệ thắng theo độ dài trận, ${SEGS.top.name}</h3><p>Kết thúc sớm ${pct(top.early)}, giữa trận ${pct(top.mid)}, kéo dài ${pct(top.late)}</p>` : '')
     + (t.length > 1 ? `<h3>Tỷ lệ chọn cộng cấm, ${t.length} ngày gần nhất, ${SEGS[seg].name}</h3>${trendSvg(t, 460)}` : '');
+  syncPoolButton(h.id); // trong me.js
   if (!$('hero').open) $('hero').showModal();
 }
 
@@ -242,4 +243,4 @@ document.addEventListener('click', e => {
 state.lane = $('lane').value; state.q = $('q').value; $('view').value = '';
 render();
 let width = innerWidth;
-addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; scatter(); movers(); gap(); } });
+addEventListener('resize', () => { if (innerWidth !== width && !$('stats').hidden) { width = innerWidth; scatter(); movers(); gap(); } });
