@@ -208,7 +208,7 @@ function show(name, fromBack) {
 // ---------- Trang chính ----------
 const isStar = w => store.stars[w.hanzi] > 0;
 const isHard = w => (store.miss[w.hanzi]?.n || 0) >= HARD;
-// Phạm vi từ: '*1' cả HSK 1 (tương tự '*2', '*3'), '*9' từ chuẩn cũ, '*all', '*star', '*hard', '1:Tên chủ đề' ('8:' là từ mở rộng) hoặc 'r:口' (bộ thủ)
+// Phạm vi từ: '*1' cả HSK 1 (tương tự '*2', '*3'), '*9' từ chuẩn cũ, '*all', '*star', '*hard', '1:Tên chủ đề' ('7:' là từ trong game, '8:' là từ mở rộng) hoặc 'r:口' (bộ thủ)
 const inScope = scope => ({ '*goal': w => w.level <= (goal()?.level || 1), '*all': () => true, '*star': isStar, '*hard': isHard })[scope] ||
   (scope.startsWith('r:') ? w => hasRadical(w, radicalOf(scope.slice(2))) : scope[0] === '*' ? w => w.level === +scope[1] : w => `${w.level}:${w.topic}` === scope);
 const inTopic = () => WORDS.filter(inScope(store.topic));
@@ -219,7 +219,7 @@ function topicOptions(mine) {
   const opt = (value, label) => `<option value="${value.replace('&', '&amp;')}">${label.replace('&', '&amp;')} (${WORDS.filter(inScope(value)).length})</option>`;
   return (mine && goal() ? opt('*goal', tr`Theo mục tiêu HSK ${goal().level}`) : '') + opt('*all', tr('Tất cả từ')) +
     (mine ? `<optgroup label="${tr('Của bạn')}">${opt('*star', tr('Từ đánh dấu sao'))}${opt('*hard', tr('Từ hay sai'))}</optgroup>` : '') +
-    Object.entries(LEVELS).map(([n, topics]) => n === '8' ? `<optgroup label="${tr('Mở rộng')}">${Object.keys(topics).map(t => opt(`8:${t}`, tr(t))).join('')}</optgroup>` : n === '9' ? `<optgroup label="${tr('Ngoài chuẩn mới')}">${opt('*9', tr('Từ của chuẩn cũ'))}</optgroup>` : `<optgroup label="HSK ${n}">${opt(`*${n}`, tr`Toàn bộ HSK ${n}`)}${Object.keys(topics).map(t => opt(`${n}:${t}`, tr(t))).join('')}</optgroup>`).join('') +
+    Object.entries(LEVELS).map(([n, topics]) => n === '7' ? `<optgroup label="${tr('Vương Giả Vinh Diệu')}">${opt('*7', tr('Toàn bộ từ trong game'))}${Object.keys(topics).map(t => opt(`7:${t}`, tr(t))).join('')}</optgroup>` : n === '8' ? `<optgroup label="${tr('Mở rộng')}">${Object.keys(topics).map(t => opt(`8:${t}`, tr(t))).join('')}</optgroup>` : n === '9' ? `<optgroup label="${tr('Ngoài chuẩn mới')}">${opt('*9', tr('Từ của chuẩn cũ'))}</optgroup>` : `<optgroup label="HSK ${n}">${opt(`*${n}`, tr`Toàn bộ HSK ${n}`)}${Object.keys(topics).map(t => opt(`${n}:${t}`, tr(t))).join('')}</optgroup>`).join('') +
     `<optgroup label="${tr('Theo bộ thủ')}">${RADICALS.map(r => opt(`r:${r.char}`, `${r.char} ${r.name}`)).join('')}</optgroup>`;
 }
 function renderTopics() {
@@ -307,8 +307,8 @@ const ICONS = {
 };
 const icon = name => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
 const cellsOf = w => `<div class="cells zh" lang="zh-CN" data-hanzi="${w.hanzi}">${[...w.hanzi].map(c => `<span>${c}</span>`).join('')}</div>`;
-// Nhãn cấp của từ. Cấp 8 là từ mở rộng ngoài HSK, cấp 9 là từ của chuẩn cũ, không còn trong HSK 3.0. Từ thêm riêng cho truyện, tình huống thì không có cấp
-const levelTag = w => w.level ? `<span class="level l${w.level}">${{ 8: tr('Mở rộng'), 9: tr('Chuẩn cũ') }[w.level] || `HSK ${w.level}`}</span>` : '';
+// Nhãn cấp của từ. Cấp 7 là từ trong game Vương Giả Vinh Diệu, cấp 8 là từ mở rộng ngoài HSK, cấp 9 là từ của chuẩn cũ, không còn trong HSK 3.0. Từ thêm riêng cho truyện, tình huống thì không có cấp
+const levelTag = w => w.level ? `<span class="level l${w.level}">${{ 7: tr('Game'), 8: tr('Mở rộng'), 9: tr('Chuẩn cũ') }[w.level] || `HSK ${w.level}`}</span>` : '';
 const starButton = w => `<button class="icon star" data-star="${w.hanzi}" aria-pressed="${isStar(w)}" aria-label="${tr`Đánh dấu sao ${w.pinyin}`}">${isStar(w) ? '★' : '☆'}</button>`;
 function toggleStar(button) {
   const h = button.dataset.star;

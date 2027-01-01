@@ -17,7 +17,8 @@ const HANVIET = {
   爱好: 'ái hiếu', 高兴: 'cao hứng', 因为: 'nhân vị', 为什么: 'vị thậm ma', 为: 'vị', 什么: 'thậm ma', 只: 'chích',
   校长: 'hiệu trưởng', 音乐: 'âm nhạc', 要求: 'yêu cầu', 兴趣: 'hứng thú', 感兴趣: 'cảm hứng thú', 银行: 'ngân hàng', 银行卡: 'ngân hàng tạp',
   假期: 'giá kỳ', 放假: 'phóng giá', 请假: 'thỉnh giá', 休假: 'hưu giá', 相机: 'tướng cơ', 照相: 'chiếu tướng', 几乎: 'cơ hồ', 应该: 'ưng cai',
-  为了: 'vị liễu', 干: 'cán', 更: 'cánh', 方便面: 'phương tiện miến',
+  嫦娥: 'Thường Nga', 干将莫邪: 'Can Tương Mạc Tà', 司马懿: 'Tư Mã Ý', 司空震: 'Tư Không Chấn', 大司命: 'Đại Tư Mệnh', 少司缘: 'Thiếu Tư Duyên',
+  貂蝉: 'Điêu Thuyền', 诸葛亮: 'Gia Cát Lượng', 卡芬妮: 'Ca Phân Ni', 暃: 'phi', 为了: 'vị liễu', 干: 'cán', 更: 'cánh', 方便面: 'phương tiện miến',
   越南: 'Việt Nam', 泰国: 'Thái Quốc', 日本: 'Nhật Bản', 韩国: 'Hàn Quốc', 美国: 'Mỹ Quốc', 英国: 'Anh Quốc', 法国: 'Pháp Quốc', 德国: 'Đức Quốc',
   俄罗斯: 'Nga La Tư', 新加坡: 'Tân Gia Ba', 马来西亚: 'Mã Lai Tây Á', 澳大利亚: 'Úc Đại Lợi Á', 中国: 'Trung Quốc', 北京: 'Bắc Kinh', 西安: 'Tây An', 汉语: 'Hán ngữ', 汉字: 'Hán tự', 中文: 'Trung văn'
 };
@@ -67,7 +68,7 @@ function charBlock(w, c) {
       <span class="char-name"><b>${info.gloss || info.hv}</b>${info.viet ? `<span class="muted">${info.viet}</span>` : ''}</span></summary>
     <div class="char-more">
       ${info.parts.length ? `<div><h4>${tr('Cấu tạo')}</h4><p class="parts">${partsOf(info)}</p></div>` : ''}
-      <div><h4>${tr('Mẹo nhớ')}</h4><p>${info.tip}</p></div>
+      ${info.tip ? `<div><h4>${tr('Mẹo nhớ')}</h4><p>${info.tip}</p></div>` : ''}
       <p class="chips"><button data-write="${c}" aria-label="${tr`Xem nét và tập viết chữ ${c}`}">${icon('pen')}${tr('Tập viết')}</button>${radicals.map(r =>
         `<button data-radical="${r.char}">${icon('layers')}<span>${tr('Bộ')} <span class="zh" lang="zh-CN">${r.char}</span> ${r.name}</span></button>`).join('')}</p>
       ${words.length ? `<div><h4>${tr('Từ khác có chữ này')}</h4><ul class="same">${words.map(x =>

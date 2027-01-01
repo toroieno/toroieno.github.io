@@ -683,4 +683,362 @@ const CHARS_EN = `
 顺|smooth, to follow|The head (页) goes along with the river (川): smooth.|
 幸|lucky, fortunate|With land (土) on top, you are fortunate.|
 福|good fortune, blessing|At the altar (礻), a mouth (口) to feed and a field (田) to feed it: a blessing.|
+王|king||
+荣|glory||
+耀|to shine||
+雄|hero; male||
+战|war, to fight||
+坦|flat, open||
+克|to overcome; gram||
+刺|to stab; thorn||
+射|to shoot||
+辅|to assist||
+野|wild||
+抗|to resist||
+峡|gorge||
+谷|valley; grain||
+兵|soldier||
+防|to defend||
+御|to resist; imperial||
+塔|tower||
+晶|crystal||
+丛|clump, thicket||
+暴|violent||
+君|ruler, gentleman||
+宰|to govern; to slaughter||
+龙|dragon||
+技|skill||
+招|move; to beckon||
+却|to step back; however||
+装|to install; clothing||
+金|gold, metal||
+币|coin, currency||
+血|blood||
+量|amount||
+伤|wound, to hurt||
+盾|shield||
+术|art, technique||
+击|to strike||
+攻|to attack||
+撤|to withdraw||
+退|to move back||
+集|to gather||
+推|to push||
+守|to guard||
+团|group, round||
+支|to support; branch||
+援|to aid||
+埋|to bury||
+伏|to lie low||
+抢|to snatch, rob||
+败|to lose, defeat||
+滴|drop (of liquid)||
+杀|to kill||
+灭|to wipe out||
+神|god, spirit||
+稳|steady||
+逆|against, contrary||
+排|to line up, row||
+匹|to match; (for horses)||
+配|to match, pair||
+组|group, to form||
+队|team, line||
+皮|skin, leather||
+肤|skin||
+铭|inscription, to engrave||
+青|blue-green, young||
+铜|copper, bronze||
+铂|platinum||
+钻|diamond, to drill||
+强|strong||
+胜|to win||
+失|to lose||
+连|to link, in a row||
+投|to throw, to put in||
+降|to surrender; to fall||
+挂|to hang||
+举|to lift, raise||
+赞|to praise||
+禁|to forbid||
+惩|to punish||
+狂|mad, wild||
+疾|fast; illness||
+治|to treat, govern||
+疗|to cure||
+扰|to disturb||
+晕|dizzy||
+眩|dazzled, dizzy||
+弱|weak||
+闪|to flash, dodge||
+传|to pass on; biography||
+剑|sword||
+匕|dagger||
+首|head, first||
+搏|to wrestle||
+拳|fist||
+套|cover, set||
+吸|to breathe in, suck||
+之|of (literary)||
+镰|sickle||
+雷|thunder||
+鸣|to cry, to sound||
+刃|blade||
+巨|huge||
+冕|crown||
+陨|to fall from the sky||
+碎|broken, to smash||
+锤|hammer||
+刀|knife||
+寒|cold||
+霜|frost||
+袭|to raid||
+侵|to invade||
+速|speed||
+枪|gun, spear||
+制|to make; system||
+裁|to judge; to cut||
+泣|to weep||
+无|without||
+尽|to use up, end||
+宗|ancestor, school||
+暗|dark||
+斧|axe||
+破|to break||
+军|army||
+纯|pure||
+苍|dark blue, grey||
+穹|vault, dome||
+逐|to chase||
+弓|bow||
+魔|demon, magic||
+云|cloud||
+仁|kindness||
+晓|dawn; to know||
+咒|spell, curse||
+籍|book, registry||
+宝|treasure||
+圣|holy, sage||
+棒|stick; great||
+族|clan, ethnic group||
+炽|blazing||
+梦|dream||
+魇|nightmare||
+虚|empty, false||
+杖|staff, cane||
+博|broad, rich||
+怒|anger||
+辉|radiance||
+凝|to freeze, condense||
+痛|pain||
+苦|bitter, suffering||
+具|tool||
+巫|witch, shaman||
+预|in advance||
+贤|wise and good||
+噬|to bite, devour||
+玛|agate (first part)||
+瑙|agate (second part)||
+布|cloth; to announce||
+甲|armor; first||
+披|to drape over||
+腰|waist||
+隐|to hide||
+斗|to fight; dipper||
+篷|canopy, sail||
+圆|round||
+铠|armor||
+反|opposite, against||
+莲|lotus||
+霸|overlord||
+冲|to rush, charge||
+祥|lucky||
+征|sign; expedition||
+兆|omen; million||
+死|to die||
+痕|scar, trace||
+握|to grip||
+庇|to shelter||
+烈|fierce||
+靴|boots||
+忍|to endure||
+抵|to resist, reach||
+秘|secret||
+狩|to hunt||
+猎|to hunt||
+宽|wide||
+弯|curved||
+巡|to patrol||
+追|to chase||
+锋|sharp edge||
+符|symbol, charm||
+贪|greedy||
+婪|greedy||
+暮|dusk||
+流|to flow||
+荆|thorn bush||
+棘|thorns||
+永|forever||
+原|original, plain||
+遗|to leave behind||
+珠|pearl, bead||
+魂|soul||
+凛|bitterly cold||
+渊|deep pool||
+灵|spirit||
+木|wood, tree||
+迅|fast||
+捷|quick, victory||
+矛|spear||
+茧|cocoon||
+旭|rising sun||
+光|light||
+救|to save||
+赎|to redeem||
+奔|to run||
+狼|wolf||
+形|form, shape||
+昭|bright, clear||
+残|incomplete, cruel||
+精|essence, fine||
+钢|steel||
+镜|mirror, lens||
+幽|dim, secluded||
+袖|sleeve||
+箭|arrow||
+衡|balance||
+廉|honest; cheap||
+颇|quite; leaning||
+乔|tall; to disguise||
+赵|Zhao (surname)||
+墨|ink||
+妲|(in the name Daji)||
+嬴|Ying (surname)||
+政|politics||
+孙|grandchild; Sun (surname)||
+尚|still; to value||
+鲁|rash; Lu (surname)||
+庄|village; solemn||
+刘|Liu (surname)||
+禅|Zen; to abdicate||
+渐|gradually||
+轲|(used in names)||
+艳|gorgeous||
+膑|kneecap||
+扁|flat||
+鹊|magpie||
+悟|to realize||
+芈|Mi (surname)||
+吕|Lü (surname)||
+瑜|fine jade||
+侯|marquis||
+惇|sincere||
+甄|to distinguish; Zhen (surname)||
+姬|lady; Ji (surname)||
+曹|Cao (surname)||
+操|to handle, operate||
+韦|Wei (surname)||
+宫|palace||
+武|military||
+藏|to hide, store; Tibet||
+波|wave||
+狄|Di (surname)||
+杰|outstanding||
+达|to reach||
+摩|to rub||
+项|item; nape||
+则|rule; then||
+貂|marten||
+蝉|cicada||
+琪|fine jade||
+拉|to pull||
+程|journey, procedure||
+咬|to bite||
+露|dew; to show||
+娜|graceful (in names)||
+姜|ginger; Jiang (surname)||
+邦|state, country||
+兰|orchid||
+陵|hill; tomb||
+良|good||
+橘|tangerine||
+瑟|(old zither)||
+羿|(archer in legend)||
+芳|fragrant||
+虞|worry; Yu (surname)||
+馗|(in the name Zhong Kui)||
+杨|poplar; Yang (surname)||
+戬|(in the name Yang Jian)||
+雅|elegant||
+蔡|Cai (surname)||
+乙|second||
+吒|(in the name Nezha)||
+诸|all, various||
+葛|kudzu; Ge (surname)||
+忠|loyal||
+皇|emperor||
+将|general; will||
+莫|do not; none||
+邪|evil||
+鬼|ghost||
+约|appointment, about||
+玄|mysterious, black||
+策|plan, policy||
+苏|to revive; Su (surname)||
+娲|(in the name Nüwa)||
+玉|jade||
+裴|Pei (surname)||
+擒|to capture||
+虎|tiger||
+弈|to play Go||
+莱|goosefoot (plant)||
+懿|virtuous||
+伽|(used for sounds)||
+沈|Shen (surname)||
+溪|stream||
+官|official||
+婉|gentle||
+嫦|(in the name Chang'e)||
+娥|pretty woman||
+猪|pig||
+戒|to guard against; ring||
+古|ancient||
+瑶|precious jade||
+曜|sunlight, star||
+施|to carry out||
+蒙|to cover||
+犽|(used in names)||
+恬|calm||
+洛|Luo (river)||
+澜|big wave||
+震|to shake||
+艾|mugwort||
+琳|beautiful jade||
+缨|tassel||
+暃|(used in names)||
+桑|mulberry||
+启|to open, start||
+戈|dagger-axe||
+娅|(used in names)||
+怀|bosom, to cherish||
+奥|profound||
+莉|jasmine||
+诺|to promise||
+敖|Ao (surname)||
+命|life, fate||
+缘|fate, edge||
+权|power, right||
+蚩|ignorant; (in Chiyou)||
+奼|beautiful (old)||
+禹|Yu (the king)||
+卢|Lu (surname)||
+维|to maintain||
+贝|shell||
+绯|bright red||
+泪|tears||
+葵|sunflower||
+芬|fragrance||
+妮|girl (in names)||
+索|rope; to search||
+鹤|crane (bird)||
+石|stone||
 `;

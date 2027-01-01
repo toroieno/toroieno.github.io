@@ -1,4 +1,4 @@
-// Tiếng Anh cho words.js, words2.js, words3.js. Mỗi dòng: chữ Hán | nghĩa | bản dịch câu ví dụ
+// Tiếng Anh cho words.js, words2.js, words3.js, words4.js. Mỗi dòng: chữ Hán | nghĩa | bản dịch câu ví dụ
 // Các nghĩa cách nhau bằng dấu phẩy. Hai từ cùng nghĩa phải ghi giống nhau, để trò chơi không đưa cả hai làm đáp án.
 const WORDS_EN = `
 你好|hello, hi|Hello, my name is Xiaoming.
@@ -1042,4 +1042,353 @@ const WORDS_EN = `
 工作顺利|may your work go smoothly|May your work go smoothly, big brother!
 学习进步|may you do well in your studies|May you do well in your studies!
 全家幸福|may your whole family be happy|May your whole family be happy!
+王者荣耀|Honor of Kings (the game)|Let's play Honor of Kings together.
+英雄|hero|Which hero do you like most?
+战士|warrior, fighter|Our team has no fighter.
+法师|mage|The mage goes to the mid lane.
+坦克|tank|The tank stands in front.
+刺客|assassin|The assassin runs very fast.
+射手|marksman|We must protect the marksman.
+辅助|support|I will play support this time.
+打野|to jungle, jungler|Who knows how to jungle?
+对抗路|clash lane|I am going to the clash lane.
+中路|mid lane|There is nobody in the mid lane.
+发育路|farm lane|The marksman goes to the farm lane.
+游走|to roam|The support should roam more.
+王者峡谷|King's Gorge (the map)|Welcome to the King's Gorge!
+小兵|minion|Hit the minions first.
+野怪|jungle monster|He is fighting a jungle monster.
+防御塔|defense tower, turret|Watch out for the enemy turret!
+水晶|crystal, base|Our crystal is still standing.
+草丛|bush, clump of grass|There is someone in the bush.
+野区|jungle area|He is in our jungle.
+河道|river lane|They are all in the river.
+泉水|fountain, spring water|I am waiting for you at the fountain.
+暴君|the Tyrant (early dragon)|Let's go fight the Tyrant.
+主宰|the Overlord (lane-pushing dragon)|The enemy is fighting the Overlord.
+风暴龙王|Storm Dragon King|The Storm Dragon King is here!
+技能|skill|How do you use this skill?
+大招|ultimate (skill)|I have my ultimate now.
+被动|passive|His passive is very good.
+冷却|cooldown|My skill is on cooldown.
+装备|equipment, gear|What equipment are you buying?
+金币|gold coin|I have no gold left.
+血量|health points|He has very little health.
+蓝量|mana|The mage has no mana left.
+伤害|damage, to harm|This hero deals very high damage.
+护盾|shield|He has a shield, don't attack him.
+物理|physical, physics|The marksman buys physical equipment.
+法术|magic|Daji's magic damage is very high.
+暴击|critical hit|This equipment gives critical hits.
+进攻|to attack|Let's start the attack!
+撤退|to retreat|Too many people, retreat now!
+集合|to gather|Everyone, gather in the mid lane!
+推塔|to push a turret|Don't chase people, push the turret first!
+守塔|to defend a turret|You stay home and defend the turret.
+团战|team fight|In a team fight we have to fight together.
+开团|to start a team fight|Tank, start the team fight!
+支援|to back up, reinforce|I am coming to back you up right away.
+埋伏|to ambush|We are waiting in ambush in the bush.
+抢龙|to steal the dragon|The jungler went to steal the dragon.
+回城|to recall to base|I'm out of health, recalling first.
+复活|to revive, respawn|Wait until I respawn before you fight.
+击败|to defeat|You have defeated the enemy mage.
+第一滴血|first blood|He got first blood.
+单杀|solo kill|I solo killed him twice.
+双杀|double kill|He got a double kill again.
+五杀|penta kill|This is my first penta kill!
+团灭|to wipe out a whole team|Their whole team has been wiped out!
+超神|godlike|You are godlike today!
+稳住|to hold steady|Hold steady, we can win!
+逆风|to be behind, against the wind|We can win even when we are behind.
+排位赛|ranked match|Shall we play ranked tonight?
+匹配|matchmaking, casual match|Let's play a casual match first.
+组队|to form a team|I want to team up with you.
+开黑|to play as a group of friends|Let's play together this weekend!
+队友|teammate|My teammates are great.
+对手|opponent|This opponent is not easy.
+皮肤|skin|This skin looks really good.
+铭文|arcana, inscription|Which arcana do you use?
+段位|rank, tier|What is your rank now?
+青铜|Bronze|New players start at Bronze.
+白银|Silver|I am already Silver.
+黄金|Gold|He has reached Gold.
+铂金|Platinum|Opponents at Platinum are strong.
+钻石|Diamond|I want to reach Diamond.
+星耀|Star Glory (rank)|My friend is at the Star Glory rank.
+最强王者|Strongest King (rank)|He is at the Strongest King rank.
+荣耀王者|Glorious King (rank)|The Glorious King rank has many stars.
+赛季|season (of a game)|The new season has started.
+战队|team, clan|Welcome to our clan!
+战绩|match record|I looked at your match record.
+胜利|victory|Victory is ours!
+失败|defeat, to fail|It's okay even if we lose.
+连胜|winning streak|We are on a five-game winning streak today!
+投降|to surrender|We will not surrender!
+挂机|to go AFK|Please don't go AFK.
+举报|to report (a player)|I am going to report him.
+点赞|to like, give a thumbs up|Give your teammates a like.
+禁用|to ban|They banned Li Bai.
+新手|beginner|I am a beginner, please help me.
+高手|expert, pro|You are a pro, please teach me.
+惩击|Smite|The jungler must take Smite.
+终结|Execute, to end|He is out of health, use Execute!
+狂暴|Frenzy, frantic|The marksman can take Frenzy.
+疾跑|Sprint|Quick, use Sprint to get away!
+治疗术|Heal (spell)|The support took Heal.
+干扰|Disrupt, to interfere|Use Disrupt when pushing a turret.
+晕眩|Stun, dizzy|Careful, he took Stun.
+净化|Purify, to cleanse|They have many stuns, take Purify.
+弱化|Weaken|Tanks often take Weaken.
+闪现|Flash|He has no Flash left, attack now!
+传送|Teleport|I will use Teleport to come save you.
+廉颇|Lian Po (hero)|Lian Po is a tank.
+小乔|Xiao Qiao (hero)|I like playing Xiao Qiao.
+赵云|Zhao Yun (hero)|The enemy has Zhao Yun, be careful!
+墨子|Mozi (hero)|Our mage is Mozi.
+妲己|Daji (hero)|Can you play Daji?
+嬴政|Ying Zheng (hero)|Ying Zheng's skills are powerful.
+孙尚香|Sun Shangxiang (hero)|Sun Shangxiang is a marksman.
+鲁班七号|Luban No. 7 (hero)|I like playing Luban No. 7.
+庄周|Zhuang Zhou (hero)|The enemy has Zhuang Zhou, be careful!
+刘禅|Liu Shan (hero)|Our support is Liu Shan.
+高渐离|Gao Jianli (hero)|Can you play Gao Jianli?
+阿轲|A Ke (hero)|A Ke's skills are powerful.
+钟无艳|Zhong Wuyan (hero)|Zhong Wuyan is a warrior.
+孙膑|Sun Bin (hero)|I like playing Sun Bin.
+扁鹊|Bian Que (hero)|The enemy has Bian Que, be careful!
+孙悟空|Sun Wukong (hero)|Our assassin is Sun Wukong.
+心魔六耳|Xinmo Liu'er (hero)|Can you play Xinmo Liu'er?
+白起|Bai Qi (hero)|Bai Qi's skills are powerful.
+芈月|Mi Yue (hero)|Mi Yue is a mage.
+吕布|Lü Bu (hero)|I like playing Lü Bu.
+周瑜|Zhou Yu (hero)|The enemy has Zhou Yu, be careful!
+夏侯惇|Xiahou Dun (hero)|Our tank is Xiahou Dun.
+甄姬|Zhen Ji (hero)|Can you play Zhen Ji?
+曹操|Cao Cao (hero)|Cao Cao's skills are powerful.
+典韦|Dian Wei (hero)|Dian Wei is a warrior.
+宫本武藏|Miyamoto Musashi (hero)|I like playing Miyamoto Musashi.
+李白|Li Bai (hero)|The enemy has Li Bai, be careful!
+马可波罗|Marco Polo (hero)|Our marksman is Marco Polo.
+狄仁杰|Di Renjie (hero)|Can you play Di Renjie?
+达摩|Damo (hero)|Damo's skills are powerful.
+项羽|Xiang Yu (hero)|Xiang Yu is a tank.
+武则天|Wu Zetian (hero)|I like playing Wu Zetian.
+老夫子|Laofuzi (hero)|The enemy has Laofuzi, be careful!
+关羽|Guan Yu (hero)|Our warrior is Guan Yu.
+貂蝉|Diaochan (hero)|Can you play Diaochan?
+安琪拉|Angela (hero)|Angela's skills are powerful.
+程咬金|Cheng Yaojin (hero)|Cheng Yaojin is a tank.
+露娜|Luna (hero)|I like playing Luna.
+姜子牙|Jiang Ziya (hero)|The enemy has Jiang Ziya, be careful!
+刘邦|Liu Bang (hero)|Our tank is Liu Bang.
+韩信|Han Xin (hero)|Can you play Han Xin?
+王昭君|Wang Zhaojun (hero)|Wang Zhaojun's skills are powerful.
+兰陵王|Lanling Wang (hero)|Lanling Wang is an assassin.
+花木兰|Hua Mulan (hero)|I like playing Hua Mulan.
+张良|Zhang Liang (hero)|The enemy has Zhang Liang, be careful!
+不知火舞|Mai Shiranui (hero)|Our assassin is Mai Shiranui.
+娜可露露|Nakoruru (hero)|Can you play Nakoruru?
+橘右京|Ukyo Tachibana (hero)|Ukyo Tachibana's skills are powerful.
+亚瑟|Arthur (hero)|Arthur is a warrior.
+牛魔|Niumo (hero)|I like playing Niumo.
+后羿|Houyi (hero)|The enemy has Houyi, be careful!
+刘备|Liu Bei (hero)|Our warrior is Liu Bei.
+张飞|Zhang Fei (hero)|Can you play Zhang Fei?
+李元芳|Li Yuanfang (hero)|Li Yuanfang's skills are powerful.
+虞姬|Yu Ji (hero)|Yu Ji is a marksman.
+钟馗|Zhong Kui (hero)|I like playing Zhong Kui.
+杨戬|Yang Jian (hero)|The enemy has Yang Jian, be careful!
+雅典娜|Athena (hero)|Our warrior is Athena.
+蔡文姬|Cai Wenji (hero)|Can you play Cai Wenji?
+太乙真人|Taiyi Zhenren (hero)|Taiyi Zhenren's skills are powerful.
+哪吒|Nezha (hero)|Nezha is a warrior.
+诸葛亮|Zhuge Liang (hero)|I like playing Zhuge Liang.
+黄忠|Huang Zhong (hero)|The enemy has Huang Zhong, be careful!
+大乔|Da Qiao (hero)|Our support is Da Qiao.
+东皇太一|Donghuang Taiyi (hero)|Can you play Donghuang Taiyi?
+干将莫邪|Ganjiang Moye (hero)|Ganjiang Moye's skills are powerful.
+鬼谷子|Guiguzi (hero)|Guiguzi is a support.
+铠|Kai (hero)|I like playing Kai.
+百里守约|Baili Shouyue (hero)|The enemy has Baili Shouyue, be careful!
+百里玄策|Baili Xuance (hero)|Our assassin is Baili Xuance.
+苏烈|Su Lie (hero)|Can you play Su Lie?
+梦奇|Mengqi (hero)|Mengqi's skills are powerful.
+女娲|Nüwa (hero)|Nüwa is a mage.
+明世隐|Ming Shiyin (hero)|I like playing Ming Shiyin.
+公孙离|Gongsun Li (hero)|The enemy has Gongsun Li, be careful!
+杨玉环|Yang Yuhuan (hero)|Our mage is Yang Yuhuan.
+裴擒虎|Pei Qinhu (hero)|Can you play Pei Qinhu?
+弈星|Yi Xing (hero)|Yi Xing's skills are powerful.
+狂铁|Kuangtie (hero)|Kuangtie is a warrior.
+米莱狄|Milady (hero)|I like playing Milady.
+元歌|Yuan Ge (hero)|The enemy has Yuan Ge, be careful!
+孙策|Sun Ce (hero)|Our tank is Sun Ce.
+司马懿|Sima Yi (hero)|Can you play Sima Yi?
+盾山|Dunshan (hero)|Dunshan's skills are powerful.
+伽罗|Jialuo (hero)|Jialuo is a marksman.
+沈梦溪|Shen Mengxi (hero)|I like playing Shen Mengxi.
+李信|Li Xin (hero)|The enemy has Li Xin, be careful!
+上官婉儿|Shangguan Wan'er (hero)|Our mage is Shangguan Wan'er.
+嫦娥|Chang'e (hero)|Can you play Chang'e?
+猪八戒|Zhu Bajie (hero)|Zhu Bajie's skills are powerful.
+盘古|Pangu (hero)|Pangu is a warrior.
+瑶|Yao (hero)|I like playing Yao.
+云中君|Yunzhongjun (hero)|The enemy has Yunzhongjun, be careful!
+曜|Yao (hero)|Our warrior is Yao.
+马超|Ma Chao (hero)|Can you play Ma Chao?
+西施|Xishi (hero)|Xishi's skills are powerful.
+鲁班大师|Luban Dashi (hero)|Luban Dashi is a support.
+蒙犽|Meng Ya (hero)|I like playing Meng Ya.
+镜|Jing (hero)|The enemy has Jing, be careful!
+蒙恬|Meng Tian (hero)|Our tank is Meng Tian.
+阿古朵|Aguduo (hero)|Can you play Aguduo?
+夏洛特|Charlotte (hero)|Charlotte's skills are powerful.
+澜|Lan (hero)|Lan is an assassin.
+司空震|Sikong Zhen (hero)|I like playing Sikong Zhen.
+艾琳|Erin (hero)|The enemy has Erin, be careful!
+云缨|Yun Ying (hero)|Our warrior is Yun Ying.
+金蝉|Jinchan (hero)|Can you play Jinchan?
+暃|Fei (hero)|Fei's skills are powerful.
+桑启|Sang Qi (hero)|Sang Qi is a support.
+戈娅|Geya (hero)|I like playing Geya.
+海月|Haiyue (hero)|The enemy has Haiyue, be careful!
+赵怀真|Zhao Huaizhen (hero)|Our warrior is Zhao Huaizhen.
+莱西奥|Laixi'ao (hero)|Can you play Laixi'ao?
+姬小满|Ji Xiaoman (hero)|Ji Xiaoman's skills are powerful.
+亚连|Allain (hero)|Allain is a warrior.
+朵莉亚|Dolia (hero)|I like playing Dolia.
+海诺|Hainuo (hero)|The enemy has Hainuo, be careful!
+敖隐|Ao Yin (hero)|Our marksman is Ao Yin.
+大司命|Dasiming (hero)|Can you play Dasiming?
+元流之子|Yuanliu Zhizi (hero)|I like playing Yuanliu Zhizi.
+少司缘|Shaosiyuan (hero)|Shaosiyuan is a support.
+影|Ying (hero)|I like playing Ying.
+苍|Cang (hero)|The enemy has Cang, be careful!
+空空儿|Kongkong'er (hero)|Our support is Kongkong'er.
+孙权|Sun Quan (hero)|Can you play Sun Quan?
+蚩奼|Chicha (hero)|Chicha's skills are powerful.
+大禹|Da Yu (hero)|Da Yu is a support.
+卢雅那|Luyana (hero)|I like playing Luyana.
+王维|Wang Wei (hero)|The enemy has Wang Wei, be careful!
+刀锋宝贝|Daofeng Baobei (hero)|Our assassin is Daofeng Baobei.
+绯泪|Feilei (hero)|Can you play Feilei?
+星葵|Xingkui (hero)|Xingkui's skills are powerful.
+卡芬妮|Kafenni (hero)|Kafenni is a marksman.
+索文|Suowen (hero)|I like playing Suowen.
+莉莉安|Lilian (hero)|The enemy has Lilian, be careful!
+皮皮|Pipi (hero)|Our support is Pipi.
+伏鹤|Fuhe (hero)|Can you play Fuhe?
+铁剑|iron sword|I want to buy the iron sword.
+匕首|dagger|Have you bought the dagger?
+搏击拳套|boxing gloves|Buy the boxing gloves first.
+吸血之镰|bloodsucking sickle|The bloodsucking sickle is an attack item.
+雷鸣刃|thunder blade|He has the thunder blade, be careful!
+风暴巨剑|storm greatsword|I want to buy the storm greatsword.
+日冕|solar corona|Have you bought the solar corona?
+狂暴双刃|berserk twin blades|Buy the berserk twin blades first.
+陨星|meteorite|The meteorite is an attack item.
+碎星锤|star-breaking hammer|He has the star-breaking hammer, be careful!
+末世|doomsday|I want to buy the doomsday.
+名刀|famed blade|Have you bought the famed blade?
+寒霜袭侵|frost assault|Buy the frost assault first.
+速击之枪|swift-strike spear|The swift-strike spear is an attack item.
+制裁之刃|blade of sanction|He has the blade of sanction, be careful!
+泣血之刃|blood-weeping blade|I want to buy the blood-weeping blade.
+无尽战刃|endless battle blade|Have you bought the endless battle blade?
+宗师之力|grandmaster's power|Buy the grandmaster's power first.
+闪电匕首|lightning dagger|The lightning dagger is an attack item.
+影刃|shadow blade|He has the shadow blade, be careful!
+暗影战斧|dark shadow battle axe|I want to buy the dark shadow battle axe.
+强者破军|army breaker of the strong|Have you bought the army breaker of the strong?
+纯净苍穹|pure sky|Buy the pure sky first.
+逐日之弓|sun-chasing bow|The sun-chasing bow is an attack item.
+破魔刀|demon-breaking blade|He has the demon-breaking blade, be careful!
+穿云弓|cloud-piercing bow|I want to buy the cloud-piercing bow.
+仁者破晓|daybreak of the kind|Have you bought the daybreak of the kind?
+咒术典籍|book of spells|Buy the book of spells first.
+蓝宝石|sapphire|The sapphire is a magic item.
+圣者法典|codex of the sage|He has the codex of the sage, be careful!
+大棒|big club|I want to buy the big club.
+血族之书|book of the vampires|Have you bought the book of the vampires?
+炽热支配|blazing domination|Buy the blazing domination first.
+梦魇之牙|nightmare fang|The nightmare fang is a magic item.
+虚无法杖|void staff|He has the void staff, be careful!
+博学者之怒|wrath of the scholar|I want to buy the wrath of the scholar.
+辉月|radiant moon|Have you bought the radiant moon?
+回响之杖|staff of echoes|Buy the staff of echoes first.
+凝冰之息|freezing breath|The freezing breath is a magic item.
+痛苦面具|mask of pain|He has the mask of pain, be careful!
+巫术法杖|witchcraft staff|I want to buy the witchcraft staff.
+圣杯|holy grail|Have you bought the holy grail?
+时之预言|prophecy of time|Buy the prophecy of time first.
+贤者天书|wise man's heavenly book|The wise man's heavenly book is a magic item.
+噬神之书|god-devouring book|He has the god-devouring book, be careful!
+红玛瑙|red agate|I want to buy the red agate.
+布甲|cloth armor|Have you bought the cloth armor?
+抗魔披风|anti-magic cape|Buy the anti-magic cape first.
+力量腰带|belt of strength|The belt of strength is a defense item.
+神隐斗篷|cloak of hiding|He has the cloak of hiding, be careful!
+雪山圆盾|snow mountain round shield|I want to buy the snow mountain round shield.
+守护者之铠|guardian's armor|Have you bought the guardian's armor?
+反伤刺甲|spiked armor|Buy the spiked armor first.
+血魔之怒|blood demon's rage|The blood demon's rage is a defense item.
+红莲斗篷|red lotus cloak|He has the red lotus cloak, be careful!
+霸者重装|overlord's heavy armor|I want to buy the overlord's heavy armor.
+冰霜冲击|frost impact|Have you bought the frost impact?
+不祥征兆|ominous sign|Buy the ominous sign first.
+不死鸟之眼|eye of the phoenix|The eye of the phoenix is a defense item.
+魔女斗篷|witch's cloak|He has the witch's cloak, be careful!
+极寒风暴|freezing storm|I want to buy the freezing storm.
+冰痕之握|grip of ice scars|Have you bought the grip of ice scars?
+贤者的庇护|sage's protection|Buy the sage's protection first.
+暴烈之甲|violent armor|The violent armor is a defense item.
+神速之靴|boots of speed|He has the boots of speed, be careful!
+影忍之足|shadow ninja's feet|I want to buy the shadow ninja's feet.
+抵抗之靴|boots of resistance|Have you bought the boots of resistance?
+冷静之靴|boots of calm|Buy the boots of calm first.
+秘法之靴|arcane boots|The arcane boots is a movement item.
+急速战靴|rapid war boots|He has the rapid war boots, be careful!
+疾步之靴|boots of quick steps|I want to buy the boots of quick steps.
+狩猎宽刃|broad hunting blade|Have you bought the broad hunting blade?
+游击弯刀|guerrilla scimitar|Buy the guerrilla scimitar first.
+巡守利斧|patrol axe|The patrol axe is a jungle item.
+追击刀锋|pursuing blade|He has the pursuing blade, be careful!
+符文大剑|rune greatsword|I want to buy the rune greatsword.
+巨人之握|giant's grip|Have you bought the giant's grip?
+贪婪之噬|greedy bite|Buy the greedy bite first.
+日暮之流|dusk stream|The dusk stream is a magic item.
+金色圣剑|golden holy sword|He has the golden holy sword, be careful!
+怒龙剑盾|raging dragon sword and shield|I want to buy the raging dragon sword and shield.
+荆棘护手|thorn gauntlets|Have you bought the thorn gauntlets?
+永夜守护|guardian of eternal night|Buy the guardian of eternal night first.
+原初遗珠|primal pearl|The primal pearl is a defense item.
+怒魂|furious soul|He has the furious soul, be careful!
+凛冬|bitter winter|I want to buy the bitter winter.
+日渊|sun abyss|Have you bought the sun abyss?
+天穹|vault of heaven|Buy the vault of heaven first.
+月神|moon goddess|The moon goddess is a magic item.
+魔道之石|stone of magic|He has the stone of magic, be careful!
+云灵木|cloud spirit wood|I want to buy the cloud spirit wood.
+迅捷长矛|swift long spear|Have you bought the swift long spear?
+破茧之衣|cocoon-breaking robe|Buy the cocoon-breaking robe first.
+血魂刃|blood soul blade|The blood soul blade is an attack item.
+逐风|wind chaser|He has the wind chaser, be careful!
+旭日初光|first light of the rising sun|I want to buy the first light of the rising sun.
+学识宝石|gem of knowledge|Have you bought the gem of knowledge?
+极影|extreme shadow|Buy the extreme shadow first.
+近卫|royal guard|The royal guard is a support item.
+救赎|redemption|He has the redemption, be careful!
+星泉|star spring|I want to buy the star spring.
+奔狼|running wolf|Have you bought the running wolf?
+形昭|revealed form|Buy the revealed form first.
+急速铠甲|rapid armor|The rapid armor is a defense item.
+秘法残页|torn arcane page|He has the torn arcane page, be careful!
+附魔之羽|enchanted feather|I want to buy the enchanted feather.
+元流结晶|Yuanliu crystal|Have you bought the Yuanliu crystal?
+天地石|heaven and earth stone|Buy the heaven and earth stone first.
+精钢锻刀|forged fine steel blade|The forged fine steel blade is an attack item.
+玛瑙护心镜|agate heart guard|He has the agate heart guard, be careful!
+幽影袖箭|dark shadow sleeve arrow|I want to buy the dark shadow sleeve arrow.
+天衡剑|sword of heavenly balance|Have you bought the sword of heavenly balance?
 `;

@@ -1,6 +1,7 @@
 // Thông tin từng chữ Hán, dùng trong trang chi tiết của từ (detail.js).
 // Mỗi dòng: chữ | âm Hán Việt (âm khác) | từ tiếng Việt có chữ này | cấu tạo | mẹo nhớ
 // Cấu tạo: các phần nối bằng dấu +, phần có dấu * chỉ gợi âm đọc. Để trống nếu không tách được.
+// Chữ chỉ có trong words4.js thì để trống cấu tạo và mẹo nhớ, trang chi tiết tự bỏ hai phần này.
 // Mẹo nhớ do app đặt ra cho dễ nhớ, không phải lúc nào cũng là nguồn gốc thật của chữ.
 const CHARS = `
 你|nhĩ (nễ)||亻+尔*|Người (亻) đứng trước mặt mình là "bạn".
@@ -686,4 +687,362 @@ const CHARS = `
 顺|thuận|thuận lợi, hiếu thuận|川*+页|Đầu (页) xuôi theo dòng sông (川): thuận lợi.
 幸|hạnh|hạnh phúc, vinh hạnh|土+丷+干|Có đất (土) ở trên, che cho mọi việc bên dưới: may mắn.
 福|phúc|hạnh phúc, phúc lộc|礻+畐*|Trước bàn thờ (礻), nhà có miệng ăn (口) và ruộng (田): có phúc.
+王|vương|vương giả, quốc vương||
+荣|vinh|vinh dự, vinh quang||
+耀|diệu|diệu võ dương oai||
+雄|hùng|anh hùng, hùng mạnh||
+战|chiến|chiến đấu, chiến tranh||
+坦|thản|bình thản, thản nhiên||
+克|khắc|khắc phục||
+刺|thích (thứ)|thích khách||
+射|xạ|xạ thủ, phản xạ||
+辅|phụ|phụ trợ, phụ đạo||
+野|dã|dã ngoại, hoang dã||
+抗|kháng|kháng cự, phản kháng||
+峡|hạp|||
+谷|cốc|thâm sơn cùng cốc||
+兵|binh|binh lính, bộ binh||
+防|phòng|phòng thủ, đề phòng||
+御|ngự|phòng ngự||
+塔|tháp|tháp nước, bảo tháp||
+晶|tinh|kết tinh, thủy tinh||
+丛|tùng|tùng thư||
+暴|bạo|bạo lực, bạo chúa||
+君|quân|quân vương, quân tử||
+宰|tể|chúa tể, tể tướng||
+龙|long|long vương, hạ long||
+技|kỹ|kỹ thuật, kỹ năng||
+招|chiêu|chiêu thức, chiêu mộ||
+却|khước|khước từ||
+装|trang|trang bị, thời trang||
+金|kim|kim loại, kim cương||
+币|tệ|tiền tệ, ngoại tệ||
+血|huyết|huyết áp, tâm huyết||
+量|lượng|số lượng, chất lượng||
+伤|thương|thương tích, vết thương||
+盾|thuẫn|mâu thuẫn||
+术|thuật|kỹ thuật, phẫu thuật||
+击|kích|công kích, kích động||
+攻|công|tấn công, công kích||
+撤|triệt|triệt thoái||
+退|thoái (thối)|thoái lui, rút thoái||
+集|tập|tập hợp, tuyển tập||
+推|thôi (suy)|thôi thúc, suy luận||
+守|thủ|phòng thủ, bảo thủ||
+团|đoàn|đoàn kết, đoàn thể||
+支|chi|chi viện, chi nhánh||
+援|viện|viện trợ, cứu viện||
+埋|mai|mai phục, mai táng||
+伏|phục|mai phục, khuất phục||
+抢|thưởng|||
+败|bại|thất bại, chiến bại||
+滴|trích (đích)|||
+杀|sát|sát hại, ám sát||
+灭|diệt|tiêu diệt, hủy diệt||
+神|thần|thần thánh, tinh thần||
+稳|ổn|ổn định, yên ổn||
+逆|nghịch|nghịch lý, phản nghịch||
+排|bài|bài trừ, sắp bài||
+匹|thất (sất)|thất phu||
+配|phối|phối hợp, phân phối||
+组|tổ|tổ chức, tổ hợp||
+队|đội|đội ngũ, quân đội||
+皮|bì|bì thư, biểu bì||
+肤|phu|bì phu||
+铭|minh|khắc cốt minh tâm||
+青|thanh|thanh niên, thanh xuân||
+铜|đồng|đồng thau||
+铂|bạc|||
+钻|toản (toàn)|||
+强|cường|cường quốc, tăng cường||
+胜|thắng|thắng lợi, chiến thắng||
+失|thất|thất bại, tổn thất||
+连|liên|liên tục, liên tiếp||
+投|đầu|đầu tư, đầu hàng||
+降|hàng (giáng)|đầu hàng, giáng cấp||
+挂|quải|||
+举|cử|cử động, tuyển cử||
+赞|tán|tán thành, tán dương||
+禁|cấm|cấm đoán, nghiêm cấm||
+惩|trừng|trừng phạt, trừng trị||
+狂|cuồng|điên cuồng, cuồng phong||
+疾|tật|tật bệnh, khuyết tật||
+治|trị|điều trị, chính trị||
+疗|liệu|trị liệu, y liệu||
+扰|nhiễu|quấy nhiễu, phiền nhiễu||
+晕|vựng|||
+眩|huyễn|||
+弱|nhược|nhược điểm, suy nhược||
+闪|thiểm|||
+传|truyền (truyện)|truyền thống, truyện ký||
+剑|kiếm|kiếm hiệp, bảo kiếm||
+匕|chủy|||
+首|thủ|thủ đô, nguyên thủ||
+搏|bác|||
+拳|quyền|quyền anh, võ quyền||
+套|sáo|khách sáo||
+吸|hấp|hấp thụ, hô hấp||
+之|chi|||
+镰|liêm|||
+雷|lôi|địa lôi, lôi đài||
+鸣|minh|cộng minh||
+刃|nhận|||
+巨|cự|cự phách, cự ly||
+冕|miện|vương miện||
+陨|vẫn|vẫn thạch||
+碎|toái|||
+锤|chùy|||
+刀|đao|đao kiếm, đại đao||
+寒|hàn|hàn đới, cơ hàn||
+霜|sương|phong sương||
+袭|tập|tập kích, không tập||
+侵|xâm|xâm lược, xâm nhập||
+速|tốc|tốc độ, cấp tốc||
+枪|thương|thương pháp||
+制|chế|chế tạo, chế độ||
+裁|tài|trọng tài, chế tài||
+泣|khấp|||
+无|vô|vô hạn, vô địch||
+尽|tận|vô tận, tận lực||
+宗|tông|tông sư, tổ tông||
+暗|ám|ám sát, u ám||
+斧|phủ|||
+破|phá|phá hoại, đột phá||
+军|quân|quân đội, quân sự||
+纯|thuần|đơn thuần, thuần khiết||
+苍|thương|thương thiên||
+穹|khung|thương khung||
+逐|trục|trục xuất, giác trục||
+弓|cung|cung tên||
+魔|ma|ma quỷ, ác ma||
+云|vân|vân vũ, tinh vân||
+仁|nhân|nhân ái, nhân từ||
+晓|hiểu|hiểu biết, thấu hiểu||
+咒|chú|thần chú, niệm chú||
+籍|tịch|thư tịch, quốc tịch||
+宝|bảo|bảo vật, bảo bối||
+圣|thánh|thánh nhân, thần thánh||
+棒|bổng|||
+族|tộc|dân tộc, gia tộc||
+炽|sí|||
+梦|mộng|mộng mơ, ác mộng||
+魇|yểm|||
+虚|hư|hư vô, khiêm hư||
+杖|trượng|thiền trượng||
+博|bác|bác học, uyên bác||
+怒|nộ|phẫn nộ, nộ khí||
+辉|huy|huy hoàng, quang huy||
+凝|ngưng|ngưng tụ, ngưng kết||
+痛|thống|thống khổ, đau thống thiết||
+苦|khổ|khổ sở, cực khổ||
+具|cụ|dụng cụ, công cụ||
+巫|vu|vu thuật||
+预|dự|dự báo, dự đoán||
+贤|hiền|hiền triết, thánh hiền||
+噬|phệ|||
+玛|mã|mã não||
+瑙|não|mã não||
+布|bố|phân bố, tuyên bố||
+甲|giáp|áo giáp, thiết giáp||
+披|phi|||
+腰|yêu|||
+隐|ẩn|ẩn nấp, bí ẩn||
+斗|đẩu (đấu)|chiến đấu, bắc đẩu||
+篷|bồng|||
+圆|viên|viên mãn, đoàn viên||
+铠|khải|khải giáp||
+反|phản|phản đối, phản bội||
+莲|liên|liên hoa||
+霸|bá|bá chủ, bá vương||
+冲|xung|xung phong, xung kích||
+祥|tường|cát tường||
+征|chinh (trưng)|chinh phục, đặc trưng||
+兆|triệu|triệu chứng, điềm triệu||
+死|tử|tử vong, sinh tử||
+痕|ngân|ngân tích||
+握|ác|||
+庇|tí|||
+烈|liệt|mãnh liệt, kịch liệt||
+靴|ngoa|||
+忍|nhẫn|nhẫn nại, tàn nhẫn||
+抵|để|để kháng||
+秘|bí|bí mật, thần bí||
+狩|thú|||
+猎|liệp|||
+宽|khoan|khoan dung, khoan hồng||
+弯|loan|||
+巡|tuần|tuần tra, tuần hành||
+追|truy|truy đuổi, truy kích||
+锋|phong|tiên phong, xung phong||
+符|phù|phù hiệu, phù hợp||
+贪|tham|tham lam, tham ô||
+婪|lam|tham lam||
+暮|mộ|||
+流|lưu|lưu thông, lưu hành||
+荆|kinh|kinh kha||
+棘|cức|||
+永|vĩnh|vĩnh viễn, vĩnh cửu||
+原|nguyên|nguyên bản, thảo nguyên||
+遗|di|di sản, di tích||
+珠|châu|châu báu, trân châu||
+魂|hồn|linh hồn, hồn phách||
+凛|lẫm|lẫm liệt||
+渊|uyên|uyên bác, uyên thâm||
+灵|linh|linh hồn, linh hoạt||
+木|mộc|thảo mộc, mộc mạc||
+迅|tấn|tấn tốc||
+捷|tiệp|mẫn tiệp||
+矛|mâu|mâu thuẫn||
+茧|kiển|||
+旭|húc|||
+光|quang|ánh quang, quang minh||
+救|cứu|cứu trợ, cứu viện||
+赎|thục|thục tội||
+奔|bôn|bôn ba, bôn tẩu||
+狼|lang|sài lang||
+形|hình|hình dáng, hình thức||
+昭|chiêu|||
+残|tàn|tàn phá, tàn nhẫn||
+精|tinh|tinh hoa, tinh thần||
+钢|cương|cương thiết||
+镜|kính|kính mắt, hiển vi kính||
+幽|u|u ám, u tối||
+袖|tụ|lãnh tụ||
+箭|tiễn|cung tiễn||
+衡|hành|cân bằng, quyền hành||
+廉|liêm|liêm khiết, thanh liêm||
+颇|pha|thiên pha||
+乔|kiều|||
+赵|triệu|họ Triệu||
+墨|mặc|mặc thủy||
+妲|đát|Đát Kỷ||
+嬴|doanh|Doanh Chính||
+政|chính (chánh)|chính trị, hành chính||
+孙|tôn|tử tôn, họ Tôn||
+尚|thượng|cao thượng||
+鲁|lỗ|thô lỗ, Lỗ Ban||
+庄|trang|trang nghiêm, thôn trang||
+刘|lưu|họ Lưu||
+禅|thiền (thiện)|thiền định, tọa thiền||
+渐|tiệm|tiệm cận||
+轲|kha|Kinh Kha||
+艳|diễm|diễm lệ, kiều diễm||
+膑|tẫn (tân)|Tôn Tẫn||
+扁|biển|||
+鹊|thước|ô thước||
+悟|ngộ|giác ngộ, tỉnh ngộ||
+芈|mị|||
+吕|lã (lữ)|họ Lã||
+瑜|du|du già||
+侯|hầu|hầu tước, chư hầu||
+惇|đôn|||
+甄|chân|||
+姬|cơ|ca cơ||
+曹|tào|họ Tào||
+操|thao (tháo)|thao tác, thể thao||
+韦|vi|họ Vi||
+宫|cung|cung điện, hoàng cung||
+武|vũ (võ)|vũ khí, võ thuật||
+藏|tàng (tạng)|bảo tàng, Tây Tạng||
+波|ba|phong ba, ba động||
+狄|địch|họ Địch||
+杰|kiệt|hào kiệt, kiệt xuất||
+达|đạt|đạt được, phát đạt||
+摩|ma|ma sát||
+项|hạng|hạng mục, họ Hạng||
+则|tắc|quy tắc, nguyên tắc||
+貂|điêu|||
+蝉|thiền (thuyền)|||
+琪|kỳ|||
+拉|lạp|||
+程|trình|trình độ, chương trình||
+咬|giảo|||
+露|lộ|bộc lộ, tiết lộ||
+娜|na|||
+姜|khương|họ Khương||
+邦|bang|liên bang, lân bang||
+兰|lan|hoa lan, mộc lan||
+陵|lăng|lăng mộ, lăng tẩm||
+良|lương|lương tâm, lương thiện||
+橘|quất|cây quất||
+瑟|sắt|cầm sắt||
+羿|nghệ|Hậu Nghệ||
+芳|phương|phương danh||
+虞|ngu|họ Ngu||
+馗|quỳ|Chung Quỳ||
+杨|dương|dương liễu, họ Dương||
+戬|tiễn|Dương Tiễn||
+雅|nhã|nhã nhặn, tao nhã||
+蔡|thái (sái)|họ Thái||
+乙|ất|giáp ất||
+吒|tra|Na Tra||
+诸|chư|chư vị, chư hầu||
+葛|cát|Gia Cát||
+忠|trung|trung thành, trung thực||
+皇|hoàng|hoàng đế, hoàng cung||
+将|tướng (tương)|tướng quân, tương lai||
+莫|mạc|mạc danh||
+邪|tà|tà ác, gian tà||
+鬼|quỷ|ma quỷ, quỷ quái||
+约|ước|hẹn ước, hiệp ước||
+玄|huyền|huyền bí, huyền ảo||
+策|sách|chính sách, đối sách||
+苏|tô|họ Tô, Tô Châu||
+娲|oa|Nữ Oa||
+玉|ngọc|bảo ngọc, ngọc thạch||
+裴|bùi|họ Bùi||
+擒|cầm|cầm nã||
+虎|hổ|mãnh hổ, hổ phách||
+弈|dịch|||
+莱|lai|||
+懿|ý|||
+伽|già|già lam||
+沈|thẩm (trầm)|họ Thẩm||
+溪|khê|khê cốc||
+官|quan|quan chức, sĩ quan||
+婉|uyển|uyển chuyển||
+嫦|thường (hằng)|Hằng Nga||
+娥|nga|Hằng Nga, tố nga||
+猪|trư|Trư Bát Giới||
+戒|giới|giới luật, cảnh giới||
+古|cổ|cổ đại, cổ điển||
+瑶|dao|dao trì||
+曜|diệu|||
+施|thi|thi hành, thực thi||
+蒙|mông|Mông Cổ||
+犽|nha|||
+恬|điềm|điềm đạm, điềm tĩnh||
+洛|lạc|Lạc Dương||
+澜|lan|ba lan||
+震|chấn|địa chấn, chấn động||
+艾|ngải|ngải cứu||
+琳|lâm|||
+缨|anh|||
+暃|phỉ (phi)|||
+桑|tang|tang thương||
+启|khải|khải thị, khởi khải||
+戈|qua|can qua||
+娅|á|||
+怀|hoài|hoài nghi, hoài bão||
+奥|áo|áo bí||
+莉|lị|mạt lị (hoa nhài)||
+诺|nặc (lạc)|hứa nặc||
+敖|ngao|||
+命|mệnh (mạng)|vận mệnh, sinh mệnh||
+缘|duyên|duyên phận, nhân duyên||
+权|quyền|quyền lực, nhân quyền||
+蚩|xi|Xi Vưu||
+奼|xá|||
+禹|vũ|Đại Vũ||
+卢|lư|họ Lư||
+维|duy|duy trì, tư duy||
+贝|bối|bảo bối||
+绯|phi|||
+泪|lệ|lệ rơi, huyết lệ||
+葵|quỳ|hướng dương quỳ||
+芬|phân|||
+妮|ni|||
+索|sách (tác)|sưu sách||
+鹤|hạc|chim hạc, bạch hạc||
+石|thạch|thạch anh, hóa thạch||
 `;

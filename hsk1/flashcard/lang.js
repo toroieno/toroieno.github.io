@@ -3,8 +3,9 @@
 
 // ---------- Từ vựng ----------
 // Gộp dữ liệu của words.js (HSK 1), words2.js (HSK 2, từ chuẩn cũ) và words3.js (HSK 3). Cấp 9 là từ không còn trong chuẩn mới,
-// cấp 8 là từ mở rộng ngoài HSK (cũng ở words2.js). Hai số này chỉ để phân nhóm, không phải HSK 8, 9
-const LEVELS = { 1: TOPICS_1, 2: TOPICS_2, 3: TOPICS_3, 8: TOPICS_EXTRA, 9: TOPICS_OLD };
+// cấp 8 là từ mở rộng ngoài HSK (cũng ở words2.js), cấp 7 là từ trong game
+// Vương Giả Vinh Diệu (words4.js, trò Tây Du Ký không nạp). Các số này chỉ để phân nhóm, không phải HSK 7, 8, 9
+const LEVELS = { 1: TOPICS_1, 2: TOPICS_2, 3: TOPICS_3, 7: typeof TOPICS_GAME === 'undefined' ? {} : TOPICS_GAME, 8: TOPICS_EXTRA, 9: TOPICS_OLD };
 // Tiếng Anh: nghĩa và bản dịch câu ví dụ lấy từ en/words.js, từ chưa có ở đó thì giữ tiếng Việt
 const WORDS_IN_EN = new Map(EN && typeof WORDS_EN !== 'undefined' ? WORDS_EN.trim().split('\n').map(line => { const [hanzi, ...rest] = line.trim().split('|'); return [hanzi, rest]; }) : []);
 const sensesOf = meaning => meaning.replace(/\(.*?\)/g, '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
