@@ -45,6 +45,7 @@ function cleanGame(g) {
 function clean(raw) {
   return {
     level: Object.hasOwn(SEGS, raw?.level) ? raw.level : 'all',
+    lane: Object.hasOwn(LANES, raw?.lane) ? raw.lane : '', // vị trí đã chọn ở tab Cấm chọn
     pool: Array.isArray(raw?.pool) ? [...new Set(raw.pool.filter(Number.isInteger))] : [],
     games: Array.isArray(raw?.games) ? raw.games.map(cleanGame).filter(Boolean) : [],
   };
@@ -215,6 +216,7 @@ function renderMe() {
   $('me-level').value = me.level;
   $('me-level-note').textContent = SEGS[me.level].note;
   pool(); summary(); history();
+  draft(); // trong draft.js, dùng chung hồ tướng và mức rank
 }
 
 // ---- Sao lưu
@@ -231,19 +233,18 @@ async function restore(file) {
   if (raw?.app !== ME_KEY) return say('Tệp này không phải bản sao lưu của trang.');
   const add = clean(raw), before = { ...me }, have = new Set(me.games.map(g => g.id));
   const fresh = add.games.filter(g => !have.has(g.id));
-  me = { level: me.games.length || me.pool.length ? me.level : add.level, pool: [...new Set([...me.pool, ...add.pool])], games: [...me.games, ...fresh] };
+  me = { level: me.games.length || me.pool.length ? me.level : add.level, lane: me.lane || add.lane, pool: [...new Set([...me.pool, ...add.pool])], games: [...me.games, ...fresh] };
   save(`Đã thêm ${fresh.length} trận từ tệp, bỏ qua ${add.games.length - fresh.length} trận đã có.`, () => { me = before; });
 }
 
 // ---- Tab
 function showTab() {
-  const mine = location.hash === '#me';
-  $('stats').hidden = mine;
-  $('me').hidden = !mine;
+  const tab = ['draft', 'me'].find(t => location.hash === '#' + t) || 'stats';
+  for (const t of ['stats', 'draft', 'me']) $(t).hidden = t !== tab;
   document.querySelectorAll('.tabs a').forEach(a => {
-    if ((a.hash === '#me') === mine) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    if (a.hash === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  if (mine) renderMe(); else render(); // biểu đồ cần bề ngang thật nên vẽ lại khi hiện ra
+  if (tab === 'stats') render(); else renderMe(); // biểu đồ cần bề ngang thật nên vẽ lại khi hiện ra
 }
 
 $('heroes').innerHTML = [...HEROES.values()].sort((a, b) => name(a).localeCompare(name(b), 'vi')).map(h => `<option value="${esc(heroLabel(h))}"></option>`).join('');

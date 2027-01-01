@@ -15,16 +15,18 @@ concurrency: vgvd-data
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: node games/vgvd/update.mjs
+      - run: node games/vgvd/matchups.mjs # mỗi 7 ngày. Lỗi thì giữ file cũ, số liệu hằng ngày vẫn được lưu
+        continue-on-error: true
       - name: Commit và dựng lại trang
         run: |
-          git add games/vgvd/data.js
+          git add games/vgvd/data.js games/vgvd/matchups.js
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

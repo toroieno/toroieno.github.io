@@ -208,6 +208,7 @@ function openHero(id) {
     return `<tr><td class="l">${SEGS[k].name}</td><td>${pct(r?.win)}</td><td>${pct(r?.pick)}</td><td>${pct(r?.ban)}</td></tr>`;
   }).join('')}</tbody></table>`
     + (top?.early != null ? `<h3>Tỷ lệ thắng theo độ dài trận, ${SEGS.top.name}</h3><p>Kết thúc sớm ${pct(top.early)}, giữa trận ${pct(top.mid)}, kéo dài ${pct(top.late)}</p>` : '')
+    + vsHtml(h) // trong draft.js
     + (t.length > 1 ? `<h3>Tỷ lệ chọn cộng cấm, ${t.length} ngày gần nhất, ${SEGS[seg].name}</h3>${trendSvg(t, 460)}` : '');
   syncPoolButton(h.id); // trong me.js
   if (!$('hero').open) $('hero').showModal();

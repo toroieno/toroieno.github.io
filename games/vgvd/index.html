@@ -22,7 +22,7 @@
   <p class="muted">Máy chủ Trung Quốc, số liệu ngày <b id="date">…</b>. <span id="stale" hidden>Số liệu đã cũ, lần cập nhật gần đây có thể bị lỗi.</span></p>
   <noscript>Trang này cần bật JavaScript.</noscript>
 
-  <nav class="tabs" aria-label="Phần của trang"><a href="#stats" aria-current="page">Thống kê</a><a href="#me">Của tôi</a></nav>
+  <nav class="tabs" aria-label="Phần của trang"><a href="#stats" aria-current="page">Thống kê</a><a href="#draft">Cấm chọn</a><a href="#me">Của tôi</a></nav>
 
   <div class="panel" id="stats">
   <div class="filters">
@@ -91,6 +91,58 @@
       <li>Tên tướng ghi theo âm Hán Việt, không phải tên trong bản tiếng Việt của game.</li>
     </ul>
   </details>
+  </div>
+
+  <div class="panel" id="draft" hidden>
+    <div class="filters">
+      <label>Mức rank <select id="d-level"></select></label>
+      <label>Vị trí của bạn <select id="d-lane"></select></label>
+    </div>
+    <p class="muted" id="d-note"></p>
+
+    <section class="card">
+      <h2>Tướng đã bị cấm hoặc đã chọn</h2>
+      <p class="muted">Thêm từng tướng khi vào ván. Gợi ý sẽ bỏ tướng đó ra, và tính thêm khắc chế với tướng đối thủ.</p>
+      <div class="filters tools">
+        <form id="d-form"><label>Tướng <input id="d-hero" list="heroes" placeholder="Gõ tên tướng" autocomplete="off"></label><button class="btn" value="foe">Đối thủ chọn</button><button class="btn ghost" value="out">Cấm hoặc đội mình</button></form>
+        <button type="button" class="btn ghost" id="d-new" hidden>Ván mới</button>
+      </div>
+      <ul class="chips" id="d-taken"></ul>
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <h2>Nên cấm</h2>
+        <p class="muted">Tướng vừa thắng nhiều vừa hay được chọn. Không gồm tướng trong hồ của bạn.</p>
+        <ul class="log" id="d-bans"></ul>
+        <div id="d-hard-box" hidden>
+          <h2 class="next">Gây khó cho hồ của bạn</h2>
+          <p class="muted">Đối thủ khiến tướng của bạn thắng ít hơn dự kiến. Nên cấm nếu còn lượt.</p>
+          <ul class="log" id="d-hard"></ul>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Nên chọn trong hồ của bạn</h2>
+        <p class="muted">Xếp theo tỷ lệ thắng chung, chỉnh theo kết quả bạn đã ghi.</p>
+        <p class="muted" id="d-vs" hidden>Đang tính thêm khắc chế với tướng đối thủ đã chọn.</p>
+        <ul class="log" id="d-mine"></ul>
+        <h2 class="next">Tướng khác đang thắng nhiều</h2>
+        <p class="muted">Chỉ xét tướng được chọn từ 3%.</p>
+        <ul class="log" id="d-other"></ul>
+      </section>
+    </div>
+
+    <details>
+      <summary>Cách tính gợi ý</summary>
+      <ul>
+        <li>Nên cấm: lấy phần tỷ lệ thắng trên 50%, nhân với tỷ lệ được chọn trong các trận tướng đó không bị cấm.</li>
+        <li>Nên chọn trong hồ: số trận của bạn càng nhiều thì kết quả của bạn càng nặng. Từ 30 trận trở lên, kết quả của bạn nặng hơn mức chung.</li>
+        <li>Tỷ lệ thắng là của tướng ở mọi vị trí, nguồn không tách riêng từng vị trí.</li>
+        <li>Khắc chế: so tỷ lệ thắng thật khi hai tướng gặp nhau với mức dự kiến từ sức mạnh riêng của từng tướng. Cặp ít trận được tính nhẹ hơn. Khi đối thủ có nhiều tướng, các số được cộng lại, nên chỉ là ước tính.</li>
+        <li>Số liệu khắc chế lấy ngày <span id="d-vs-date"></span>, cập nhật mỗi tuần, gộp chung chứ không tách theo mức rank. Trong game, trình độ người chơi thường quan trọng hơn khắc chế.</li>
+        <li>Gợi ý chưa xét tướng nào hợp với tướng nào, cũng chưa xét đội hình thiếu đỡ đòn hay sát thương.</li>
+      </ul>
+    </details>
   </div>
 
   <div class="panel" id="me" hidden>
@@ -162,8 +214,10 @@
 </dialog>
 
 <script src="names.js"></script>
+<script src="matchups.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="draft.js"></script>
 <script src="me.js"></script>
 </body>
 </html>
