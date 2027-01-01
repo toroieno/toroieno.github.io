@@ -8,7 +8,7 @@ Tổng hợp các dự án cá nhân, chạy trên GitHub Pages: <https://toroie
 | `hsk1/restaurant` | Trò chơi luyện nghe: khách gọi món bằng tiếng Trung, bạn mang món và tính tiền, 6 ngày khó dần. Dùng chung bản thu âm với `hsk1/flashcard` | [Mở](https://toroieno.github.io/hsk1/restaurant/) |
 | `hsk1/journey` | Trò nhập vai: Ngộ Không đánh yêu quái bằng nghĩa, thanh điệu và câu, có 3 khu (Bạch Hổ Lĩnh, Hỏa Diệm Sơn, Động Bàn Tơ). Dùng từ vựng và bản thu của `hsk1/flashcard` | [Mở](https://toroieno.github.io/hsk1/journey/) |
 | `hsk1/exam/tiengtrungnhatanh` | Bài luyện HSK 1 (3.0), 15 bài. [Nguồn và ghi chú](hsk1/exam/tiengtrungnhatanh/README.md) | [Mở](https://toroieno.github.io/hsk1/exam/tiengtrungnhatanh/) |
-| `game/vgvd` | Tỷ lệ thắng, chọn, cấm của tướng Vương Giả Vinh Diệu, tự cập nhật hằng ngày | [Mở](https://toroieno.github.io/game/vgvd/) |
+| `games/vgvd` | Tỷ lệ thắng, chọn, cấm của tướng Vương Giả Vinh Diệu, tự cập nhật hằng ngày | [Mở](https://toroieno.github.io/games/vgvd/) |
 | `wedding/bau-kieu` | Trang cưới Báu & Kiều | [Mở](https://toroieno.github.io/wedding/bau-kieu/) |
 
 Mọi trang đều là HTML, CSS và JavaScript thuần, không cần cài thư viện hay build.

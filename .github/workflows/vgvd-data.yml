@@ -21,10 +21,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node game/vgvd/update.mjs
+      - run: node games/vgvd/update.mjs
       - name: Commit và dựng lại trang
         run: |
-          git add game/vgvd/data.js
+          git add games/vgvd/data.js
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
