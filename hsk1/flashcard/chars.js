@@ -673,4 +673,17 @@ const CHARS = `
 利|lợi|lợi ích, thắng lợi|禾+刂|Cầm dao (刂) gặt lúa (禾): có lợi.
 售|thụ|tiêu thụ|隹+口|Cái miệng (口) rao liên tục như chim (隹) hót: bán hàng.
 货|hóa|hàng hóa, hóa đơn|化*+贝|Thứ đổi được ra tiền (贝): hàng hóa.
+祝|chúc|chúc mừng, chúc phúc|礻+兄|Người anh (兄) đứng trước bàn thờ (礻) khấn: cầu chúc.
+夕|tịch|tịch dương, trừ tịch||Mặt trăng khuyết vừa ló ra: trời đã tối.
+夜|dạ|dạ hội, dạ tiệc||Người (亻) về dưới mái nhà khi trăng (夕) lên: ban đêm.
+联|liên|liên kết, liên hoan|耳+关|Tai (耳) nghe, cửa đóng (关) lại thành đôi: nối liền nhau.
+烟|yên|yên hoa|火+因*|Lửa (火) là nguyên nhân (因) sinh ra khói.
+拜|bái|bái phục, sùng bái||Hai bàn tay chắp lại để vái chào.
+恭|cung|cung kính, cung hỷ|共*+㣺|Cùng nhau (共) để tấm lòng (㣺) ở dưới: cung kính.
+财|tài|tài sản, phát tài|贝+才*|Có tiền (贝) và có tài (才): của cải.
+余|dư|dư thừa, dư dả||Mái nhà trên cái cây (木): đủ ở mà vẫn còn dư.
+吉|cát|cát tường, đại cát|士+口|Lời từ miệng (口) người có học (士): lời tốt lành.
+顺|thuận|thuận lợi, hiếu thuận|川*+页|Đầu (页) xuôi theo dòng sông (川): thuận lợi.
+幸|hạnh|hạnh phúc, vinh hạnh|土+丷+干|Có đất (土) ở trên, che cho mọi việc bên dưới: may mắn.
+福|phúc|hạnh phúc, phúc lộc|礻+畐*|Trước bàn thờ (礻), nhà có miệng ăn (口) và ruộng (田): có phúc.
 `;

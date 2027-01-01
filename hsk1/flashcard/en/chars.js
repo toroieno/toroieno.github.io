@@ -670,4 +670,17 @@ const CHARS_EN = `
 利|benefit, profit|Cut the grain (禾) with a knife (刂): a benefit.|
 售|to sell|A mouth (口) that keeps calling like a bird (隹): selling.|
 货|goods|Things you can turn into money (贝): goods.|
+祝|to wish|An elder brother (兄) prays at the altar (礻): to wish.|
+夕|evening|A thin moon has just come out: evening.|
+夜|night|A person (亻) is home under the roof when the moon (夕) is up: night.|
+联|to join; couplet|Ears (耳) come in pairs, and a shut door (关) has two sides joined: to join.|
+烟|smoke|Fire (火) is the cause (因) of smoke.|
+拜|to bow, pay a visit|Two hands put together to greet someone with respect.|
+恭|respectful|Together (共) with the heart (㣺) below: respectful.|
+财|wealth|Money (贝) earned with talent (才): wealth.|
+余|surplus|A roof over a tree (木): enough for shelter, with some to spare.|
+吉|lucky|Words from the mouth (口) of a scholar (士): lucky words.|
+顺|smooth, to follow|The head (页) goes along with the river (川): smooth.|
+幸|lucky, fortunate|With land (土) on top, you are fortunate.|
+福|good fortune, blessing|At the altar (礻), a mouth (口) to feed and a field (田) to feed it: a blessing.|
 `;

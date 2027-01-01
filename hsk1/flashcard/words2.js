@@ -244,6 +244,28 @@ const TOPICS_OLD = {
 
 // Từ mở rộng: hay dùng nhưng không có trong HSK 1, 2, 3, như tên nước và từ trong 15 bài ở ../exam/tiengtrungnhatanh. Hiện nhãn "Mở rộng", không tính vào trình độ và mục tiêu HSK.
 const TOPICS_EXTRA = {
+  'Chúc Tết': `
+祝|zhù|chúc|祝你生日快乐！|Zhù nǐ shēngrì kuàilè!|Chúc bạn sinh nhật vui vẻ!
+春节|Chūnjié|Tết Nguyên đán|春节你回家吗？|Chūnjié nǐ huí jiā ma?|Tết Nguyên đán bạn có về nhà không?
+除夕|chúxī|đêm giao thừa|除夕我们都在家。|Chúxī wǒmen dōu zài jiā.|Đêm giao thừa chúng tôi đều ở nhà.
+年夜饭|niányèfàn|bữa cơm tất niên|妈妈做的年夜饭很好吃。|Māma zuò de niányèfàn hěn hǎochī.|Bữa cơm tất niên mẹ nấu rất ngon.
+红包|hóngbāo|bao lì xì, tiền lì xì|奶奶给我一个红包。|Nǎinai gěi wǒ yí ge hóngbāo.|Bà nội cho tôi một bao lì xì.
+春联|chūnlián|câu đối Tết|门上有红色的春联。|Mén shàng yǒu hóngsè de chūnlián.|Trên cửa có câu đối Tết màu đỏ.
+烟花|yānhuā|pháo hoa|我们晚上去看烟花。|Wǒmen wǎnshang qù kàn yānhuā.|Buổi tối chúng tôi đi xem pháo hoa.
+拜年|bàinián|chúc Tết, đi chúc Tết|我们去老师家拜年。|Wǒmen qù lǎoshī jiā bàinián.|Chúng tôi đến nhà thầy cô chúc Tết.
+新年快乐|xīnnián kuàilè|chúc mừng năm mới|爷爷，新年快乐！|Yéye, xīnnián kuàilè!|Ông ơi, chúc mừng năm mới!
+春节快乐|Chūnjié kuàilè|chúc Tết vui vẻ|祝你春节快乐！|Zhù nǐ Chūnjié kuàilè!|Chúc bạn Tết vui vẻ!
+恭喜发财|gōngxǐ fācái|chúc phát tài|恭喜发财，红包拿来！|Gōngxǐ fācái, hóngbāo nálái!|Chúc phát tài, lì xì đây nào!
+万事如意|wànshì rúyì|vạn sự như ý|祝您万事如意！|Zhù nín wànshì rúyì!|Chúc ông bà, cô chú vạn sự như ý!
+身体健康|shēntǐ jiànkāng|dồi dào sức khỏe|祝爷爷奶奶身体健康！|Zhù yéye nǎinai shēntǐ jiànkāng!|Chúc ông bà dồi dào sức khỏe!
+年年有余|niánnián yǒuyú|quanh năm dư dả|祝你们家年年有余！|Zhù nǐmen jiā niánnián yǒuyú!|Chúc gia đình bạn quanh năm dư dả!
+岁岁平安|suìsuì píng'ān|năm nào cũng bình an|祝大家岁岁平安！|Zhù dàjiā suìsuì píng'ān!|Chúc mọi người năm nào cũng bình an!
+大吉大利|dàjí dàlì|đại cát đại lợi|新的一年，大吉大利！|Xīn de yì nián, dàjí dàlì!|Năm mới đại cát đại lợi!
+心想事成|xīnxiǎng shìchéng|cầu được ước thấy|祝你新的一年心想事成！|Zhù nǐ xīn de yì nián xīnxiǎng shìchéng!|Chúc bạn năm mới cầu được ước thấy!
+工作顺利|gōngzuò shùnlì|công việc thuận lợi|祝哥哥工作顺利！|Zhù gēge gōngzuò shùnlì!|Chúc anh công việc thuận lợi!
+学习进步|xuéxí jìnbù|học tập tiến bộ|祝你学习进步！|Zhù nǐ xuéxí jìnbù!|Chúc bạn học tập tiến bộ!
+全家幸福|quánjiā xìngfú|cả nhà hạnh phúc|祝你们全家幸福！|Zhù nǐmen quánjiā xìngfú!|Chúc cả nhà bạn hạnh phúc!
+`,
   'Tên nước': `
 越南|Yuènán|Việt Nam|我家在越南。|Wǒ jiā zài Yuènán.|Nhà tôi ở Việt Nam.
 泰国|Tàiguó|Thái Lan|她是泰国人。|Tā shì Tàiguó rén.|Cô ấy là người Thái Lan.

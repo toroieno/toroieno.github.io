@@ -71,7 +71,10 @@ function stopSound() {
 }
 function sayWord(w) {
   stopSound();
-  if (!hasAudio(w)) return speak(w.hanzi);
+  if (!hasAudio(w)) {
+    const clips = !zhVoice() && clipsOf({ exPinyin: w.pinyin }); // máy không có giọng tiếng Trung thì ghép các bản thu ngắn
+    return clips ? void playClips(clips) : speak(w.hanzi);
+  }
   sound.src = `${AUDIO_DIR}${audioName(w)}.mp3`;
   sound.play().catch(e => {
     // AbortError: đã chuyển sang từ khác. NotAllowedError: trình duyệt chặn tự phát, bấm nút nghe là được.
@@ -92,7 +95,8 @@ const ALT_ORDER = {
   '星期天': ['星期天你做什么'], '一半': ['我吃了一半苹果'], '有些': ['我不认识有些字'], '包子': ['早上我吃包子'],
   '出门': ['每天我八点出门', '每天八点我出门'], '开学': ['九月我们开学'], '还是': ['你喝水还是喝茶'], '回去': ['什么时候你回去'],
   '小时候': ['小时候我住在北京'], '有时': ['有时我在家做饭'], '从小': ['从小她喜欢跳舞'],
-  '少': ['人今天很少'], '天气': ['天气今天很好'], '和': ['你和我']
+  '少': ['人今天很少'], '天气': ['天气今天很好'], '和': ['你和我'],
+  '春节': ['你春节回家吗'], '除夕': ['我们除夕都在家'], '烟花': ['晚上我们去看烟花']
 };
 
 // Tách câu ví dụ thành các mảnh, dựa vào khoảng trắng trong pinyin:

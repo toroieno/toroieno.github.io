@@ -85,4 +85,5 @@ const STROKE_NAMES = {
 "极":"jfsksal","实":"kkEkkjsk","挺":"jgisjfjal","直":"jffcjjjj","又":"el","越":"jfjfjsljhysk","终":"nniselkk","总":"ksfcjkYkk"
 ,"泰":"jjjslgkisk","德":"ssfjffcffjjkYkk","俄":"sfsjgiysk","罗":"fcffjsek","斯":"jffjjjskssjf","坡":"jfiEsfel","亚":"jffksj","澳":"kkisfcksjfskjsl","利":"sjfskfg","韩":"jffcjjjfjjrf","英":"jfffcjsl","美":"ksjjfjjsl"
 ,"售":"sfkjjjfjfcj","货":"sfsufcsk"
+,"祝":"kefkfcjsu","夕":"sek","夜":"kjsfsekl","联":"jffjjiksjjsl","烟":"ksskfcjskj","拜":"sjjsjjjjf","恭":"jffjslgkkk","财":"fcskjgs","余":"sljjgsk","吉":"jfjfcj","顺":"sffjsfcsk","幸":"jfjksjjf","福":"kefkjfcjfcjfj"
 };

@@ -1022,4 +1022,24 @@ const WORDS_EN = `
 医|medicine (the field of study)|My younger brother studies medicine at university.
 杯|cup, glass (measure word)|Please give me a cup of tea.
 西安|Xi'an (a city in China)|We are going to Xi'an by train.
+祝|to wish (someone something)|I wish you a happy birthday!
+春节|Lunar New Year, Spring Festival|Are you going home for the Lunar New Year?
+除夕|Lunar New Year's Eve|We are all at home on Lunar New Year's Eve.
+年夜饭|New Year's Eve dinner|The New Year's Eve dinner Mom makes is delicious.
+红包|red envelope, lucky money|Grandma gives me a red envelope.
+春联|New Year couplets|There are red New Year couplets on the door.
+烟花|fireworks|We are going to watch the fireworks in the evening.
+拜年|to pay a New Year visit|We go to our teacher's home to pay a New Year visit.
+新年快乐|Happy New Year|Happy New Year, Grandpa!
+春节快乐|Happy Lunar New Year|I wish you a happy Lunar New Year!
+恭喜发财|wishing you wealth|Wishing you wealth, now give me a red envelope!
+万事如意|may everything go as you wish|May everything go as you wish!
+身体健康|wishing you good health|I wish Grandpa and Grandma good health!
+年年有余|may you have plenty every year|May your family have plenty every year!
+岁岁平安|may you be safe year after year|May everyone be safe year after year!
+大吉大利|great luck and prosperity|Great luck and prosperity in the new year!
+心想事成|may all your wishes come true|May all your wishes come true in the new year!
+工作顺利|may your work go smoothly|May your work go smoothly, big brother!
+学习进步|may you do well in your studies|May you do well in your studies!
+全家幸福|may your whole family be happy|May your whole family be happy!
 `;

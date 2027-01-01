@@ -36,7 +36,7 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 
 ## Flashcard
 
-- **Từ vựng:** sửa trong `words.js` (HSK 1), `words2.js` (HSK 2) và `words3.js` (HSK 3). Từ ngoài HSK (như tên nước) thêm vào `TOPICS_EXTRA` ở cuối `words2.js`, app sẽ gắn nhãn "Mở rộng". Cách ghi mỗi dòng có ở đầu file `words.js`.
+- **Từ vựng:** sửa trong `words.js` (HSK 1), `words2.js` (HSK 2) và `words3.js` (HSK 3). Từ ngoài HSK (như tên nước, câu chúc Tết) thêm vào `TOPICS_EXTRA` ở cuối `words2.js`, app sẽ gắn nhãn "Mở rộng". Cách ghi mỗi dòng có ở đầu file `words.js`.
 - **Bộ thủ:** sửa trong `radicals.js`.
 - **Hán Việt, cấu tạo chữ, mẹo nhớ:** sửa trong `chars.js`, mỗi chữ Hán một dòng. Từ có âm riêng (như 爱好 là "ái hiếu") sửa trong bảng `HANVIET` của `detail.js`.
 - **Cách dùng (ngữ pháp):** sửa trong `grammar.js`, mỗi từ một dòng. Từ nào không có dòng thì trang chi tiết tự bỏ phần này.

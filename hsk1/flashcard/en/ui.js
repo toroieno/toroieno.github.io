@@ -389,6 +389,7 @@ const UI_EN = {
   'Ngoài chuẩn mới': 'Not in the new syllabus',
   'Chuẩn cũ': 'Old syllabus',
   'Mở rộng': 'Extra',
+  'Chúc Tết': 'Lunar New Year',
   'Tên nước': 'Countries',
   'Từ trong bài học': 'Lesson words',
   'Từ của chuẩn cũ': 'Old syllabus words',
