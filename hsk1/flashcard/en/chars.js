@@ -688,11 +688,11 @@ const CHARS_EN = `
 耀|to shine|Light (光) like bright feathers: to shine.|
 雄|hero; male|A male bird (隹) showing its strength.|
 战|war, to fight|Take a spear (戈) to occupy (占) land: war.|
-坦|flat, open||
+坦|flat, open|Land (土) lying flat at dawn (旦): flat, open.|
 克|to overcome; gram|A person (儿) carrying a weight on top: to overcome.|
 刺|to stab; thorn|A thorn and a knife (刂): to stab.|
 射|to shoot|The body (身) and a hand (寸) draw the bow: to shoot.|
-辅|to assist||
+辅|to assist|An extra bar that supports a cart (车): to assist.|
 野|wild|Beyond the village (里) it is wild.|
 抗|to resist|Raise your hands (扌) to resist.|
 峡|gorge|Squeezed (夹) between mountains (山): a gorge.|
@@ -702,17 +702,17 @@ const CHARS_EN = `
 御|to resist; imperial|Driving a carriage on the road (彳): to control.|
 塔|tower|Earth (土) piled up in stories: a tower.|
 晶|crystal|Three suns (日) shining: sparkling crystal.|
-丛|clump, thicket||
+丛|clump, thicket|Following (从) each other on one (一) patch of ground: a clump.|
 暴|violent|Sun (日) and floods (氺) together (共): violent.|
 君|ruler, gentleman|Holds power and gives orders by mouth (口): a ruler.|
 宰|to govern; to slaughter|The one in charge under the roof (宀): to govern.|
 龙|dragon|A dragon curling its body.|
 技|skill|A skilled hand (扌): a skill.|
-招|move; to beckon||
-却|to step back; however||
+招|move; to beckon|A hand (扌) calling (召) someone: to beckon.|
+却|to step back; however|About to go (去) but kneeling (卩) instead: to step back.|
 装|to install; clothing|Put on clothes (衣) to look strong (壮): to dress, equip.|
 金|gold, metal|Two bright grains in the earth under a cover: gold.|
-币|coin, currency||
+币|coin, currency|Long ago cloth (巾) was used as money.|
 血|blood|A drop (丿) falls into a dish (皿): blood.|
 量|amount|From dawn (旦) measure the miles (里): amount.|
 伤|wound, to hurt|A person (亻) uses too much force (力): a wound.|
@@ -720,64 +720,64 @@ const CHARS_EN = `
 术|art, technique|A dot added to a tree (木): it takes skill.|
 击|to strike|A stick going down into a pit (凵): to strike.|
 攻|to attack|A hand with a stick (攵) at work (工): to attack.|
-撤|to withdraw||
+撤|to withdraw|Hands (扌) clearing things away: to withdraw.|
 退|to move back|Feet (辶) going back: to retreat.|
-集|to gather||
+集|to gather|Birds (隹) gathering on a tree (木).|
 推|to push|A hand (扌) sends the bird (隹) off: to push.|
 守|to guard|A hand (寸) under the roof (宀): to guard the house.|
 团|group, round|Talented people (才) form a circle (囗): a group.|
 支|to support; branch|A hand (又) holding a branch (十): to support.|
 援|to aid|Hold out a hand (扌) to pull someone up: to aid.|
-埋|to bury||
+埋|to bury|Put it inside (里) the earth (土): to bury.|
 伏|to lie low|A person (亻) lying low like a dog (犬): to ambush.|
-抢|to snatch, rob||
+抢|to snatch, rob|A hand (扌) reaching into the store (仓): to snatch.|
 败|to lose, defeat|Treasure (贝) beaten (攵) to pieces: defeat.|
-滴|drop (of liquid)||
+滴|drop (of liquid)|Water (氵) falling bit by bit: a drop.|
 杀|to kill|A cross (㐅) cut into a tree (木): to kill.|
 灭|to wipe out|Put a lid (一) on the fire (火): to put out.|
 神|god, spirit|The altar (礻) is where you pray to a god.|
-稳|steady||
+稳|steady|With grain (禾) in store, no more hurry (急): steady.|
 逆|against, contrary|Walking (辶) upside down: against.|
 排|to line up, row|Use your hand (扌) to set both sides (非) in rows.|
-匹|to match; (for horses)||
+匹|to match; (for horses)|A roll of cloth in a box (匚): one of a pair, to match.|
 配|to match, pair|Choose the wine (酉) that suits you (己): to match.|
-组|group, to form||
+组|group, to form|Threads (纟) woven together: a group.|
 队|team, line|People (人) gathered by the hill (阝): a team.|
 皮|skin, leather|A hand peeling off a hide: skin.|
-肤|skin||
+肤|skin|The outside of the body (月): skin.|
 铭|inscription, to engrave|Carve a name (名) in metal (钅): an inscription.|
 青|blue-green, young|The color of young plants above the moon (月): green.|
-铜|copper, bronze||
-铂|platinum||
-钻|diamond, to drill||
+铜|copper, bronze|The metal (钅) with the same (同) color as gold: copper.|
+铂|platinum|The white (白) metal (钅): platinum.|
+钻|diamond, to drill|A metal (钅) tip taking (占) its way in: to drill; diamond.|
 强|strong|A stiff bow (弓) needs someone strong.|
 胜|to win|A body (月) full of life (生) wins.|
 失|to lose|Something slipping out of the hand: to lose.|
 连|to link, in a row|Carts (车) moving (辶) one after another: to link.|
-投|to throw, to put in||
+投|to throw, to put in|A hand (扌) throwing a pole (殳): to throw.|
 降|to surrender; to fall|Feet coming down the hill (阝): to descend, surrender.|
-挂|to hang||
+挂|to hang|A hand (扌) putting something up: to hang.|
 举|to lift, raise|Hands lifting it up together: to raise.|
-赞|to praise||
+赞|to praise|Two people rush to be first (先) with a gift (贝): to praise.|
 禁|to forbid|A forest (林) with a sign (示): forbidden.|
 惩|to punish|Make the heart (心) remember: to punish.|
 狂|mad, wild|A dog (犭) that thinks it is king (王): mad.|
 疾|fast; illness|Hit by an arrow (矢) you fall ill (疒); arrows are fast.|
 治|to treat, govern|Controlling the waters (氵): to govern, to treat.|
 疗|to cure|The illness (疒) is over (了): to cure.|
-扰|to disturb||
-晕|dizzy||
-眩|dazzled, dizzy||
-弱|weak||
+扰|to disturb|A hand (扌) that keeps poking: to disturb.|
+晕|dizzy|The sun (日) makes the army (军) dizzy.|
+眩|dazzled, dizzy|Eyes (目) on something mysterious (玄): dazzled.|
+弱|weak|Two soft bows with loose strings: weak.|
 闪|to flash, dodge|A person (人) darts past the door (门): a flash.|
 传|to pass on; biography|One person (亻) hands it to the next: to pass on.|
 剑|sword|A long blade (刂): a sword.|
 匕|dagger|A small pointed spoon: a dagger.|
 首|head, first|A head with hair on top.|
-搏|to wrestle||
+搏|to wrestle|Hands (扌) grabbing each other: to wrestle.|
 拳|fist|A hand (手) rolled up: a fist.|
-套|cover, set||
-吸|to breathe in, suck||
+套|cover, set|Something big (大) and long (镸) that goes over: a cover.|
+吸|to breathe in, suck|The mouth (口) draws it in until it reaches (及) you: to suck.|
 之|of (literary)|A winding path that links two things: "of".|
 镰|sickle|Curved metal (钅) for cutting grain: a sickle.|
 雷|thunder|Rain (雨) over the field (田) brings thunder.|
@@ -785,7 +785,7 @@ const CHARS_EN = `
 刃|blade|The dot (丶) marks the sharp side of a knife (刀).|
 巨|huge|A huge carpenter's square: giant.|
 冕|crown|The hat (冃) of a king: a crown.|
-陨|to fall from the sky||
+陨|to fall from the sky|Falling from a high mound (阝): to fall from the sky.|
 碎|broken, to smash|The stone (石) meets its end (卒): smashed.|
 锤|hammer|Heavy metal (钅) hanging down (垂): a hammer.|
 刀|knife|A knife with a curved blade.|
@@ -797,10 +797,10 @@ const CHARS_EN = `
 枪|gun, spear|A wooden (木) shaft from the store (仓): a spear or gun.|
 制|to make; system|Use a knife (刂) to shape things: to make.|
 裁|to judge; to cut|Cutting cloth for clothes (衣): to cut, to judge.|
-泣|to weep||
+泣|to weep|Standing (立) there with tears (氵): to weep.|
 无|without|Like 天 with a leg bending away: nothing left.|
-尽|to use up, end||
-宗|ancestor, school||
+尽|to use up, end|The ruler (尺) runs out, only dots are left: to use up.|
+宗|ancestor, school|An altar (示) under the roof (宀): ancestors.|
 暗|dark|The sun (日) is gone, only sound (音) is left: dark.|
 斧|axe|Father (父) chops wood with an axe (斤).|
 破|to break|A stone (石) tears the skin (皮): to break.|
@@ -813,27 +813,27 @@ const CHARS_EN = `
 魔|demon, magic|A ghost (鬼) that makes you numb (麻): a demon.|
 云|cloud|Layers of cloud drifting in the sky.|
 仁|kindness|Two (二) people (亻) being good to each other: kindness.|
-晓|dawn; to know||
+晓|dawn; to know|The sun (日) climbing up: dawn; to understand.|
 咒|spell, curse|Two mouths (口) mumbling a spell.|
-籍|book, registry||
+籍|book, registry|Records kept on bamboo (竹): a register.|
 宝|treasure|Jade (玉) under the roof (宀): a treasure.|
 圣|holy, sage|A hand (又) raises the earth (土): a sage.|
-棒|stick; great||
+棒|stick; great|Both hands offering (奉) a piece of wood (木): a stick.|
 族|clan, ethnic group|Arrows (矢) under one flag (方): a clan.|
 炽|blazing|Only (只) fire (火) everywhere: blazing.|
 梦|dream|At night (夕) you wander in a forest (林): a dream.|
 魇|nightmare|A ghost (鬼) pressing on you in sleep: a nightmare.|
 虚|empty, false|Only the tiger's stripes (虍), no tiger: empty.|
 杖|staff, cane|A long (丈) piece of wood (木): a staff.|
-博|broad, rich||
+博|broad, rich|Knowing ten (十) fields: broad.|
 怒|anger|The heart (心) of a slave (奴) is full of anger.|
 辉|radiance|Light (光) on the armor of an army (军): radiance.|
 凝|to freeze, condense|Water turns to ice (冫) and stops moving: to freeze.|
 痛|pain|Illness (疒) going right through you: pain.|
 苦|bitter, suffering|Old (古) plants (艹) taste bitter.|
-具|tool||
-巫|witch, shaman||
-预|in advance||
+具|tool|Two hands holding a vessel: a tool.|
+巫|witch, shaman|Two people (人) dancing round a pole (工): a shaman.|
+预|in advance|The head (页) thinks before giving (予): in advance.|
 贤|wise and good|A wise person is as precious as treasure (贝).|
 噬|to bite, devour|Open the mouth (口) wide and bite.|
 玛|agate (first part)|A kind of gem (王) that sounds like 马: agate.|
@@ -841,7 +841,7 @@ const CHARS_EN = `
 布|cloth; to announce|A hand holding a towel (巾): cloth.|
 甲|armor; first|The shell of a turtle: armor.|
 披|to drape over|Hands (扌) putting a hide (皮) over the shoulders.|
-腰|waist||
+腰|waist|The important (要) middle of the body (月): the waist.|
 隐|to hide|Hurry (急) behind the mound (阝): to hide.|
 斗|to fight; dipper|Two grains beside a measuring scoop.|
 篷|canopy, sail|A bamboo (竹) cover for the rain you meet (逢): a canopy.|
@@ -851,8 +851,8 @@ const CHARS_EN = `
 莲|lotus|Plants (艹) joined together (连) on a pond: lotus.|
 霸|overlord|Takes the rain (雨), the leather (革) and the moon (月): an overlord.|
 冲|to rush, charge|Rush into the middle (中) of the ice (冫): to charge.|
-祥|lucky||
-征|sign; expedition||
+祥|lucky|Offer a sheep (羊) to the gods (礻) for good luck.|
+征|sign; expedition|Going (彳) straight (正) to a far place: an expedition.|
 兆|omen; million|Cracks on a turtle shell used to tell fortunes: an omen.|
 死|to die|Bones (歹) beside a fallen person (匕): to die.|
 痕|scar, trace|What is left by a wound (疒): a scar.|
@@ -861,121 +861,121 @@ const CHARS_EN = `
 烈|fierce|Fire (灬) burning in rows (列): fierce.|
 靴|boots|Leather (革) turned (化) into boots.|
 忍|to endure|A blade (刃) over the heart (心), and you bear it.|
-抵|to resist, reach||
+抵|to resist, reach|Hands (扌) pushing back: to resist.|
 秘|secret|Precious grain (禾) must (必) be hidden: secret.|
 狩|to hunt|Take the dog (犭) and lie in wait (守): to hunt.|
 猎|to hunt|Hunting with dogs (犭) as in the old days (昔).|
-宽|wide||
-弯|curved||
+宽|wide|From under the roof (宀) you see (见) the grass (艹): wide.|
+弯|curved|Also (亦) like a bow (弓): curved.|
 巡|to patrol|Walking (辶) along the river: to patrol.|
 追|to chase|Feet (辶) following behind: to chase.|
 锋|sharp edge|The sharpest point of the metal (钅).|
-符|symbol, charm||
+符|symbol, charm|Bamboo (竹) tokens handed over (付) as proof: a symbol.|
 贪|greedy|Wanting money (贝) right now (今): greedy.|
-婪|greedy||
-暮|dusk||
+婪|greedy|Wanting as much as a whole forest (林): greedy.|
+暮|dusk|The sun (日) is no more (莫): dusk.|
 流|to flow|Water (氵) running along: to flow.|
-荆|thorn bush||
-棘|thorns||
+荆|thorn bush|The thorny plant (艹) used for punishment (刑): thorns.|
+棘|thorns|Two thorn trees (朿) side by side: thorns.|
 永|forever|Water flowing on and on: forever.|
-原|original, plain||
-遗|to leave behind||
-珠|pearl, bead||
+原|original, plain|A spring coming out of a cliff (厂): origin.|
+遗|to leave behind|Walking off (辶) without something precious (贵): to leave behind.|
+珠|pearl, bead|A round, pretty gem (王): a pearl.|
 魂|soul|A ghost (鬼) floating like a cloud (云): the soul.|
 凛|bitterly cold|Ice (冫): bitterly cold.|
-渊|deep pool||
+渊|deep pool|Water (氵) swirling between two banks: a deep pool.|
 灵|spirit|A hand (彐) over the fire (火) calls the spirits.|
 木|wood, tree|A tree with branches and roots.|
 迅|fast|Going (辶) as if flying: fast.|
 捷|quick, victory|Hands (扌) moving fast: quick.|
 矛|spear|A long spear.|
-茧|cocoon||
-旭|rising sun||
+茧|cocoon|A worm (虫) under a cover like grass (艹): a cocoon.|
+旭|rising sun|The sun (日) just up, with a ray like a nine (九).|
 光|light|Flames shining above a person: light.|
-救|to save||
-赎|to redeem||
+救|to save|Someone begs (求) and a hand (攵) acts: to save.|
+赎|to redeem|Pay money (贝) for what was sold (卖): to redeem.|
 奔|to run|A person (大) running through the grass (卉).|
 狼|wolf|Looks like a good (良) dog (犭), but it is a wolf.|
 形|form, shape|Brush strokes (彡) make a shape.|
 昭|bright, clear|The sun (日) is called (召) out: bright.|
-残|incomplete, cruel||
+残|incomplete, cruel|Bones (歹) left after a fight: what remains.|
 精|essence, fine|The best, purest (青) rice (米): essence.|
-钢|steel||
+钢|steel|Metal (钅) as hard as a ridge (冈): steel.|
 镜|mirror, lens|Long ago mirrors were polished metal (钅).|
 幽|dim, secluded|Threads (幺) inside the mountain (山), hard to see: dim.|
-袖|sleeve||
+袖|sleeve|The part of clothes (衤) from (由) which hands come out: a sleeve.|
 箭|arrow|Bamboo (竹) flying forward (前): an arrow.|
-衡|balance||
-廉|honest; cheap||
-颇|quite; leaning||
+衡|balance|A fish hanging on a scale in the road: balance.|
+廉|honest; cheap|A plain house (广): honest; cheap.|
+颇|quite; leaning|A head (页) leaning to one side: leaning; quite.|
 乔|tall; to disguise|A person standing on stilts: tall.|
 赵|Zhao (surname)|Walking (走) plus a cross: the surname Zhao.|
 墨|ink|Black (黑) earth (土): ink.|
-妲|(in the name Daji)||
-嬴|Ying (surname)||
-政|politics||
+妲|(in the name Daji)|A woman (女) named Daji.|
+嬴|Ying (surname)|An old family name with a woman (女) at the bottom: Ying.|
+政|politics|A hand (攵) making things right (正): politics.|
 孙|grandchild; Sun (surname)|A child (子) even smaller (小): a grandchild.|
-尚|still; to value||
+尚|still; to value|A small house with smoke going up: to value; still.|
 鲁|rash; Lu (surname)|A fish (鱼) in the sun (日): the state of Lu.|
-庄|village; solemn||
+庄|village; solemn|A house (广) on the land (土): a village.|
 刘|Liu (surname)|Good with both writing (文) and blades (刂): the surname Liu.|
-禅|Zen; to abdicate||
-渐|gradually||
-轲|(used in names)||
-艳|gorgeous||
-膑|kneecap||
-扁|flat||
-鹊|magpie||
-悟|to realize||
-芈|Mi (surname)||
-吕|Lü (surname)||
-瑜|fine jade||
-侯|marquis||
-惇|sincere||
-甄|to distinguish; Zhen (surname)||
+禅|Zen; to abdicate|Alone (单) before the altar (礻): Zen.|
+渐|gradually|Water (氵) wearing things down: gradually.|
+轲|(used in names)|A kind of old cart (车), now used in names.|
+艳|gorgeous|Plenty (丰) of color (色): gorgeous.|
+膑|kneecap|A part of the leg (月): the kneecap.|
+扁|flat|Bamboo strips hung over a door (户): flat.|
+鹊|magpie|The bird (鸟) of good news in old (昔) tales: a magpie.|
+悟|to realize|My own (吾) heart (忄) understands: to realize.|
+芈|Mi (surname)|A bleating sheep: the surname Mi.|
+吕|Lü (surname)|Two mouths (口), one on top of the other: the surname Lü.|
+瑜|fine jade|A beautiful gem (王).|
+侯|marquis|A person (亻) good with arrows (矢) gets a title: marquis.|
+惇|sincere|An honest heart (忄): sincere.|
+甄|to distinguish; Zhen (surname)|A potter (瓦) picking out good pots: to distinguish.|
 姬|lady; Ji (surname)|A beautiful woman (女) of the palace.|
-曹|Cao (surname)||
+曹|Cao (surname)|Once the name of an office: the surname Cao.|
 操|to handle, operate|A hand (扌) working the controls: to operate.|
-韦|Wei (surname)||
-宫|palace||
+韦|Wei (surname)|Feet going round a hide: leather; the surname Wei.|
+宫|palace|A roof (宀) over many rooms (吕): a palace.|
 武|military|Marching (止) with a spear: military.|
 藏|to hide, store; Tibet|Put it under the grass (艹): to hide.|
 波|wave|The skin (皮) of the water (氵) ripples: a wave.|
 狄|Di (surname)|A dog (犭) by the fire (火): the surname Di.|
-杰|outstanding||
-达|to reach||
-摩|to rub||
-项|item; nape||
+杰|outstanding|A tree (木) standing over fire (灬): outstanding.|
+达|to reach|Take big (大) steps (辶) and you arrive: to reach.|
+摩|to rub|A hand (手) going back and forth: to rub.|
+项|item; nape|The part that holds up the head (页): the nape; an item.|
 则|rule; then|Rules carved (刂) on precious things (贝).|
-貂|marten||
+貂|marten|An animal (豸) with precious fur: a marten.|
 蝉|cicada|An insect (虫) with one single (单) song: a cicada.|
-琪|fine jade||
-拉|to pull||
+琪|fine jade|That (其) gem (王): fine jade.|
+拉|to pull|Stand (立) firm and use your hands (扌): to pull.|
 程|journey, procedure|Measuring grain (禾) step by step: procedure.|
 咬|to bite|Teeth in the mouth (口) cross (交): to bite.|
 露|dew; to show|Drops like rain (雨) on the road (路): dew.|
 娜|graceful (in names)|That (那) girl (女) is graceful.|
-姜|ginger; Jiang (surname)||
-邦|state, country||
+姜|ginger; Jiang (surname)|A woman (女) with sheep (羊): the surname Jiang.|
+邦|state, country|A rich (丰) land with a city (阝): a state.|
 兰|orchid|Two petals over three leaves: an orchid.|
-陵|hill; tomb||
-良|good||
-橘|tangerine||
-瑟|(old zither)||
-羿|(archer in legend)||
-芳|fragrant||
-虞|worry; Yu (surname)||
-馗|(in the name Zhong Kui)||
+陵|hill; tomb|A great mound (阝): a hill, a tomb.|
+良|good|Carefully chosen grain: good.|
+橘|tangerine|The tree (木) that gives tangerines.|
+瑟|(old zither)|Like pieces of jade (玨) ringing: an old zither.|
+羿|(archer in legend)|Two hands (廾) on a feathered (羽) arrow: Hou Yi the archer.|
+芳|fragrant|Flowers (艹) scenting every direction (方): fragrant.|
+虞|worry; Yu (surname)|A striped beast like a tiger (虍) in old tales: the surname Yu.|
+馗|(in the name Zhong Kui)|Nine (九) heads (首): Zhong Kui the ghost catcher.|
 杨|poplar; Yang (surname)|A tree (木) that loves the sun: poplar.|
-戬|(in the name Yang Jian)||
+戬|(in the name Yang Jian)|Destroying enemies with a spear (戈): Yang Jian's name.|
 雅|elegant|A bird (隹) with a graceful look: elegant.|
-蔡|Cai (surname)||
-乙|second||
-吒|(in the name Nezha)||
-诸|all, various||
-葛|kudzu; Ge (surname)||
-忠|loyal||
-皇|emperor||
+蔡|Cai (surname)|Grass (艹) at a sacrifice (祭): the surname Cai.|
+乙|second|A curve like a sprout: second in order.|
+吒|(in the name Nezha)|A shouting mouth (口): used in Nezha's name.|
+诸|all, various|Speaking (讠) to everyone (者): all.|
+葛|kudzu; Ge (surname)|A climbing plant (艹) used for cloth: kudzu.|
+忠|loyal|A heart (心) kept in the center (中): loyal.|
+皇|emperor|A king (王) with a shining (白) crown: an emperor.|
 将|general; will|A hand (寸) directing the troops: a general.|
 莫|do not; none|The sun (日) sinks into the grass (艹): there is none.|
 邪|evil|Showing its teeth (牙) by the city (阝): evil.|
@@ -983,521 +983,521 @@ const CHARS_EN = `
 约|appointment, about|Tie a thread (纟) as a promise: an appointment.|
 玄|mysterious, black|A thread (幺) hanging from above (亠), hard to see: mysterious.|
 策|plan, policy|Plans written on bamboo (竹) strips.|
-苏|to revive; Su (surname)||
-娲|(in the name Nüwa)||
+苏|to revive; Su (surname)|A plant (艹) that brings you back: to revive.|
+娲|(in the name Nüwa)|The goddess (女) who made people: Nüwa.|
 玉|jade|The king (王) wears a small gem (丶): jade.|
-裴|Pei (surname)||
-擒|to capture||
+裴|Pei (surname)|A long flowing robe (衣): the surname Pei.|
+擒|to capture|A hand (扌) catching a bird (禽): to capture.|
 虎|tiger|A striped coat (虍) and legs: a tiger.|
-弈|to play Go||
+弈|to play Go|Two hands (廾) placing stones: to play Go.|
 莱|goosefoot (plant)|Weeds (艹) that come (来) by themselves.|
-懿|virtuous||
-伽|(used for sounds)||
-沈|Shen (surname)||
-溪|stream||
-官|official||
-婉|gentle||
-嫦|(in the name Chang'e)||
-娥|pretty woman||
-猪|pig||
+懿|virtuous|A heart (心) that stays one (壹): virtuous.|
+伽|(used for sounds)|A character used for the sounds of foreign words.|
+沈|Shen (surname)|It has water (氵); today it is the surname Shen.|
+溪|stream|A small stream of water (氵).|
+官|official|Someone working under a public roof (宀): an official.|
+婉|gentle|A gentle woman (女).|
+嫦|(in the name Chang'e)|The woman (女) who is always (常) on the moon: Chang'e.|
+娥|pretty woman|A beautiful woman (女).|
+猪|pig|An animal (犭) kept at home: a pig.|
 戒|to guard against; ring|Two hands (廾) holding a spear (戈): on guard.|
 古|ancient|A story passed through ten (十) mouths (口): ancient.|
-瑶|precious jade||
+瑶|precious jade|A precious gem (王) of the immortals.|
 曜|sunlight, star|The sun (日), bright as feathers.|
 施|to carry out|Raise the flag (方): to carry out.|
 蒙|to cover|Grass (艹) covering (冖) a pig (豕): to cover.|
-犽|(used in names)||
-恬|calm||
+犽|(used in names)|A beast (犭) showing its teeth (牙): used in names.|
+恬|calm|The heart (忄) tastes (舌) something sweet: calm.|
 洛|Luo (river)|The name of a river (氵).|
-澜|big wave||
+澜|big wave|Water (氵) rising high: a big wave.|
 震|to shake|Thunder in the rain (雨) makes things shake.|
-艾|mugwort||
-琳|beautiful jade||
-缨|tassel||
-暃|(used in names)||
+艾|mugwort|A healing plant (艹): mugwort.|
+琳|beautiful jade|Gems (王) like a forest (林): beautiful jade.|
+缨|tassel|A tassel made of thread (纟).|
+暃|(used in names)|The sun (日) is not (非) as usual: used in names.|
 桑|mulberry|Many hands (又) picking leaves from a tree (木): mulberry.|
 启|to open, start|Open the door (户) and speak (口): to start.|
 戈|dagger-axe|A spear with a side blade.|
-娅|(used in names)||
-怀|bosom, to cherish||
-奥|profound||
+娅|(used in names)|With a woman (女), often used in names.|
+怀|bosom, to cherish|The heart (忄) does not (不) forget: to cherish.|
+奥|profound|The deep corner of a house: profound.|
 莉|jasmine|A sweet-smelling flower (艹): jasmine.|
-诺|to promise||
-敖|Ao (surname)||
+诺|to promise|Words (讠) that agree: to promise.|
+敖|Ao (surname)|Someone going out for fun: the surname Ao.|
 命|life, fate|Someone above gives an order and one below kneels: fate.|
 缘|fate, edge|The thread (纟) that ties two people: fate.|
 权|power, right|A hand (又) holding a wooden (木) rod: power.|
-蚩|ignorant; (in Chiyou)||
-奼|beautiful (old)||
-禹|Yu (the king)||
-卢|Lu (surname)||
-维|to maintain||
-贝|shell||
-绯|bright red||
+蚩|ignorant; (in Chiyou)|A bug (虫) at the bottom: ignorant; the name Chiyou.|
+奼|beautiful (old)|A pretty girl (女) in the house (宅).|
+禹|Yu (the king)|A crawling creature: Yu, the king who tamed the floods.|
+卢|Lu (surname)|Once a stove or vessel: the surname Lu.|
+维|to maintain|A string (纟) holding a bird (隹): to maintain.|
+贝|shell|A shell, once used as money.|
+绯|bright red|Bright red silk (纟).|
 泪|tears|Water (氵) from the eye (目): tears.|
-葵|sunflower||
-芬|fragrance||
-妮|girl (in names)||
+葵|sunflower|The flower (艹) that follows the sun: sunflower.|
+芬|fragrance|The scent of plants (艹) spreading (分): fragrance.|
+妮|girl (in names)|A little girl (女): used in names.|
 索|rope; to search|Threads (糸) twisted together: a rope.|
-鹤|crane (bird)||
+鹤|crane (bird)|A bird (鸟) that flies high and lives long: a crane.|
 石|stone|A stone (口) under a cliff.|
-厅|hall||
+厅|hall|A wide room (厂) for guests: a hall.|
 背|back; to memorize|The part of the body (月) facing north (北): the back.|
-任|duty, to appoint||
-频|frequency||
-榜|list of names||
-框|frame||
-昵|intimate||
-称|to call; name||
-改|to change||
-验|to test||
-倍|times (multiple)||
-券|ticket, voucher||
-充|to fill||
-值|value||
-购|to buy||
-赠|to give as a gift||
-兑|to exchange||
-抽|to draw out||
+任|duty, to appoint|A person (亻) carrying a load: a duty.|
+频|frequency|Steps (步) and a nodding head (页): frequent.|
+榜|list of names|A wooden (木) board by the side (旁) with names: a list.|
+框|frame|A frame made of wood (木).|
+昵|intimate|Meeting every day (日): close, intimate.|
+称|to call; name|Weigh the grain (禾) and call it out: to weigh, to call.|
+改|to change|Use the stick (攵) on yourself (己): to change.|
+验|to test|Testing a horse (马): to check.|
+倍|times (multiple)|One person (亻) becomes two: double, times.|
+券|ticket, voucher|A mark cut with a knife (刀) as proof: a ticket.|
+充|to fill|A child growing up full and strong: to fill.|
+值|value|An honest (直) person (亻) has value.|
+购|to buy|Money (贝) that hooks (勾) the goods: to buy.|
+赠|to give as a gift|Handing over something precious (贝): to give.|
+兑|to exchange|A person (儿) smiling (口) after a good trade: to exchange.|
+抽|to draw out|A hand (扌) pulling out from (由) inside: to draw out.|
 奖|prize|Something big (大) for the best: a prize.|
-励|to encourage||
-领|to lead, receive; collar||
+励|to encourage|Being strict (厉) to add strength (力): to encourage.|
+领|to lead, receive; collar|The head (页) that gives orders (令): to lead; collar.|
 取|to take|A hand (又) grabbing an ear (耳): to take.|
-签|to sign; label||
+签|to sign; label|A bamboo (竹) slip with writing: to sign, a label.|
 令|order|Someone above sends an order down.|
 限|limit|A mound (阝) stops you: a limit.|
-熟|ripe, familiar||
+熟|ripe, familiar|Fire (灬) until it is done: cooked; familiar.|
 度|degree|A hand (又) measuring under the roof (广): degree.|
-誉|reputation||
-亲|close; relative||
+誉|reputation|Words (言) that lift you up (兴): reputation.|
+亲|close; relative|Standing (立) on a tree (木) to look for family: a relative.|
 密|secret, dense|Hidden deep in the mountains (山): secret.|
-徒|apprentice||
+徒|apprentice|Walking (走) the road (彳) behind a master: an apprentice.|
 恋|to love|The heart (心) is there too (亦): to love.|
-闺|lady's room||
+闺|lady's room|The small door (门) to a girl's room.|
 蜜|honey|The sweet thing insects (虫) make: honey.|
-粉|powder||
-丝|silk||
-巅|mountain top||
-峰|peak||
-娱|to amuse||
+粉|powder|Rice (米) divided (分) very fine: powder.|
+丝|silk|Two threads side by side: silk.|
+巅|mountain top|The very top of a mountain (山).|
+峰|peak|The pointed top of a mountain (山): a peak.|
+娱|to amuse|A woman (女) singing: to amuse.|
 模|model|A mold made of wood (木): a model.|
 式|style, type|A worker (工) follows a pattern: style.|
 训|to train|Words (讠) flowing like a river (川): to teach.|
-营|camp, to run||
-邀|to invite||
-观|to look at||
-播|to broadcast||
-荐|to recommend||
+营|camp, to run|Rooms (吕) with grass (艹) roofs: a camp.|
+邀|to invite|Going (辶) all the way to invite someone.|
+观|to look at|Looking (见) again and again (又): to observe.|
+播|to broadcast|A hand (扌) scattering seeds: to spread, broadcast.|
+荐|to recommend|Offering what you have kept (存) on grass (艹): to recommend.|
 版|edition|A board (片) with letters reversed (反): an edition.|
-设|to set up||
-置|to place||
-基|base||
-础|foundation stone||
-质|quality||
-帧|frame (of video)||
+设|to set up|Words (讠) and a rod (殳) in hand: to set up.|
+置|to place|Setting a net (罒) up straight (直): to place.|
+基|base|The earth (土) underneath: a base.|
+础|foundation stone|The stone (石) showing (出) under a pillar: a foundation.|
+质|quality|Checking what treasure (贝) is made of: quality.|
+帧|frame (of video)|One cloth (巾) with a picture: a frame.|
 率|rate|A rope (幺) pulling things along: to lead; rate.|
-辨|to tell apart||
+辨|to tell apart|Standing between two sides (辛): to tell apart.|
 效|effect|With the stick (攵) to push, you get results: effect.|
-麦|wheat||
-敏|quick, sensitive||
-按|to press||
-键|key||
-摇|to shake||
-杆|pole||
+麦|wheat|The plant above and long roots (夂) below: wheat.|
+敏|quick, sensitive|Every (每) time the hand (攵) is fast: quick.|
+按|to press|A hand (扌) holding it still (安): to press.|
+键|key|A metal (钅) piece that locks: a key.|
+摇|to shake|A hand (扌) moving to and fro: to shake.|
+杆|pole|A straight piece of wood (木): a pole.|
 局|situation, office|Someone bent in a narrow place: a situation.|
 义|meaning, justice|Mark what is right: justice.|
 轮|wheel|The part of a cart (车) that rolls: a wheel.|
 普|general|The sun (日) shining on all alike: general.|
-补|to mend, add||
+补|to mend, add|Clothes (衤) being mended: to add what is missing.|
 锁|lock|Metal (钅) that protects money (贝): a lock.|
-标|mark||
-闭|to close||
-显|to show||
-示|to show||
+标|mark|A piece of wood (木) that shows (示) the way: a mark.|
+闭|to close|A door (门) with a bar (才) across: to close.|
+显|to show|Under the sun (日) everything shows: to appear.|
+示|to show|An altar where the gods give signs: to show.|
 默|silent|A dog (犬) in the dark (黑) does not bark: silent.|
-保|to protect||
+保|to protect|A person (亻) carrying a child (呆): to protect.|
 存|to store, exist|Keep the child (子) safe: to store.|
-恢|vast; to restore||
-确|certain||
+恢|vast; to restore|The heart (忄) rises again from the ashes (灰): to restore.|
+确|certain|As hard as stone (石) and horn (角): certain.|
 消|to vanish|Water (氵) drying up: to vanish.|
 返|to return|Walk (辶) the opposite way (反): to return.|
-络|net||
-延|to extend||
-省|to save; province||
-载|to carry||
-资|resources||
+络|net|Threads (纟) joining each (各) place: a net.|
+延|to extend|Long steps (廴) going on and on: to extend.|
+省|to save; province|Look (目) at using less (少): to save; a province.|
+载|to carry|Loading a cart (车): to carry.|
+资|resources|Money (贝) to use bit by bit: resources.|
 源|source|Where the water (氵) begins (原): the source.|
-缓|slow||
-账|account||
+缓|slow|Loosening a string (纟): slow, relaxed.|
+账|account|Money (贝) in a long (长) list: an account.|
 登|to climb, log in|Two feet (癶) going up: to climb.|
-录|to record||
-私|private||
+录|to record|A hand (彐) noting every drop (氺): to record.|
+私|private|Grain (禾) kept for oneself (厶): private.|
 屏|screen|A cover in front of the body (尸): a screen.|
-蔽|to cover||
-证|proof||
-勇|brave||
+蔽|to cover|Covered by grass (艹): to hide from view.|
+证|proof|Words (讠) that are correct (正): proof.|
+勇|brave|Strength (力) welling up: brave.|
 爆|to explode|Fire (火) gets violent (暴): to explode.|
 裂|to split|Clothes (衣) torn into rows (列): to split.|
-撞|to bump into||
-熔|to melt||
-岩|rock||
+撞|to bump into|A hand (扌) running into a child (童): to bump.|
+熔|to melt|Fire (火) melting what is in the container (容): to melt.|
+岩|rock|Stone (石) of the mountain (山): rock.|
 崩|to collapse|The mountain (山) splits in two (朋): to collapse.|
-愈|to heal; more||
+愈|to heal; more|The heart (心) feels lighter: to heal; more.|
 微|tiny|Small steps (彳) round the mountain (山): tiny.|
 绽|to burst open|A seam (纟) bursting open like a flower.|
 华|splendid; China|Changed (化) ten (十) times over: splendid.|
-缭|to wind around||
-乱|messy||
+缭|to wind around|Thread (纟) going round and round: to wind around.|
+乱|messy|A tongue (舌) talking nonsense: messy.|
 惊|to startle|The heart (忄) jumps at the sight of the capital (京).|
 翔|to soar|Spread the wings (羽): to soar.|
-兼|both, concurrently||
+兼|both, concurrently|One hand holding two bundles of grain: both at once.|
 漫|free, overflowing|Water (氵) spilling everywhere: overflowing.|
 炮|cannon|Fire (火) wrapped (包) in a barrel: a cannon.|
 规|rule|What a grown man (夫) looks to (见): a rule.|
-偶|by chance; idol||
-魅|charm||
-崇|to worship||
-审|to examine||
-判|to judge||
+偶|by chance; idol|A figure that looks like a person (亻): an idol; by chance.|
+魅|charm|A ghost (鬼) that steals your heart: charm.|
+崇|to worship|High as a mountain (山), honored like ancestors (宗): to worship.|
+审|to examine|Under a roof (宀) they hear the case (申): to examine.|
+判|to judge|A knife (刂) cutting it in half (半): to judge.|
 至|to, until; most|An arrow landing on the ground: to arrive.|
 尊|to respect|A hand (寸) offering wine: to respect.|
-迸|to burst out||
+迸|to burst out|All together (并) rushing off (辶): to burst out.|
 翻|to turn over|Wings (羽) flapping over: to turn over.|
 滚|to roll|Boiling water (氵) rolls over and over.|
 弹|bullet; to bounce|A bow (弓) shoots single (单) bullets.|
-究|to study carefully||
-弩|crossbow||
+究|to study carefully|Going nine (九) times into the cave (穴): to study deeply.|
+弩|crossbow|A bow (弓) with a trigger: a crossbow.|
 压|to press|A cliff (厂) pressing on the soil: to press.|
-豚|piglet||
-敌|enemy||
-鲨|shark||
+豚|piglet|A pig (豕) with plenty of meat (月): a piglet.|
+敌|enemy|Against you with tongue (舌) and stick (攵): an enemy.|
+鲨|shark|A fish (鱼) with skin like sand (沙): a shark.|
 志|will|The heart (心) of a scholar (士): will.|
 蝶|butterfly|An insect (虫) with wings like leaves: a butterfly.|
-蝴|butterfly (first part)||
+蝴|butterfly (first part)|An insect (虫) with a beard (胡): the first half of 蝴蝶.|
 磁|magnetic|A stone (石) that pulls iron: magnetic.|
 障|barrier|A mound (阝) in the way: a barrier.|
 爪|claw|An animal's foot with claws.|
-哀|sorrow||
+哀|sorrow|A crying mouth (口) wrapped in clothes (衣): sorrow.|
 贯|to pass through|Coins (贝) on a string: to pass through.|
 吻|kiss|Mouths (口) touching: a kiss.|
-弧|arc||
+弧|arc|Curved like a bow (弓) or a melon (瓜): an arc.|
 瞬|blink, instant|One blink of the eye (目): an instant.|
 幻|illusion|A thin thread (幺) that appears and vanishes: illusion.|
-飙|whirlwind||
-慑|to frighten||
-飓|hurricane||
-漏|to leak||
-逝|to pass away||
+飙|whirlwind|Wind (风) running like a pack of dogs: a whirlwind.|
+慑|to frighten|The heart (忄) trembles: to frighten.|
+飓|hurricane|A very strong wind (风): a hurricane.|
+漏|to leak|Rain water (氵) coming into the house: to leak.|
+逝|to pass away|Going (辶) and never coming back: to pass away.|
 恶|evil|Something bad in the heart (心): evil.|
 致|to cause|Push (攵) until it arrives (至): to cause.|
-善|good, kind||
-诊|to diagnose||
+善|good, kind|Gentle as a sheep (羊), kind in word (口): good.|
+诊|to diagnose|Asking (讠) about the illness: to diagnose.|
 断|to cut off|An axe (斤) cuts it through: to break off.|
 威|might|A weapon (戌) beside a woman (女): might.|
 箍|hoop|Hands (扌) bending bamboo (竹) round: a hoop.|
-傲|proud||
-嘲|to mock||
-讽|to satirize||
+傲|proud|A person (亻) who thinks they are best: proud.|
+嘲|to mock|A mouth (口) making fun of others: to mock.|
+讽|to satirize|Words (讠) as indirect as the wind (风): satire.|
 翼|wing|Feathers (羽) on both sides: wings.|
 仆|servant|A person (亻) who takes orders: a servant.|
-饕|greedy (first part)||
-餮|greedy (second part)||
+饕|greedy (first part)|Howling (號) for food (食): greedy.|
+餮|greedy (second part)|Eating (食) until nothing is left: greedy.|
 统|to unite, system|Bring the threads (纟) together: to unite.|
 斩|to chop|An axe (斤) chops a cart (车): to chop.|
 引|to lead|Pull the bow (弓) string straight: to draw, lead.|
 燃|to burn|Add fire (火): to burn.|
 浩|vast|Water (氵) as far as you see: vast.|
-荡|to sway||
+荡|to sway|Grass (艹) moving on the water: to sway.|
 矢|arrow|An arrow with a sharp head.|
 烽|beacon fire|A fire (火) lit to warn of enemies: a beacon.|
-赤|red||
+赤|red|A person standing over a fire: bright red.|
 壁|wall|A wall built of earth (土).|
 豪|grand, heroic|A big, tall wild boar (豕): grand.|
-卷|to roll; volume||
+卷|to roll; volume|A person curled up: to roll; a volume.|
 羁|to restrain|Leather (革) and a net (罒) on a horse (马): to restrain.|
-涌|to gush||
-叹|to sigh||
+涌|to gush|Water (氵) springing up: to gush.|
+叹|to sigh|The mouth (口) sighs once again (又).|
 临|to arrive, face|Someone bending to look at things below: to draw near.|
-争|to compete||
+争|to compete|Two hands pulling at one thing: to compete.|
 纵|vertical; to let loose|Threads (纟) following (从) one line: to let go.|
 横|horizontal|A wooden (木) bar across the door: horizontal.|
-浴|to bathe||
-枭|owl; fierce||
-嗜|to be fond of||
-侠|chivalrous hero||
-丽|beautiful||
+浴|to bathe|Water (氵) in the valley (谷): to bathe.|
+枭|owl; fierce|A bird (鸟) on a tree (木) at night: an owl.|
+嗜|to be fond of|A mouth (口) that always wants it: to be fond of.|
+侠|chivalrous hero|A person (亻) with a sword under the arm (夹): a hero.|
+丽|beautiful|Two matching antlers: beautiful.|
 幕|curtain|Cloth (巾) hanging down: a curtain.|
 凶|fierce, culprit|Falling into a pit (凵) with spikes (㐅): terrible.|
-逃|to flee||
-脱|to take off, escape||
-朝|dynasty; morning||
+逃|to flee|See a bad omen (兆) and run (辶): to flee.|
+脱|to take off, escape|The body (月) sheds its outer layer: to take off.|
+朝|dynasty; morning|The sun (日) up while the moon (月) is there: morning; court.|
 渡|to cross (water)|Going across the water (氵).|
 陷|to sink, trap|Falling in a pit by the mound (阝): to sink.|
 阵|battle array|Chariots (车) lined up by the hill (阝): battle array.|
 畏|to fear|A monster with a stick: to fear.|
 釜|cauldron|Father's (父) metal (金) pot: a cauldron.|
-沉|to sink||
-舟|boat||
+沉|to sink|Something heavy in the water (氵): to sink.|
+舟|boat|A small boat.|
 帝|emperor|An altar to heaven, used only by the emperor.|
 严|strict|Under a steep cliff (厂): strict.|
-予|to give||
+予|to give|A shuttle passed from hand to hand: to give.|
 夺|to seize|A hand (寸) grabbing something big (大): to seize.|
-诫|to warn||
-赴|to go to||
-偃|to lie down||
+诫|to warn|Words (讠) telling you to beware (戒): to warn.|
+赴|to go to|Hurrying (走) to where you must be: to go to.|
+偃|to lie down|A person (亻) leaning back: to lie down.|
 印|seal, to print|A hand pressing down: a seal, to print.|
 落|to fall|Leaves (艹) drop into the Luo river (洛): to fall.|
 焰|flame|Fire (火) rising from a pit: a flame.|
 混|to mix|Waters (氵) running together: to mix.|
-沌|chaotic||
-舍|to give up; house||
+沌|chaotic|Muddy water (氵) with no clear shape: chaos.|
+舍|to give up; house|A house with a roof (人): a lodge; to give up.|
 旋|to revolve|Feet (疋) turning round the flag: to revolve.|
 潜|to hide, dive|Go under the water (氵): to dive, hide.|
 弦|bowstring|The string on a bow (弓).|
 炙|to roast|Meat (⺼) over the fire (火): to roast.|
 芒|ray, tip|The tip of grass (艹), so thin it is almost gone (亡): a ray.|
-罚|to punish||
-恐|fear||
-吓|to scare||
-凋|to wither||
-锢|to confine||
+罚|to punish|Caught in a net (罒), scolded (讠), then the knife (刂): to punish.|
+恐|fear|The heart (心) tightens: fear.|
+吓|to scare|Mouth (口) open, falling down (下): to scare.|
+凋|to wither|The cold (冫) makes leaves drop: to wither.|
+锢|to confine|Metal (钅) making it solid (固): to confine.|
 蚀|to erode, eclipse|Insects (虫) eating (饣) it away: to erode.|
-匿|to hide||
-垒|rampart||
+匿|to hide|Getting inside a box (匚): to hide.|
+垒|rampart|Earth (土) piled up: a rampart.|
 蜂|bee|An insect (虫) with a sharp sting: a bee.|
-炎|flame, inflammation||
-扇|fan||
+炎|flame, inflammation|Two fires (火), one on the other: very hot.|
+扇|fan|Like a door (户) and wings (羽) moving air: a fan.|
 鹰|eagle|The bird (鸟) that nests high on the cliffs: an eagle.|
-胧|hazy||
-燕|swallow (bird)||
-细|thin, fine||
-誓|to vow||
-咆|to roar (first part)||
-哮|to roar (second part)||
-晖|sunshine||
+胧|hazy|A hazy moon (月).|
+燕|swallow (bird)|A swallow: head, two wings and a forked tail.|
+细|thin, fine|A very fine thread (纟): thin.|
+誓|to vow|Words (言) sealed by breaking (折) a twig: to vow.|
+咆|to roar (first part)|A mouth (口) roaring: the first half of 咆哮.|
+哮|to roar (second part)|A mouth (口) roaring: the second half of 咆哮.|
+晖|sunshine|The light of the sun (日).|
 灼|to burn|Holding a spoon (勺) by the fire (火): to burn.|
-霰|sleet; shot||
-卒|soldier||
-牢|prison, firm||
+霰|sleet; shot|Rain (雨) scattered (散) in grains: sleet; shot.|
+卒|soldier|A man in a marked coat: a soldier.|
+牢|prison, firm|An ox (牛) kept under a roof (宀): a pen, a prison.|
 兽|beast|Two ears, a face and a mouth (口): a beast.|
-性|nature||
-探|to explore||
-谛|truth; carefully||
-谍|spy||
-遁|to flee||
-佑|to bless||
-仪|ceremony||
-湮|to be buried||
+性|nature|The heart (忄) you are born (生) with: nature.|
+探|to explore|A hand (扌) reaching deep: to explore.|
+谛|truth; carefully|An emperor's (帝) words (讠), so listen: carefully.|
+谍|spy|Carrying off secret words (讠): a spy.|
+遁|to flee|Running (辶) behind a shield (盾): to flee.|
+佑|to bless|A person (亻) at your right (右) hand: to bless.|
+仪|ceremony|A person (亻) doing what is right (义): ceremony.|
+湮|to be buried|Water (氵) covering everything: to be buried.|
 吞|to swallow|A mouth (口) that takes in the sky (天): to swallow.|
-智|wisdom||
+智|wisdom|Knowing (知) more each day (日): wisdom.|
 转|to turn|A cart's (车) wheels go round: to turn.|
 乾|heaven (trigram)|The sun (日) rising high: heaven.|
 坤|earth (trigram)|Earth (土) stretching out: the earth trigram.|
-妄|absurd||
+妄|absurd|Reason is lost (亡): absurd.|
 醒|to wake up|After the wine (酉) you see the stars (星): awake.|
-敬|to respect||
+敬|to respect|Hands (攵) kept respectful: to respect.|
 胡|Hu people; reckless|An old (古) beard and wild talk: the Hu people; reckless.|
-笳|reed pipe||
+笳|reed pipe|A pipe made of bamboo (竹).|
 忧|worry|A weight on the heart (忄): worry.|
 曲|song; bent|A bent shape: curved; a tune.|
-尖|sharp, pointed||
-绫|damask silk||
-谋|plan, scheme||
-梭|shuttle||
-警|to warn, police||
-台|platform||
-川|river||
-鲤|carp||
+尖|sharp, pointed|Small (小) on top, big (大) below: pointed.|
+绫|damask silk|A thin patterned silk (纟).|
+谋|plan, scheme|Talking (讠) with a certain person (某): a plan.|
+梭|shuttle|The piece of wood (木) that goes back and forth in weaving: a shuttle.|
+警|to warn, police|Words (言) that make you take care (敬): to warn.|
+台|platform|A raised place for speaking (口): a platform.|
+川|river|Three lines of flowing water: a river.|
+鲤|carp|The fish (鱼) that swims for miles (里): a carp.|
 跃|to leap|Feet (⻊) springing up: to leap.|
 潮|tide|Water (氵) rising in the morning (朝): the tide.|
-宿|to stay overnight||
-绝|to cut off; absolutely||
-桥|bridge||
-漩|whirlpool||
-涡|whirlpool||
-祭|to offer a sacrifice||
-烛|candle||
-堕|to fall||
-契|contract||
-冢|tomb||
+宿|to stay overnight|A person (亻) on a mat under the roof (宀): to stay overnight.|
+绝|to cut off; absolutely|A thread (纟) that is cut: to cut off.|
+桥|bridge|Tall (乔) timber (木) across a river: a bridge.|
+漩|whirlpool|Water (氵) turning (旋): a whirlpool.|
+涡|whirlpool|Water (氵) curling into a hole: a whirlpool.|
+祭|to offer a sacrifice|A hand (又) putting meat (⺼) on the altar (示): to sacrifice.|
+烛|candle|A flame (火) as small as an insect (虫): a candle.|
+堕|to fall|Dropping to the earth (土): to fall.|
+契|contract|Marks cut with a knife (刀) as a promise: a contract.|
+冢|tomb|A mound that covers (冖): a tomb.|
 雌|female|This (此) bird (隹) is the female.|
 雾|fog|Water finer than rain (雨): fog.|
-修|to repair, cultivate||
-躯|body||
-瞄|to aim||
-谧|quiet||
-序|order, preface||
+修|to repair, cultivate|A person (亻) with brush strokes (彡): to repair, improve.|
+躯|body|The human body (身).|
+瞄|to aim|The eye (目) fixed on one point: to aim.|
+谧|quiet|Words (讠) kept under a lid: quiet.|
+序|order, preface|Places set under the roof (广): order.|
 章|chapter, seal|Ten (十) pieces of music (音): a chapter.|
 钩|hook|Bent metal (钅): a hook.|
-屈|to bend||
+屈|to bend|To get out (出) the body (尸) must bend: to bend.|
 踏|to step on|Feet (⻊) coming down: to step on.|
-靡|to be scattered||
-食|food, to eat||
-萦|to entwine||
+靡|to be scattered|Hemp (麻) lying flat: to be scattered.|
+食|food, to eat|A person (人) with something good (良): to eat.|
+萦|to entwine|Thread (糸) wound around: to entwine.|
 绕|to go around|Thread (纟) winding round.|
-泡|bubble||
-煌|brilliant||
+泡|bubble|Water (氵) wrapping (包) air: a bubble.|
+煌|brilliant|Fire (火) as grand as an emperor (皇): brilliant.|
 指|finger, to point|The part of the hand (扌) you point with: a finger.|
-创|to create||
-造|to make||
-迁|to move||
-毁|to destroy||
+创|to create|Carving something new with a knife (刂): to create.|
+造|to make|Announce it (告), then go (辶) and do it: to make.|
+迁|to move|Going (辶) a thousand (千) miles: to move.|
+毁|to destroy|A pole (殳) smashing a mortar (臼): to destroy.|
 卦|trigram|Telling fortunes (卜): a trigram.|
-岑|hill||
+岑|hill|A small but high hill (山).|
 归|to return|Put down the knife (刂), take the broom (彐): back home.|
 叶|leaf|Even ten (十) mouths (口) cannot eat all the leaves.|
 孤|lonely|A child (子) alone like the last melon (瓜): lonely.|
-鹜|wild duck||
-霞|rosy clouds||
-鸿|swan goose||
-霓|rainbow||
-裳|skirt||
-恨|to hate||
-寸|inch||
-劲|strength||
+鹜|wild duck|A bird (鸟) that swims: a wild duck.|
+霞|rosy clouds|Rain clouds (雨) colored by the sun: rosy clouds.|
+鸿|swan goose|A great bird (鸟) crossing the river (江): a swan goose.|
+霓|rainbow|What appears after the rain (雨): a rainbow.|
+裳|skirt|The lower part of clothes (衣): a skirt.|
+恨|to hate|Something the heart (忄) will not let go: to hate.|
+寸|inch|A dot (丶) marking a short way from the wrist: an inch.|
+劲|strength|Putting strength (力) into the work (工): strength.|
 啸|to howl|A mouth (口) giving a long cry: to howl.|
-镇|town; to suppress||
-械|machine, weapon||
+镇|town; to suppress|Heavy metal (钅) holding things down: to suppress; a town.|
+械|machine, weapon|Wooden (木) things for guarding (戒): weapon, machine.|
 入|to enter|A point going in: to enter.|
-劫|disaster, to rob||
-控|to control||
-雏|chick, young bird||
-鸾|mythical bird||
-散|to scatter||
-劈|to split||
+劫|disaster, to rob|Taking away (去) by force (力): to rob; a disaster.|
+控|to control|A hand (扌) holding on: to control.|
+雏|chick, young bird|A bird (隹) still young: a chick.|
+鸾|mythical bird|A mythical bird (鸟) like the phoenix.|
+散|to scatter|A hand (攵) beating things apart: to scatter.|
+劈|to split|A knife (刀) opening (辟) something: to split.|
 浪|wave|Water (氵) rising nicely (良): a wave.|
-涛|big wave||
-骇|to be shocked||
-帆|sail||
-荒|waste, wild||
-芜|overgrown||
+涛|big wave|Water (氵) rising in great waves.|
+骇|to be shocked|A horse (马) jumping in fear: to be shocked.|
+帆|sail|Cloth (巾) that catches the wind: a sail.|
+荒|waste, wild|Grass (艹) spreads and the river (川) is gone (亡): waste land.|
+芜|overgrown|Grass (艹) grows with no (无) one to clear it: overgrown.|
 域|region|Land (土) with borders: a region.|
-困|trapped; sleepy||
-躁|impatient||
-奏|to play music||
-咪|(cat's sound)||
-炸|to explode||
-综|to sum up||
-款|style; sum of money||
-灰|ash, gray||
-篆|seal script||
+困|trapped; sleepy|A tree (木) shut in a box (囗): trapped.|
+躁|impatient|Feet (⻊) that keep stamping: impatient.|
+奏|to play music|Two hands offering up: to play music, to report.|
+咪|(cat's sound)|The sound a kitten's mouth (口) makes.|
+炸|to explode|Fire (火) all of a sudden (乍): to explode.|
+综|to sum up|Bringing threads (纟) to one place: to sum up.|
+款|style; sum of money|Once to treat guests well; now a sum of money, a style.|
+灰|ash, gray|The fire (火) is out and a hand can touch it: ash.|
+篆|seal script|Old letters on bamboo (竹): seal script.|
 势|power, tendency|Holding (执) strength (力): power.|
-鳞|fish scale||
-盈|full, surplus||
+鳞|fish scale|The shining scales of a fish (鱼).|
+盈|full, surplus|The dish (皿) is full.|
 辰|stars; time|A clam opening at dawn: an old hour; stars.|
-璇|fine jade||
-毫|fine hair; not at all||
-蹦|to jump||
-倒|to fall; upside down||
-耙|rake||
-圈|circle, pen||
+璇|fine jade|A beautiful gem (王).|
+毫|fine hair; not at all|A very fine hair (毛): the least bit.|
+蹦|to jump|Feet (⻊) bouncing up: to jump.|
+倒|to fall; upside down|A person (亻) reaching (到) the ground: to fall.|
+耙|rake|A farm tool (耒) with teeth: a rake.|
+圈|circle, pen|Rolled (卷) into a ring (囗): a circle, a pen.|
 辟|to open up|Using a blade (辛) to cut open: to open up.|
-鹿|deer||
+鹿|deer|A deer with antlers and four legs.|
 若|if, as if|The right (右) hand picks similar plants (艹): as if.|
 兮|(old exclamation)|Breath going out: a sigh in old poems.|
-飒|sound of wind||
+飒|sound of wind|Standing (立) in the wind (风): the sound of wind.|
 萧|desolate|Dry grass (艹) in the wind: desolate.|
-独|alone||
-立|to stand||
-隙|crack||
-彩|color||
+独|alone|A dog (犭) with only a bug (虫) for company: alone.|
+立|to stand|A person standing on the ground.|
+隙|crack|A little sun (日) through the wall (阝): a crack.|
+彩|color|Brush strokes (彡) in many colors.|
 赐|to grant|To hand down treasure (贝): to grant.|
 尘|dust|Very small (小) bits of earth (土): dust.|
-鞘|sheath||
+鞘|sheath|A leather (革) cover for a blade: a sheath.|
 纱|gauze|Cloth with few (少) threads (纟): gauze.|
-缚|to bind||
-骛|to go after||
-稷|millet||
-科|science, branch||
-驰|to gallop||
-纳|to accept||
-浑|muddy, whole||
-轰|to bombard||
+缚|to bind|Tying up with a cord (纟): to bind.|
+骛|to go after|A horse (马) running after something: to go after.|
+稷|millet|An old kind of grain (禾): millet.|
+科|science, branch|Measure grain (禾) with a scoop (斗) and sort it: a branch.|
+驰|to gallop|A horse (马) running fast: to gallop.|
+纳|to accept|Bringing silk (纟) inside (内): to accept.|
+浑|muddy, whole|Water (氵) after an army (军) crosses: muddy.|
+轰|to bombard|Carts (车) thundering by: a loud boom.|
 线|line, thread|A thin thread (纟): a line.|
-铸|to cast metal||
+铸|to cast metal|Pouring metal (钅) into a mold: to cast.|
 雍|harmonious|Birds (隹) gathering at the village (乡): harmony.|
-众|crowd||
-林|forest||
-蛮|wild, rough||
-喷|to spray||
-霆|thunderbolt||
-钧|(old weight unit)||
-桂|laurel, cinnamon||
-盛|flourishing||
-掠|to sweep past, plunder||
-锦|brocade||
-襕|(old robe)||
-紧|tight, urgent||
-眸|eye||
-檐|eaves||
+众|crowd|Three people (人) together: a crowd.|
+林|forest|Two trees (木) side by side: a forest.|
+蛮|wild, rough|A wild place full of bugs (虫): wild, rough.|
+喷|to spray|A mouth (口) blowing something out: to spray.|
+霆|thunderbolt|Loud thunder in the rain (雨).|
+钧|(old weight unit)|A metal (钅) weight: an old unit.|
+桂|laurel, cinnamon|A sweet-smelling tree (木): cinnamon, laurel.|
+盛|flourishing|A dish (皿) piled with food: flourishing.|
+掠|to sweep past, plunder|A hand (扌) sweeping past: to plunder.|
+锦|brocade|Silk (帛) as precious as gold (钅): brocade.|
+襕|(old robe)|A long robe (衤) of old times.|
+紧|tight, urgent|A hand (又) pulling the thread (糸): tight.|
+眸|eye|The pupil of the eye (目).|
+檐|eaves|The wood (木) at the edge of a roof: eaves.|
 萤|firefly|An insect (虫) glowing in the grass (艹): a firefly.|
-乘|to ride; to multiply||
-移|to move||
-砂|sand||
-映|to reflect||
+乘|to ride; to multiply|A person up on a tree: to ride.|
+移|to move|Much (多) grain (禾) to be moved: to move.|
+砂|sand|Tiny (少) bits of stone (石): sand.|
+映|to reflect|Sunlight (日) in the middle (央): to reflect.|
 随|to follow|Someone is (有) ahead, so walk (辶) behind: to follow.|
-拨|to push aside||
-秀|elegant; show||
+拨|to push aside|A hand (扌) pushing aside.|
+秀|elegant; show|Grain (禾) in flower: elegant.|
 稍|slightly|The thin top of the grain (禾): slightly.|
-摸|to touch||
-籁|sound||
+摸|to touch|A hand (扌) feeling for what is not (莫) seen: to touch.|
+籁|sound|The sound from a bamboo (竹) pipe.|
 洞|cave|Water (氵) wears away the rock: a cave.|
-察|to examine||
+察|to examine|Under the roof (宀) checking the offering (祭): to examine.|
 途|road|Where you walk (辶): a road.|
-溯|to go upstream||
-阱|trap||
-汗|sweat; khan||
+溯|to go upstream|Going against the water (氵): upstream.|
+阱|trap|A hole like a well (井) for animals: a trap.|
+汗|sweat; khan|The water (氵) that comes with work (干): sweat.|
 蛇|snake|That (它) crawling creature (虫): a snake.|
-使|to use; envoy||
-獠|fierce-looking||
+使|to use; envoy|A person (亻) sent by an official (吏): envoy; to use.|
+獠|fierce-looking|A beast (犭) with long fangs: fierce-looking.|
 焚|to burn|Fire (火) under the forest (林): to burn.|
 吟|to chant|A mouth (口) humming: to chant.|
-怨|to resent||
-际|border, between||
-盗|to steal||
-亦|also||
-瞒|to hide the truth||
-仙|immortal||
-汇|to converge||
+怨|to resent|The heart (心) is not happy: to resent.|
+际|border, between|Where two mounds (阝) meet: a border.|
+盗|to steal|Wanting someone's dish (皿): to steal.|
+亦|also|An old word for "also", like 也.|
+瞒|to hide the truth|Covering someone's eyes (目): to hide the truth.|
+仙|immortal|A person (亻) living on the mountain (山): an immortal.|
+汇|to converge|Water (氵) collecting in one place (匚): to converge.|
 齐|even, together|Ears of grain all the same height: even.|
-魄|soul, vigor||
-象|elephant; image||
-通|to pass through||
-掷|to throw||
-薄|thin||
-掌|palm, to control||
-擎|to hold up||
-罡|(stars of the Dipper)||
-驾|to drive||
-穷|poor; end||
-江|river||
-渺|vast, tiny||
-念|to think of, read||
-殳|(old pole weapon)||
+魄|soul, vigor|A pale (白) spirit (鬼): the soul, vigor.|
+象|elephant; image|An elephant with a long trunk.|
+通|to pass through|A way (辶) with nothing blocking it: to pass through.|
+掷|to throw|A hand (扌) throwing hard: to throw.|
+薄|thin|A blade of grass (艹): thin.|
+掌|palm, to control|The inside of the hand (手): the palm; to control.|
+擎|to hold up|A hand (手) raised with respect (敬): to hold up.|
+罡|(stars of the Dipper)|Stars of the Dipper, a net (罒) set straight (正) in the sky.|
+驾|to drive|Adding (加) a horse (马) to the cart: to drive.|
+穷|poor; end|All your strength (力) in a cave (穴) and no way out: poor.|
+江|river|A great body of water (氵): a river.|
+渺|vast, tiny|Water (氵) too far to see clearly: vast, tiny.|
+念|to think of, read|In the heart (心) right now (今): to think of.|
+殳|(old pole weapon)|A hand (又) holding a long pole: an old weapon.|
 倾|to lean, pour|A person (亻) tilting the head: to lean.|
-狐|fox||
-炫|to dazzle||
-测|to measure||
-骨|bone||
-缠|to wrap around||
-霄|sky||
-撼|to shake||
-岳|high mountain||
-俱|all, together||
-琴|(stringed instrument)||
-梁|beam||
-鼎|bronze cauldron||
-嘟|(chubby; beep)||
-狠|ruthless||
-翎|feather||
+狐|fox|A clever animal (犭): a fox.|
+炫|to dazzle|A mysterious (玄) fire (火): to dazzle.|
+测|to measure|Measuring water (氵) by rule (则): to measure.|
+骨|bone|A frame of bones with flesh (月) below.|
+缠|to wrap around|A thread (纟) wrapped tight: to wrap around.|
+霄|sky|Higher than the rain (雨): the sky.|
+撼|to shake|A hand (扌) you can feel (感): to shake.|
+岳|high mountain|A hill (丘) on top of a mountain (山): a high mountain.|
+俱|all, together|Everyone (亻) is fully equipped (具): all.|
+琴|(stringed instrument)|A sound like jade (玨) touching: a stringed instrument.|
+梁|beam|Wood (木) laid across water (氵): a beam.|
+鼎|bronze cauldron|A cauldron standing on legs.|
+嘟|(chubby; beep)|A mouth (口) pushed out: to pout; a beep.|
+狠|ruthless|As fierce as a beast (犭): ruthless.|
+翎|feather|A long feather (羽) of a bird's wing or tail.|
 麾|banner, to command|A banner of hair (毛) used to command.|
-召|to summon||
-骤|sudden||
-旌|banner||
-焉|(old particle); how||
-寂|silent||
-器|tool||
-妙|wonderful||
-脉|vein, pulse||
-增|to increase||
+召|to summon|Calling people with the mouth (口): to summon.|
+骤|sudden|A horse (马) suddenly running: sudden.|
+旌|banner|A flag (方) with feathers.|
+焉|(old particle); how|Once the name of a bird; now a particle in old texts.|
+寂|silent|No sound under the roof (宀): silent.|
+器|tool|A dog (犬) guarding four vessels (口): a tool.|
+妙|wonderful|A young (少) girl (女): wonderful.|
+脉|vein, pulse|What flows forever (永) in the body (月): a vein.|
+增|to increase|Adding more earth (土): to increase.|
 `;
