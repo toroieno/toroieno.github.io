@@ -687,242 +687,242 @@ const CHARS = `
 顺|thuận|thuận lợi, hiếu thuận|川*+页|Đầu (页) xuôi theo dòng sông (川): thuận lợi.
 幸|hạnh|hạnh phúc, vinh hạnh|土+丷+干|Có đất (土) ở trên, che cho mọi việc bên dưới: may mắn.
 福|phúc|hạnh phúc, phúc lộc|礻+畐*|Trước bàn thờ (礻), nhà có miệng ăn (口) và ruộng (田): có phúc.
-王|vương|vương giả, quốc vương||
-荣|vinh|vinh dự, vinh quang||
-耀|diệu|diệu võ dương oai||
-雄|hùng|anh hùng, hùng mạnh||
-战|chiến|chiến đấu, chiến tranh||
+王|vương|vương giả, quốc vương||Ba nét ngang là trời, người, đất; vua nối cả ba.
+荣|vinh|vinh dự, vinh quang|艹+冖+木|Cây (木) phủ đầy hoa lá (艹): vinh quang.
+耀|diệu|diệu võ dương oai|光+翟*|Ánh sáng (光) như lông chim trĩ: chói lọi.
+雄|hùng|anh hùng, hùng mạnh|厷*+隹|Con chim (隹) trống khoe sức mạnh: hùng.
+战|chiến|chiến đấu, chiến tranh|占*+戈|Cầm giáo (戈) đi chiếm (占) đất: đánh trận.
 坦|thản|bình thản, thản nhiên||
-克|khắc|khắc phục||
-刺|thích (thứ)|thích khách||
-射|xạ|xạ thủ, phản xạ||
+克|khắc|khắc phục|古+儿|Người (儿) gánh cái nặng trên đầu: vượt qua.
+刺|thích (thứ)|thích khách|朿*+刂|Gai nhọn và dao (刂): đâm.
+射|xạ|xạ thủ, phản xạ|身+寸|Thân người (身) và bàn tay (寸) giương cung: bắn.
 辅|phụ|phụ trợ, phụ đạo||
-野|dã|dã ngoại, hoang dã||
-抗|kháng|kháng cự, phản kháng||
-峡|hạp|||
-谷|cốc|thâm sơn cùng cốc||
-兵|binh|binh lính, bộ binh||
-防|phòng|phòng thủ, đề phòng||
-御|ngự|phòng ngự||
-塔|tháp|tháp nước, bảo tháp||
-晶|tinh|kết tinh, thủy tinh||
+野|dã|dã ngoại, hoang dã|里+予*|Ngoài làng (里) là đồng hoang.
+抗|kháng|kháng cự, phản kháng|扌+亢*|Giơ tay (扌) lên chống lại.
+峡|hạp||山+夹*|Hai ngọn núi (山) kẹp (夹) lại: hẻm núi.
+谷|cốc|thâm sơn cùng cốc||Nước chảy ra từ miệng (口) khe núi: thung lũng.
+兵|binh|binh lính, bộ binh|丘+八|Hai chân (八) đứng trên đồi (丘) canh gác: lính.
+防|phòng|phòng thủ, đề phòng|阝+方*|Gò đất (阝) đắp bốn phương (方): phòng thủ.
+御|ngự|phòng ngự|彳+卸*|Đi đường (彳) điều khiển xe ngựa: cai quản, chống giữ.
+塔|tháp|tháp nước, bảo tháp|土+荅*|Đất (土) đắp cao từng tầng: tháp.
+晶|tinh|kết tinh, thủy tinh|日+日+日|Ba mặt trời (日) cùng sáng: pha lê lấp lánh.
 丛|tùng|tùng thư||
-暴|bạo|bạo lực, bạo chúa||
-君|quân|quân vương, quân tử||
-宰|tể|chúa tể, tể tướng||
-龙|long|long vương, hạ long||
-技|kỹ|kỹ thuật, kỹ năng||
+暴|bạo|bạo lực, bạo chúa|日+共+氺|Mặt trời (日) cùng (共) nước lũ (氺) kéo đến: dữ dội.
+君|quân|quân vương, quân tử|尹*+口|Tay cầm quyền, miệng (口) ra lệnh: vua.
+宰|tể|chúa tể, tể tướng|宀+辛|Người cầm quyền trong nhà (宀): cai quản.
+龙|long|long vương, hạ long||Hình con rồng uốn mình.
+技|kỹ|kỹ thuật, kỹ năng|扌+支*|Bàn tay (扌) khéo léo: kỹ năng.
 招|chiêu|chiêu thức, chiêu mộ||
 却|khước|khước từ||
-装|trang|trang bị, thời trang||
-金|kim|kim loại, kim cương||
+装|trang|trang bị, thời trang|壮*+衣|Mặc áo (衣) cho oai vệ (壮): trang phục, lắp đặt.
+金|kim|kim loại, kim cương||Dưới mái che, hai hạt sáng nằm trong đất: vàng.
 币|tệ|tiền tệ, ngoại tệ||
-血|huyết|huyết áp, tâm huyết||
-量|lượng|số lượng, chất lượng||
-伤|thương|thương tích, vết thương||
-盾|thuẫn|mâu thuẫn||
-术|thuật|kỹ thuật, phẫu thuật||
-击|kích|công kích, kích động||
-攻|công|tấn công, công kích||
+血|huyết|huyết áp, tâm huyết|丿+皿|Giọt máu (丿) rơi vào cái đĩa (皿).
+量|lượng|số lượng, chất lượng|旦+里|Từ sáng (旦) đo đường bao nhiêu dặm (里): lượng.
+伤|thương|thương tích, vết thương|亻+力|Người (亻) dùng sức (力) quá nên bị thương.
+盾|thuẫn|mâu thuẫn|厂+十+目|Con mắt (目) nhìn ra từ sau tấm che: cái khiên.
+术|thuật|kỹ thuật, phẫu thuật|木+丶|Thêm một chấm trên cái cây (木): khéo tay mới làm được.
+击|kích|công kích, kích động||Cây gậy (丨) đập xuống cái hố (凵): đánh.
+攻|công|tấn công, công kích|工*+攵|Tay cầm gậy (攵) ra sức (工): tấn công.
 撤|triệt|triệt thoái||
-退|thoái (thối)|thoái lui, rút thoái||
+退|thoái (thối)|thoái lui, rút thoái|辶+艮*|Bước chân (辶) lùi lại.
 集|tập|tập hợp, tuyển tập||
-推|thôi (suy)|thôi thúc, suy luận||
-守|thủ|phòng thủ, bảo thủ||
-团|đoàn|đoàn kết, đoàn thể||
-支|chi|chi viện, chi nhánh||
-援|viện|viện trợ, cứu viện||
+推|thôi (suy)|thôi thúc, suy luận|扌+隹*|Bàn tay (扌) đẩy con chim (隹) bay đi: đẩy.
+守|thủ|phòng thủ, bảo thủ|宀+寸|Bàn tay (寸) giữ dưới mái nhà (宀): canh giữ.
+团|đoàn|đoàn kết, đoàn thể|囗+才*|Người tài (才) quây lại thành vòng (囗): đoàn.
+支|chi|chi viện, chi nhánh|十+又|Bàn tay (又) cầm cành cây (十): cành, chống đỡ.
+援|viện|viện trợ, cứu viện|扌+爰*|Chìa tay (扌) ra kéo người khác: cứu giúp.
 埋|mai|mai phục, mai táng||
-伏|phục|mai phục, khuất phục||
+伏|phục|mai phục, khuất phục|亻+犬|Người (亻) nằm rạp như con chó (犬): mai phục.
 抢|thưởng|||
-败|bại|thất bại, chiến bại||
+败|bại|thất bại, chiến bại|贝*+攵|Của cải (贝) bị đập (攵) tan: thất bại.
 滴|trích (đích)|||
-杀|sát|sát hại, ám sát||
-灭|diệt|tiêu diệt, hủy diệt||
-神|thần|thần thánh, tinh thần||
+杀|sát|sát hại, ám sát|㐅+木|Dấu chéo (㐅) chém lên cây (木): giết.
+灭|diệt|tiêu diệt, hủy diệt|一+火|Đậy một tấm (一) lên lửa (火): dập tắt.
+神|thần|thần thánh, tinh thần|礻+申*|Đứng trước bàn thờ (礻) để cầu thần.
 稳|ổn|ổn định, yên ổn||
-逆|nghịch|nghịch lý, phản nghịch||
-排|bài|bài trừ, sắp bài||
+逆|nghịch|nghịch lý, phản nghịch|辶+屰*|Người lộn ngược mà đi (辶): ngược chiều.
+排|bài|bài trừ, sắp bài|扌+非*|Dùng tay (扌) xếp hai bên (非) thành hàng.
 匹|thất (sất)|thất phu||
-配|phối|phối hợp, phân phối||
+配|phối|phối hợp, phân phối|酉+己|Chọn rượu (酉) hợp với mình (己): phối hợp.
 组|tổ|tổ chức, tổ hợp||
-队|đội|đội ngũ, quân đội||
-皮|bì|bì thư, biểu bì||
+队|đội|đội ngũ, quân đội|阝+人|Nhiều người (人) đứng bên gò đất (阝): đội.
+皮|bì|bì thư, biểu bì||Bàn tay lột tấm da: da.
 肤|phu|bì phu||
-铭|minh|khắc cốt minh tâm||
-青|thanh|thanh niên, thanh xuân||
+铭|minh|khắc cốt minh tâm|钅+名*|Khắc tên (名) lên kim loại (钅).
+青|thanh|thanh niên, thanh xuân|龶+月|Màu của cây non mọc dưới trăng (月): xanh.
 铜|đồng|đồng thau||
 铂|bạc|||
 钻|toản (toàn)|||
-强|cường|cường quốc, tăng cường||
-胜|thắng|thắng lợi, chiến thắng||
-失|thất|thất bại, tổn thất||
-连|liên|liên tục, liên tiếp||
+强|cường|cường quốc, tăng cường|弓+虽*|Cây cung (弓) cứng thì người kéo phải mạnh.
+胜|thắng|thắng lợi, chiến thắng|月+生*|Thân thể (月) đầy sức sống (生) thì thắng.
+失|thất|thất bại, tổn thất||Vật tuột khỏi bàn tay: mất.
+连|liên|liên tục, liên tiếp|车+辶|Xe (车) nối nhau đi (辶): liên tiếp.
 投|đầu|đầu tư, đầu hàng||
-降|hàng (giáng)|đầu hàng, giáng cấp||
+降|hàng (giáng)|đầu hàng, giáng cấp|阝+夅*|Bước chân đi xuống gò đất (阝): xuống, đầu hàng.
 挂|quải|||
-举|cử|cử động, tuyển cử||
+举|cử|cử động, tuyển cử|兴+扌|Nhiều bàn tay cùng nâng lên.
 赞|tán|tán thành, tán dương||
-禁|cấm|cấm đoán, nghiêm cấm||
-惩|trừng|trừng phạt, trừng trị||
-狂|cuồng|điên cuồng, cuồng phong||
-疾|tật|tật bệnh, khuyết tật||
-治|trị|điều trị, chính trị||
-疗|liệu|trị liệu, y liệu||
+禁|cấm|cấm đoán, nghiêm cấm|林*+示|Khu rừng (林) có bảng báo (示): cấm vào.
+惩|trừng|trừng phạt, trừng trị|征*+心|Đánh vào lòng (心) cho chừa: trừng phạt.
+狂|cuồng|điên cuồng, cuồng phong|犭+王*|Con chó (犭) tưởng mình là vua (王): điên cuồng.
+疾|tật|tật bệnh, khuyết tật|疒+矢|Trúng mũi tên (矢) thành bệnh (疒); tên bay thì nhanh.
+治|trị|điều trị, chính trị|氵+台*|Trị thủy (氵) để yên dân: cai trị, chữa trị.
+疗|liệu|trị liệu, y liệu|疒+了*|Bệnh (疒) đã hết (了): chữa bệnh.
 扰|nhiễu|quấy nhiễu, phiền nhiễu||
 晕|vựng|||
 眩|huyễn|||
 弱|nhược|nhược điểm, suy nhược||
-闪|thiểm|||
-传|truyền (truyện)|truyền thống, truyện ký||
-剑|kiếm|kiếm hiệp, bảo kiếm||
-匕|chủy|||
-首|thủ|thủ đô, nguyên thủ||
+闪|thiểm||门+人|Người (人) vụt qua cửa (门): lóe lên.
+传|truyền (truyện)|truyền thống, truyện ký|亻+专*|Người (亻) này chuyển cho người kia: truyền.
+剑|kiếm|kiếm hiệp, bảo kiếm|佥*+刂|Con dao (刂) dài, hai lưỡi: kiếm.
+匕|chủy|||Hình cái thìa nhỏ nhọn: dao găm.
+首|thủ|thủ đô, nguyên thủ|丷+丆+自|Hình cái đầu có tóc ở trên.
 搏|bác|||
-拳|quyền|quyền anh, võ quyền||
+拳|quyền|quyền anh, võ quyền|龹*+手|Bàn tay (手) cuộn lại: nắm đấm.
 套|sáo|khách sáo||
 吸|hấp|hấp thụ, hô hấp||
-之|chi|||
-镰|liêm|||
-雷|lôi|địa lôi, lôi đài||
-鸣|minh|cộng minh||
-刃|nhận|||
-巨|cự|cự phách, cự ly||
-冕|miện|vương miện||
+之|chi|||Hình con đường ngoằn ngoèo nối hai vật: nghĩa là "của".
+镰|liêm||钅+廉*|Kim loại (钅) cong để gặt lúa: lưỡi hái.
+雷|lôi|địa lôi, lôi đài|雨+田|Mưa (雨) trên ruộng (田) kèm tiếng sấm.
+鸣|minh|cộng minh|口+鸟|Cái miệng (口) của con chim (鸟): hót, kêu.
+刃|nhận||刀+丶|Dấu chấm (丶) chỉ vào chỗ sắc của con dao (刀).
+巨|cự|cự phách, cự ly||Hình cái thước thợ rất lớn: to lớn.
+冕|miện|vương miện|冃+免*|Chiếc mũ (冃) của vua: vương miện.
 陨|vẫn|vẫn thạch||
-碎|toái|||
-锤|chùy|||
-刀|đao|đao kiếm, đại đao||
-寒|hàn|hàn đới, cơ hàn||
-霜|sương|phong sương||
-袭|tập|tập kích, không tập||
-侵|xâm|xâm lược, xâm nhập||
-速|tốc|tốc độ, cấp tốc||
-枪|thương|thương pháp||
-制|chế|chế tạo, chế độ||
-裁|tài|trọng tài, chế tài||
+碎|toái||石+卒*|Đá (石) vỡ vụn, đến lúc hết (卒): mảnh vụn.
+锤|chùy||钅+垂*|Cục kim loại (钅) nặng rủ xuống (垂): búa.
+刀|đao|đao kiếm, đại đao||Hình con dao có lưỡi cong.
+寒|hàn|hàn đới, cơ hàn|宀+冫|Trong nhà (宀) cũng có băng (冫): lạnh.
+霜|sương|phong sương|雨+相*|Hơi nước như mưa (雨) đọng lại thành sương giá.
+袭|tập|tập kích, không tập|龙*+衣|Con rồng (龙) khoác áo (衣) lặng lẽ đến đánh úp.
+侵|xâm|xâm lược, xâm nhập|亻+彐+又|Người (亻) lấn từng chút vào đất khác: xâm chiếm.
+速|tốc|tốc độ, cấp tốc|辶+束*|Buộc (束) gọn đồ rồi đi (辶) cho nhanh.
+枪|thương|thương pháp|木+仓*|Cán gỗ (木) lấy ra từ kho (仓): cây thương, khẩu súng.
+制|chế|chế tạo, chế độ|牛+巾+刂|Dùng dao (刂) cắt gọt cho thành vật: chế tạo.
+裁|tài|trọng tài, chế tài|𢦏*+衣|Cắt vải may áo (衣): cắt, quyết định.
 泣|khấp|||
-无|vô|vô hạn, vô địch||
+无|vô|vô hạn, vô địch||Giống chữ trời (天) nhưng chân cong đi mất: không còn.
 尽|tận|vô tận, tận lực||
 宗|tông|tông sư, tổ tông||
-暗|ám|ám sát, u ám||
-斧|phủ|||
-破|phá|phá hoại, đột phá||
-军|quân|quân đội, quân sự||
-纯|thuần|đơn thuần, thuần khiết||
-苍|thương|thương thiên||
-穹|khung|thương khung||
-逐|trục|trục xuất, giác trục||
-弓|cung|cung tên||
-魔|ma|ma quỷ, ác ma||
-云|vân|vân vũ, tinh vân||
-仁|nhân|nhân ái, nhân từ||
+暗|ám|ám sát, u ám|日+音*|Mặt trời (日) tắt, chỉ còn nghe âm thanh (音): tối.
+斧|phủ||父*+斤|Người cha (父) cầm rìu (斤) bổ củi.
+破|phá|phá hoại, đột phá|石+皮*|Đá (石) đập rách cả lớp da (皮): phá vỡ.
+军|quân|quân đội, quân sự|冖+车|Xe (车) có màn che (冖) ra trận: quân đội.
+纯|thuần|đơn thuần, thuần khiết|纟+屯*|Sợi tơ (纟) chưa pha tạp: thuần khiết.
+苍|thương|thương thiên|艹+仓*|Màu xanh thẫm của cỏ cây (艹).
+穹|khung|thương khung|穴+弓*|Cong như cây cung (弓) trên cái hang (穴): vòm trời.
+逐|trục|trục xuất, giác trục|辶+豕|Chạy (辶) đuổi theo con lợn (豕).
+弓|cung|cung tên||Hình cây cung.
+魔|ma|ma quỷ, ác ma|麻*+鬼|Con quỷ (鬼) làm người ta tê dại (麻).
+云|vân|vân vũ, tinh vân||Lớp mây trôi trên bầu trời.
+仁|nhân|nhân ái, nhân từ|亻+二|Hai (二) người (亻) đối xử tốt với nhau: nhân ái.
 晓|hiểu|hiểu biết, thấu hiểu||
-咒|chú|thần chú, niệm chú||
+咒|chú|thần chú, niệm chú|口+口+几|Hai cái miệng (口) lẩm bẩm câu thần chú.
 籍|tịch|thư tịch, quốc tịch||
-宝|bảo|bảo vật, bảo bối||
-圣|thánh|thánh nhân, thần thánh||
+宝|bảo|bảo vật, bảo bối|宀+玉|Dưới mái nhà (宀) có ngọc (玉): của quý.
+圣|thánh|thánh nhân, thần thánh|又+土|Bàn tay (又) nâng đất (土) tạo nên mọi thứ: bậc thánh.
 棒|bổng|||
-族|tộc|dân tộc, gia tộc||
-炽|sí|||
-梦|mộng|mộng mơ, ác mộng||
-魇|yểm|||
-虚|hư|hư vô, khiêm hư||
-杖|trượng|thiền trượng||
+族|tộc|dân tộc, gia tộc|方+矢|Cùng cầm tên (矢) dưới một lá cờ (方): gia tộc.
+炽|sí||火+只*|Chỉ (只) còn lửa (火): nóng rực.
+梦|mộng|mộng mơ, ác mộng|林+夕|Buổi tối (夕) lạc vào rừng (林): giấc mơ.
+魇|yểm||厌*+鬼|Con ma (鬼) đè khi ngủ: ác mộng.
+虚|hư|hư vô, khiêm hư|虍*+业|Chỉ có vằn hổ (虍), không có hổ: trống rỗng.
+杖|trượng|thiền trượng|木+丈*|Khúc gỗ (木) dài một trượng (丈): cây gậy.
 博|bác|bác học, uyên bác||
-怒|nộ|phẫn nộ, nộ khí||
-辉|huy|huy hoàng, quang huy||
-凝|ngưng|ngưng tụ, ngưng kết||
-痛|thống|thống khổ, đau thống thiết||
-苦|khổ|khổ sở, cực khổ||
+怒|nộ|phẫn nộ, nộ khí|奴*+心|Trái tim (心) của người nô lệ (奴) đầy giận dữ.
+辉|huy|huy hoàng, quang huy|光+军*|Ánh sáng (光) trên áo giáp của quân đội (军): huy hoàng.
+凝|ngưng|ngưng tụ, ngưng kết|冫+疑*|Nước thành băng (冫) nên đứng yên: đông lại.
+痛|thống|thống khổ, đau thống thiết|疒+甬*|Bệnh (疒) đâm suốt người: đau.
+苦|khổ|khổ sở, cực khổ|艹+古*|Cỏ (艹) già (古) thì đắng.
 具|cụ|dụng cụ, công cụ||
 巫|vu|vu thuật||
 预|dự|dự báo, dự đoán||
-贤|hiền|hiền triết, thánh hiền||
-噬|phệ|||
-玛|mã|mã não||
-瑙|não|mã não||
-布|bố|phân bố, tuyên bố||
-甲|giáp|áo giáp, thiết giáp||
-披|phi|||
+贤|hiền|hiền triết, thánh hiền|〢+又+贝|Người tài quý như của cải (贝).
+噬|phệ||口+筮*|Há miệng (口) ra mà cắn.
+玛|mã|mã não|王+马*|Loại ngọc (王), đọc gần như 马: mã não.
+瑙|não|mã não|王+㐫*|Loại ngọc (王) có vân: mã não.
+布|bố|phân bố, tuyên bố|𠂇+巾|Bàn tay cầm tấm khăn (巾): vải.
+甲|giáp|áo giáp, thiết giáp||Hình chiếc mai rùa: áo giáp.
+披|phi||扌+皮*|Tay (扌) khoác tấm da (皮) lên vai.
 腰|yêu|||
-隐|ẩn|ẩn nấp, bí ẩn||
-斗|đẩu (đấu)|chiến đấu, bắc đẩu||
-篷|bồng|||
-圆|viên|viên mãn, đoàn viên||
-铠|khải|khải giáp||
-反|phản|phản đối, phản bội||
-莲|liên|liên hoa||
-霸|bá|bá chủ, bá vương||
-冲|xung|xung phong, xung kích||
+隐|ẩn|ẩn nấp, bí ẩn|阝+急*|Chạy gấp (急) ra sau gò đất (阝) để trốn.
+斗|đẩu (đấu)|chiến đấu, bắc đẩu||Hai hạt gạo bên cái đấu đong.
+篷|bồng||竹+逢*|Khung tre (竹) che mưa gặp (逢) trên đường: mái che.
+圆|viên|viên mãn, đoàn viên|囗+员*|Vòng khép kín (囗): tròn.
+铠|khải|khải giáp|钅+岂*|Áo bằng kim loại (钅): giáp.
+反|phản|phản đối, phản bội|厂+又|Bàn tay (又) lật ngược tảng đá (厂): ngược lại.
+莲|liên|liên hoa|艹+连*|Loài cây (艹) mọc liền nhau (连) trên ao: sen.
+霸|bá|bá chủ, bá vương|雨+革+月|Mưa (雨), da thuộc (革), trăng (月) đều chiếm: bá chủ.
+冲|xung|xung phong, xung kích|冫+中*|Lao thẳng vào giữa (中) băng giá (冫): xông lên.
 祥|tường|cát tường||
 征|chinh (trưng)|chinh phục, đặc trưng||
-兆|triệu|triệu chứng, điềm triệu||
-死|tử|tử vong, sinh tử||
-痕|ngân|ngân tích||
-握|ác|||
-庇|tí|||
-烈|liệt|mãnh liệt, kịch liệt||
-靴|ngoa|||
-忍|nhẫn|nhẫn nại, tàn nhẫn||
+兆|triệu|triệu chứng, điềm triệu||Hình vết nứt trên mai rùa khi bói: điềm báo.
+死|tử|tử vong, sinh tử|歹+匕|Xương tàn (歹) bên người ngã xuống (匕): chết.
+痕|ngân|ngân tích|疒+艮*|Vết thương (疒) để lại sẹo.
+握|ác||扌+屋*|Bàn tay (扌) khép lại như ngôi nhà (屋): nắm.
+庇|tí||广+比*|Mái hiên (广) che cho người: che chở.
+烈|liệt|mãnh liệt, kịch liệt|列*+灬|Lửa (灬) cháy thành hàng (列): dữ dội.
+靴|ngoa||革+化*|Da thuộc (革) biến hóa (化) thành đôi ủng.
+忍|nhẫn|nhẫn nại, tàn nhẫn|刃*+心|Lưỡi dao (刃) kề trái tim (心) vẫn chịu được: nhẫn.
 抵|để|để kháng||
-秘|bí|bí mật, thần bí||
-狩|thú|||
-猎|liệp|||
+秘|bí|bí mật, thần bí|禾+必*|Lúa (禾) quý thì nhất định (必) phải giấu kín.
+狩|thú||犭+守*|Dắt chó (犭) đi canh (守) thú: săn bắn.
+猎|liệp||犭+昔*|Chó (犭) săn đuổi con mồi như ngày xưa (昔).
 宽|khoan|khoan dung, khoan hồng||
 弯|loan|||
-巡|tuần|tuần tra, tuần hành||
-追|truy|truy đuổi, truy kích||
-锋|phong|tiên phong, xung phong||
+巡|tuần|tuần tra, tuần hành|巛*+辶|Đi (辶) vòng theo dòng sông: tuần tra.
+追|truy|truy đuổi, truy kích|辶+𠂤*|Bước chân (辶) bám theo phía sau: đuổi.
+锋|phong|tiên phong, xung phong|钅+夆*|Chỗ sắc nhất của kim loại (钅): mũi nhọn.
 符|phù|phù hiệu, phù hợp||
-贪|tham|tham lam, tham ô||
+贪|tham|tham lam, tham ô|今*+贝|Bây giờ (今) chỉ muốn tiền (贝): tham.
 婪|lam|tham lam||
 暮|mộ|||
-流|lưu|lưu thông, lưu hành||
+流|lưu|lưu thông, lưu hành|氵+㐬*|Nước (氵) chảy thành dòng.
 荆|kinh|kinh kha||
 棘|cức|||
-永|vĩnh|vĩnh viễn, vĩnh cửu||
+永|vĩnh|vĩnh viễn, vĩnh cửu||Dòng nước chảy mãi: vĩnh viễn.
 原|nguyên|nguyên bản, thảo nguyên||
 遗|di|di sản, di tích||
 珠|châu|châu báu, trân châu||
-魂|hồn|linh hồn, hồn phách||
-凛|lẫm|lẫm liệt||
+魂|hồn|linh hồn, hồn phách|云*+鬼|Hồn ma (鬼) bay như mây (云): linh hồn.
+凛|lẫm|lẫm liệt|冫+禀*|Băng (冫) buốt: rét căm.
 渊|uyên|uyên bác, uyên thâm||
-灵|linh|linh hồn, linh hoạt||
-木|mộc|thảo mộc, mộc mạc||
-迅|tấn|tấn tốc||
-捷|tiệp|mẫn tiệp||
-矛|mâu|mâu thuẫn||
+灵|linh|linh hồn, linh hoạt|彐+火|Bàn tay (彐) hơ trên lửa (火) để gọi linh hồn.
+木|mộc|thảo mộc, mộc mạc||Hình cái cây có cành và rễ.
+迅|tấn|tấn tốc|辶+卂*|Bước đi (辶) như bay: nhanh.
+捷|tiệp|mẫn tiệp|扌+疌*|Tay (扌) làm nhanh: nhanh nhẹn.
+矛|mâu|mâu thuẫn||Hình cây giáo dài.
 茧|kiển|||
 旭|húc|||
-光|quang|ánh quang, quang minh||
+光|quang|ánh quang, quang minh|⺌+兀|Ánh lửa tỏa ra trên đầu người: ánh sáng.
 救|cứu|cứu trợ, cứu viện||
 赎|thục|thục tội||
-奔|bôn|bôn ba, bôn tẩu||
-狼|lang|sài lang||
-形|hình|hình dáng, hình thức||
-昭|chiêu|||
+奔|bôn|bôn ba, bôn tẩu|大+卉|Người (大) chạy băng qua cỏ (卉).
+狼|lang|sài lang|犭+良*|Giống con chó (犭) tốt (良) mà không phải: sói.
+形|hình|hình dáng, hình thức|开+彡|Nét vẽ (彡) tạo nên hình dáng.
+昭|chiêu||日+召*|Mặt trời (日) được gọi (召) lên: sáng tỏ.
 残|tàn|tàn phá, tàn nhẫn||
-精|tinh|tinh hoa, tinh thần||
+精|tinh|tinh hoa, tinh thần|米+青*|Hạt gạo (米) ngon nhất, trong xanh (青): tinh hoa.
 钢|cương|cương thiết||
-镜|kính|kính mắt, hiển vi kính||
-幽|u|u ám, u tối||
+镜|kính|kính mắt, hiển vi kính|钅+竟*|Ngày xưa gương làm bằng kim loại (钅) mài bóng.
+幽|u|u ám, u tối|山+幺+幺|Sợi tơ (幺) trong núi (山), khó nhìn thấy: u tối.
 袖|tụ|lãnh tụ||
-箭|tiễn|cung tiễn||
+箭|tiễn|cung tiễn|竹+前*|Cây trúc (竹) bay về phía trước (前): mũi tên.
 衡|hành|cân bằng, quyền hành||
 廉|liêm|liêm khiết, thanh liêm||
 颇|pha|thiên pha||
-乔|kiều|||
-赵|triệu|họ Triệu||
-墨|mặc|mặc thủy||
+乔|kiều||夭+丌|Người đứng trên cà kheo: cao.
+赵|triệu|họ Triệu|走+㐅|Bước đi (走) và dấu chéo: họ Triệu.
+墨|mặc|mặc thủy|黑*+土|Đất (土) màu đen (黑): mực.
 妲|đát|Đát Kỷ||
 嬴|doanh|Doanh Chính||
 政|chính (chánh)|chính trị, hành chính||
-孙|tôn|tử tôn, họ Tôn||
+孙|tôn|tử tôn, họ Tôn|子+小|Đứa con (子) nhỏ (小) hơn nữa: cháu.
 尚|thượng|cao thượng||
-鲁|lỗ|thô lỗ, Lỗ Ban||
+鲁|lỗ|thô lỗ, Lỗ Ban|鱼+日|Con cá (鱼) phơi nắng (日): nước Lỗ.
 庄|trang|trang nghiêm, thôn trang||
-刘|lưu|họ Lưu||
+刘|lưu|họ Lưu|文+刂|Văn (文) và đao (刂) đều giỏi: họ Lưu.
 禅|thiền (thiện)|thiền định, tọa thiền||
 渐|tiệm|tiệm cận||
 轲|kha|Kinh Kha||
@@ -937,31 +937,31 @@ const CHARS = `
 侯|hầu|hầu tước, chư hầu||
 惇|đôn|||
 甄|chân|||
-姬|cơ|ca cơ||
+姬|cơ|ca cơ|女+𦣞*|Người phụ nữ (女) xinh đẹp trong cung.
 曹|tào|họ Tào||
-操|thao (tháo)|thao tác, thể thao||
+操|thao (tháo)|thao tác, thể thao|扌+喿*|Bàn tay (扌) điều khiển mọi thứ: thao tác.
 韦|vi|họ Vi||
 宫|cung|cung điện, hoàng cung||
-武|vũ (võ)|vũ khí, võ thuật||
-藏|tàng (tạng)|bảo tàng, Tây Tạng||
-波|ba|phong ba, ba động||
-狄|địch|họ Địch||
+武|vũ (võ)|vũ khí, võ thuật|止+弋|Cầm giáo bước đi (止): việc quân.
+藏|tàng (tạng)|bảo tàng, Tây Tạng|艹+臧*|Giấu đồ dưới đám cỏ (艹): cất giấu.
+波|ba|phong ba, ba động|氵+皮*|Lớp da (皮) của nước (氵) gợn lên: sóng.
+狄|địch|họ Địch|犭+火|Con chó (犭) bên đống lửa (火): họ Địch.
 杰|kiệt|hào kiệt, kiệt xuất||
 达|đạt|đạt được, phát đạt||
 摩|ma|ma sát||
 项|hạng|hạng mục, họ Hạng||
-则|tắc|quy tắc, nguyên tắc||
+则|tắc|quy tắc, nguyên tắc|贝+刂|Dùng dao (刂) khắc luật lên vật quý (贝): quy tắc.
 貂|điêu|||
-蝉|thiền (thuyền)|||
+蝉|thiền (thuyền)||虫+单*|Con côn trùng (虫) kêu đơn điệu (单): ve sầu.
 琪|kỳ|||
 拉|lạp|||
-程|trình|trình độ, chương trình||
-咬|giảo|||
-露|lộ|bộc lộ, tiết lộ||
-娜|na|||
+程|trình|trình độ, chương trình|禾+呈*|Đo lúa (禾) theo từng bước: quá trình.
+咬|giảo||口+交*|Hai hàm trong miệng (口) giao nhau (交): cắn.
+露|lộ|bộc lộ, tiết lộ|雨+路*|Hạt nước như mưa (雨) trên đường (路): sương.
+娜|na||女+那*|Cô gái (女) kia (那) thật duyên dáng.
 姜|khương|họ Khương||
 邦|bang|liên bang, lân bang||
-兰|lan|hoa lan, mộc lan||
+兰|lan|hoa lan, mộc lan|丷+三|Bông hoa hai cánh trên ba lá: hoa lan.
 陵|lăng|lăng mộ, lăng tẩm||
 良|lương|lương tâm, lương thiện||
 橘|quất|cây quất||
@@ -970,9 +970,9 @@ const CHARS = `
 芳|phương|phương danh||
 虞|ngu|họ Ngu||
 馗|quỳ|Chung Quỳ||
-杨|dương|dương liễu, họ Dương||
+杨|dương|dương liễu, họ Dương|木+昜*|Loài cây (木) ưa nắng: cây dương.
 戬|tiễn|Dương Tiễn||
-雅|nhã|nhã nhặn, tao nhã||
+雅|nhã|nhã nhặn, tao nhã|牙*+隹|Con chim (隹) có dáng thanh nhã.
 蔡|thái (sái)|họ Thái||
 乙|ất|giáp ất||
 吒|tra|Na Tra||
@@ -980,21 +980,21 @@ const CHARS = `
 葛|cát|Gia Cát||
 忠|trung|trung thành, trung thực||
 皇|hoàng|hoàng đế, hoàng cung||
-将|tướng (tương)|tướng quân, tương lai||
-莫|mạc|mạc danh||
-邪|tà|tà ác, gian tà||
-鬼|quỷ|ma quỷ, quỷ quái||
-约|ước|hẹn ước, hiệp ước||
-玄|huyền|huyền bí, huyền ảo||
-策|sách|chính sách, đối sách||
+将|tướng (tương)|tướng quân, tương lai|丬+夕+寸|Bàn tay (寸) điều binh: vị tướng.
+莫|mạc|mạc danh|艹+日+大|Mặt trời (日) lặn vào đám cỏ (艹): không còn nữa.
+邪|tà|tà ác, gian tà|牙*+阝|Nhe răng (牙) bên thành (阝): gian tà.
+鬼|quỷ|ma quỷ, quỷ quái||Hình người có cái đầu lạ: con ma.
+约|ước|hẹn ước, hiệp ước|纟+勺*|Buộc sợi chỉ (纟) làm tin: hẹn ước.
+玄|huyền|huyền bí, huyền ảo|亠+幺|Sợi tơ (幺) treo lơ lửng (亠), nhìn không rõ: huyền bí.
+策|sách|chính sách, đối sách|竹+朿*|Viết kế sách lên thẻ tre (竹).
 苏|tô|họ Tô, Tô Châu||
 娲|oa|Nữ Oa||
-玉|ngọc|bảo ngọc, ngọc thạch||
+玉|ngọc|bảo ngọc, ngọc thạch|王+丶|Vua (王) đeo một viên ngọc (丶).
 裴|bùi|họ Bùi||
 擒|cầm|cầm nã||
-虎|hổ|mãnh hổ, hổ phách||
+虎|hổ|mãnh hổ, hổ phách|虍+几|Da vằn (虍) và chân: con hổ.
 弈|dịch|||
-莱|lai|||
+莱|lai||艹+来*|Loài cỏ (艹) tự đến (来) mọc đầy vườn.
 懿|ý|||
 伽|già|già lam||
 沈|thẩm (trầm)|họ Thẩm||
@@ -1004,33 +1004,33 @@ const CHARS = `
 嫦|thường (hằng)|Hằng Nga||
 娥|nga|Hằng Nga, tố nga||
 猪|trư|Trư Bát Giới||
-戒|giới|giới luật, cảnh giới||
-古|cổ|cổ đại, cổ điển||
+戒|giới|giới luật, cảnh giới|戈+廾|Hai tay (廾) cầm giáo (戈) canh chừng: đề phòng.
+古|cổ|cổ đại, cổ điển|十+口|Chuyện kể qua mười (十) cái miệng (口): cổ xưa.
 瑶|dao|dao trì||
-曜|diệu|||
-施|thi|thi hành, thực thi||
-蒙|mông|Mông Cổ||
+曜|diệu||日+翟*|Mặt trời (日) rực rỡ như lông chim trĩ.
+施|thi|thi hành, thực thi|方+也|Giương cờ (方) ra lệnh: thi hành.
+蒙|mông|Mông Cổ|艹+冖+豕|Cỏ (艹) phủ (冖) lên con lợn (豕): che phủ.
 犽|nha|||
 恬|điềm|điềm đạm, điềm tĩnh||
-洛|lạc|Lạc Dương||
+洛|lạc|Lạc Dương|氵+各*|Tên một con sông (氵).
 澜|lan|ba lan||
-震|chấn|địa chấn, chấn động||
+震|chấn|địa chấn, chấn động|雨+辰*|Sấm trong mưa (雨) làm rung chuyển.
 艾|ngải|ngải cứu||
 琳|lâm|||
 缨|anh|||
 暃|phỉ (phi)|||
-桑|tang|tang thương||
-启|khải|khải thị, khởi khải||
-戈|qua|can qua||
+桑|tang|tang thương|又+又+木|Nhiều bàn tay (又) hái lá trên cây (木): cây dâu.
+启|khải|khải thị, khởi khải|户+口|Mở cửa (户) cất tiếng (口): khởi đầu.
+戈|qua|can qua||Hình cây giáo có lưỡi ngang.
 娅|á|||
 怀|hoài|hoài nghi, hoài bão||
 奥|áo|áo bí||
-莉|lị|mạt lị (hoa nhài)||
+莉|lị|mạt lị (hoa nhài)|艹+利*|Loài hoa (艹) thơm: hoa nhài.
 诺|nặc (lạc)|hứa nặc||
 敖|ngao|||
-命|mệnh (mạng)|vận mệnh, sinh mệnh||
-缘|duyên|duyên phận, nhân duyên||
-权|quyền|quyền lực, nhân quyền||
+命|mệnh (mạng)|vận mệnh, sinh mệnh|亼+叩|Người trên ra lệnh, người dưới cúi đầu: mệnh lệnh, số mệnh.
+缘|duyên|duyên phận, nhân duyên|纟+彖*|Sợi chỉ (纟) nối hai người: duyên.
+权|quyền|quyền lực, nhân quyền|木+又|Bàn tay (又) nắm gậy gỗ (木): quyền lực.
 蚩|xi|Xi Vưu||
 奼|xá|||
 禹|vũ|Đại Vũ||
@@ -1038,15 +1038,15 @@ const CHARS = `
 维|duy|duy trì, tư duy||
 贝|bối|bảo bối||
 绯|phi|||
-泪|lệ|lệ rơi, huyết lệ||
+泪|lệ|lệ rơi, huyết lệ|氵+目|Nước (氵) chảy từ mắt (目): nước mắt.
 葵|quỳ|hướng dương quỳ||
 芬|phân|||
 妮|ni|||
-索|sách (tác)|sưu sách||
+索|sách (tác)|sưu sách|十+冖+糸|Sợi tơ (糸) bện lại: dây thừng.
 鹤|hạc|chim hạc, bạch hạc||
-石|thạch|thạch anh, hóa thạch||
+石|thạch|thạch anh, hóa thạch|丆+口|Hòn đá (口) nằm dưới vách núi.
 厅|sảnh|đại sảnh||
-背|bối|||
+背|bối||北*+月|Phần thân (月) quay về hướng bắc (北): lưng.
 任|nhiệm|nhiệm vụ, trách nhiệm||
 频|tần|tần số||
 榜|bảng|bảng vàng||
@@ -1063,215 +1063,215 @@ const CHARS = `
 赠|tặng|tặng phẩm, hiến tặng||
 兑|đoái|||
 抽|trừu|trừu tượng||
-奖|tưởng (thưởng)|giải thưởng||
+奖|tưởng (thưởng)|giải thưởng|丬+夕+大|Trao cho người giỏi vật lớn (大): giải thưởng.
 励|lệ|khích lệ||
 领|lãnh (lĩnh)|lãnh đạo, bản lĩnh||
-取|thủ|thủ tiêu, tiến thủ||
+取|thủ|thủ tiêu, tiến thủ|耳+又|Bàn tay (又) cầm lấy cái tai (耳): lấy.
 签|thiêm|||
-令|lệnh|mệnh lệnh, pháp lệnh||
-限|hạn|giới hạn, hạn chế||
+令|lệnh|mệnh lệnh, pháp lệnh||Người trên cao ban lệnh xuống.
+限|hạn|giới hạn, hạn chế|阝+艮*|Gò đất (阝) chặn lại: giới hạn.
 熟|thục|thành thục, thuần thục||
-度|độ|nhiệt độ, mức độ||
+度|độ|nhiệt độ, mức độ|广+廿+又|Bàn tay (又) đo đạc dưới mái nhà (广): mức độ.
 誉|dự|danh dự, vinh dự||
 亲|thân|thân mật, song thân||
-密|mật|bí mật, mật thiết||
+密|mật|bí mật, mật thiết|宓*+山|Giấu trong núi (山) sâu: bí mật.
 徒|đồ|môn đồ, tín đồ||
-恋|luyến|lưu luyến, quyến luyến||
+恋|luyến|lưu luyến, quyến luyến|亦*+心|Trái tim (心) cũng (亦) hướng về: yêu.
 闺|khuê|khuê phòng, khuê các||
-蜜|mật|mật ong||
+蜜|mật|mật ong|宓*+虫|Thứ ngọt do con ong (虫) làm: mật.
 粉|phấn|phấn hoa||
 丝|ti (tơ)|||
 巅|điên|||
 峰|phong|cao phong||
 娱|ngu|||
-模|mô|mô hình, quy mô||
-式|thức|hình thức, công thức||
-训|huấn|huấn luyện, giáo huấn||
+模|mô|mô hình, quy mô|木+莫*|Khuôn làm bằng gỗ (木): mẫu.
+式|thức|hình thức, công thức|弋*+工|Người thợ (工) làm theo mẫu: kiểu cách.
+训|huấn|huấn luyện, giáo huấn|讠+川*|Lời nói (讠) tuôn như sông (川): dạy bảo.
 营|doanh|doanh trại, kinh doanh||
 邀|yêu|||
 观|quan|quan sát, tham quan||
 播|bá|truyền bá, quảng bá||
 荐|tiến|tiến cử||
-版|bản|xuất bản, phiên bản||
+版|bản|xuất bản, phiên bản|片+反*|Tấm gỗ (片) khắc chữ ngược (反): bản in.
 设|thiết|thiết kế, kiến thiết||
 置|trí|bố trí, vị trí||
 基|cơ|cơ sở, cơ bản||
 础|sở|cơ sở||
 质|chất|chất lượng, bản chất||
 帧|tránh|||
-率|suất (soái)|hiệu suất, tỷ suất||
+率|suất (soái)|hiệu suất, tỷ suất|亠+幺+十|Sợi dây (幺) kéo mọi thứ theo: dẫn đầu, tỷ lệ.
 辨|biện|biện biệt||
-效|hiệu|hiệu quả, hữu hiệu||
+效|hiệu|hiệu quả, hữu hiệu|交*+攵|Cầm roi (攵) đốc thúc nên có kết quả: hiệu quả.
 麦|mạch|lúa mạch||
 敏|mẫn|mẫn cảm, minh mẫn||
 按|án|||
 键|kiện|||
 摇|dao|dao động||
 杆|can|||
-局|cục|kết cục, bố cục||
-义|nghĩa|ý nghĩa, chính nghĩa||
-轮|luân|luân hồi, pháp luân||
-普|phổ|phổ thông, phổ biến||
+局|cục|kết cục, bố cục|尸+口|Người khom trong chỗ hẹp: cục, thế cờ.
+义|nghĩa|ý nghĩa, chính nghĩa|丶+㐅|Điều đúng thì đánh dấu: chính nghĩa.
+轮|luân|luân hồi, pháp luân|车+仑*|Bộ phận của xe (车) lăn được: bánh xe.
+普|phổ|phổ thông, phổ biến|並+日|Mặt trời (日) chiếu đều mọi nơi: phổ biến.
 补|bổ|bổ sung, tu bổ||
-锁|tỏa|phong tỏa||
+锁|tỏa|phong tỏa|钅+贝|Dùng kim loại (钅) giữ tiền của (贝): ổ khóa.
 标|tiêu|mục tiêu, tiêu chuẩn||
 闭|bế|bế mạc, bế tắc||
 显|hiển|hiển thị, hiển nhiên||
 示|thị|biểu thị, chỉ thị||
-默|mặc|trầm mặc, mặc định||
+默|mặc|trầm mặc, mặc định|黑+犬|Con chó (犬) trong bóng tối (黑) không sủa: im lặng.
 保|bảo|bảo vệ, bảo tồn||
-存|tồn|tồn tại, bảo tồn||
+存|tồn|tồn tại, bảo tồn|才*+子|Giữ gìn đứa con (子): tồn tại, cất giữ.
 恢|khôi|khôi phục||
 确|xác|chính xác, xác định||
-消|tiêu|tiêu diệt, tiêu hóa||
-返|phản|||
+消|tiêu|tiêu diệt, tiêu hóa|氵+肖*|Nước (氵) bốc hơi dần: tan biến.
+返|phản||辶+反*|Đi (辶) ngược lại (反): quay về.
 络|lạc|liên lạc, mạch lạc||
 延|diên|diên trì||
 省|tỉnh|tỉnh lỵ||
 载|tải (tái)|vận tải, đăng tải||
 资|tư|tư bản, tư liệu||
-源|nguyên|tài nguyên, nguồn gốc||
+源|nguyên|tài nguyên, nguồn gốc|氵+原*|Nơi nước (氵) bắt đầu (原): nguồn.
 缓|hoãn|trì hoãn, hòa hoãn||
 账|trướng|||
-登|đăng|đăng ký, đăng nhập||
+登|đăng|đăng ký, đăng nhập|癶+豆|Hai chân (癶) bước lên cao: leo.
 录|lục|ghi lục, kỷ lục||
 私|tư|riêng tư, tư nhân||
-屏|bình|bình phong||
+屏|bình|bình phong|尸+并*|Tấm che ngăn thân người (尸): màn chắn.
 蔽|tế|che tế||
 证|chứng|chứng minh, chứng cứ||
 勇|dũng|dũng cảm||
-爆|bộc (bạo)|bộc phát||
-裂|liệt|phân liệt||
+爆|bộc (bạo)|bộc phát|火+暴*|Lửa (火) bùng lên dữ dội (暴): nổ.
+裂|liệt|phân liệt|列*+衣|Chiếc áo (衣) bị rách thành hàng (列).
 撞|tràng|||
 熔|dung|dung nham||
 岩|nham|nham thạch||
-崩|băng|băng hoại||
+崩|băng|băng hoại|山+朋*|Ngọn núi (山) tách đôi (朋) đổ xuống: sụp.
 愈|dũ|||
-微|vi|vi mô, tinh vi||
-绽|trán|||
-华|hoa|Trung Hoa, hoa lệ||
+微|vi|vi mô, tinh vi|彳+山+攵|Bước (彳) khẽ quanh núi (山), không ai thấy: nhỏ bé.
+绽|trán||纟+定*|Đường chỉ (纟) bung ra như hoa nở.
+华|hoa|Trung Hoa, hoa lệ|化*+十|Biến hóa (化) gấp mười (十): lộng lẫy.
 缭|liêu|||
 乱|loạn|hỗn loạn||
-惊|kinh|kinh ngạc, kinh động||
-翔|tường|phi tường||
+惊|kinh|kinh ngạc, kinh động|忄+京*|Trái tim (忄) giật mình khi vào kinh thành (京).
+翔|tường|phi tường|羊*+羽|Dang đôi cánh (羽) bay lượn.
 兼|kiêm|kiêm nhiệm||
-漫|mạn|lãng mạn||
-炮|pháo|đại pháo, pháo binh||
-规|quy|quy định, nội quy||
+漫|mạn|lãng mạn|氵+曼*|Nước (氵) tràn khắp nơi: lan man.
+炮|pháo|đại pháo, pháo binh|火+包*|Lửa (火) được bọc (包) trong nòng: đại pháo.
+规|quy|quy định, nội quy|夫+见|Người lớn (夫) nhìn (见) theo để làm: quy tắc.
 偶|ngẫu|ngẫu nhiên, ngẫu tượng||
 魅|mị|mị lực||
 崇|sùng|sùng bái, sùng kính||
 审|thẩm|thẩm phán, thẩm vấn||
 判|phán|phán xét, thẩm phán||
-至|chí|chí tôn, chí ít||
-尊|tôn|tôn trọng, tôn nghiêm||
+至|chí|chí tôn, chí ít||Mũi tên cắm xuống đất: đến nơi.
+尊|tôn|tôn trọng, tôn nghiêm|酋+寸|Bàn tay (寸) dâng rượu: tôn kính.
 迸|bính|||
-翻|phiên|phiên dịch||
-滚|cổn|||
-弹|đạn (đàn)|bom đạn, đàn hồi||
+翻|phiên|phiên dịch|番*+羽|Vỗ cánh (羽) lật qua lật lại.
+滚|cổn||氵+衮*|Nước (氵) sôi cuộn lên: lăn.
+弹|đạn (đàn)|bom đạn, đàn hồi|弓+单*|Cây cung (弓) bắn từng (单) viên đạn.
 究|cứu|nghiên cứu||
 弩|nỗ|cung nỗ||
-压|áp|áp lực, áp bức||
+压|áp|áp lực, áp bức|厂+圡|Vách đá (厂) đè lên đất: ép.
 豚|đồn|||
 敌|địch|kẻ địch, vô địch||
 鲨|sa|||
-志|chí|ý chí, chí hướng||
-蝶|điệp|hồ điệp||
+志|chí|ý chí, chí hướng|士*+心|Trái tim (心) của người có học (士): ý chí.
+蝶|điệp|hồ điệp|虫+枼*|Loài côn trùng (虫) cánh như chiếc lá: bướm.
 蝴|hồ|hồ điệp||
-磁|từ|từ trường, từ tính||
-障|chướng|chướng ngại, bảo chướng||
-爪|trảo|||
+磁|từ|từ trường, từ tính|石+兹*|Loại đá (石) hút được sắt: nam châm.
+障|chướng|chướng ngại, bảo chướng|阝+章*|Gò đất (阝) chắn đường: chướng ngại.
+爪|trảo|||Hình bàn chân thú có móng.
 哀|ai|bi ai, ai oán||
-贯|quán|quán xuyến, nhất quán||
-吻|vẫn|||
+贯|quán|quán xuyến, nhất quán|毌*+贝|Xâu chuỗi tiền (贝): xuyên qua.
+吻|vẫn||口+勿*|Hai cái miệng (口) chạm nhau: hôn.
 弧|hồ|hồ quang||
-瞬|thuấn|||
-幻|huyễn (ảo)|huyễn hoặc, ảo ảnh||
+瞬|thuấn||目+舜*|Mắt (目) chớp một cái: khoảnh khắc.
+幻|huyễn (ảo)|huyễn hoặc, ảo ảnh|幺+𠃌|Sợi tơ (幺) mỏng thoắt ẩn thoắt hiện: ảo.
 飙|tiêu|||
 慑|nhiếp|||
 飓|cụ|||
 漏|lậu|buôn lậu, lậu hồ||
 逝|thệ|||
-恶|ác (ố)|độc ác, tội ác||
-致|trí|trí mạng, nhất trí||
+恶|ác (ố)|độc ác, tội ác|亚*+心|Trong lòng (心) chứa điều xấu: ác.
+致|trí|trí mạng, nhất trí|至*+攵|Thúc (攵) cho đến nơi (至): gây ra.
 善|thiện|lương thiện, từ thiện||
 诊|chẩn|chẩn đoán||
-断|đoạn|phán đoán, đoạn tuyệt||
-威|uy|uy lực, uy nghiêm||
-箍|cô|vòng kim cô||
+断|đoạn|phán đoán, đoạn tuyệt|米+斤|Chiếc rìu (斤) chặt đứt.
+威|uy|uy lực, uy nghiêm|戌+女|Binh khí (戌) kề bên người (女): oai nghiêm.
+箍|cô|vòng kim cô|竹+扌+匝|Tay (扌) quấn nan tre (竹) thành vòng: đai.
 傲|ngạo|ngạo mạn, kiêu ngạo||
 嘲|trào|trào phúng||
 讽|phúng|châm phúng, trào phúng||
-翼|dực|||
-仆|bộc|nô bộc||
+翼|dực||羽+异*|Lông vũ (羽) ở hai bên: đôi cánh.
+仆|bộc|nô bộc|亻+卜*|Người (亻) làm theo lệnh: người hầu.
 饕|thao|Thao Thiết||
 餮|thiết|Thao Thiết||
-统|thống|thống nhất, truyền thống||
-斩|trảm|trảm quyết||
-引|dẫn|hướng dẫn, dẫn dắt||
-燃|nhiên|nhiên liệu||
-浩|hạo|hạo nhiên||
+统|thống|thống nhất, truyền thống|纟+充*|Gom các sợi (纟) về một mối: thống nhất.
+斩|trảm|trảm quyết|车+斤|Chiếc rìu (斤) chém vào xe (车).
+引|dẫn|hướng dẫn, dẫn dắt|弓+丨|Kéo dây cung (弓) thành đường thẳng: dẫn.
+燃|nhiên|nhiên liệu|火+然*|Thêm lửa (火) vào cho cháy.
+浩|hạo|hạo nhiên|氵+告*|Nước (氵) mênh mông: rộng lớn.
 荡|đãng|phóng đãng||
-矢|thỉ|||
-烽|phong|phong hỏa||
+矢|thỉ|||Hình mũi tên có đầu nhọn.
+烽|phong|phong hỏa|火+夆*|Đốt lửa (火) báo giặc: phong hỏa.
 赤|xích|xích đạo, Xích Bích||
-壁|bích|bích họa||
-豪|hào|hào kiệt, phú hào||
+壁|bích|bích họa|辟*+土|Bức tường đắp bằng đất (土).
+豪|hào|hào kiệt, phú hào|高*+豕|Con lợn rừng (豕) to cao: hào hùng.
 卷|quyển|quyển sách||
-羁|ky|||
+羁|ky||罒+革+马|Dây da (革) và lưới (罒) giữ con ngựa (马): ràng buộc.
 涌|dũng|||
 叹|thán|cảm thán, thán phục||
-临|lâm|giáng lâm, lâm thời||
+临|lâm|giáng lâm, lâm thời||Người cúi xuống nhìn các vật bên dưới: đến gần.
 争|tranh|chiến tranh, cạnh tranh||
-纵|tung (túng)|tung hoành, phóng túng||
-横|hoành (hoạnh)|tung hoành||
+纵|tung (túng)|tung hoành, phóng túng|纟+从*|Sợi chỉ (纟) buông theo (从) chiều dọc: thả.
+横|hoành (hoạnh)|tung hoành|木+黄*|Thanh gỗ (木) chắn ngang cửa: ngang.
 浴|dục|||
 枭|kiêu|kiêu hùng||
 嗜|thị|thị hiếu||
 侠|hiệp|hiệp khách, võ hiệp||
 丽|lệ|mỹ lệ, diễm lệ||
-幕|mạc (mộ)|khai mạc, bế mạc||
-凶|hung|hung ác, hung thủ||
+幕|mạc (mộ)|khai mạc, bế mạc|莫*+巾|Tấm vải (巾) che xuống: màn.
+凶|hung|hung ác, hung thủ|㐅+凵|Rơi vào hố (凵) có chông (㐅): hung hiểm.
 逃|đào|đào tẩu, đào ngũ||
 脱|thoát|thoát thân, giải thoát||
 朝|triều (triêu)|triều đình, triều đại||
-渡|độ|quá độ||
-陷|hãm|hãm hại, khuyết hãm||
-阵|trận|trận chiến, trận địa||
-畏|úy|úy kỵ||
-釜|phủ|||
+渡|độ|quá độ|氵+度*|Đi qua dòng nước (氵): sang sông.
+陷|hãm|hãm hại, khuyết hãm|阝+臽*|Rơi vào hố bên gò đất (阝): sụt xuống.
+阵|trận|trận chiến, trận địa|阝+车|Xe (车) dàn bên gò đất (阝): thế trận.
+畏|úy|úy kỵ||Hình con quái vật cầm gậy làm người ta sợ.
+釜|phủ||父*+金|Chiếc nồi kim loại (金) của cha (父): nồi lớn.
 沉|trầm|trầm tĩnh, trầm mặc||
 舟|chu|||
-帝|đế|hoàng đế, đế quốc||
-严|nghiêm|nghiêm khắc, trang nghiêm||
+帝|đế|hoàng đế, đế quốc||Hình bàn tế trời; chỉ vua mới được tế: hoàng đế.
+严|nghiêm|nghiêm khắc, trang nghiêm|亚+厂|Đứng dưới vách đá (厂) hiểm trở: nghiêm ngặt.
 予|dữ (dư)|||
-夺|đoạt|chiếm đoạt, tước đoạt||
+夺|đoạt|chiếm đoạt, tước đoạt|大+寸|Bàn tay (寸) giật vật lớn (大): cướp.
 诫|giới|huấn giới||
 赴|phó|||
 偃|yển|Yển Nguyệt||
-印|ấn|ấn tượng, in ấn||
-落|lạc|lạc hậu, tọa lạc||
-焰|diễm|||
-混|hỗn|hỗn hợp, hỗn loạn||
+印|ấn|ấn tượng, in ấn||Bàn tay ấn xuống người đang quỳ: con dấu.
+落|lạc|lạc hậu, tọa lạc|艹+洛*|Lá cây (艹) rụng xuống sông Lạc (洛): rơi.
+焰|diễm||火+臽*|Lửa (火) bốc lên từ cái hố: ngọn lửa.
+混|hỗn|hỗn hợp, hỗn loạn|氵+昆*|Các dòng nước (氵) hòa vào nhau: trộn.
 沌|độn|hỗn độn||
 舍|xả (xá)|cư xá, xả thân||
-旋|toàn|toàn phong||
-潜|tiềm|tiềm năng, tiềm ẩn||
-弦|huyền|đàn huyền cầm||
-炙|chích (chá)|||
-芒|mang|quang mang||
+旋|toàn|toàn phong|方+疋|Bàn chân (疋) xoay vòng quanh lá cờ: quay.
+潜|tiềm|tiềm năng, tiềm ẩn|氵+替*|Lặn xuống nước (氵), thay (替) chỗ: ẩn mình.
+弦|huyền|đàn huyền cầm|弓+玄*|Sợi dây trên cây cung (弓): dây cung, dây đàn.
+炙|chích (chá)||⺼+火|Miếng thịt (⺼) trên lửa (火): nướng.
+芒|mang|quang mang|艹+亡*|Đầu nhọn của lá cỏ (艹) nhỏ đến mức như mất (亡): tia.
 罚|phạt|hình phạt, xử phạt||
 恐|khủng|khủng bố, khủng hoảng||
 吓|hách|hách dịch||
 凋|điêu|điêu tàn||
 锢|cố|cấm cố||
-蚀|thực|nhật thực, nguyệt thực||
+蚀|thực|nhật thực, nguyệt thực|饣+虫|Sâu (虫) ăn (饣) dần: ăn mòn.
 匿|nặc|nặc danh, ẩn nặc||
 垒|lũy|thành lũy||
-蜂|phong|||
+蜂|phong||虫+夆*|Con côn trùng (虫) có ngòi nhọn: ong.
 炎|viêm|viêm nhiệt||
 扇|phiến|||
-鹰|ưng|chim ưng||
+鹰|ưng|chim ưng|广+隹+鸟|Loài chim (鸟) làm tổ trên vách cao: đại bàng.
 胧|lung|mông lung||
 燕|yến (yên)|chim yến||
 细|tế|tế bào, tinh tế||
@@ -1279,11 +1279,11 @@ const CHARS = `
 咆|bào|||
 哮|hao|||
 晖|huy|xuân huy||
-灼|chước|||
+灼|chước||火+勺*|Cầm muôi (勺) gần lửa (火): bỏng.
 霰|tản|||
 卒|tốt|binh tốt||
 牢|lao|nhà lao, lao ngục||
-兽|thú|dã thú, mãnh thú||
+兽|thú|dã thú, mãnh thú|丷+田+一+口|Hai tai trên đầu, mặt và cái miệng (口): con thú.
 性|tính|tính cách, giới tính||
 探|thám|thám tử, thám hiểm||
 谛|đế|chân đế||
@@ -1292,18 +1292,18 @@ const CHARS = `
 佑|hựu|phù hựu||
 仪|nghi|nghi thức, nghi lễ||
 湮|yên|||
-吞|thôn|thôn tính||
+吞|thôn|thôn tính|天*+口|Miệng (口) nuốt cả trời (天).
 智|trí|trí tuệ, trí thông minh||
-转|chuyển|chuyển động, di chuyển||
-乾|càn (kiền)|càn khôn||
-坤|khôn|càn khôn||
+转|chuyển|chuyển động, di chuyển|车+专*|Bánh xe (车) quay tròn.
+乾|càn (kiền)|càn khôn|十+日+乞|Mặt trời (日) mọc lên cao: trời.
+坤|khôn|càn khôn|土+申*|Đất (土) trải rộng: quẻ Khôn, mặt đất.
 妄|vọng|vọng tưởng||
-醒|tỉnh|tỉnh táo, thức tỉnh||
+醒|tỉnh|tỉnh táo, thức tỉnh|酉+星*|Hết rượu (酉), thấy sao (星): tỉnh.
 敬|kính|kính trọng, tôn kính||
-胡|hồ|người Hồ||
+胡|hồ|người Hồ|古*+月|Người già (古) để râu, nói lung tung: người Hồ, bừa.
 笳|già|tiếng hồ già||
-忧|ưu|ưu tư, ưu phiền||
-曲|khúc|ca khúc, khúc nhạc||
+忧|ưu|ưu tư, ưu phiền|忄+尤*|Trong lòng (忄) nặng trĩu: lo âu.
+曲|khúc|ca khúc, khúc nhạc||Hình vật uốn cong: khúc, cong.
 尖|tiêm|||
 绫|lăng|lăng la||
 谋|mưu|mưu kế, âm mưu||
@@ -1312,8 +1312,8 @@ const CHARS = `
 台|đài|đài truyền hình, lâu đài||
 川|xuyên|sơn xuyên||
 鲤|lý|lý ngư||
-跃|dược|hoạt dược||
-潮|triều|thủy triều, cao trào||
+跃|dược|hoạt dược|⻊+夭*|Bàn chân (⻊) bật lên: nhảy.
+潮|triều|thủy triều, cao trào|氵+朝*|Nước (氵) dâng buổi sáng (朝): thủy triều.
 宿|túc|ký túc xá||
 绝|tuyệt|tuyệt đối, tuyệt vọng||
 桥|kiều|||
@@ -1324,33 +1324,33 @@ const CHARS = `
 堕|đọa|đọa lạc, sa đọa||
 契|khế|khế ước||
 冢|trủng|||
-雌|thư|thư hùng||
-雾|vụ|||
+雌|thư|thư hùng|此*+隹|Con chim (隹) này (此) là con mái.
+雾|vụ||雨+务*|Hơi nước mỏng hơn mưa (雨): sương mù.
 修|tu|tu sửa, tu hành||
 躯|khu|||
 瞄|miêu|||
 谧|mật|tĩnh mật||
 序|tự|thứ tự, trật tự||
-章|chương|chương trình, huy chương||
-钩|câu|||
+章|chương|chương trình, huy chương|音+十|Mười (十) đoạn nhạc (音): chương.
+钩|câu||钅+勾*|Kim loại (钅) uốn cong: cái móc.
 屈|khuất|khuất phục, bất khuất||
-踏|đạp|||
+踏|đạp||⻊+沓*|Bàn chân (⻊) giẫm xuống: đạp.
 靡|mỹ|phong mỹ||
 食|thực|thực phẩm, ẩm thực||
 萦|oanh|||
-绕|nhiễu|||
+绕|nhiễu||纟+尧*|Sợi chỉ (纟) quấn quanh.
 泡|phao (bào)|bào ảnh||
 煌|hoàng|huy hoàng||
-指|chỉ|chỉ dẫn, chỉ huy||
+指|chỉ|chỉ dẫn, chỉ huy|扌+旨*|Phần của bàn tay (扌) dùng để chỉ: ngón tay.
 创|sáng|sáng tạo, khai sáng||
 造|tạo|chế tạo, cấu tạo||
 迁|thiên|biến thiên||
 毁|hủy|hủy diệt, phá hủy||
-卦|quái|bát quái||
+卦|quái|bát quái|圭*+卜|Bói toán (卜) ra quẻ.
 岑|sầm|họ Sầm||
-归|quy|quy y, quy tụ||
-叶|diệp|||
-孤|cô|cô đơn, cô độc||
+归|quy|quy y, quy tụ|刂+彐|Cất dao (刂), cầm chổi (彐) quét nhà: đã trở về.
+叶|diệp||口+十|Mười (十) cái miệng (口) cũng ăn không hết lá.
+孤|cô|cô đơn, cô độc|子+瓜*|Đứa trẻ (子) một mình như quả dưa (瓜) còn sót: cô đơn.
 鹜|vụ|||
 霞|hà|||
 鸿|hồng|chim hồng, hồng nhạn||
@@ -1359,23 +1359,23 @@ const CHARS = `
 恨|hận|thù hận, ân hận||
 寸|thốn|tấc, thốn||
 劲|kình (kính)|kình lực||
-啸|khiếu|||
+啸|khiếu||口+肃*|Cái miệng (口) kêu dài: gầm, hú.
 镇|trấn|thị trấn, trấn áp||
 械|giới|cơ giới, khí giới||
-入|nhập|nhập khẩu, xâm nhập||
+入|nhập|nhập khẩu, xâm nhập||Hình mũi nhọn đi vào: vào trong.
 劫|kiếp|kiếp nạn||
 控|khống|khống chế||
 雏|sồ|||
 鸾|loan|loan phượng||
 散|tán (tản)|phân tán, giải tán||
 劈|phách|||
-浪|lãng|lãng mạn, phóng lãng||
+浪|lãng|lãng mạn, phóng lãng|氵+良*|Nước (氵) dâng đẹp (良) mắt: sóng.
 涛|đào|ba đào||
 骇|hãi|kinh hãi||
 帆|phàm|||
 荒|hoang|hoang vu, hoang dã||
 芜|vu|hoang vu||
-域|vực|khu vực, lĩnh vực||
+域|vực|khu vực, lĩnh vực|土+或*|Mảnh đất (土) có ranh giới: vùng.
 困|khốn|khốn khổ, khốn đốn||
 躁|táo|táo bạo||
 奏|tấu|hòa tấu, tiết tấu||
@@ -1385,30 +1385,30 @@ const CHARS = `
 款|khoản|điều khoản, tài khoản||
 灰|hôi|||
 篆|triện|chữ triện||
-势|thế|thế lực, tư thế||
+势|thế|thế lực, tư thế|执+力|Nắm (执) được sức (力): thế lực.
 鳞|lân|||
 盈|doanh|doanh lợi||
-辰|thần (thìn)|tinh thần (sao trời)||
+辰|thần (thìn)|tinh thần (sao trời)||Hình con trai mở vỏ lúc sáng sớm: giờ Thìn, sao.
 璇|toàn|||
 毫|hào|||
 蹦|băng|||
 倒|đảo|đảo lộn, lật đảo||
 耙|bá|||
 圈|quyển (khuyên)|||
-辟|tịch (bích)|khai tịch||
+辟|tịch (bích)|khai tịch|尸+口+辛|Dùng dao (辛) rạch ra: mở mang.
 鹿|lộc|||
-若|nhược|nhược bằng||
-兮|hề|||
+若|nhược|nhược bằng|艹+右|Bàn tay phải (右) chọn cỏ (艹) giống nhau: nếu như.
+兮|hề||八+丂|Hơi thở thoát ra: tiếng than trong thơ cổ.
 飒|táp|||
-萧|tiêu|tiêu điều||
+萧|tiêu|tiêu điều|艹+肃*|Cỏ (艹) úa trong gió: tiêu điều.
 独|độc|độc lập, cô độc||
 立|lập|lập trường, thành lập||
 隙|khích|hiềm khích||
 彩|thái (thải)|sắc thái||
-赐|tứ|ân tứ||
-尘|trần|trần thế, phong trần||
+赐|tứ|ân tứ|贝+易*|Ban cho của cải (贝).
+尘|trần|trần thế, phong trần|小+土|Hạt đất (土) rất nhỏ (小): bụi.
 鞘|sao|||
-纱|sa|lụa sa||
+纱|sa|lụa sa|纟+少*|Sợi (纟) dệt thưa, ít (少): vải sa.
 缚|phược|thúc phược||
 骛|vụ|||
 稷|tắc|xã tắc||
@@ -1417,9 +1417,9 @@ const CHARS = `
 纳|nạp|nạp tiền, tiếp nạp||
 浑|hồn (hỗn)|||
 轰|oanh|oanh tạc||
-线|tuyến|tuyến đường, vô tuyến||
+线|tuyến|tuyến đường, vô tuyến|纟+戋*|Sợi chỉ (纟) mảnh: đường, dây.
 铸|chú|||
-雍|ung|ung dung||
+雍|ung|ung dung|亠+乡+隹|Chim (隹) tụ về làng (乡): hòa thuận.
 众|chúng|quần chúng, công chúng||
 林|lâm|lâm nghiệp, sơn lâm||
 蛮|man|man rợ, dã man||
@@ -1434,28 +1434,28 @@ const CHARS = `
 紧|khẩn|khẩn cấp, khẩn trương||
 眸|mâu|||
 檐|thiềm|||
-萤|huỳnh|huỳnh quang||
+萤|huỳnh|huỳnh quang|艹+冖+虫|Con côn trùng (虫) phát sáng trong cỏ (艹): đom đóm.
 乘|thừa|thừa cơ, phép thừa||
 移|di|di động, di chuyển||
 砂|sa|sa thạch||
 映|ánh|phản ánh||
-随|tùy|tùy ý, tùy tùng||
+随|tùy|tùy ý, tùy tùng|阝+有+辶|Có (有) người đi trước thì bước (辶) theo.
 拨|bát|||
 秀|tú|ưu tú, tuấn tú||
-稍|sảo|||
+稍|sảo||禾+肖*|Ngọn lúa (禾) nhỏ dần: một chút.
 摸|mô|||
 籁|lại|||
-洞|động|hang động||
+洞|động|hang động|氵+同*|Nước (氵) xói lâu ngày thành hang.
 察|sát|quan sát, khảo sát||
-途|đồ|tiền đồ||
+途|đồ|tiền đồ|辶+余*|Nơi để bước đi (辶): con đường.
 溯|tố|||
 阱|tịnh|||
 汗|hãn|Khả Hãn||
-蛇|xà|mãng xà||
+蛇|xà|mãng xà|虫+它*|Con vật (虫) ấy (它): con rắn.
 使|sử (sứ)|sử dụng, sứ giả||
 獠|liêu|||
-焚|phần|||
-吟|ngâm|ngâm thơ||
+焚|phần||林+火|Lửa (火) dưới khu rừng (林): thiêu đốt.
+吟|ngâm|ngâm thơ|口+今*|Cái miệng (口) ngân nga: ngâm thơ.
 怨|oán|oán hận, ai oán||
 际|tế|quốc tế, thực tế||
 盗|đạo|đạo tặc||
@@ -1463,7 +1463,7 @@ const CHARS = `
 瞒|man|||
 仙|tiên|thần tiên||
 汇|hối (vị)|hối đoái||
-齐|tề|chỉnh tề, nhất tề||
+齐|tề|chỉnh tề, nhất tề||Hình bông lúa mọc bằng nhau: đều.
 魄|phách|hồn phách, khí phách||
 象|tượng|hiện tượng, đối tượng||
 通|thông|giao thông, thông minh||
@@ -1478,7 +1478,7 @@ const CHARS = `
 渺|diễu|||
 念|niệm|ý niệm, kỷ niệm||
 殳|thù|||
-倾|khuynh|khuynh hướng, khuynh đảo||
+倾|khuynh|khuynh hướng, khuynh đảo|亻+顷*|Người (亻) nghiêng đầu: nghiêng.
 狐|hồ|hồ ly||
 炫|huyễn|||
 测|trắc|trắc nghiệm||
@@ -1494,7 +1494,7 @@ const CHARS = `
 嘟|đô|||
 狠|ngận|||
 翎|linh|||
-麾|huy|chỉ huy, huy hạ||
+麾|huy|chỉ huy, huy hạ|麻*+毛|Lá cờ bằng lông (毛) để chỉ huy.
 召|triệu|triệu tập, hiệu triệu||
 骤|sậu|||
 旌|tinh|tinh kỳ||

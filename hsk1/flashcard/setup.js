@@ -16,7 +16,7 @@ const MODE_ICONS = {
 const LIMITS = ['5', '10', '20', '30'];
 
 // Tên ngắn của phạm vi từ, xem inScope trong app.js
-const SCOPES = { '*1': 'HSK 1', '*2': 'HSK 2', '*3': 'HSK 3', '*all': tr('Tất cả từ'), '*star': tr('Từ đánh dấu sao'), '*hard': tr('Từ hay sai'), '*7': tr('Vương Giả Vinh Diệu'), '*9': tr('Từ của chuẩn cũ') };
+const SCOPES = { '*1': 'HSK 1', '*2': 'HSK 2', '*3': 'HSK 3', '*all': tr('Tất cả từ, trừ từ game'), '*star': tr('Từ đánh dấu sao'), '*hard': tr('Từ hay sai'), '*7': tr('Vương Giả Vinh Diệu'), '*9': tr('Từ của chuẩn cũ') };
 const scopeName = s => s === '*goal' ? tr`Mục tiêu HSK ${goal()?.level || 1}` : SCOPES[s] || (s.startsWith('r:') ? tr`Bộ ${s.slice(2)} ${radicalOf(s.slice(2)).name}` : `${s[0] === '7' ? tr('Game') : s[0] === '8' ? tr('Mở rộng') : `HSK ${s[0]}`}: ${tr(s.slice(2))}`);
 const modeOf = () => MODES[store.mode] ? store.mode : 'zh';
 

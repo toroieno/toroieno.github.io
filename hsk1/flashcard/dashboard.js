@@ -236,6 +236,6 @@ function initDashboard() {
     else if (d.level) renderDashTopics(dashLevel = +d.level);
     else if (d.topic) { store.topic = d.topic; save(false); show('home'); }
     else if (d.list === 'hard') show('hard');
-    else if (d.list) { $('listTopic').value = '*all'; $('listState').value = d.list; $('search').value = ''; show('list'); }
+    else if (d.list) { $('listTopic').value = '*any'; $('listState').value = d.list; $('search').value = ''; show('list'); }
   });
 }

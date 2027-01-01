@@ -28,14 +28,26 @@ function likeness(a, b) {
   if (differ.length === 1) n += alike(x, differ[0], y); // chỉ khác nhau một chữ
   return n && n + (same ? 1 : 0) + (card(b) ? .5 : 0);
 }
+// Hai từ chỉ dễ nhầm khi cùng âm, chung chữ hoặc chung bộ phận. Xếp sẵn theo các điểm chung đó để khỏi so với cả nghìn từ
+const keysOf = w => { const { chars, sound, pieces } = traitsOf(w); return new Set([`=${sound}`, ...chars, ...pieces.flat()]); };
+let shared = null; // điểm chung -> vị trí các từ trong WORDS
+function kinOf(w) {
+  if (!shared) {
+    shared = new Map();
+    WORDS.forEach((x, i) => { for (const k of keysOf(x)) shared.has(k) ? shared.get(k).push(i) : shared.set(k, [i]); });
+  }
+  return [...new Set([...keysOf(w)].flatMap(k => shared.get(k) || []))].sort((a, b) => a - b).map(i => WORDS[i]);
+}
 // Các từ dễ nhầm nhất đứng trước. Chỉ lấy từ đã học hoặc không cao hơn cấp của từ này
 function lookalikes(w, least = 1) {
   const top = Math.min(w.level, 3);
-  return WORDS.filter(x => x !== w && (card(x) || x.level <= top)).map(x => [x, likeness(w, x)])
+  return kinOf(w).filter(x => x !== w && (card(x) || x.level <= top)).map(x => [x, likeness(w, x)])
     .filter(([x, n]) => n >= least && !sameSense(x, w)).sort((a, b) => b[1] - a[1]).map(([x]) => x);
 }
 const mixUps = w => lookalikes(w, 3).slice(0, 2);
 
+const HARD_ROWS = 15; // số dòng dựng mỗi lần, phần còn lại dựng tiếp ngay sau đó để trang mở không bị khựng
+let hardTimer;
 function renderHard() {
   const words = hardWords(), n = Math.min(words.length, HARD_MAX);
   $('hardNote').textContent = words.length
@@ -43,14 +55,21 @@ function renderHard() {
     : tr`Chưa có từ nào. Từ bạn trả lời sai từ ${HARD} lượt trở lên sẽ tự vào đây.`;
   $('hardStart').hidden = !n;
   $('hardStart').textContent = tr`Ôn ${n} từ`;
-  $('hardRows').innerHTML = words.map(w => {
-    const near = mixUps(w);
-    return `<li><button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${w.hanzi}<span class="sr" lang="${LANG}"> ${tr('xem chi tiết')}</span></button>
-      <div>${w.pinyin} ${levelTag(w)}<div class="muted">${w.meaning}</div>
-        ${near.length ? `<div>${tr('Dễ nhầm với')} ${near.map(x => zhSpan(x.hanzi)).join(', ')}</div>` : ''}
-        <div class="muted small-note">${tr`Cần đúng thêm ${store.miss[w.hanzi].n - HARD + 1} lượt`}</div></div>
-      <button class="icon" data-word="${w.hanzi}" aria-label="${tr`Nghe ${w.pinyin}`}">${SPEAKER}</button></li>`;
-  }).join('');
+  clearTimeout(hardTimer);
+  $('hardRows').innerHTML = '';
+  const more = from => {
+    $('hardRows').insertAdjacentHTML('beforeend', words.slice(from, from + HARD_ROWS).map(hardRow).join(''));
+    if (from + HARD_ROWS < words.length) hardTimer = setTimeout(more, 30, from + HARD_ROWS);
+  };
+  more(0);
+}
+function hardRow(w) {
+  const near = mixUps(w);
+  return `<li><button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${w.hanzi}<span class="sr" lang="${LANG}"> ${tr('xem chi tiết')}</span></button>
+    <div>${w.pinyin} ${levelTag(w)}<div class="muted">${w.meaning}</div>
+      ${near.length ? `<div>${tr('Dễ nhầm với')} ${near.map(x => zhSpan(x.hanzi)).join(', ')}</div>` : ''}
+      <div class="muted small-note">${tr`Cần đúng thêm ${store.miss[w.hanzi].n - HARD + 1} lượt`}</div></div>
+    <button class="icon" data-word="${w.hanzi}" aria-label="${tr`Nghe ${w.pinyin}`}">${SPEAKER}</button></li>`;
 }
 // Mỗi từ nằm hai lần trong hàng đợi. Còn một lần nữa ở phía sau nghĩa là đang ở câu thứ nhất
 const firstAsk = () => session.queue.indexOf(session.queue[0], 1) > 0;
@@ -67,7 +86,13 @@ function mixUpRows(w) {
   const near = mixUps(w);
   return near.length ? `<div class="mix"><p class="muted">${tr('Dễ nhầm với')}</p>${near.map(x => `<p>${zhSpan(x.hanzi)}<span>${x.pinyin}<span class="muted">${x.meaning}</span></span></p>`).join('')}</div>` : '';
 }
+// Tính sẵn đặc điểm của từng từ lúc app đang rảnh, mỗi lần một ít, để lần đầu cần từ dễ nhầm không phải chờ
+function warmTraits(from = 0) {
+  WORDS.slice(from, from + 50).forEach(traitsOf);
+  if (from + 50 < WORDS.length) setTimeout(warmTraits, 40, from + 50);
+}
 function initHard() {
+  setTimeout(warmTraits, 2500);
   $('hardStart').onclick = () => startHard();
   $('hardRows').onclick = e => {
     const d = e.target.closest('button')?.dataset;

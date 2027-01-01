@@ -390,6 +390,7 @@ const UI_EN = {
   'Chuẩn cũ': 'Old syllabus',
   'Mở rộng': 'Extra',
   'Chúc Tết': 'Lunar New Year',
+  'Tất cả từ, trừ từ game': 'All words except game words',
   'Vương Giả Vinh Diệu': 'Honor of Kings',
   'Toàn bộ từ trong game': 'All game words',
   'Game': 'Game',

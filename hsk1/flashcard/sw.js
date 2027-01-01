@@ -19,13 +19,15 @@ self.addEventListener('fetch', e => {
   const { request } = e, url = new URL(request.url);
   if (request.method !== 'GET') return;
   if (url.host === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/')) return e.respondWith(cacheFirst(request.url));
+  // Nét của các chữ không có trong vendor/strokes.js: tải một lần rồi giữ lại để tập viết khi mất mạng
+  if (url.host === 'cdn.jsdelivr.net' && url.pathname.includes('/hanzi-writer-data@')) return e.respondWith(cacheFirst(request.url));
   if (url.origin !== location.origin) return;
   if (url.pathname.endsWith('.mp3')) return e.respondWith(audio(request));
   const root = new URL('./', location.href).href;
   e.respondWith(request.mode === 'navigate' ? networkFirst(root, root) : networkFirst(request, request.url));
 });
 
-// Trang gửi 'audio' khi đã mở xong: tải dần toàn bộ âm thanh (khoảng 9 MB) để nghe được khi mất mạng
+// Trang gửi 'audio' khi đã mở xong: tải dần toàn bộ âm thanh (khoảng 10 MB) để nghe được khi mất mạng
 self.addEventListener('message', e => {
   if (e.data !== 'audio') return;
   e.waitUntil(saveSlowly([...AUDIO].map(n => new URL(`audio/${n}.mp3`, location.href).href)));

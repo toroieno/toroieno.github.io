@@ -95,15 +95,16 @@ function finish(value) {
 }
 
 // ---------- Chọn từ ----------
-// Lấy n từ không trùng nghĩa: từ đã học trong phạm vi đang chọn, từ mới trong phạm vi, rồi mới đến từ ngoài
+// Lấy n từ không trùng nghĩa: từ đã học trong phạm vi đang chọn, từ mới trong phạm vi, rồi mới đến từ ngoài.
+// fits có thể chậm (tách câu), nên chỉ thử với từng từ khi cần đến, không thử trước với cả danh sách
 function pickWords(n, fits = () => true) {
-  const inside = inTopic().filter(fits), levels = new Set(inside.map(w => w.level));
+  const inside = inTopic(), levels = new Set(inside.map(w => w.level));
   if (![...levels].some(n => n <= 3)) levels.add(1); // từ mở rộng và từ chuẩn cũ ít, thiếu thì lấy thêm HSK 1
-  const all = WORDS.filter(w => fits(w) && levels.has(w.level)); // không trộn từ cấp cao hơn cho người chỉ học HSK 1
+  const all = WORDS.filter(w => levels.has(w.level)); // không trộn từ cấp cao hơn cho người chỉ học HSK 1
   const picked = [];
   for (const w of [...shuffle(inside.filter(card)), ...inside.filter(w => !card(w)), ...shuffle(all.filter(card)), ...all]) {
     if (picked.length === n) break;
-    if (!picked.some(x => x === w || sameSense(x, w))) picked.push(w);
+    if (!picked.some(x => x === w || sameSense(x, w)) && fits(w)) picked.push(w);
   }
   return shuffle(picked);
 }

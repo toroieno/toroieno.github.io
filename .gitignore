@@ -1,2 +1,5 @@
 .vscode
 node_modules/
+# Khóa bí mật của Firebase, không bao giờ đưa lên GitHub
+*firebase-adminsdk*.json
+*service-account*.json
