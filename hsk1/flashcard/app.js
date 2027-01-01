@@ -215,8 +215,14 @@ const inTopic = () => WORDS.filter(inScope(store.topic));
 const card = w => store.cards[w.hanzi];
 const isDue = w => card(w) && card(w).due <= today();
 
+const topicSize = new Map(); // số từ của các phạm vi không đổi, khỏi đếm lại mỗi lần mở tab Luyện tập
+function sizeOf(scope) {
+  if (['*goal', '*star', '*hard'].includes(scope)) return WORDS.filter(inScope(scope)).length;
+  if (!topicSize.has(scope)) topicSize.set(scope, WORDS.filter(inScope(scope)).length);
+  return topicSize.get(scope);
+}
 function topicOptions(mine) {
-  const opt = (value, label) => `<option value="${value.replace('&', '&amp;')}">${label.replace('&', '&amp;')} (${WORDS.filter(inScope(value)).length})</option>`;
+  const opt = (value, label) => `<option value="${value.replace('&', '&amp;')}">${label.replace('&', '&amp;')} (${sizeOf(value)})</option>`;
   return (mine && goal() ? opt('*goal', tr`Theo mục tiêu HSK ${goal().level}`) : '') + opt('*all', tr('Tất cả từ')) +
     (mine ? `<optgroup label="${tr('Của bạn')}">${opt('*star', tr('Từ đánh dấu sao'))}${opt('*hard', tr('Từ hay sai'))}</optgroup>` : '') +
     Object.entries(LEVELS).map(([n, topics]) => n === '7' ? `<optgroup label="${tr('Vương Giả Vinh Diệu')}">${opt('*7', tr('Toàn bộ từ trong game'))}${Object.keys(topics).map(t => opt(`7:${t}`, tr(t))).join('')}</optgroup>` : n === '8' ? `<optgroup label="${tr('Mở rộng')}">${Object.keys(topics).map(t => opt(`8:${t}`, tr(t))).join('')}</optgroup>` : n === '9' ? `<optgroup label="${tr('Ngoài chuẩn mới')}">${opt('*9', tr('Từ của chuẩn cũ'))}</optgroup>` : `<optgroup label="HSK ${n}">${opt(`*${n}`, tr`Toàn bộ HSK ${n}`)}${Object.keys(topics).map(t => opt(`${n}:${t}`, tr(t))).join('')}</optgroup>`).join('') +
@@ -604,23 +610,47 @@ const STATES = {
   all: () => true, new: w => !card(w), learning: w => card(w) && card(w).level < KNOWN, known: w => card(w)?.level >= KNOWN,
   due: isDue, star: isStar, hard: isHard
 };
-function renderList() {
+// Bỏ dấu cả nghìn từ mỗi lần gõ phím thì chậm, nên tính một lần rồi giữ lại
+const plainText = new Map();
+function searchText(w) {
+  if (!plainText.has(w)) plainText.set(w, { meaning: plain(w.meaning), pinyin: plain(w.pinyin).replace(/[\s']/g, '') });
+  return plainText.get(w);
+}
+const ROWS = 40; // số dòng dựng mỗi lần. Dựng cả danh sách một lúc thì chuyển tab bị khựng
+let listWords = [], listShown = 0;
+// keep: giữ số dòng đang hiện, để danh sách không nhảy khi chỉ cập nhật một từ
+function renderList(keep = false) {
   const s = plain($('search').value.trim());
   const tight = s.replace(/\s/g, '');
   const [topic, state] = [inScope($('listTopic').value), STATES[$('listState').value]];
   const hanViet = matchHanViet($('search').value);
-  const found = WORDS.filter(w => topic(w) && state(w)).filter(w => !s || w.hanzi.includes(s) || plain(w.meaning).includes(s) || hanViet(w) ||
-    plain(w.pinyin).replace(/[\s']/g, '').includes(tight));
+  const found = listWords = WORDS.filter(w => topic(w) && state(w)).filter(w => !s || w.hanzi.includes(s) || searchText(w).meaning.includes(s) || hanViet(w) ||
+    searchText(w).pinyin.includes(tight));
   $('found').textContent = found.length ? tr`${found.length} từ. Bấm vào từ để xem chi tiết.` : tr('Không có từ nào khớp. Thử đổi bộ lọc, hoặc gõ pinyin không dấu như "pengyou", Hán Việt như "bằng hữu".');
-  $('rows').innerHTML = found.map(w => {
+  const count = keep ? Math.max(ROWS, listShown) : ROWS;
+  $('rows').innerHTML = '';
+  listShown = 0;
+  moreRows(count);
+}
+// Dựng thêm các dòng tiếp theo khi cuộn gần đến cuối. Trả về false khi đã hết
+function moreRows(count = ROWS) {
+  const next = listWords.slice(listShown, listShown + count);
+  if (!next.length) return false;
+  listShown += next.length;
+  $('rows').insertAdjacentHTML('beforeend', next.map(w => {
     const c = card(w);
     const label = [c && (c.level >= KNOWN ? tr('Đã thuộc') : tr('Đang học')), isHard(w) && tr('Hay sai')].filter(Boolean).join(', ');
     return `<li><button class="open zh" lang="zh-CN" data-detail="${w.hanzi}">${w.hanzi}<span class="sr" lang="${LANG}"> ${tr('xem chi tiết')}</span></button>
       <div data-detail="${w.hanzi}"><div>${w.pinyin} ${levelTag(w)}${EN ? '' : ` <span class="hv">${hanVietOf(w)}</span>`}</div><div class="muted">${w.meaning}</div><div class="state">${label}</div></div>
       ${starButton(w)}
       <button class="icon" data-word="${w.hanzi}" aria-label="${tr`Nghe ${w.pinyin}`}">${SPEAKER}</button></li>`;
-  }).join('');
+  }).join(''));
+  // Theo dõi lại từ đầu, để nếu cuối danh sách vẫn ở gần màn hình thì được báo tiếp
+  rowsWatch.disconnect();
+  if (listShown < listWords.length) rowsWatch.observe($('rowsEnd'));
+  return true;
 }
+const rowsWatch = new IntersectionObserver(seen => { if (seen.some(e => e.isIntersecting)) moreRows(); }, { rootMargin: '1000px' });
 
 // ---------- Tiến độ ----------
 function renderStats() {
@@ -731,7 +761,7 @@ $('donePlay').onclick = () => show('games');
 $('doneSignup').onclick = () => openForm('signup');
 $('quit').onclick = () => show(onPath || !session.free ? 'home' : session.drill ? 'hard' : 'practice');
 $('toHome').onclick = () => show('home');
-$('search').oninput = renderList;
+$('search').oninput = () => renderList();
 $('rows').onclick = e => {
   const b = e.target.closest('button, [data-detail]');
   if (b?.dataset.word) sayWord(byHanzi.get(b.dataset.word));

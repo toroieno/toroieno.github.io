@@ -117,7 +117,7 @@ function initDetail() {
     if (!b) return;
     if (d.word) sayWord(w);
     else if (d.speak) { stopSound(); speak(d.speak === 'ex' ? w.ex : USAGE.get(w.hanzi).ex); }
-    else if (d.star) { toggleStar(b); if (view === 'list') renderList(); }
+    else if (d.star) { toggleStar(b); if (view === 'list') renderList(true); }
     else if (d.write) openStrokes(d.write, d.write === w.hanzi ? '' : `${d.write}: ${CHAR.get(d.write).gloss || CHAR.get(d.write).hv}`);
     else if (d.detail) openDetail(d.detail);
     else if (d.frame) { $('detail').close(); openFrame(d.frame); }
