@@ -216,7 +216,7 @@ function renderMe() {
   $('me-level').value = me.level;
   $('me-level-note').textContent = SEGS[me.level].note;
   pool(); summary(); history();
-  draft(); // trong draft.js, dùng chung hồ tướng và mức rank
+  draft(); patches(); // trong draft.js và patch.js, dùng chung hồ tướng và mức rank
 }
 
 // ---- Sao lưu
@@ -239,8 +239,8 @@ async function restore(file) {
 
 // ---- Tab
 function showTab() {
-  const tab = ['draft', 'me'].find(t => location.hash === '#' + t) || 'stats';
-  for (const t of ['stats', 'draft', 'me']) $(t).hidden = t !== tab;
+  const tab = ['draft', 'patch', 'me'].find(t => location.hash === '#' + t) || 'stats';
+  for (const t of ['stats', 'draft', 'patch', 'me']) $(t).hidden = t !== tab;
   document.querySelectorAll('.tabs a').forEach(a => {
     if (a.hash === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });

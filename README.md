@@ -40,6 +40,7 @@ Mở <http://localhost:8000>. Có thể mở thẳng file `index.html`, nhưng k
 - **Số liệu:** `data.js` do `update.mjs` tạo ra, đừng sửa tay. Workflow `vgvd-data.yml` chạy lúc 9:17 và 12:47 mỗi ngày, có số liệu mới thì commit thẳng vào `main`. Muốn chạy ngay thì vào tab Actions, chọn workflow rồi bấm Run workflow.
 - **Mức rank:** 5 mức theo nguồn. Khóa nằm ở `MODES` trong `update.mjs`, tên và mô tả ở `SEGS` trong `app.js`.
 - **Cấm chọn:** cách tính và các mốc nằm ở đầu `draft.js`. Khắc chế ở `matchups.js` do `matchups.mjs` tạo ra, workflow lấy lại mỗi 7 ngày.
+- **Phiên bản:** thay đổi tướng và trang bị ở `updates.js` do `updates.mjs` tạo ra, lấy lại mỗi 3 ngày. Bản dịch ở `terms.js`, câu chưa có trong đó thì trang hiện nguyên văn tiếng Trung.
 - **Của tôi:** hồ tướng và nhật ký trận nằm trong `me.js`, lưu ở trình duyệt của người dùng (khóa `vgvd-me`). Lý do thua và lời khuyên sửa trong `WHY`, các mốc nhắc nhở ở đầu file.
 - **Tên tướng:** sửa trong `names.js`. Tướng chưa có trong đó thì trang hiện tên Trung.
 - **Nguồn:** 天元之弈数据站 (yêu cầu ghi rõ nguồn) và pvp.qq.com. Nguồn lỗi thì workflow báo lỗi và trang giữ số liệu cũ.

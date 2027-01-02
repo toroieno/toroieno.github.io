@@ -1,29 +1,13 @@
-// Lấy số liệu khắc chế rồi ghi ra matchups.js. Chạy: node matchups.mjs (sau update.mjs, mất khoảng 3 phút)
+// Lấy số liệu khắc chế rồi ghi ra matchups.js. Chạy: node matchups.mjs (sau update.mjs, mất khoảng 1 phút)
 // Nguồn: 天元之弈数据站, trang /battle. Mỗi tướng một lượt gọi nên chỉ lấy lại sau 7 ngày và gọi chậm.
 // Lỗi thì dừng với mã 1 và giữ nguyên matchups.js cũ.
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
+import { API, each, get, parse } from './lib.mjs';
 
-const API = 'https://pvp.mcxssg.net/api/hero/lane-matchups';
 const POS = { '对抗路': 0, '中路': 1, '发育路': 2, '打野': 3, '游走': 4 };
 const DAYS = 7;
 const MIN_EDGE = .5; // chênh ít hơn mức này (điểm %) thì bỏ cho nhẹ file
 const OUT = new URL('matchups.js', import.meta.url);
-const wait = ms => new Promise(r => setTimeout(r, ms));
-const parse = async file => JSON.parse((await readFile(new URL(file, import.meta.url), 'utf8')).replace(/^[^{]*/, '').replace(/;\s*$/, ''));
-
-async function get(url) {
-  for (let i = 1; ; i++) {
-    try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
-      if (res.status === 404) return null; // tướng quá ít trận ở vị trí này
-      if (!res.ok) throw new Error(`${res.status} ${url}`);
-      return await res.json();
-    } catch (e) {
-      if (i === 3) throw e;
-      await wait(4000 * i);
-    }
-  }
-}
 
 const data = await parse('data.js');
 let old = null;
@@ -36,14 +20,10 @@ if (old && Date.parse(data.date) - Date.parse(old.date) < DAYS * 86400e3) {
 const heroes = data.seg.all, ids = new Map(heroes.map(h => [h.cn, h.id]));
 const jobs = heroes.flatMap(h => h.lanes.filter(l => l in POS).map(l => ({ id: h.id, pos: POS[l] })));
 const raw = [];
-const queue = [...jobs];
-await Promise.all([1, 2].map(async () => {
-  for (let j; (j = queue.shift());) {
-    const r = await get(`${API}?heroId=${j.id}&position=${j.pos}`);
-    if (r && r.baselineWinRate > 0 && r.baselineWinRate < 1 && Array.isArray(r.lanes)) raw.push({ ...j, base: r.baselineWinRate, lanes: r.lanes });
-    await wait(250);
-  }
-}));
+await each(jobs, async j => {
+  const r = await get(`${API}hero/lane-matchups?heroId=${j.id}&position=${j.pos}`);
+  if (r && r.baselineWinRate > 0 && r.baselineWinRate < 1 && Array.isArray(r.lanes)) raw.push({ ...j, base: r.baselineWinRate, lanes: r.lanes });
+});
 if (new Set(raw.map(r => r.id)).size < 80) throw new Error(`Chỉ có ${raw.length} tướng có số liệu khắc chế`);
 
 // Tỷ lệ thắng dự kiến khi chỉ biết sức mạnh riêng của hai tướng. Phần chênh so với mức này mới là khắc chế

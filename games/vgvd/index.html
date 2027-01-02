@@ -22,7 +22,7 @@
   <p class="muted">Máy chủ Trung Quốc, số liệu ngày <b id="date">…</b>. <span id="stale" hidden>Số liệu đã cũ, lần cập nhật gần đây có thể bị lỗi.</span></p>
   <noscript>Trang này cần bật JavaScript.</noscript>
 
-  <nav class="tabs" aria-label="Phần của trang"><a href="#stats" aria-current="page">Thống kê</a><a href="#draft">Cấm chọn</a><a href="#me">Của tôi</a></nav>
+  <nav class="tabs" aria-label="Phần của trang"><a href="#stats" aria-current="page">Thống kê</a><a href="#draft">Cấm chọn</a><a href="#patch">Phiên bản</a><a href="#me">Của tôi</a></nav>
 
   <div class="panel" id="stats">
   <div class="filters">
@@ -145,6 +145,25 @@
     </details>
   </div>
 
+  <div class="panel" id="patch" hidden>
+    <div class="filters">
+      <label>Xem <select id="p-kind"><option value="">Tất cả</option><option value="hero">Tướng</option><option value="item">Trang bị</option><option value="pool">Tướng trong hồ của tôi</option></select></label>
+      <label>Tìm <input id="p-q" type="search" placeholder="Tên tướng hoặc trang bị" autocomplete="off"></label>
+    </div>
+    <p class="muted">Thay đổi của tướng trong 90 ngày và trang bị trong 120 ngày gần nhất, lấy ngày <span id="p-date"></span>.</p>
+    <div id="p-list"></div>
+    <details>
+      <summary>Cách đọc thay đổi</summary>
+      <ul>
+        <li>Số bên trái mũi tên là trước khi chỉnh, bên phải là sau khi chỉnh. Khoảng như 100–200 là từ cấp thấp nhất đến cấp cao nhất.</li>
+        <li>AD là công vật lý, AP là công phép. "AD thêm" và "máu thêm" là phần có được từ trang bị và hiệu ứng, không tính chỉ số gốc của tướng.</li>
+        <li>Nhãn như Tăng sức mạnh hay Hạ nhiệt là của nguồn. Hạ nhiệt là giảm nhẹ tướng đang quá phổ biến.</li>
+        <li>Tỷ lệ thắng, chọn, cấm là số hiện tại ở mức <span id="p-level"></span>, đổi mức ở tab Cấm chọn hoặc Của tôi.</li>
+        <li>Tên trang bị và chiêu dịch theo nghĩa. Nội dung mới chưa dịch thì hiện nguyên văn tiếng Trung.</li>
+      </ul>
+    </details>
+  </div>
+
   <div class="panel" id="me" hidden>
     <p class="muted">Hồ tướng và nhật ký chỉ lưu trong trình duyệt này, không gửi đi đâu. Xóa dữ liệu trình duyệt là mất, nên thỉnh thoảng hãy tải bản sao lưu.</p>
 
@@ -218,6 +237,9 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script src="draft.js"></script>
+<script src="updates.js"></script>
+<script src="terms.js"></script>
+<script src="patch.js"></script>
 <script src="me.js"></script>
 </body>
 </html>

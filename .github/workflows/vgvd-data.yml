@@ -24,9 +24,11 @@ jobs:
       - run: node games/vgvd/update.mjs
       - run: node games/vgvd/matchups.mjs # mỗi 7 ngày. Lỗi thì giữ file cũ, số liệu hằng ngày vẫn được lưu
         continue-on-error: true
+      - run: node games/vgvd/updates.mjs # mỗi 3 ngày
+        continue-on-error: true
       - name: Commit và dựng lại trang
         run: |
-          git add games/vgvd/data.js games/vgvd/matchups.js
+          git add games/vgvd/data.js games/vgvd/matchups.js games/vgvd/updates.js
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
